@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Cinq formulaires JavaScript</title>
-<meta name="claude:search" content="Site d'entraînement en français pour apprendre le contrôle de saisie en JavaScript : select, champ de 8 chiffres, valeur dans une liste, boutons radio et cases à cocher. L'élève manipule chaque formulaire, voit les valeurs lues par le script, écrit la fonction verifier() dans un éditeur testé automatiquement, puis répond à un QCM. Chaque porte se débloque quand la précédente est réussie. Façade blanche et cinq portes bleues. Exerciseur, TP interactif, remédiation, quiz.">
+<meta name="claude:search" content="Site d'entraînement en français pour apprendre le contrôle de saisie en JavaScript : select, champ de 8 chiffres, valeur dans une liste, boutons radio et cases à cocher. L'élève manipule chaque formulaire, voit les valeurs lues par le script, écrit la fonction verifier() dans un éditeur testé automatiquement, puis répond à un QCM. Une barre de progression par formulaire : à 100 %, la porte suivante s'ouvre. Façade blanche et cinq portes bleues. Exerciseur, TP interactif, remédiation, quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Great+Vibes&family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 /* Sidi Bou Saïd : murs blancs, portes bleues, bougainvillier */
 :root{color-scheme:light;--b:#0b4f9c;--b2:#083a75;--sky:#8ecbf0;--pale:#e8f2fc;--rose:#b3165f;--ink:#14263d;--ok:#1b7f3b;--no:#b3261e;--line:#b9cbe0}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,sans-serif;overflow-x:clip;color-scheme:light}
 h1,h2,h3{font-family:"El Messiri",Georgia,serif;line-height:1.1;margin:0;color:var(--b)}h2{font-size:34px}h3{font-size:23px;margin-bottom:10px}
 p{margin:0 0 12px;max-width:68ch}code,pre,textarea{font-family:"Source Code Pro",Consolas,monospace}code{background:var(--pale);padding:1px 5px;border-radius:4px;font-size:.9em;overflow-wrap:anywhere}
@@ -33,11 +33,15 @@ header .sub{margin:6px 0 0;color:#062c5b;font-weight:600}.sig{font:clamp(24px,3.
 @media(max-width:600px){header h1{max-width:270px}header .sub{max-width:62vw}}
 </style>
 <header><svg class="fl" viewBox="0 0 330 260" aria-hidden="true"><path d="M330 20C250 40 200 70 150 150M300 40c-20 60-40 100-60 150" stroke="#4d6b35" stroke-width="6" fill="none"/><g id="fl"></g></svg>
-<div class="wrap"><h1>Cinq formulaires JavaScript</h1><p class="sub">4ème Sciences Informatiques : réussis les tests d'une porte, la suivante s'ouvre.</p><p class="sig">TP proposé par Zouaghi Mohamed</p>
+<div class="wrap"><h1>Cinq formulaires JavaScript</h1><p class="sub">4ème Sciences Informatiques : atteins 100 % dans une porte, la suivante s'ouvre.</p><p class="sig">TP proposé par Zouaghi Mohamed</p>
 <nav class="wall" id="doors" aria-label="Les cinq formulaires"></nav></div></header>
 
 <style>
 .nx{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:8px;background:var(--b);color:#fff;font-weight:600;text-decoration:none}.nx:hover{background:var(--b2)}
+.tr{display:block;height:7px;border-radius:9px;background:#d5e1ee;overflow:hidden}.tr b{display:block;height:100%;background:var(--rose);border-radius:9px;transition:width .5s}.tr.full b{background:var(--ok)}
+.door .tr{margin:5px auto 0;max-width:150px}
+.pg{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 5px 12px rgba(20,38,61,.13);padding:10px 0 12px}.pg .ln{display:flex;align-items:center;gap:14px}.pg .tr{flex:1;height:16px}.pg strong{font:700 24px/1 "El Messiri",Georgia,serif;color:var(--b);min-width:66px;text-align:right}
+.pg ul{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:7px 0 0;padding:0;font-size:15px}.pg li.T{font-weight:700}.pg .end{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:9px;font-weight:700;color:#0e5a27}
 main{background:#fff;padding:34px 0 56px}.intro{margin-bottom:22px}.intro p{font-size:19px;margin-top:8px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 .try{background:var(--b);color:#fff;padding:30px 0;margin-bottom:34px}.try h3{color:#fff}
@@ -147,25 +151,34 @@ const L=[
 ];
 const NEW='function verifier() {\n    \n}';
 // Travail de l'élève : code, réussites, réponses au QCM
-let S={code:{},ok:{},q:{}},cur=L[0];
+const VIDE=()=>({code:{},q:{},best:{},vu:{},done:{}});
+let S=VIDE(),cur=L[0];
+// Progression : formulaire essayé 20, code 50, QCM 30
+const part=l=>{const v=S.vu[l.id]||{},A=S.q[l.id]||{};return[10*(!!v.y+!!v.n),Math.floor(50*(S.best[l.id]||0)),6*QCM[l.id].filter((q,i)=>A[i]===q[2]).length]};
+const pct=l=>S.done[l.id]?100:part(l).reduce((a,b)=>a+b);
+const bar=p=>`<span class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></span>`;
 const KEY='cinq-formulaires-v1';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
-// Une porte s'ouvre si la précédente est réussie ; la première est ouverte dès le début
-const free=l=>{const i=L.indexOf(l);return !i||!!S.ok[l.id]||!!S.ok[L[i-1].id]};
+// Une porte s'ouvre si la précédente est à 100 % ; la première est ouverte dès le début
+const free=l=>{const i=L.indexOf(l);return !i||!!S.done[l.id]||!!S.done[L[i-1].id]};
 const LOCK='<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M6 13V8a6 6 0 0 1 12 0v5" fill="none" stroke="#f5d99a" stroke-width="3"/><rect x="2" y="12" width="20" height="15" rx="3" fill="#f5d99a"/><path d="M12 17a2 2 0 0 1 1 3.700V23h-2v-2.300A2 2 0 0 1 12 17" fill="#083a75"/></svg>';
-function doors(){$('#doors').innerHTML=L.map(l=>`<a class="door ${free(l)?'ok':'lk'}" href="#${l.id}" ${l==cur?'aria-current="page"':''}><i>${free(l)?'':LOCK}</i>${l.nom}<small>${S.ok[l.id]?'Réussi':free(l)?'À faire':'Fermée'}</small></a>`).join('')}
+function doors(){$('#doors').innerHTML=L.map(l=>`<a class="door ${free(l)?'ok':'lk'}" href="#${l.id}" ${l==cur?'aria-current="page"':''}><i>${free(l)?'':LOCK}</i>${l.nom}<small>${free(l)?pct(l)+' %':'Fermée'}</small>${bar(free(l)?pct(l):0)}</a>`).join('')}
 function color(s){let o='',p=0;const R=/(\/\/[^\n]*)|("[^"\n]*"?)|\b(let|for|while|if|else|return|function|new|false|true)\b|\b(\d+)\b|([A-Za-z_]\w*)(?=\()/g;for(const m of s.matchAll(R)){o+=E(s.slice(p,m.index));const k=m.slice(1).findIndex(x=>x!==undefined)+1;o+=`<span class="c${k}">${E(m[0])}</span>`;p=m.index+m[0].length}return o+E(s.slice(p))}
-function look(){const [ok,h]=cur.see();$('#see').innerHTML=h;const d=$('#dec');d.className='dec '+(ok?'y':'n');d.textContent=ok?'Saisie acceptée':'Saisie refusée'}
+function prog(){const l=cur,p=pct(l),nx=L[L.indexOf(l)+1];if(p==100&&!S.done[l.id])S.done[l.id]=1;save();doors();
+ const [a,b,c]=part(l),li=(t,v,m)=>`<li class="${v==m?'T':''}">${t} : ${v} / ${m}</li>`,e=$('#pg');if(!e.firstChild)e.innerHTML=`<div class="wrap"><div class="ln">${bar(p)}<strong></strong></div><div id="pgt" role="status"></div></div>`;
+ e.querySelector('.tr').className='tr '+(p==100?'full':'');e.querySelector('.tr b').style.width=p+'%';e.querySelector('strong').textContent=p+' %';
+ const h=p==100?`<div class="end">${nx?`Bravo, 100 % ! Tu peux ouvrir la porte ${nx.nom}.<a class="nx" href="#${nx.id}">Ouvrir la porte ${nx.nom}</a>`:'Bravo, 100 % ! Tu as terminé les cinq formulaires.'}</div>`:`<ul>${li('Formulaire essayé',a,20)}${li('Code',b,50)}${li('QCM',c,30)}</ul>`;if($('#pgt').innerHTML!=h)$('#pgt').innerHTML=h}
+function look(e){const [ok,h]=cur.see();if(e){(S.vu[cur.id]??={})[ok?'y':'n']=1;prog()}$('#see').innerHTML=h;const d=$('#dec');d.className='dec '+(ok?'y':'n');d.textContent=ok?'Saisie acceptée':'Saisie refusée'}
 function paint(){const v=$('#code').value;$('#hl').innerHTML=color(v)+'\n';$('#nb').textContent=v.split('\n').map((_,i)=>i+1).join('\n')}
 function put(t){const a=$('#code');a.focus();a.setRangeText(t,a.selectionStart,a.selectionEnd,'end');typed()}
 function typed(){const a=$('#code'),p=a.selectionStart,f=a.value.replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'");if(f!=a.value){a.value=f;a.setSelectionRange(p,p)}S.code[cur.id]=a.value;save();paint()}
 function setCode(t){$('#code').value=t;typed();$('#out').innerHTML=''}
 
 function show(l){cur=l;doors();
-if(!free(l)){const p=L.find(x=>free(x)&&!S.ok[x.id]);$('#lesson').innerHTML=`<div class="wrap intro"><h2>${l.t} : porte fermée</h2><p>Pour l'ouvrir, réussis d'abord les tests de la porte « ${L[L.indexOf(l)-1].nom} ».</p><p><a class="nx" href="#${p.id}">Aller à la porte ${p.nom}</a></p></div>`;return}
-$('#lesson').innerHTML=`<div class="wrap intro"><h2>${l.t}</h2><p>${E(l.r)}</p></div>
-<section class="try"><div class="wrap two"><div><h3>Essaie le formulaire</h3><div class="win"><div class="u">page.html</div><form id="demo">${l.form}${l.un?'<p style="margin:10px 0 0"><button type="button" id="un">Tout décocher</button></p>':''}<div id="dec" role="status"></div></form></div>
+if(!free(l)){const p=L.find(x=>free(x)&&!S.done[x.id]);$('#lesson').innerHTML=`<div class="wrap intro"><h2>${l.t} : porte fermée</h2><p>Pour l'ouvrir, atteins d'abord 100 % dans la porte « ${L[L.indexOf(l)-1].nom} ».</p><p><a class="nx" href="#${p.id}">Aller à la porte ${p.nom}</a></p></div>`;return}
+$('#lesson').innerHTML=`<div class="wrap intro"><h2>${l.t}</h2><p>${E(l.r)}</p></div><div class="pg" id="pg"></div>
+<section class="try"><div class="wrap two"><div><h3>Essaie le formulaire</h3><p>Trouve une saisie acceptée et une saisie refusée.</p><div class="win"><div class="u">page.html</div><form id="demo">${l.form}${l.un?'<p style="margin:10px 0 0"><button type="button" id="un">Tout décocher</button></p>':''}<div id="dec" role="status"></div></form></div>
 <details><summary>Voir le code HTML</summary><pre>${E(l.html)}\n&lt;input type="button" value="Valider" onclick="verifier()"&gt;\n&lt;div id="res"&gt;&lt;/div&gt;</pre></details></div>
 <div class="see"><h3>Ce que lit JavaScript</h3><div id="see"></div></div></div></section>
 <div class="wrap"><section><h3>Écris verifier()</h3><p>${E(l.q)}</p>
@@ -174,9 +187,9 @@ $('#lesson').innerHTML=`<div class="wrap intro"><h2>${l.t}</h2><p>${E(l.r)}</p><
 <div class="keys" aria-label="Symboles">${['    ','{','}','(',')','[',']','"','=','!','&&','||','<','>','+','_',';'].map(k=>`<button data-k="${E(k)}" ${k.trim()?'':'aria-label="Indenter"'}>${k.trim()?E(k):'Tab'}</button>`).join('')}</div></div>
 <div class="lv" style="margin-top:14px"><button class="go" id="run">Tester mon code</button></div><div id="out" role="status"></div></section>
 <section class="sec"><h3>QCM</h3><div id="qcm"></div></section></div>`;
-$('#code').value=S.code[l.id]??l.k;paint();look();qcm();
+$('#code').value=S.code[l.id]??l.k;paint();look();qcm();prog();
 $('#demo').addEventListener('input',look);$('#demo').addEventListener('submit',e=>e.preventDefault());
-if(l.un)$('#un').onclick=()=>{chk(l.un).forEach(b=>b.checked=false);look()};
+if(l.un)$('#un').onclick=()=>{chk(l.un).forEach(b=>b.checked=false);look(1)};
 $('#code').addEventListener('input',typed);
 $('#code').addEventListener('keydown',e=>{const a=e.target;if(e.key=='Enter'){e.preventDefault();const b=a.value.slice(0,a.selectionStart),t=b.slice(b.lastIndexOf('\n')+1);put('\n'+t.match(/^ */)[0]+(/\{\s*$/.test(t)?'    ':''))}});
 $('.keys').onpointerdown=e=>e.preventDefault();$('.keys').onclick=e=>{const b=e.target.closest('button');if(b)put(b.dataset.k)};
@@ -186,7 +199,7 @@ function swap(t){undo=$('#code').value;setCode(t);if(undo!=l0()&&undo!=NEW){$('#
 const l0=()=>cur.k;
 
 function qcm(){const A=S.q[cur.id]??={};$('#qcm').innerHTML=QCM[cur.id].map(([q,o,r,j],i)=>`<fieldset class="qq"><legend>${q}</legend><div class="ops">${o.map((x,k)=>`<button data-q="${i}" data-o="${k}" class="${A[i]===k?(k==r?'y':'n'):''}">${E(x)}</button>`).join('')}</div>${A[i]===undefined?'':A[i]==r?`<p class="T">Juste. ${E(j)}</p>`:'<p class="F">Non, essaie encore.</p>'}</fieldset>`).join('')}
-$('#lesson').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;S.q[cur.id][b.dataset.q]=+b.dataset.o;save();qcm();$(`[data-q="${b.dataset.q}"][data-o="${b.dataset.o}"]`).focus()});
+$('#lesson').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;S.q[cur.id][b.dataset.q]=+b.dataset.o;qcm();prog();$(`[data-q="${b.dataset.q}"][data-o="${b.dataset.o}"]`).focus()});
 
 // Le code de l'élève tourne dans un Worker, avec une fausse page : une boucle infinie ne bloque rien
 function engine(T){let P;const el=o=>Object.assign({innerHTML:''},o);
@@ -213,15 +226,15 @@ function run(){const c=$('#code').value,l=cur,o=$('#out'),b=$('#run');b.disabled
  w.onerror=e=>{e.preventDefault();const m=(e.message||'Erreur').replace(/^Uncaught /,'');bad(`Erreur${e.lineno?' vers la ligne '+e.lineno:''} : ${m}`,hint(m,c)||'Relis cette ligne.')};
  w.onmessage=({data:d})=>{if(d.nof)return bad('La fonction verifier() est introuvable.','Écris : function verifier() { ... }');
   let good=0;const R=l.T.map((t,i)=>{const r=d.r[i],a=r.al||[];const ok=!r.err&&(t.w===null?a.length==1&&r.res=='':!a.length&&N(r.res)==N(t.w));good+=ok;return`<tr><td>${E(t.n)}</td><td>${t.w===null?'refusé':E(t.w)}</td><td>${r.err?E(r.err):a.length?'refusé'+(a.length>1?` (${a.length} messages)`:'')+(r.res?', puis '+E(r.res):''):r.res?E(r.res):'rien'}</td><td class="${ok?'T':'F'}">${ok?'juste':'faux'}</td></tr>`}).join('');
-  const nx=L[L.indexOf(l)+1],all=good==l.T.length,er=d.r.find(r=>r.err),tp=tips(c);if(er){const h=hint(er.err,c);h&&tp.unshift(h)}
+  const all=good==l.T.length,er=d.r.find(r=>r.err),tp=tips(c);if(er){const h=hint(er.err,c);h&&tp.unshift(h)}
   if(!all&&!tp.length)tp.push(d.r.some((r,i)=>!r.err&&r.al.length&&r.res)?'Après alert, il manque return false.':'Compare la première ligne fausse avec ton code, étape par étape.');
-  if(all){S.ok[l.id]=1;save();doors()}
-  end(`<p class="msg ${all?'y':'n'}">${all?'Tous les tests sont justes. '+(nx?`La porte ${nx.nom} est ouverte.`:'Tu as terminé la dernière porte.'):`${good} test${good>1?'s':''} sur ${l.T.length}.`}${all?'':`<small>${tp.map(E).join('<br>')}</small>`}</p>${all&&nx?`<p><a class="nx" href="#${nx.id}">Passer à la porte ${nx.nom}</a></p>`:''}<div class="scroll"><table><tr><th>Saisie</th><th>Attendu</th><th>Obtenu</th><th>Test</th></tr>${R}</table></div>`)}}
+  S.best[l.id]=Math.max(S.best[l.id]||0,good/l.T.length);if(cur==l)prog();else save();
+  end(`<p class="msg ${all?'y':'n'}">${all?'Tous les tests sont justes.'+(pct(l)==100?'':' Termine le formulaire et le QCM pour atteindre 100 %.'):`${good} test${good>1?'s':''} sur ${l.T.length}.`}${all?'':`<small>${tp.map(E).join('<br>')}</small>`}</p><div class="scroll"><table><tr><th>Saisie</th><th>Attendu</th><th>Obtenu</th><th>Test</th></tr>${R}</table></div>`)}}
 
 $('#fl').innerHTML=Array.from({length:46},(_,i)=>{const a=i*2.4,r=9*Math.sqrt(i),x=236+r*1.5*Math.cos(a),y=78+r*1.1*Math.sin(a);return`<g transform="translate(${x|0} ${y|0}) rotate(${i*47%360})"><path d="M0 0C-13-7-9-19 0-20 9-19 13-7 0 0" fill="${['#c2185b','#d63a7a','#9c0f4a'][i%3]}"/><path d="M0 0C13-4 19 6 13 13 5 16-2 9 0 0" fill="${['#d63a7a','#e35d95','#c2185b'][i%3]}"/><path d="M0 0C-2 11-12 15-17 8-18-1-8-5 0 0" fill="${['#e35d95','#c2185b','#d63a7a'][i%3]}"/><circle r="2.4" fill="#fff6c9"/></g>`}).join('');
 const route=()=>show(L.find(l=>'#'+l.id==location.hash)||L[0]);
-let armed=0;$('#reset').onclick=e=>{const b=e.target;if(!armed){armed=1;b.textContent='Confirmer l\'effacement';setTimeout(()=>{armed=0;b.textContent='Effacer mon travail'},4000);return}armed=0;b.textContent='Effacer mon travail';S={code:{},ok:{},q:{}};save();route()};
-const start=d=>{try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}if(d&&d.code)S=d;route();addEventListener('hashchange',()=>{route();$('#lesson').scrollIntoView()})};
+let armed=0;$('#reset').onclick=e=>{const b=e.target;if(!armed){armed=1;b.textContent='Confirmer l\'effacement';setTimeout(()=>{armed=0;b.textContent='Effacer mon travail'},4000);return}armed=0;b.textContent='Effacer mon travail';S=VIDE();save();route()};
+const start=d=>{try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}if(d&&d.code)S=d;S={...VIDE(),...S};route();addEventListener('hashchange',()=>{route();$('#lesson').scrollIntoView()})};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>
