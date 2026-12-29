@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Cinq formulaires JavaScript</title>
-<meta name="claude:search" content="Site d'entraînement en français pour apprendre le contrôle de saisie en JavaScript : select, champ de 8 chiffres, valeur dans une liste, boutons radio et cases à cocher. L'élève manipule chaque formulaire, voit les valeurs lues par le script, écrit la fonction verifier() dans un éditeur testé automatiquement, puis répond à un QCM. Une barre de progression par formulaire : à 100 %, la porte suivante s'ouvre. Façade blanche et cinq portes bleues. Exerciseur, TP interactif, remédiation, quiz.">
+<html lang="fr"><head><meta charset="utf-8"><title>Six formulaires JavaScript</title>
+<meta name="claude:search" content="Site d'entraînement en français pour apprendre le contrôle de saisie en JavaScript : select, champ de 8 chiffres, valeur dans une liste, boutons radio, cases à cocher et formulaire complet. L'élève manipule chaque formulaire, voit les valeurs lues par le script, écrit la fonction verifier() dans un éditeur testé automatiquement, puis répond à un QCM. Une barre de progression par formulaire : à 100 %, la porte suivante s'ouvre. À la fin, un message d'encouragement et le choix des prochaines portes. Façade blanche et six portes bleues. Exerciseur, TP interactif, remédiation, quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Great+Vibes&family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -21,7 +21,7 @@ header{background:linear-gradient(#5fb0e6,#b9e0f6 60%,#fff 60.2%);position:relat
 header .wrap{position:relative;padding-top:26px}
 header h1{font-size:clamp(32px,5.6vw,50px);color:#062c5b}
 header .sub{margin:6px 0 0;color:#062c5b;font-weight:600}.sig{font:clamp(24px,3.4vw,32px)/1.2 "Great Vibes",cursive;color:#8d0f49;margin:4px 0 0}
-.wall{margin-top:22px;background:#fff;border-radius:26px 26px 0 0;padding:26px clamp(8px,3vw,40px) 0;box-shadow:inset 0 10px 0 #eef4fa,0 -2px 0 #dbe7f2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,3vw,40px);align-items:end}
+.wall{margin-top:22px;background:#fff;border-radius:26px 26px 0 0;padding:26px clamp(8px,3vw,40px) 0;box-shadow:inset 0 10px 0 #eef4fa,0 -2px 0 #dbe7f2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,2.6vw,32px);align-items:end}
 .door{text-decoration:none;color:var(--b2);text-align:center;font-weight:700;font-size:clamp(13px,2.1vw,19px);line-height:1.2;display:block;padding-bottom:14px;border-bottom:6px solid transparent}
 .door i{display:block;position:relative;height:clamp(118px,21vw,210px);max-width:150px;margin:0 auto 10px;border-radius:999px 999px 0 0;background:#f5d99a;border:clamp(4px,1vw,9px) solid #d9c7a3;border-bottom:0;overflow:hidden}
 .door i::before,.door i::after{content:"";position:absolute;inset:0 50% 0 0;background:radial-gradient(circle,#06254b 0 2px,transparent 2.6px) 0 0/14px 16px,linear-gradient(90deg,#1565bd,#0b4f9c);border-right:2px solid #06254b;transform-origin:left;transition:transform .5s}
@@ -30,11 +30,11 @@ header .sub{margin:6px 0 0;color:#062c5b;font-weight:600}.sig{font:clamp(24px,3.
 .door svg{position:absolute;z-index:1;left:50%;top:52%;width:clamp(24px,4.4vw,42px);transform:translate(-50%,-50%)}.door.lk{color:#4a5d74}.door.lk small{color:#4a5d74}
 .door[aria-current]{border-color:var(--rose);color:var(--rose)}.door small{display:block;font-weight:600;font-size:13px;color:var(--ok);min-height:17px}
 .fl{position:absolute;right:-30px;top:-34px;width:clamp(150px,27vw,330px);pointer-events:none}
-@media(max-width:600px){header h1{max-width:270px}header .sub{max-width:62vw}}
+@media(max-width:600px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}header h1{max-width:270px}header .sub{max-width:62vw}}
 </style>
 <header><svg class="fl" viewBox="0 0 330 260" aria-hidden="true"><path d="M330 20C250 40 200 70 150 150M300 40c-20 60-40 100-60 150" stroke="#4d6b35" stroke-width="6" fill="none"/><g id="fl"></g></svg>
-<div class="wrap"><h1>Cinq formulaires JavaScript</h1><p class="sub">4ème Sciences Informatiques : atteins 100 % dans une porte, la suivante s'ouvre.</p><p class="sig">TP proposé par Zouaghi Mohamed</p>
-<nav class="wall" id="doors" aria-label="Les cinq formulaires"></nav></div></header>
+<div class="wrap"><h1>Six formulaires JavaScript</h1><p class="sub">4ème Sciences Informatiques : atteins 100 % dans une porte, la suivante s'ouvre.</p><p class="sig">TP proposé par Zouaghi Mohamed</p>
+<nav class="wall" id="doors" aria-label="Les six formulaires"></nav></div></header>
 
 <style>
 .nx{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:8px;background:var(--b);color:#fff;font-weight:600;text-decoration:none}.nx:hover{background:var(--b2)}
@@ -65,6 +65,9 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:7px 10px;
 .keys{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#f1f5f9}.keys button{flex:none;min-width:44px;padding:4px 10px;border:1px solid #b6c2cf;color:#24292f;font-family:"Source Code Pro",monospace}
 .msg{border-radius:10px;padding:12px 16px;margin:14px 0;font-weight:600}.msg.n{background:#fde4e2;color:#7d1510}.msg.y{background:#dff3e5;color:#0e5a27}.msg small{display:block;font-weight:400;font-size:15px;margin-top:3px}
 .sec{margin-top:36px}.qq{border:0;padding:16px 0;margin:0;border-bottom:1px solid var(--line)}.qq legend{font-weight:700;padding:14px 0 0;font-size:18px}.ops{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.ops button{font-weight:400;color:var(--ink);border-color:var(--line);text-align:left}.ops .y{background:#dff3e5;border-color:var(--ok)}.ops .n{background:#fde4e2;border-color:var(--no)}.qq p{margin:10px 0 0}
+.fin{background:linear-gradient(#5fb0e6,#d8eefb);color:#062c5b;margin:44px 0 -56px;padding:44px 0 52px;scroll-margin-top:0}.fin h2,.fin h3{color:#062c5b}.fin h2{font-size:clamp(30px,5vw,44px);margin-bottom:14px;outline:0}.fin p{font-size:19px}.fin .ann{background:var(--rose);color:#fff;border-radius:12px;padding:16px 20px;font-weight:700;margin:22px 0 28px;max-width:none}
+.vx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.vx button{padding:16px;font-weight:400;text-align:left}.vx b{display:block;font-size:21px}.vx [aria-pressed=true]{background:var(--b);color:#fff}@media(max-width:600px){.vx{grid-template-columns:minmax(0,1fr)}}
+.fin textarea{width:100%;max-width:68ch;font:17px/1.5 "Source Sans 3",Arial,sans-serif;border:2px solid var(--b);border-radius:8px;padding:12px;background:#fff;color:var(--ink);resize:vertical}
 footer{background:var(--b2);color:#fff;padding:26px 0}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}footer p{margin:0}footer button{border-color:#fff;background:none;color:#fff}
 </style>
 <footer><div class="wrap"><p>Ton travail reste dans ce navigateur : il n'est envoyé à personne.</p><button id="reset">Effacer mon travail</button></div></footer>
@@ -100,16 +103,22 @@ liste:[
 ["Avec a = \"Web\", que vaut <code>a != \"Robotique\" &amp;&amp; a != \"Web\"</code> ?", ["vrai", "faux"], 1, "Le deuxième test est faux ; avec &&, un seul faux suffit."],
 ["Combien de tours fait <code>for (let i = 0; i &lt; ch.length; i++)</code> si ch = \"\" ?", ["0", "1", "une infinité"], 0, "ch.length vaut 0 et 0 < 0 est faux."],
 ["Pour savoir quel bouton radio est coché, on utilise :", ["getElementById et value", "getElementsByName et checked", "selectedIndex"], 1, "Il y a plusieurs boutons de même name ; checked dit lequel est coché."],
-["Pour refuser une valeur absente d’une liste, on relie les <code>!=</code> avec :", ["||", "&&"], 1, "La valeur doit être différente de la première et de la deuxième, etc."]]};
+["Pour refuser une valeur absente d’une liste, on relie les <code>!=</code> avec :", ["||", "&&"], 1, "La valeur doit être différente de la première et de la deuxième, etc."]],
+complet:[
+["Dans quel ordre contrôle-t-on les champs ?", ["dans l’ordre du formulaire, en s’arrêtant à la première erreur", "tous en même temps, avec tous les messages"], 0, "Un seul message à la fois aide l’utilisateur."],
+["Un champ texte est vide si :", ["nom == \"\"", "nom.checked == false", "nom.selectedIndex == 0"], 0, "Sa valeur est la chaîne vide."],
+["Si on oublie <code>return false</code> après alert :", ["la page se ferme", "les contrôles suivants continuent"], 1, "alert affiche un message, il n’arrête pas la fonction."],
+["Le message de réussite se place :", ["au début de verifier()", "dans chaque if", "après tous les contrôles"], 2, "On y arrive seulement si aucun contrôle n’a arrêté la fonction."],
+["Pour refuser si la case n’est pas cochée, avec <code>let r = document.getElementById(\"regle\");</code>, on écrit :", ["if (r.checked)", "if (!r.checked)", "if (r.value == \"\")"], 1, "! veut dire « non »."]]};
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tf=v=>`<span class="${v?'T':'F'}">${v?'vrai':'faux'}</span>`;
 const $=s=>document.querySelector(s);
 const rows=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${E(x)}</th>`).join('')}</tr>${r.map(x=>`<tr class="${x.hit?'hit':''}">${x.c.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
-const LG=['Arabe','Français','Anglais','Italien'],AC=['Théâtre','Musique','Échecs','Sport'],LV=['Domicile','Magasin','Relais'],SA=['','Info 1','Info 2','Labo'];
+const LG=['Arabe','Français','Anglais','Italien'],AC=['Théâtre','Musique','Échecs','Sport'],LV=['Domicile','Magasin','Relais'],SA=['','Info 1','Info 2','Labo'],CL=['','3SI','4SI'],MO=['Présentiel','Distance'];
 const group=(t,n,v,on)=>v.map((x,i)=>`<label><input type="${t}" id="f-${n}${i}" name="${n}" value="${x}" ${on.includes(i)?'checked':''}>${x}</label>`).join('');
 const boxes=(n,v,on)=>({names:{[n]:v.map((value,i)=>({value,checked:on.includes(i)}))}});
 const chk=n=>[...document.querySelectorAll(`[name=${n}]`)];
-// Les cinq formulaires : aperçu, valeurs lues, consigne, code de départ, tests
+// Les six formulaires : aperçu, valeurs lues, consigne, code de départ, tests
 const L=[
 {id:'select',nom:'Select',t:'Liste select',r:'Une liste est un seul élément. selectedIndex donne le numéro de l\'option choisie, à partir de 0 : pas de boucle.',
  form:`<label for="f-salle">Salle :</label><select id="f-salle">${SA.map(x=>`<option value="${x}">${x||'-- Choisir --'}</option>`).join('')}</select>`,
@@ -147,11 +156,18 @@ const L=[
  un:'act',
  q:'Si aucune case n\'est cochée, affiche « Choisir au moins une activité » avec alert et arrête. Sinon, écris « Nombre : ..., activités : ... » dans res, avec les activités séparées par un espace.',
  k:`function verifier() {\n    let c = document.getElementsByName("act");\n    let n = ____;\n    let liste = "";\n    for (let i = 0; i < c.length; i++) {\n        if (____) {\n            ____;\n            liste = liste + ____ + " ";\n        }\n    }\n    if (____) {\n        alert("Choisir au moins une activité");\n        return false;\n    }\n    document.getElementById("res").innerHTML =\n        "Nombre : " + n + ", activités : " + liste;\n}`,
- T:[[],[1],[0,3],[0,1,2,3]].map(o=>({n:o.map(i=>AC[i]).join(', ')||'Aucune case',s:boxes('act',AC,o),w:o.length?`Nombre : ${o.length}, activités : ${o.map(i=>AC[i]).join(' ')}`:null}))}
+ T:[[],[1],[0,3],[0,1,2,3]].map(o=>({n:o.map(i=>AC[i]).join(', ')||'Aucune case',s:boxes('act',AC,o),w:o.length?`Nombre : ${o.length}, activités : ${o.map(i=>AC[i]).join(' ')}`:null}))},
+{id:'complet',nom:'Complet',t:'Formulaire complet',r:'On contrôle les champs dans l\'ordre. À la première erreur, on affiche un message et on arrête. Le message de réussite vient après tous les contrôles.',
+ form:`<label for="f-nom">Nom :</label><input type="text" id="f-nom" autocomplete="off" value="Sami"><label for="f-classe">Classe :</label><select id="f-classe">${CL.map(x=>`<option value="${x}">${x||'-- Choisir --'}</option>`).join('')}</select>${group('radio','mode',MO,[])}<label><input type="checkbox" id="f-regle">J'accepte le règlement</label>`,
+ html:`Nom : <input type="text" id="nom">\nClasse :\n<select id="classe">\n    <option value="">-- Choisir --</option>\n    <option value="3SI">3SI</option>\n    <option value="4SI">4SI</option>\n</select>\n${MO.map(x=>`<input type="radio" name="mode" value="${x}"> ${x}`).join('\n')}\n<input type="checkbox" id="regle"> J'accepte le règlement`,
+ see(){const c=chk('mode').find(b=>b.checked),v=[['Nom','"'+$('#f-nom').value+'"',$('#f-nom').value!=''],['Classe','selectedIndex : '+$('#f-classe').selectedIndex,$('#f-classe').selectedIndex>0],['Mode',c?'"'+c.value+'"':'""',!!c],['Règlement','checked : '+($('#f-regle').checked?'vrai':'faux'),$('#f-regle').checked]],k=v.find(x=>!x[2]);return[!k,rows(['Champ','Valeur lue','Valide ?'],v.map(x=>({hit:x==k,c:[x[0],E(x[1]),tf(x[2])]})))+`<p>${k?`Le contrôle s'arrête au champ <b>${k[0]}</b>.`:'Tous les contrôles sont passés : on affiche le message de réussite.'}</p>`]},
+ q:'Contrôle dans l\'ordre, avec alert puis arrêt : nom vide « Nom obligatoire », classe non choisie « Choisir une classe », aucun mode coché « Choisir un mode », règlement non coché « Accepter le règlement ». Si tout est juste, écris dans res : « Bienvenue ..., inscription enregistrée » avec le nom.',
+ k:`function verifier() {\n    // 1) nom\n    let nom = document.getElementById("nom").value;\n    if (nom == ____) {\n        alert("Nom obligatoire");\n        return false;\n    }\n    // 2) classe\n    let classe = document.getElementById("classe").____;\n    if (classe == ____) {\n        alert("Choisir une classe");\n        ____;\n    }\n    // 3) mode\n    let b = document.____("mode");\n    let mode = "";\n    for (let i = 0; i < b.length; i++) {\n        if (____) {\n            mode = b[i].value;\n        }\n    }\n    if (____) {\n        alert("Choisir un mode");\n        return false;\n    }\n    // 4) règlement\n    if (!document.getElementById("regle").____) {\n        alert("Accepter le règlement");\n        return false;\n    }\n    // 5) message\n    document.getElementById("res").innerHTML = "Bienvenue " + ____ + ", inscription enregistrée";\n}`,
+ T:[['Tout est vide','',0,[],0,'Nom obligatoire'],['Nom seul','Sami',0,[],0,'Choisir une classe'],['Nom et classe','Sami',2,[],0,'Choisir un mode'],['Sans le règlement','Sami',2,[1],0,'Accepter le règlement'],['Règlement coché, nom vide','',1,[0],1,'Nom obligatoire'],['Tout est juste','Sami',2,[0],1]].map(([n,nom,c,m,g,a])=>({n,m:a,s:{ids:{nom:{value:nom},classe:{selectedIndex:c,value:CL[c]},regle:{checked:!!g}},...boxes('mode',MO,m)},w:a?null:'Bienvenue Sami, inscription enregistrée'}))}
 ];
 const NEW='function verifier() {\n    \n}';
 // Travail de l'élève : code, réussites, réponses au QCM
-const VIDE=()=>({code:{},q:{},best:{},vu:{},done:{}});
+const VIDE=()=>({code:{},q:{},best:{},vu:{},done:{},voeux:[]});
 let S=VIDE(),cur=L[0];
 // Progression : formulaire essayé 20, code 50, QCM 30
 const part=l=>{const v=S.vu[l.id]||{},A=S.q[l.id]||{};return[10*(!!v.y+!!v.n),Math.floor(50*(S.best[l.id]||0)),6*QCM[l.id].filter((q,i)=>A[i]===q[2]).length]};
@@ -168,7 +184,7 @@ function color(s){let o='',p=0;const R=/(\/\/[^\n]*)|("[^"\n]*"?)|\b(let|for|whi
 function prog(){const l=cur,p=pct(l),nx=L[L.indexOf(l)+1];if(p==100&&!S.done[l.id])S.done[l.id]=1;save();doors();
  const [a,b,c]=part(l),li=(t,v,m)=>`<li class="${v==m?'T':''}">${t} : ${v} / ${m}</li>`,e=$('#pg');if(!e.firstChild)e.innerHTML=`<div class="wrap"><div class="ln">${bar(p)}<strong></strong></div><div id="pgt" role="status"></div></div>`;
  e.querySelector('.tr').className='tr '+(p==100?'full':'');e.querySelector('.tr b').style.width=p+'%';e.querySelector('strong').textContent=p+' %';
- const h=p==100?`<div class="end">${nx?`Bravo, 100 % ! Tu peux ouvrir la porte ${nx.nom}.<a class="nx" href="#${nx.id}">Ouvrir la porte ${nx.nom}</a>`:'Bravo, 100 % ! Tu as terminé les cinq formulaires.'}</div>`:`<ul>${li('Formulaire essayé',a,20)}${li('Code',b,50)}${li('QCM',c,30)}</ul>`;if($('#pgt').innerHTML!=h)$('#pgt').innerHTML=h}
+ const h=p==100?`<div class="end">${nx?`Bravo, 100 % ! Tu peux ouvrir la porte ${nx.nom}.<a class="nx" href="#${nx.id}">Ouvrir la porte ${nx.nom}</a>`:'Bravo, 100 % ! Tu as ouvert les six portes.<a class="nx" href="#complet" id="vf">Lire ton message</a>'}</div>`:`<ul>${li('Formulaire essayé',a,20)}${li('Code',b,50)}${li('QCM',c,30)}</ul>`;if($('#pgt').innerHTML!=h)$('#pgt').innerHTML=h;const f=$('#fin');e.style.position=!nx&&p==100?'static':'';if(!nx&&p==100&&!f.firstChild)fin()}
 function look(e){const [ok,h]=cur.see();if(e){(S.vu[cur.id]??={})[ok?'y':'n']=1;prog()}$('#see').innerHTML=h;const d=$('#dec');d.className='dec '+(ok?'y':'n');d.textContent=ok?'Saisie acceptée':'Saisie refusée'}
 function paint(){const v=$('#code').value;$('#hl').innerHTML=color(v)+'\n';$('#nb').textContent=v.split('\n').map((_,i)=>i+1).join('\n')}
 function put(t){const a=$('#code');a.focus();a.setRangeText(t,a.selectionStart,a.selectionEnd,'end');typed()}
@@ -186,7 +202,7 @@ $('#lesson').innerHTML=`<div class="wrap intro"><h2>${l.t}</h2><p>${E(l.r)}</p><
 <div class="ed"><div class="bar"><b></b><b></b><b></b>${l.id}.js</div><div class="area"><div class="in"><pre class="nb" id="nb" aria-hidden="true"></pre><pre class="hl" id="hl" aria-hidden="true"></pre><textarea id="code" aria-label="Ton code JavaScript" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off"></textarea></div></div>
 <div class="keys" aria-label="Symboles">${['    ','{','}','(',')','[',']','"','=','!','&&','||','<','>','+','_',';'].map(k=>`<button data-k="${E(k)}" ${k.trim()?'':'aria-label="Indenter"'}>${k.trim()?E(k):'Tab'}</button>`).join('')}</div></div>
 <div class="lv" style="margin-top:14px"><button class="go" id="run">Tester mon code</button></div><div id="out" role="status"></div></section>
-<section class="sec"><h3>QCM</h3><div id="qcm"></div></section></div>`;
+<section class="sec"><h3>QCM</h3><div id="qcm"></div></section></div><div id="fin"></div>`;
 $('#code').value=S.code[l.id]??l.k;paint();look();qcm();prog();
 $('#demo').addEventListener('input',look);$('#demo').addEventListener('submit',e=>e.preventDefault());
 if(l.un)$('#un').onclick=()=>{chk(l.un).forEach(b=>b.checked=false);look(1)};
@@ -200,6 +216,18 @@ const l0=()=>cur.k;
 
 function qcm(){const A=S.q[cur.id]??={};$('#qcm').innerHTML=QCM[cur.id].map(([q,o,r,j],i)=>`<fieldset class="qq"><legend>${q}</legend><div class="ops">${o.map((x,k)=>`<button data-q="${i}" data-o="${k}" class="${A[i]===k?(k==r?'y':'n'):''}">${E(x)}</button>`).join('')}</div>${A[i]===undefined?'':A[i]==r?`<p class="T">Juste. ${E(j)}</p>`:'<p class="F">Non, essaie encore.</p>'}</fieldset>`).join('')}
 $('#lesson').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;S.q[cur.id][b.dataset.q]=+b.dataset.o;qcm();prog();$(`[data-q="${b.dataset.q}"][data-o="${b.dataset.o}"]`).focus()});
+
+// Message de fin et choix des prochaines portes
+const SUITE=[['HTML','Créer la page et ses formulaires'],['CSS','Mettre en forme et animer'],['Base de données','Écrire des requêtes SQL']];
+const voeu=()=>S.voeux.length?'Bonjour Monsieur, j\'ai ouvert les six portes. Pour la suite, je voudrais : '+SUITE.map(x=>x[0]).filter(x=>S.voeux.includes(x)).join(', ')+'.':'';
+function fin(){$('#fin').innerHTML=`<section class="fin"><div class="wrap"><h2 id="finh" tabindex="-1">Bravo, tu as ouvert les six portes !</h2>
+<p>Au début, tes formulaires acceptaient n'importe quoi. Maintenant, tu sais lire un champ, trouver l'erreur et guider l'utilisateur.</p><p>Tu as vu des messages d'erreur ? C'est normal, tous les programmeurs en voient chaque jour. Tu as appris à les lire et tu n'as pas abandonné : c'est cela, progresser. Courage, continue !</p>
+<p class="ann">Prochainement : les portes SQL. Tu y apprendras à interroger une base de données.</p>
+<h3>Quelles portes veux-tu ouvrir ensuite ?</h3><p>Choisis une ou plusieurs portes.</p><div class="vx">${SUITE.map(([a,b])=>`<button data-v="${a}" aria-pressed="false"><b>${a}</b>${b}</button>`).join('')}</div><div id="vm" role="status"></div></div></section>`;
+$('.vx').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;S.voeux=S.voeux.includes(v)?S.voeux.filter(x=>x!=v):[...S.voeux,v];save();vote()};vote()}
+function vote(){document.querySelectorAll('.vx button').forEach(b=>b.setAttribute('aria-pressed',S.voeux.includes(b.dataset.v)));const t=voeu();$('#vm').innerHTML=t?`<p>Envoie ce message à ton professeur :</p><textarea id="vt" readonly rows="3" aria-label="Message pour ton professeur">${E(t)}</textarea><p><button id="cp">Copier le message</button></p>`:'';
+ if(t)$('#cp').onclick=async e=>{const a=$('#vt'),b=e.target;try{await navigator.clipboard.writeText(a.value);b.textContent='Message copié'}catch(x){a.focus();a.select();b.textContent='Texte sélectionné : copie-le'}}}
+$('#lesson').addEventListener('click',e=>{if(e.target.id=='vf'){e.preventDefault();$('.fin').scrollIntoView();$('#finh').focus({preventScroll:true})}});
 
 // Le code de l'élève tourne dans un Worker, avec une fausse page : une boucle infinie ne bloque rien
 function engine(T){let P;const el=o=>Object.assign({innerHTML:''},o);
@@ -225,9 +253,9 @@ function run(){const c=$('#code').value,l=cur,o=$('#out'),b=$('#run');b.disabled
  tm=setTimeout(()=>bad('La boucle ne s\'arrête jamais.','Vérifie que i augmente (i++) et que la condition devient fausse.'),2500);
  w.onerror=e=>{e.preventDefault();const m=(e.message||'Erreur').replace(/^Uncaught /,'');bad(`Erreur${e.lineno?' vers la ligne '+e.lineno:''} : ${m}`,hint(m,c)||'Relis cette ligne.')};
  w.onmessage=({data:d})=>{if(d.nof)return bad('La fonction verifier() est introuvable.','Écris : function verifier() { ... }');
-  let good=0;const R=l.T.map((t,i)=>{const r=d.r[i],a=r.al||[];const ok=!r.err&&(t.w===null?a.length==1&&r.res=='':!a.length&&N(r.res)==N(t.w));good+=ok;return`<tr><td>${E(t.n)}</td><td>${t.w===null?'refusé':E(t.w)}</td><td>${r.err?E(r.err):a.length?'refusé'+(a.length>1?` (${a.length} messages)`:'')+(r.res?', puis '+E(r.res):''):r.res?E(r.res):'rien'}</td><td class="${ok?'T':'F'}">${ok?'juste':'faux'}</td></tr>`}).join('');
+  let good=0;const R=l.T.map((t,i)=>{const r=d.r[i],a=r.al||[];const ok=!r.err&&(t.w===null?a.length==1&&r.res==''&&(!t.m||N(a[0])==N(t.m)):!a.length&&N(r.res)==N(t.w));good+=ok;return`<tr><td>${E(t.n)}</td><td>${t.w===null?'refusé'+(t.m?' : '+E(t.m):''):E(t.w)}</td><td>${r.err?E(r.err):a.length?'refusé'+(t.m?' : '+E(a.join(', ')):a.length>1?` (${a.length} messages)`:'')+(r.res?', puis '+E(r.res):''):r.res?E(r.res):'rien'}</td><td class="${ok?'T':'F'}">${ok?'juste':'faux'}</td></tr>`}).join('');
   const all=good==l.T.length,er=d.r.find(r=>r.err),tp=tips(c);if(er){const h=hint(er.err,c);h&&tp.unshift(h)}
-  if(!all&&!tp.length)tp.push(d.r.some((r,i)=>!r.err&&r.al.length&&r.res)?'Après alert, il manque return false.':'Compare la première ligne fausse avec ton code, étape par étape.');
+  if(!all&&!tp.length)tp.push(d.r.some((r,i)=>!r.err&&r.al.length&&(r.res||r.al.length>1))?'Après alert, il manque return false.':'Compare la première ligne fausse avec ton code, étape par étape.');
   S.best[l.id]=Math.max(S.best[l.id]||0,good/l.T.length);if(cur==l)prog();else save();
   end(`<p class="msg ${all?'y':'n'}">${all?'Tous les tests sont justes.'+(pct(l)==100?'':' Termine le formulaire et le QCM pour atteindre 100 %.'):`${good} test${good>1?'s':''} sur ${l.T.length}.`}${all?'':`<small>${tp.map(E).join('<br>')}</small>`}</p><div class="scroll"><table><tr><th>Saisie</th><th>Attendu</th><th>Obtenu</th><th>Test</th></tr>${R}</table></div>`)}}
 
