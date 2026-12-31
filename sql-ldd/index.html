@@ -93,7 +93,20 @@ u{text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
 .c5{color:#7a3e9d}.key{text-decoration:underline;text-decoration-thickness:2px;color:#0b4f9c}.br{color:#9aa7b5}.res td:nth-child(3){min-width:150px}
 th,.desc td,.data td,.see td{overflow-wrap:normal}.desc{min-width:520px}.res{min-width:480px}
 @media(max-width:600px){th,td{padding:6px 7px}.see .say td{font-size:15px}}
-footer .wrap{color:#fff}.ent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;max-width:680px;margin:20px 0 12px;align-items:start}.ent label{font-weight:700;display:grid;gap:4px}.ent small{font-weight:400;color:#4a5d74;font-size:15px}.ent input:not([type=checkbox]),.ent select{min-height:46px;width:100%;border:1px solid #6b7d92;border-radius:8px;padding:4px 12px;background:#fff;color:var(--ink)}.ent [name=code]{text-transform:uppercase}.ent .ck{display:flex;align-items:center;gap:8px;font-weight:400;grid-column:1/-1}.ent .ck input{width:20px;height:20px}.ent .go{justify-self:start}@media(max-width:600px){.ent{grid-template-columns:minmax(0,1fr)}}
+footer .wrap{color:#fff}#barre{position:relative;z-index:9;background:#fff;border-bottom:1px solid var(--line)}#barre .wrap{display:flex;align-items:center;gap:10px;min-height:62px}#barre .wrap>b{font:700 21px "El Messiri",Georgia,serif;color:var(--b);margin-right:auto}button.go{background:var(--b);color:#fff}
+#sv{font-size:15px;color:#4a5d74;text-align:right}.cpt{margin:0;position:relative}.cpt summary{list-style:none;text-decoration:none;gap:10px;color:var(--ink)}.cpt summary::-webkit-details-marker{display:none}.cpt i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--b);color:#fff;font-style:normal;font-weight:700;font-size:15px}
+.cpt>div{position:absolute;right:0;top:calc(100% + 6px);width:270px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(20,38,61,.2);padding:16px;display:grid;gap:8px}.cpt p{margin:0 0 6px;overflow-wrap:anywhere}
+.acc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px 60px;align-items:start;padding-top:14px}.acc h2{font-size:clamp(30px,4.4vw,42px);margin-bottom:14px}.acc p{font-size:19px;margin-bottom:20px}.acc ul{list-style:none;margin:0;padding:0}.acc li{padding:12px 0;border-bottom:1px solid var(--line)}.acc li b{display:block;font-size:19px;color:var(--b2)}@media(max-width:760px){.acc{grid-template-columns:minmax(0,1fr)}}
+.fen{border:0;padding:0;border-radius:18px;width:min(860px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(6,37,75,.45);overflow:auto}.fen[open]{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}.fen::backdrop{background:rgba(6,37,75,.62)}
+.fg{background:linear-gradient(#5fb0e6,#d8eefb 78%,#fff 78.2%);padding:40px 24px 30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;color:var(--b2)}.fg b{font:700 25px "El Messiri",Georgia,serif;margin-top:16px}
+.pt{display:block;width:150px;height:235px;border-radius:999px 999px 0 0;border:9px solid #d9c7a3;border-bottom:0;background:radial-gradient(circle,#06254b 0 2px,transparent 2.6px) 0 0/14px 16px,linear-gradient(90deg,#1565bd 49%,#06254b 49% 51%,#0b4f9c 51%)}
+.fd{position:relative;padding:28px clamp(20px,4vw,40px) 26px}.fd h2{font-size:29px;margin:0 0 16px}.x{position:absolute;right:12px;top:12px;width:44px;padding:0;border:0;font-size:28px;line-height:1;color:#4a5d74}
+.on{display:inline-flex;background:var(--pale);border-radius:10px;padding:4px;margin-bottom:20px}.on button{border:0;background:none;color:#34465c}.on [aria-pressed=true]{background:#fff;color:var(--b);box-shadow:0 1px 4px rgba(20,38,61,.25)}
+.ch{margin-bottom:14px}.ch label{display:block;font-weight:600;margin-bottom:4px}.ch input,.ch select{width:100%;min-height:48px;border:1px solid #6b7d92;border-radius:9px;padding:6px 12px;background:#fff;color:var(--ink)}.ch small{color:#4a5d74;font-size:15px}.ch [name=code]{text-transform:uppercase}.d2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.oe{position:relative;display:block}.oe input{padding-right:54px}.oe button{position:absolute;right:2px;top:2px;width:44px;min-height:44px;padding:10px;border:0;background:none;color:#4a5d74}.oe [aria-pressed=true]{color:var(--b)}
+.fen .ck{display:flex;gap:9px;align-items:center;min-height:44px}.ck input{width:20px;height:20px;accent-color:var(--b)}.fe{color:var(--no);font-weight:600;margin:0 0 8px;min-height:26px}.fd .go{width:100%;min-height:50px}.fn{font-size:15px;color:#4a5d74;margin:14px 0 0}.fn a{color:var(--b);font-weight:600}.idt{font:600 25px "Source Code Pro",monospace;background:var(--pale);border-radius:10px;padding:14px;text-align:center;overflow-wrap:anywhere}
+footer a{color:#fff;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:700px){.fen[open]{grid-template-columns:minmax(0,1fr)}.fg{display:none}#sv{display:none}.cpt summary span{display:none}#barre .wrap>b{font-size:18px}#barre button{padding:6px 10px;font-size:15px}}@media(max-width:420px){.d2{grid-template-columns:minmax(0,1fr)}}
 .rem{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;width:100%}.rem input{min-height:44px;border:0;border-radius:6px;padding:4px 10px;margin-left:6px}
 </style>
 <footer><div class="wrap"><p>Ton travail reste dans ce navigateur : il n'est envoyé à personne.</p><button id="reset">Effacer mon travail</button></div></footer>
@@ -660,7 +673,7 @@ const quiz=(id,i)=>{const z=(S.z[id]??={})[i]??={v:0,n:0};return[z,z.v?BIS[id][i
 const part=l=>parts(S,l),pct=l=>pctDe(S,l);
 const bar=p=>`<span class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></span>`;
 const KEY0='portes-ldd-v1';let KEY=KEY0;
-const save=()=>{if(SID&&!CODE)return;S.m=Date.now();plan(20+Math.random()*15);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(SID&&!SES)return;S.m=Date.now();plan(20+Math.random()*15);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // Une porte s'ouvre si la précédente est à 100 %. L'adresse terminée par #prof ouvre toutes les portes au professeur.
 const free=l=>{const i=L.indexOf(l);return PROF||!i||!!S.done[l.id]||!!S.done[L[i-1].id]};
 const LOCK='<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M6 13V8a6 6 0 0 1 12 0v5" fill="none" stroke="#f5d99a" stroke-width="3"/><rect x="2" y="12" width="20" height="15" rx="3" fill="#f5d99a"/><path d="M12 17a2 2 0 0 1 1 3.700V23h-2v-2.300A2 2 0 0 1 12 17" fill="#083a75"/></svg>';
@@ -755,57 +768,78 @@ $('#fl').innerHTML=Array.from({length:46},(_,i)=>{const a=i*2.4,r=9*Math.sqrt(i)
 // ou si la balise <meta name="suivi"> en haut du fichier contient l'identifiant : l'adresse des élèves reste alors courte
 const SID=(q=>/^[\w-]{20,150}$/.test(q)?q:'')(new URLSearchParams(location.search).get('suivi')||$('meta[name=suivi]')?.content||'');
 const API=`https://script.google.com/macros/s/${SID}/exec`;
-// CODE : jeton secret reçu à la connexion ; NOM : prénom et nom affichés
-let CODE='',NOM='',LIE=false,SALE=false,OCC=false,minut=0,actif=0;
+// SES : session de l'élève {jeton, id, nom, classe} ; vide s'il n'est pas connecté
+let SES=null,LIE=false,SALE=false,OCC=false,minut=0,actif=0;
 const api=o=>fetch(API,{method:'POST',body:JSON.stringify(o),signal:AbortSignal.timeout(25000)}).then(r=>r.json());
 const lire=c=>{try{return JSON.parse(localStorage.getItem(KEY0+':'+c))}catch(e){return null}};
 const etatS=t=>{const e=$('#sv');if(e)e.textContent=t};
 const heure=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-const paquet=()=>{let e=JSON.stringify(S);if(e.length>40000)e=JSON.stringify({...S,code:Object.fromEntries(Object.entries(S.code).map(([k,v])=>[k,String(v).slice(0,2000)]))});return{a:'envoyer',jeton:CODE,etat:e,pct:Object.fromEntries(L.map(l=>[l.id,pct(l)]))}};
+const paquet=()=>{let e=JSON.stringify(S);if(e.length>40000)e=JSON.stringify({...S,code:Object.fromEntries(Object.entries(S.code).map(([k,v])=>[k,String(v).slice(0,2000)]))});return{a:'envoyer',jeton:SES.jeton,etat:e,pct:Object.fromEntries(L.map(l=>[l.id,pct(l)]))}};
 // Garde le travail le plus avancé entre ce navigateur et celui du professeur
 const avance=(a,b)=>{if(!a||!b)return a||b;const x=total(a),y=total(b);return x>y||x==y&&(a.m||0)>=(b.m||0)?a:b};
 const complet=o=>o?{...VIDE(),...migre(o)}:null;
-const FAUTES={nom:'Écris ton nom et ton prénom avec des lettres.',mdp:'Le mot de passe doit avoir au moins 6 caractères.',classe:'Le code de classe n\'est pas le bon. Demande-le à ton professeur.',existe:'Cet élève est déjà inscrit. Choisis « J\'ai déjà un compte ». Mot de passe oublié ? Demande à ton professeur de l\'effacer.',acces:'Nom, classe ou mot de passe incorrect.',essais:'Trop d\'essais. Attends 15 minutes, ou demande à ton professeur.',plein:'La liste est pleine. Préviens ton professeur.',jeton:'Ton inscription n\'existe plus. Demande à ton professeur.',x:'Le suivi ne répond pas. Réessaie dans une minute.'};
-async function entrer(code){const loc=complet(lire(code));let r;
- try{r=await api({a:'entrer',jeton:code})}catch(e){if(!loc)return'Pas de connexion. Vérifie Internet, puis réessaie.'}
- if(r&&!r.ok)return FAUTES[r.e]||FAUTES.x;
- CODE=code;KEY=KEY0+':'+code;if(r)NOM=r.nom;try{NOM=NOM||sessionStorage.getItem('ldd-nom')||'';sessionStorage.setItem('ldd-code',code);sessionStorage.setItem('ldd-nom',NOM)}catch(e){}
- LIE=!!r;S=avance(loc,r?.etat?complet(JSON.parse(r.etat)):null)||VIDE();pied();route();plan(3);return''}
-function plan(s){if(!CODE)return;SALE=true;if(!minut)minut=setTimeout(envoyer,s*1000)}
-async function envoyer(){minut=0;if(!CODE||OCC)return;OCC=true;const c=CODE;
- try{if(!LIE){const r=await api({a:'entrer',jeton:c});if(c!=CODE)return;if(!r.ok)throw 0;const d=r.etat?complet(JSON.parse(r.etat)):null,g=avance(S,d);LIE=true;if(g!==S){S=g;route()}}
-  SALE=false;const r=await api(paquet());if(!r.ok)throw 0;if(c==CODE)etatS('Suivi envoyé à '+heure()+'.')}
- catch(e){if(c==CODE){SALE=true;etatS('Pas de connexion : ton travail est gardé ici et sera envoyé plus tard.')}}
- finally{OCC=false;if(SALE&&!minut)minut=setTimeout(envoyer,45000)}}
-const partir=()=>{if(CODE&&LIE&&SALE&&!OCC&&navigator.sendBeacon(API,JSON.stringify(paquet())))SALE=false};
+const FAUTES={nom:'Écris ton nom et ton prénom avec des lettres.',mdp:'Le mot de passe doit avoir au moins 6 caractères.',classe:'Le code de classe n\'est pas le bon. Demande-le à ton professeur.',existe:'Tu as déjà un compte dans cette classe. Connecte-toi, ou demande ton identifiant à ton professeur.',acces:'Identifiant ou mot de passe incorrect.',ancien:'Le mot de passe actuel n\'est pas le bon.',meme:'Choisis un mot de passe différent.',essais:'Trop d\'essais. Attends 15 minutes, ou demande à ton professeur.',plein:'La liste est pleine. Préviens ton professeur.',jeton:'Ta session est terminée. Connecte-toi de nouveau.',x:'Le service ne répond pas. Réessaie dans une minute.',net:'Pas de connexion. Vérifie Internet, puis réessaie.'};
+// La session reste dans l'onglet, ou dans le navigateur si l'élève choisit de rester connecté
+const lireSes=()=>{for(const m of['sessionStorage','localStorage'])try{const o=JSON.parse(window[m].getItem('ldd-ses'));if(o&&o.jeton&&o.id)return{o,m}}catch(e){}return null};
+const oublier=()=>{for(const m of['sessionStorage','localStorage'])try{window[m].removeItem('ldd-ses')}catch(e){}};
+const retenir=(o,m)=>{oublier();try{window[m].setItem('ldd-ses',JSON.stringify({jeton:o.jeton,id:o.id,nom:o.nom,classe:o.classe}))}catch(e){}};
+async function entrer(o,m){const loc=complet(lire(o.id));let r;
+ try{r=await api({a:'entrer',jeton:o.jeton})}catch(e){if(!loc)return FAUTES.net}
+ if(r&&!r.ok){if(r.e=='jeton')oublier();return FAUTES[r.e]||FAUTES.x}
+ SES=r?{jeton:r.jeton,id:r.id,nom:r.nom,classe:r.classe}:o;KEY=KEY0+':'+SES.id;retenir(SES,m);
+ LIE=!!r;S=avance(loc,r?.etat?complet(JSON.parse(r.etat)):null)||VIDE();pied();route();plan(3);if(r?.provisoire)fenMdp(true);return''}
+function plan(s){if(!SES)return;SALE=true;if(!minut)minut=setTimeout(envoyer,s*1000)}
+async function envoyer(){minut=0;if(!SES||OCC)return;OCC=true;const c=SES.jeton,moi=()=>SES&&SES.jeton==c;let fini=false;
+ const ok=r=>{if(r.ok)return;if(r.e=='jeton'&&moi())fini=true;throw 0};
+ try{if(!LIE){const r=await api({a:'entrer',jeton:c});if(!moi())return;ok(r);const d=r.etat?complet(JSON.parse(r.etat)):null,g=avance(S,d);LIE=true;if(g!==S){S=g;route()}}
+  SALE=false;const r=await api(paquet());ok(r);if(moi())etatS('Enregistré à '+heure())}
+ catch(e){if(moi()){SALE=true;etatS('Hors connexion : ton travail est gardé ici')}}
+ finally{OCC=false;if(fini){sortir();fen(1,FAUTES.jeton)}else if(SALE&&!minut)minut=setTimeout(envoyer,45000)}}
+function sortir(){partir();clearTimeout(minut);minut=0;SES=null;LIE=SALE=false;KEY=KEY0;oublier();S=VIDE();cur=L[0];pied();route()}
+const partir=()=>{if(SES&&LIE&&SALE&&!OCC&&navigator.sendBeacon(API,JSON.stringify(paquet())))SALE=false};
 if(SID){addEventListener('pagehide',partir);document.addEventListener('visibilitychange',()=>{if(document.hidden)partir()});addEventListener('online',()=>{if(SALE){clearTimeout(minut);envoyer()}})}
 // Temps de travail : compté seulement si l'élève a agi dans la dernière minute
 for(const t of['pointerdown','keydown','scroll'])addEventListener(t,()=>{actif=Date.now()},{passive:true});
-setInterval(()=>{if(document.hidden||Date.now()-actif>60000||SID&&!CODE||!free(cur))return;S.tp[cur.id]=(S.tp[cur.id]||0)+15;save()},15000);
-let onglet=0,CL=null;
-function accueil(){doors();const ins=!onglet;$('#lesson').innerHTML=`<div class="wrap intro"><h2>${ins?'Inscris-toi':'Connecte-toi'}</h2><p>${ins?'Une seule fois. Tu retrouveras ensuite ton travail sur n\'importe quel ordinateur.':'Ton travail t\'attend.'}</p>
-<div class="lv niv"><button id="o0" aria-pressed="${ins}">Je m'inscris</button><button id="o1" aria-pressed="${!ins}">J'ai déjà un compte</button></div>
-<form id="ent" class="ent"><label>Nom<input name="nom" required maxlength="40" autocomplete="off"></label><label>Prénom<input name="prenom" required maxlength="40" autocomplete="off"></label><label>Classe<select name="classe" required><option value="">Choisis ta classe</option></select></label>
-${ins?'<label>Code de classe<input name="code" required maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"><small>Ton professeur te le donne.</small></label>':''}
-<label>Mot de passe<input name="mdp" type="password" required minlength="6" maxlength="60" autocomplete="${ins?'new-password':'off'}">${ins?'<small>Au moins 6 caractères. N\'utilise pas celui de ta messagerie.</small>':'<small>Oublié ? Demande à ton professeur.</small>'}</label><label class="ck"><input type="checkbox" id="vo">Afficher le mot de passe</label><button class="go">${ins?'M\'inscrire':'Me connecter'}</button></form><p id="em" role="alert" class="F"></p><p class="src">Ton professeur verra ton nom, ta progression, tes essais, ton temps de travail et le code que tu écris ici. Il ne voit pas ton mot de passe.</p></div>`;
- const f=$('#ent'),b=f.querySelector('button'),em=$('#em');for(const i of[0,1])$('#o'+i).onclick=()=>{const v=[f.nom.value,f.prenom.value,f.classe.value];onglet=i;accueil();const g=$('#ent');[g.nom.value,g.prenom.value,g.classe.value]=v};
- const opt=()=>{for(const c of CL)f.classe.add(new Option(c,c));if(!CL.length)em.textContent='Aucune classe n\'est ouverte pour le moment.'};
- if(CL)opt();else api({a:'classes'}).then(r=>{if(!r.ok)throw 0;CL=r.classes.map(String);if(f.isConnected)opt();else if($('#ent'))accueil()}).catch(()=>{if(f.isConnected)em.innerHTML='Pas de connexion. <button id="re">Réessayer</button>';const x=$('#re');if(x)x.onclick=accueil});
- $('#vo').onchange=e=>{f.mdp.type=e.target.checked?'text':'password'};
- f.onsubmit=async e=>{e.preventDefault();if(b.disabled)return;b.disabled=true;const t=b.textContent;b.textContent='Un instant…';em.textContent='';let m;
-  try{const r=await api({a:ins?'inscrire':'connecter',nom:f.nom.value.trim(),prenom:f.prenom.value.trim(),classe:f.classe.value,mdp:f.mdp.value,...(ins&&{code:f.code.value.trim()})});m=r.ok?await entrer(r.jeton):FAUTES[r.e]||FAUTES.x}catch(x){m='Pas de connexion. Vérifie Internet, puis réessaie.'}
-  if(m){em.textContent=m;b.disabled=false;b.textContent=t}else{onglet=1;$('#lesson').scrollIntoView()}}}
+setInterval(()=>{if(document.hidden||Date.now()-actif>60000||SID&&!SES||!free(cur))return;S.tp[cur.id]=(S.tp[cur.id]||0)+15;save()},15000);
+// Page d'accueil avant la connexion
+function accueil(){doors();$('#lesson').innerHTML=`<div class="wrap acc"><div><h2>Apprends à créer une base de données</h2><p>Tu prévois ce que fera la base, tu vérifies, puis tu écris ton code SQL. Chaque erreur est expliquée.</p><div class="lv"><button class="go" id="a0">Créer mon compte</button><button id="a1">Se connecter</button></div></div>
+<ul><li><b>Sept portes</b>De la relation entre deux tables à l'extension d'une base, comme au bac.</li><li><b>Ton travail te suit</b>Tu le retrouves sur l'ordinateur du lycée et sur ton téléphone.</li><li><b>Ton professeur t'aide</b>Il voit où tu bloques et le code que tu as écrit.</li></ul></div>`;
+ $('#a0').onclick=()=>fen(0);$('#a1').onclick=()=>fen(1)}
+// Fenêtre de connexion : 0 créer un compte, 1 se connecter
+let CL=null;const DLG=document.createElement('dialog');DLG.className='fen';DLG.setAttribute('aria-labelledby','ft');document.body.append(DLG);
+DLG.addEventListener('click',e=>{if(e.target==DLG&&!DLG.dataset.oblige)DLG.close()});DLG.addEventListener('cancel',e=>{if(DLG.dataset.oblige)e.preventDefault()});
+const OEIL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
+const champ=(n,t,a='',aide='')=>`<div class="ch"><label for="f_${n}">${t}</label>${a.includes('password')?`<span class="oe"><input id="f_${n}" name="${n}" required maxlength="60" ${a}><button type="button" aria-label="Afficher le mot de passe" aria-pressed="false">${OEIL}</button></span>`:`<input id="f_${n}" name="${n}" required ${a}>`}${aide?`<small>${aide}</small>`:''}</div>`;
+function cadre(h,oblige){DLG.innerHTML=`<div class="fg" aria-hidden="true"><i class="pt"></i><b>Sept portes SQL</b><span>Le LDD, comme au bac</span></div><div class="fd">${oblige?'':'<button class="x" aria-label="Fermer">×</button>'}${h}</div>`;if(oblige)DLG.dataset.oblige=1;else delete DLG.dataset.oblige;
+ const x=DLG.querySelector('.x');if(x)x.onclick=()=>DLG.close();DLG.querySelectorAll('.oe button').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,v=i.type=='password';i.type=v?'text':'password';b.setAttribute('aria-pressed',v)});if(!DLG.open)DLG.showModal()}
+const occupe=(f,fn)=>{f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.go'),em=DLG.querySelector('.fe');if(b.disabled)return;const t=b.textContent;b.disabled=true;b.textContent='Un instant…';em.textContent='';let m;try{m=await fn()}catch(x){m=FAUTES.net}if(m&&f.isConnected){em.textContent=m;b.disabled=false;b.textContent=t}}};
+function fen(i,mot='',garde={}){cadre(`<div class="on" role="group" aria-label="Compte"><button type="button" aria-pressed="${i==1}">Connexion</button><button type="button" aria-pressed="${i==0}">Inscription</button></div>
+<h2 id="ft">${i?'Content de te revoir':'Crée ton compte'}</h2><form>${i?champ('id','Identifiant','autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="prenom.nom"')+champ('mdp','Mot de passe','type="password" autocomplete="current-password"')
+:`<div class="d2">${champ('prenom','Prénom','maxlength="40" autocomplete="given-name"')}${champ('nom','Nom','maxlength="40" autocomplete="family-name"')}</div><div class="d2"><div class="ch"><label for="f_classe">Classe</label><select id="f_classe" name="classe" required><option value="">Choisir</option></select></div>${champ('code','Code de classe','maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"')}</div>${champ('mdp','Mot de passe','type="password" minlength="6" autocomplete="new-password"','Au moins 6 caractères. Choisis-en un que tu n\'utilises pas ailleurs.')}`}
+<label class="ck"><input type="checkbox" name="g">Rester connecté (sur ton appareil personnel)</label><p class="fe" role="alert">${E(mot)}</p><button class="go">${i?'Se connecter':'Créer mon compte'}</button></form>
+<p class="fn">${i?'Mot de passe oublié ? Ton professeur peut t\'en donner un provisoire.':'Ton professeur te donne le code de classe. Il verra ta progression et ton code, jamais ton mot de passe.'}</p><p class="fn"><a href="suivi.html${location.search}">Espace professeur</a></p>`);
+ const f=DLG.querySelector('form'),[c,s]=DLG.querySelectorAll('.on button'),em=DLG.querySelector('.fe');c.onclick=()=>fen(1);s.onclick=()=>fen(0);f.querySelector('input').focus();
+ if(!i){const opt=()=>{for(const k of CL)f.classe.add(new Option(k,k));if(!CL.length)em.textContent='Aucune classe n\'est ouverte pour le moment.'};if(CL?.length)opt();else api({a:'classes'}).then(r=>{if(!r.ok)throw 0;CL=r.classes.map(String);if(f.isConnected)opt()}).catch(()=>{if(f.isConnected)em.textContent='Pas de connexion. Ferme cette fenêtre, puis réessaie.'})}
+ occupe(f,async()=>{const v=k=>f[k].value.trim(),r=await api(i?{a:'connecter',id:v('id'),mdp:f.mdp.value}:{a:'inscrire',nom:v('nom'),prenom:v('prenom'),classe:v('classe'),code:v('code'),mdp:f.mdp.value});if(!r.ok)return FAUTES[r.e]||FAUTES.x;
+  const m=await entrer(r,f.g.checked?'localStorage':'sessionStorage');if(m)return m;if(r.provisoire)return'';if(i)DLG.close();else bienvenue(r)})}
+function bienvenue(r){cadre(`<h2 id="ft">Bienvenue, ${E(r.nom)}</h2><p>Voici ton identifiant. Note-le : il te servira à chaque connexion.</p><p class="idt">${E(r.id)}</p><p class="fe"></p><button class="go">Commencer</button>`);const b=DLG.querySelector('.go');b.onclick=()=>DLG.close();b.focus()}
+function fenMdp(oblige){cadre(`<h2 id="ft">${oblige?'Choisis ton mot de passe':'Changer mon mot de passe'}</h2>${oblige?'<p>Tu as utilisé un mot de passe provisoire. Remplace-le pour continuer.</p>':''}<form>${champ('ancien',oblige?'Mot de passe provisoire':'Mot de passe actuel','type="password" autocomplete="current-password"')}${champ('mdp','Nouveau mot de passe','type="password" minlength="6" autocomplete="new-password"','Au moins 6 caractères.')}<p class="fe" role="alert"></p><button class="go">Enregistrer</button></form>`,oblige);
+ const f=DLG.querySelector('form');f.ancien.focus();occupe(f,async()=>{const m=lireSes()?.m||'sessionStorage',r=await api({a:'changer',jeton:SES.jeton,ancien:f.ancien.value,mdp:f.mdp.value});if(!r.ok)return FAUTES[r.e]||FAUTES.x;SES.jeton=r.jeton;retenir(SES,m);plan(1);delete DLG.dataset.oblige;DLG.close();etatS('Mot de passe changé')})}
+// Barre du haut : compte de l'élève
+const init=n=>n.split(' ').filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');
+function barre(){let b=$('#barre');if(!b){b=document.createElement('div');b.id='barre';document.body.prepend(b)}
+ b.innerHTML=`<div class="wrap"><b>Sept portes SQL</b>${SES?`<span id="sv" role="status"></span><details class="cpt"><summary><i aria-hidden="true">${E(init(SES.nom))}</i><span>${E(SES.nom)}</span></summary><div><p><b>${E(SES.nom)}</b><br>${E(SES.classe||'')}<br>Identifiant : ${E(SES.id)}</p><button id="cm">Changer mon mot de passe</button><button id="chg">Me déconnecter</button></div></details>`:'<button id="b1">Se connecter</button><button id="b0" class="go">Créer mon compte</button>'}</div>`;
+ if(SES){const d=b.querySelector('details');$('#cm').onclick=()=>{d.open=false;fenMdp(false)};$('#chg').onclick=()=>{sortir();scrollTo(0,0)};document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false})}else{$('#b1').onclick=()=>fen(1);$('#b0').onclick=()=>fen(0)}}
 // Bas de page : avec le lien de suivi, ou sans suivi (fichier à remettre au professeur)
-function pied(){const f=$('footer .wrap');if(SID){f.innerHTML=CODE?`<p>${E(NOM)}. Ton professeur voit ta progression et ton code.<br><span id="sv" role="status"></span></p><button id="chg">Me déconnecter</button>`:'<p>Inscris-toi ou connecte-toi pour commencer.</p>';
-  if(CODE)$('#chg').onclick=()=>{partir();clearTimeout(minut);minut=0;CODE=NOM='';LIE=SALE=false;KEY=KEY0;try{sessionStorage.removeItem('ldd-code');sessionStorage.removeItem('ldd-nom')}catch(e){}S=VIDE();pied();route();$('#lesson').scrollIntoView()};return}
+function pied(){const f=$('footer .wrap');if(SID){barre();f.innerHTML=`<p>${SES?'Ton professeur voit ta progression, ton temps de travail et ton code.':'TP proposé par Zouaghi Mohamed'}</p><a href="suivi.html${location.search}">Espace professeur</a>`;return}
  if(window.claude)return;const b=document.createElement('button');b.textContent='Remettre mon suivi au professeur';$('#reset').before(b);
  b.onclick=()=>{b.remove();const d=document.createElement('form');d.className='rem';d.innerHTML='<label>Nom et prénom <input name="n" required maxlength="60" autocomplete="name"></label><label>Classe <input name="c" required maxlength="20"></label><button>Télécharger le fichier</button><span role="status"></span>';f.append(d);d.n.focus();
   d.onsubmit=e=>{e.preventDefault();const nom=d.n.value.trim(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({suivi:'ldd',nom,classe:d.c.value.trim(),date:Date.now(),etat:S})],{type:'application/json'}));a.download='suivi_'+nom.normalize('NFD').replace(/[^A-Za-z0-9]+/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9999);d.querySelector('span').textContent='Donne ce fichier à ton professeur.'}}}
-const route=()=>{if(SID&&!CODE){accueil();return}if(location.hash=='#prof'&&!SID)PROF=true;show(L.find(l=>'#'+l.id==location.hash)||L[0])};
+const route=()=>{if(SID&&!SES){accueil();return}if(location.hash=='#prof'&&!SID)PROF=true;show(L.find(l=>'#'+l.id==location.hash)||L[0])};
 let armed=0;$('#reset').onclick=e=>{const b=e.target;if(!armed){armed=1;b.textContent='Confirmer l\'effacement';setTimeout(()=>{armed=0;b.textContent='Effacer mon travail'},4000);return}armed=0;b.textContent='Effacer mon travail';S=VIDE();save();route()};
 // Reprend un travail enregistré avec la première version du site
 const migre=o=>{if(!o||o.ver==2)return o;const n={...VIDE(),done:o.done||{},voeux:o.voeux||[],code:o.code||{},b1:o.best||{}};for(const id in o.vu||{})if(id!='relation'&&id!='etrangere'){const v=o.vu[id];n.vu[id]={...(v.y&&{0:1}),...(v.n&&{1:1})}}return n};
-const start=d=>{try{S=Object.assign(S,migre(JSON.parse(localStorage.getItem(KEY)||'{"ver":2}')))}catch(e){}if(d&&d.code)S=migre(d);S={...VIDE(),...S};pied();let c='';if(SID){S=VIDE();try{c=sessionStorage.getItem('ldd-code')||''}catch(e){}}route();if(c)entrer(c);addEventListener('hashchange',()=>{route();$('#lesson').scrollIntoView()})};
+const start=d=>{try{S=Object.assign(S,migre(JSON.parse(localStorage.getItem(KEY)||'{"ver":2}')))}catch(e){}if(d&&d.code)S=migre(d);S={...VIDE(),...S};pied();let c=null;if(SID){S=VIDE();c=lireSes()}route();if(c)entrer(c.o,c.m).then(m=>{if(m)fen(1,m)});addEventListener('hashchange',()=>{route();if(SID&&!SES){fen(1);return}$('#lesson').scrollIntoView()})};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>
