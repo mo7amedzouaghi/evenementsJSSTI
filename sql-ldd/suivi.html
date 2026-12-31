@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Suivi des élèves : le LDD</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Tableau de bord du professeur pour suivre chaque élève sur le site Sept portes SQL : le LDD. Progression par porte, élèves à aider, essais, temps de travail, code écrit, erreurs de la classe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Great+Vibes&family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--b:#0b4f9c;--b2:#083a75;--pale:#e8f2fc;--rose:#b3165f;--ink:#14263d;--mut:#4a5d74;--ok:#1b7f3b;--no:#b3261e;--line:#b9cbe0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,sans-serif}
+h1,h2,h3{font-family:"El Messiri",Georgia,serif;line-height:1.15;margin:0;color:var(--b)}h2{font-size:28px;margin-bottom:12px;outline:0}h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:75ch}code,pre{font-family:"Source Code Pro",Consolas,monospace}code{background:var(--pale);padding:1px 5px;border-radius:4px;font-size:.9em}a{color:var(--b);font-weight:600}
+.wrap{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}.scroll{overflow-x:auto}
+button,select,input{font:inherit}button,.btn{display:inline-flex;align-items:center;cursor:pointer;min-height:44px;border-radius:8px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:600;padding:6px 16px}button.go{background:var(--b);color:#fff}button:disabled{opacity:.6;cursor:default}
+input:not([type=checkbox]):not([type=file]),select{min-height:44px;border:1px solid #6b7d92;border-radius:8px;padding:4px 10px;background:#fff;color:var(--ink);max-width:100%}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+header{background:linear-gradient(#5fb0e6,#b9e0f6);color:#062c5b;padding:24px 0 20px}header h1{color:#062c5b;font-size:clamp(30px,4.6vw,44px)}header p{margin:6px 0 0;font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+main{padding:28px 0 56px}main section{margin-top:36px}
+.outils{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:18px}.outils label{display:flex;align-items:center;gap:8px;font-weight:600}
+.bilan{font-size:20px}.nt{color:var(--mut);font-size:15px}.vide{font-size:19px}
+.aid{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 32px}.aid li{padding:9px 0;border-bottom:1px solid var(--line)}.aid span{display:block}@media(max-width:400px){.aid{grid-template-columns:1fr}}
+.tr{display:block;height:7px;border-radius:9px;background:#d5e1ee;overflow:hidden}.tr b{display:block;height:100%;background:var(--b);border-radius:9px}.tr.full b{background:var(--ok)}
+.gr{border-collapse:separate;border-spacing:0;width:100%;min-width:1060px;font-size:16px}.gr th,.gr td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.gr thead th{background:var(--pale);color:var(--b2);font-size:15px;white-space:nowrap}
+.gr tr>th:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:150px;font-weight:600}.gr thead tr>th:first-child{background:var(--pale)}.gr th small{display:block;font-weight:400;color:var(--mut)}
+.gr td.p{min-width:84px}.gr td.p span{display:block;font-variant-numeric:tabular-nums;margin-bottom:3px;white-space:nowrap}.gr td.f span{font-weight:700}.gr .t{font-weight:700;white-space:nowrap}.gr tfoot th,.gr tfoot td{border-top:2px solid var(--b);font-weight:700}
+.deuxc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px;margin-bottom:14px}@media(max-width:760px){.deuxc{grid-template-columns:minmax(0,1fr)}}
+.bl{list-style:none;margin:0;padding:0}.bl li{padding:10px 0;border-bottom:1px solid var(--line)}.bl p{margin:0;overflow-wrap:anywhere}.bl small{color:var(--mut);font-size:15px}.ligne{display:flex;align-items:center;gap:12px}.ligne .tr{flex:1;height:10px}.ligne span{min-width:74px;text-align:right;font-weight:600}
+.po{border-top:1px solid var(--line);padding-top:18px;margin-top:22px!important}.po h3{display:flex;justify-content:space-between;gap:12px}.po .tr{margin-bottom:10px}.al{background:#fde4e2;color:#7d1510;font-weight:600;border-radius:8px;padding:10px 14px}
+details{margin-top:6px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;color:var(--b)}pre{margin:0 0 10px;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;line-height:1.5;overflow:auto;max-height:420px}
+.c1{color:#008000}.c2{color:#a31515}.c3{color:#0000ff}.c4{color:#098658}.c5{color:#7a3e9d}.key{text-decoration:underline;color:#0b4f9c}.br{color:#6b7885}
+#cnx{display:grid;gap:12px;max-width:640px}#cnx label{font-weight:600;display:grid;gap:4px}#cnx .ck{display:flex;gap:8px;align-items:center;font-weight:400}#cnx .ck input{width:20px;height:20px}#cm,#fm{color:var(--no);font-weight:600;margin:8px 0}
+ol{padding-left:24px;max-width:75ch}ol li{margin-bottom:8px}#insc table{border-collapse:collapse;margin-bottom:12px}#insc th,#insc td{text-align:left;padding:8px 24px 8px 0;border-bottom:1px solid var(--line)}#insc td code{font-size:20px;letter-spacing:.08em}#insc a{overflow-wrap:anywhere}#ins{margin-bottom:22px}
+</style></head><body>
+<header><div class="wrap"><h1>Suivi des élèves : le LDD</h1><p id="etat" role="status"></p>
+<div class="act" id="act" hidden><button id="act2">Actualiser</button><button id="csv">Exporter pour Excel</button><button id="quit">Fermer cette classe</button></div></div></header>
+<main><details id="ins" class="wrap" hidden><summary>Inscription des élèves</summary><div id="insc"></div></details><div id="acc" class="wrap">
+<p class="bilan">Ce tableau montre où en est chaque élève, qui a besoin d'aide et ce qui bloque la classe.</p><p><button id="exe" class="go">Voir une classe d'exemple</button></p>
+<section><h2>Relier votre feuille Google Sheets</h2><p>Les résultats arrivent seuls pendant que les élèves travaillent. La feuille reste dans votre compte Google.</p>
+<form id="cnx"><label>Adresse de l'application Web (finit par /exec)<input name="u" required autocomplete="off"></label><label>Clé de professeur<input name="c" type="password" required autocomplete="off"></label><label class="ck"><input name="g" type="checkbox">Garder la connexion sur cet ordinateur (seulement si vous êtes seul à l'utiliser)</label><div><button class="go">Relier</button></div></form><p id="cm" role="alert"></p>
+<details><summary>Première installation, environ dix minutes</summary><ol>
+<li>Créez une feuille Google Sheets, puis ouvrez <b>Extensions > Apps Script</b>. Effacez le contenu et collez le script ci-dessous. Enregistrez.</li>
+<li>Rechargez la feuille. Un menu <b>Suivi LDD</b> apparaît. Choisissez <b>1. Préparer la feuille</b> et acceptez l'autorisation demandée par Google.</li>
+<li>Dans l'onglet <b>Classes</b>, écrivez vos classes (une par ligne), puis choisissez <b>2. Créer les codes de classe</b>. Vous n'avez aucun nom à saisir.</li>
+<li>Dans Apps Script : <b>Déployer > Nouveau déploiement > Application Web</b>. Exécuter en tant que : <b>Moi</b>. Accès : <b>Tout le monde</b>. Copiez l'adresse qui finit par /exec.</li>
+<li>Dans la feuille, choisissez <b>3. Voir ma clé</b>. Collez ici l'adresse et la clé, puis cliquez sur Relier.</li>
+<li>Donnez aux élèves l'adresse du site et le code de leur classe : chacun s'inscrit avec son nom et un mot de passe.</li></ol>
+<p>Mot de passe oublié : dans l'onglet <b>Eleves</b>, sélectionnez la ligne de l'élève, puis <b>Suivi LDD > Effacer le mot de passe</b>. Il se réinscrit avec le même nom et retrouve son travail.</p><p><button id="cg">Copier le script</button></p><pre id="gs"></pre></details></section>
+<section><h2>Ou ouvrir les fichiers des élèves</h2><p>Sans installation : en bas du site, l'élève clique sur « Remettre mon suivi au professeur » et vous donne son fichier. Vous pouvez en choisir plusieurs à la fois.</p><p><input type="file" id="fi" accept=".json,application/json" multiple aria-label="Fichiers de suivi des élèves"></p><p id="fm" role="alert"></p></section>
+</div><div id="vue"></div></main>
+<script>
+{
+const GS="// Suivi des élèves : le LDD. À coller dans Extensions > Apps Script d'une feuille Google Sheets.\nvar PORTES = ['relation', 'creation', 'contrainte', 'etrangere', 'erreur', 'modification', 'bac'];\nvar LETTRES = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';\n\nfunction onOpen() {\n  SpreadsheetApp.getUi().createMenu('Suivi LDD')\n    .addItem('1. Préparer la feuille', 'preparer')\n    .addItem('2. Créer les codes de classe', 'creerCodes')\n    .addItem('3. Voir ma clé', 'voirCle')\n    .addItem('Effacer le mot de passe de l\\'élève sélectionné', 'effacerMotDePasse')\n    .addToUi();\n}\n\nfunction classeur() { return SpreadsheetApp.getActiveSpreadsheet(); }\n\nfunction feuilleClasses() { return feuille('Classes', ['Classe', 'Code de classe']); }\nfunction feuilleEleves() { return feuille('Eleves', ['Classe', 'Nom', 'Prénom', 'Inscrit le', 'Sel', 'Empreinte', 'Jeton']); }\nfunction feuilleSuivi() { return feuille('Suivi', ['Jeton', 'Dernier envoi'].concat(PORTES, ['Etat'])); }\nfunction preparer() { feuilleClasses(); feuilleEleves(); feuilleSuivi(); cle(); }\n\nfunction feuille(nom, titres) {\n  var f = classeur().getSheetByName(nom);\n  if (!f) {\n    f = classeur().insertSheet(nom);\n    f.getRange(1, 1, 1, titres.length).setValues([titres]).setFontWeight('bold');\n    f.setFrozenRows(1);\n  }\n  return f;\n}\n\nfunction secret(nom) {\n  var p = PropertiesService.getScriptProperties(), c = p.getProperty(nom);\n  if (!c) { c = alea(); p.setProperty(nom, c); }\n  return c;\n}\nfunction cle() { return secret('cle'); }\nfunction alea() { return Utilities.getUuid().replace(/-/g, ''); }\n\nfunction voirCle() {\n  SpreadsheetApp.getUi().alert('Votre clé de professeur (à ne pas donner aux élèves) :\\n\\n' + cle());\n}\n\n// Donne un code à chaque classe qui n'en a pas ; les codes déjà donnés ne changent pas\nfunction creerCodes() {\n  preparer();\n  var f = feuilleClasses(), n = f.getLastRow() - 1;\n  if (n < 1) return;\n  var codes = f.getRange(2, 1, n, 2).getValues().map(function (l) {\n    if (l[1] || !String(l[0]).trim()) return [l[1]];\n    var h = alea(), c = 'C';\n    for (var i = 0; i < 5; i++) c += LETTRES[parseInt(h.substr(i * 2, 2), 16) % LETTRES.length];\n    return [c];\n  });\n  f.getRange(2, 2, n, 1).setNumberFormat('@').setValues(codes);\n}\n\n// L'élève se réinscrit ensuite avec le même nom : son travail est conservé\nfunction effacerMotDePasse() {\n  var ui = SpreadsheetApp.getUi(), f = classeur().getActiveSheet(), r = f.getActiveRange().getRow();\n  if (f.getName() !== 'Eleves' || r < 2 || r > f.getLastRow()) { ui.alert('Sélectionnez la ligne de l\\'élève dans l\\'onglet Eleves.'); return; }\n  f.getRange(r, 5, 1, 2).setValues([['', '']]);\n  ui.alert('Mot de passe effacé. L\\'élève choisit « Je m\\'inscris » avec le même nom et la même classe : il retrouve son travail.');\n}\n\nfunction classes() {\n  var f = feuilleClasses(), n = f.getLastRow() - 1;\n  return n < 1 ? [] : f.getRange(2, 1, n, 2).getValues()\n    .map(function (l) { return { classe: String(l[0]).trim(), code: String(l[1]).trim() }; })\n    .filter(function (c) { return c.classe && c.code; });\n}\n\nfunction eleves() {\n  var f = feuilleEleves(), n = f.getLastRow() - 1;\n  return n < 1 ? [] : f.getRange(2, 1, n, 7).getValues().map(function (l, i) {\n    return { ligne: i + 2, classe: String(l[0]).trim(), nom: String(l[1]).trim(), prenom: String(l[2]).trim(), sel: String(l[4]), emp: String(l[5]), jeton: String(l[6]) };\n  }).filter(function (x) { return x.classe && x.nom; });\n}\n\nfunction lignes(f) {\n  var n = f.getLastRow() - 1;\n  return n < 1 ? [] : f.getRange(2, 1, n, PORTES.length + 3).getValues();\n}\n\n// « ben Ali » et « BEN  ALI » sont le même nom\nfunction simple(t) { return String(t).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^\\p{L}]+/gu, ' ').trim(); }\nfunction identite(c, n, p) { return simple(n) + '|' + simple(p) + '|' + String(c).trim(); }\n// Un nom commence par une lettre : il ne peut donc pas devenir une formule dans la feuille\nfunction nomPropre(t) {\n  t = String(t || '').replace(/\\u2019/g, \"'\").replace(/\\s+/g, ' ').trim();\n  return /^\\p{L}[\\p{L}\\p{M}' .-]{0,39}$/u.test(t) ? t : '';\n}\n// La feuille ne contient jamais le mot de passe, seulement une empreinte\nfunction empreinte(sel, mdp) { return 'H' + Utilities.base64Encode(Utilities.computeHmacSha256Signature(sel + ':' + mdp, secret('poivre'), Utilities.Charset.UTF_8)); }\n\nfunction inscrire(d) {\n  var nom = nomPropre(d.nom), prenom = nomPropre(d.prenom), mdp = String(d.mdp || '');\n  if (!nom || !prenom) return { ok: false, e: 'nom' };\n  if (mdp.length < 6 || mdp.length > 60) return { ok: false, e: 'mdp' };\n  var c = classes().filter(function (x) { return x.classe === String(d.classe); })[0];\n  if (!c || c.code !== String(d.code || '').trim().toUpperCase()) return { ok: false, e: 'classe' };\n  var tous = eleves(), id = identite(c.classe, nom, prenom), f = feuilleEleves();\n  var x = tous.filter(function (y) { return identite(y.classe, y.nom, y.prenom) === id; })[0];\n  if (x && x.emp) return { ok: false, e: 'existe' };\n  if (!x && tous.length >= 400) return { ok: false, e: 'plein' };\n  var sel = 'S' + alea(), jeton = x && x.jeton || 'J' + alea();\n  f.getRange(x ? x.ligne : f.getLastRow() + 1, 1, 1, 7).setValues([[c.classe, x ? x.nom : nom, x ? x.prenom : prenom, new Date(), sel, empreinte(sel, mdp), jeton]]);\n  SpreadsheetApp.flush();\n  return { ok: true, jeton: jeton };\n}\n\nfunction connecter(d) {\n  var id = identite(d.classe, d.nom, d.prenom), k = 'essais:' + Utilities.base64Encode(id, Utilities.Charset.UTF_8).slice(0, 200);\n  var cache = CacheService.getScriptCache(), n = Number(cache.get(k)) || 0;\n  if (n >= 10) return { ok: false, e: 'essais' };\n  var x = eleves().filter(function (y) { return y.emp && identite(y.classe, y.nom, y.prenom) === id; })[0];\n  if (!x || empreinte(x.sel, String(d.mdp || '')) !== x.emp) { cache.put(k, String(n + 1), 900); return { ok: false, e: 'acces' }; }\n  cache.remove(k);\n  return { ok: true, jeton: x.jeton };\n}\n\nfunction avecVerrou(fn) {\n  var v = LockService.getScriptLock();\n  try { v.waitLock(20000); } catch (x) { return rep({ ok: false, e: 'occupe' }); }\n  try { return rep(fn()); } finally { v.releaseLock(); }\n}\n\nfunction rep(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doGet() { return ContentService.createTextOutput('Le suivi fonctionne.'); }\n\nfunction doPost(e) {\n  var d;\n  try { d = JSON.parse(e.postData.contents); } catch (x) { return rep({ ok: false, e: 'format' }); }\n  if (!d) return rep({ ok: false, e: 'format' });\n  var S = PORTES.length + 2;\n\n  // Le professeur lit toute la classe avec sa clé\n  if (d.a === 'lire') {\n    if (d.cle !== cle()) return rep({ ok: false, e: 'cle' });\n    var par = {};\n    lignes(feuilleSuivi()).forEach(function (l) { par[l[0]] = l; });\n    return rep({ ok: true, classes: classes(), eleves: eleves().map(function (x) {\n      var l = par[x.jeton];\n      return { classe: x.classe, nom: x.nom + ' ' + x.prenom, vu: l ? new Date(l[1]).getTime() : 0, etat: l ? l[S] : '' };\n    }) });\n  }\n\n  if (d.a === 'classes') return rep({ ok: true, classes: classes().map(function (c) { return c.classe; }) });\n  if (d.a === 'inscrire') return avecVerrou(function () { return inscrire(d); });\n  if (d.a === 'connecter') return rep(connecter(d));\n\n  // Un élève ne reçoit que son propre travail\n  var code = String(d.jeton || ''), moi = code && eleves().filter(function (x) { return x.jeton === code; })[0];\n  if (!moi) return rep({ ok: false, e: 'jeton' });\n  if (d.a !== 'entrer' && d.a !== 'envoyer') return rep({ ok: false, e: 'format' });\n\n  if (d.a === 'entrer') {\n    var t = lignes(feuilleSuivi()).filter(function (l) { return l[0] === code; })[0];\n    return rep({ ok: true, nom: moi.prenom + ' ' + moi.nom, etat: t ? t[S] : '' });\n  }\n\n  var etat = String(d.etat || '');\n  try { if (etat.length > 45000 || etat[0] !== '{') throw 0; JSON.parse(etat); } catch (x) { return rep({ ok: false, e: 'format' }); }\n  var ligne = [code, new Date()].concat(PORTES.map(function (p) {\n    return Math.max(0, Math.min(100, Math.round(Number(d.pct && d.pct[p]) || 0)));\n  }), [etat]);\n  return avecVerrou(function () {\n    var f = feuilleSuivi(), i = lignes(f).map(function (l) { return l[0]; }).indexOf(code);\n    f.getRange(i < 0 ? f.getLastRow() + 1 : i + 2, 1, 1, ligne.length).setValues([ligne]);\n    SpreadsheetApp.flush();\n    return { ok: true };\n  });\n}\n";
+// ---------------------------------------------------------------
+// Mini SGBD : il comprend le LDD de l'annexe (CREATE, ALTER, DROP)
+// et INSERT, UPDATE, DELETE pour vérifier les contraintes.
+// Les numéros d'erreur sont ceux que phpMyAdmin affiche.
+// ---------------------------------------------------------------
+const Sgbd=(()=>{
+class Err extends Error{constructor(no,msg,o={}){super(msg);this.no=no;Object.assign(this,o)}}
+const low=s=>String(s).toLowerCase();
+const plat=s=>low(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const STR=['CHAR','VARCHAR','TEXT'];
+const TYPES=['INT','DECIMAL','CHAR','VARCHAR','TEXT','DATE','TIME','DATETIME'];
+const RES='CREATE TABLE DATABASE ALTER DROP ADD PRIMARY KEY FOREIGN REFERENCES CHECK UNIQUE NOT NULL DEFAULT CONSTRAINT INSERT INTO VALUES UPDATE DELETE FROM WHERE SELECT AND OR IN BETWEEN LIKE IS CASCADE ON SET CHANGE'.split(' ');
+const PROCHE={NOTNULL:'NOT NULL (en deux mots)',NOTNUL:'NOT NULL',REFERENCE:'REFERENCES (avec un S)',REFERANCES:'REFERENCES',REFERENCE_:'REFERENCES',PRIMARYKEY:'PRIMARY KEY (en deux mots)',PRIMARI:'PRIMARY',PRYMARY:'PRIMARY',FORIEGN:'FOREIGN',FOREING:'FOREIGN',AUTOINCREMENT:'AUTO_INCREMENT (avec _)',AUTO:'AUTO_INCREMENT (avec _)',INCREMENT:'AUTO_INCREMENT',CONTRAINT:'CONSTRAINT',CONTRAINTE:'CONSTRAINT',CONSTRAINTE:'CONSTRAINT',DEFAUT:'DEFAULT',UNIQ:'UNIQUE',CHEK:'CHECK',CASCAD:'CASCADE',MODIFIY:'MODIFY'};
+
+function lex(src){const T=[];let i=0,ln=1;const R=/(\s+)|(--[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^'\\]|\\.|'')*'|"(?:[^"\\]|\\.|"")*")|(\d+(?:\.\d+)?)|(`[^`]*`|[\p{L}_][\p{L}\p{N}_]*)|(<=|>=|<>|!=|==|&&|\|\||[=<>(),;*+\-\/.%])/uy;
+ while(i<src.length){R.lastIndex=i;const m=R.exec(src);
+  if(!m)throw new Err(1064,/['"]/.test(src[i])?'Guillemet ouvert et jamais fermé.':`Caractère inattendu : ${src[i]}`,{ln,tip:/['"]/.test(src[i])?'Une chaîne commence et finit par une apostrophe.':''});
+  const [t,sp,co,st,nu,id,op]=m;
+  if(st!==undefined)T.push({k:'s',v:t.slice(1,-1).replace(/''|""|\\(.)/g,(x,y)=>y||x[0]),ln});
+  else if(nu!==undefined)T.push({k:'n',v:+nu,ln,raw:nu});
+  else if(id!==undefined)T.push(t[0]=='`'?{k:'i',v:t.slice(1,-1),q:1,ln}:{k:'i',v:t,u:t.toUpperCase(),ln});
+  else if(op!==undefined)T.push({k:'o',v:t,ln});
+  ln+=t.split('\n').length-1;i=R.lastIndex}
+ return T}
+
+class P{constructor(t){this.t=t;this.i=0}
+ get c(){return this.t[this.i]||{k:'e',v:'la fin de la commande',ln:this.t.length?this.t[this.t.length-1].ln:1}}
+ fail(att,tip){const c=this.c,near=c.u&&PROCHE[c.u];throw new Err(1064,`Erreur de syntaxe près de « ${c.v} »${att?' : '+att:''}.`,{ln:c.ln,tip:near?`Écris ${near}.`:tip||''})}
+ is(...w){return w.every((x,j)=>{const t=this.t[this.i+j];return t&&(t.u===x||(t.k=='o'&&t.v===x))})}
+ eat(...w){if(this.is(...w)){this.i+=w.length;return true}return false}
+ need(w,tip){if(!this.eat(...w.split(' ')))this.fail(`on attend ${w}`,tip)}
+ name(q){const c=this.c;if(c.k!='i'||(!c.q&&RES.includes(c.u)))this.fail(`on attend ${q}`);this.i++;return c.v}
+ list(f){this.need('(','Il manque une parenthèse ouvrante.');const r=[f()];while(this.eat(','))r.push(f());this.need(')','Vérifie les virgules et la parenthèse fermante.');return r}
+ lit(){const c=this.c;if(c.k=='s'||c.k=='n'){this.i++;return{e:'v',v:c.v}}if(this.eat('-')){const n=this.c;if(n.k!='n')this.fail('on attend un nombre');this.i++;return{e:'v',v:-n.v}}if(this.eat('NULL'))return{e:'v',v:null};if(this.is('NOW','(')){this.i+=2;this.need(')');return{e:'now'}}
+  if(c.k=='i')this.fail('on attend une valeur',`Un texte s'écrit entre apostrophes : '${c.v}'.`);this.fail('on attend une valeur')}
+ // expressions des CHECK et des WHERE
+ or(){let a=this.and();while(this.eat('OR')||this.eat('||'))a={e:'or',a,b:this.and()};return a}
+ and(){let a=this.not();while(this.eat('AND')||this.eat('&&'))a={e:'and',a,b:this.not()};return a}
+ not(){return this.eat('NOT')?{e:'not',a:this.not()}:this.cmp()}
+ cmp(){const a=this.sum(),c=this.c;
+  if(c.v==='==')this.fail('== n\'existe pas en SQL','L\'égalité s\'écrit avec un seul =.');
+  if(c.k=='o'&&['=','<>','!=','<','>','<=','>='].includes(c.v)){this.i++;return{e:'cmp',o:c.v,a,b:this.sum()}}
+  if(this.eat('IS')){const n=this.eat('NOT');this.need('NULL');return{e:'null',a,n}}
+  const n=this.eat('NOT');
+  if(this.eat('IN')){if(!this.is('('))this.fail('on attend une parenthèse','Écris IN (valeur1, valeur2).');return{e:'in',a,n,l:this.list(()=>this.sum())}}
+  if(this.eat('BETWEEN')){if(this.is('('))this.fail('BETWEEN s\'écrit sans parenthèses','Écris champ BETWEEN 30 AND 100.');const b=this.sum();this.need('AND','BETWEEN s\'écrit avec AND entre les deux bornes.');return{e:'btw',a,n,b,c:this.sum()}}
+  if(this.eat('LIKE'))return{e:'like',a,n,b:this.sum()};
+  if(n)this.fail('on attend IN, BETWEEN ou LIKE');return a}
+ sum(){let a=this.pri();while(this.is('+')||this.is('-')||this.is('*')||this.is('/')){const o=this.c.v;this.i++;a={e:'ar',o,a,b:this.pri()}}return a}
+ pri(){const c=this.c;if(this.eat('(')){const e=this.or();this.need(')');return e}
+  if(c.k=='i'&&!c.q&&['YEAR','MONTH','DAY','LENGTH','DATE'].includes(c.u)&&this.t[this.i+1]?.v==='('){this.i+=2;const a=this.sum();this.need(')');return{e:'fn',f:c.u,a}}
+  if(c.k=='i'&&!RES.includes(c.u)&&c.u!='NOW'){this.i++;return{e:'c',c:c.v,ln:c.ln}}return this.lit()}
+ type(){const c=this.c;if(c.k!='i')this.fail('on attend un type','Chaque champ a un type : INT, VARCHAR(50), DATE...');let t=c.u=='INTEGER'?'INT':c.u=='NUMERIC'?'DECIMAL':c.u;
+  if(!TYPES.includes(t))this.fail('ce type n\'est pas dans l\'annexe',`Types de l'annexe : ${TYPES.join(', ')}.`);this.i++;let n=null,d=0;
+  if(this.is('(')){if(['DATE','TEXT','TIME','DATETIME'].includes(t))this.fail(`${t} s'écrit sans taille`);const a=this.list(()=>{const x=this.c;if(x.k!='n')this.fail('on attend une taille');this.i++;return x.v});n=a[0];d=a[1]||0;if(a.length>1&&t!='DECIMAL')this.fail('une seule taille est attendue')}
+  if(t=='VARCHAR'&&n===null)this.fail('VARCHAR demande une taille','Écris par exemple VARCHAR(50).');
+  if(t=='CHAR'&&n===null)n=1;if(t=='DECIMAL'&&n===null)n=10;if(t=='INT')n=null;if(t=='DECIMAL'&&d>n)this.fail('la partie décimale dépasse la taille totale','DECIMAL(7,3) : 7 chiffres en tout, dont 3 après la virgule.');return{t,n,d}}
+ ref(){this.need('REFERENCES');const r={ref:this.name('le nom de la table mère'),rcols:null,del:null,upd:null};if(this.is('('))r.rcols=this.list(()=>this.name('un champ'));else this.fail('on attend le champ de la table mère','Écris REFERENCES table_mere(champ).');
+  while(this.eat('ON')){const w=this.eat('DELETE')?'del':this.eat('UPDATE')?'upd':this.fail('on attend DELETE ou UPDATE');if(this.eat('CASCADE'))r[w]='CASCADE';else if(this.eat('SET','NULL'))r[w]='SET NULL';else if(this.eat('RESTRICT')||this.eat('NO','ACTION'))r[w]=null;else this.fail('on attend CASCADE')}return r}
+ check(){if(!this.is('('))this.fail('la condition se met entre parenthèses','Écris CHECK (condition).');this.i++;const s=this.i,x=this.or(),src=this.t.slice(s,this.i);this.need(')','Vérifie les parenthèses de la condition.');return{x,src}}
+ col(){const l=this.c.ln,n=this.name('le nom d\'un champ'),c={name:n,...this.type(),nn:false,def:undefined,ai:false,cons:[],ln:l};
+  for(;;){let cn=null;if(this.eat('CONSTRAINT')&&!this.is('CHECK')&&!this.is('PRIMARY')&&!this.is('UNIQUE')&&!this.is('REFERENCES'))cn=this.name('le nom de la contrainte');
+   if(this.eat('NOT')){this.need('NULL');c.nn=true}else if(this.eat('NULL')){}else if(this.eat('DEFAULT'))c.def=this.lit();else if(this.eat('AUTO_INCREMENT'))c.ai=true;
+   else if(this.eat('PRIMARY')){this.need('KEY');c.cons.push({kind:'pk',cols:[n],name:cn})}else if(this.eat('UNIQUE')){this.eat('KEY');c.cons.push({kind:'uq',cols:[n],name:cn})}
+   else if(this.eat('CHECK'))c.cons.push({kind:'ck',name:cn,col:n,...this.check()});else if(this.is('REFERENCES'))c.cons.push({kind:'fk',cols:[n],name:cn,...this.ref()});else break}
+  return c}
+ isCons(){return this.is('CONSTRAINT')||this.is('PRIMARY')||this.is('UNIQUE')||this.is('CHECK')||this.is('FOREIGN')}
+ cons(){let name=null;const ln=this.c.ln;if(this.eat('CONSTRAINT')&&!this.is('PRIMARY')&&!this.is('UNIQUE')&&!this.is('CHECK')&&!this.is('FOREIGN'))name=this.name('le nom de la contrainte');const f=()=>this.name('un champ');
+  if(this.eat('PRIMARY')){this.need('KEY');return{kind:'pk',name,ln,cols:this.list(f)}}if(this.eat('UNIQUE')){this.eat('KEY');return{kind:'uq',name,ln,cols:this.list(f)}}
+  if(this.eat('CHECK'))return{kind:'ck',name,ln,...this.check()};if(this.eat('FOREIGN')){this.need('KEY');return{kind:'fk',name,ln,cols:this.list(f),...this.ref()}}
+  this.fail('on attend PRIMARY KEY, UNIQUE, CHECK ou FOREIGN KEY')}
+ end(){if(this.i<this.t.length)this.fail('',"Il manque peut-être un point-virgule entre deux commandes, ou il y a un mot en trop.")}
+}
+
+// Conversion d'une valeur selon le type du champ (mode strict)
+function cast(v,c){if(v===null)return null;const bad=(no,m)=>{throw new Err(no,m,{kind:'ty',col:c.name})},ch=c.name?` pour le champ ${c.name}`:'';
+ if(c.t=='INT'||c.t=='DECIMAL'){const s=String(v).trim();if(!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s))bad(1366,`« ${v} » n'est pas un nombre${ch}`);let x=+s;
+  if(c.t=='INT'){x=Math.sign(x)*Math.round(Math.abs(x));if(Math.abs(x)>2147483647)bad(1264,`Nombre trop grand${ch}`);return x}
+  const f=x.toFixed(c.d);if(f.replace('-','').split('.')[0].replace(/^0+/,'').length>c.n-c.d)bad(1264,`Nombre trop grand${ch} : ${c.n-c.d} chiffre(s) au plus avant la virgule`);return f}
+ const s=String(v);if(c.t=='TEXT')return s;
+ if(c.t=='CHAR'||c.t=='VARCHAR'){if([...s].length>c.n)bad(1406,`Texte trop long${ch} : ${c.n} caractère(s) au plus`);return s}
+ const D=/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/,H=/^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?$/,z=x=>String(x||0).padStart(2,'0');
+ if(c.t=='TIME'){const m=H.exec(s);if(!m||m[2]>59||(m[3]||0)>59)bad(1292,`« ${v} » n'est pas une heure valide${ch}`);return`${z(m[1])}:${z(m[2])}:${z(m[3])}`}
+ const m=D.exec(s),j=m&&new Date(Date.UTC(m[1],m[2]-1,m[3]));if(!m||j.getUTCMonth()!=m[2]-1||j.getUTCDate()!=m[3]||(m[4]||0)>23||(m[5]||0)>59||(m[6]||0)>59)bad(1292,`« ${v} » n'est pas une date valide${ch} (AAAA-MM-JJ)`);
+ const d=`${m[1]}-${z(m[2])}-${z(m[3])}`;return c.t=='DATE'?d:`${d} ${z(m[4])}:${z(m[5])}:${z(m[6])}`}
+// Pendant ALTER TABLE, une valeur trop longue donne l'erreur 1265
+const tronc=(v,k)=>{try{return cast(v,k)}catch(e){if(e.no==1406)e.no=1265;throw e}};
+const now=()=>{const d=new Date(),z=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`};
+// Évaluation à trois valeurs : vrai, faux, null (inconnu)
+function ev(e,r){const cp=(a,b)=>{if(a===null||b===null)return null;if(typeof a=='number'||typeof b=='number'){const x=parseFloat(a)||0,y=parseFloat(b)||0;return x<y?-1:x>y?1:0}if(/^-?\d+(\.\d+)?$/.test(a)&&/^-?\d+(\.\d+)?$/.test(b)&&/\./.test(a+b))return Math.sign(a-b);const x=plat(a),y=plat(b);return x<y?-1:x>y?1:0};
+ const neg=(v,n)=>v===null?null:n?!v:v;
+ switch(e.e){case'v':return e.v;case'now':return now();case'c':{const k=Object.keys(r).find(k=>low(k)==low(e.c));return k===undefined?null:r[k]}
+ case'and':{const a=ev(e.a,r),b=ev(e.b,r);return a===false||b===false?false:a===null||b===null?null:!!a&&!!b}case'or':{const a=ev(e.a,r),b=ev(e.b,r);return a||b?true:a===null||b===null?null:false}
+ case'not':{const a=ev(e.a,r);return a===null?null:!a}
+ case'cmp':{const c=cp(ev(e.a,r),ev(e.b,r));return c===null?null:{'=':c==0,'<>':c!=0,'!=':c!=0,'<':c<0,'>':c>0,'<=':c<=0,'>=':c>=0}[e.o]}
+ case'null':return(ev(e.a,r)===null)!=!!e.n;case'in':{const a=ev(e.a,r);if(a===null)return null;return neg(e.l.some(x=>cp(a,ev(x,r))===0),e.n)}
+ case'btw':{const a=ev(e.a,r),x=cp(a,ev(e.b,r)),y=cp(a,ev(e.c,r));return x===null||y===null?null:neg(x>=0&&y<=0,e.n)}
+ case'like':{const a=ev(e.a,r),b=ev(e.b,r);if(a===null||b===null)return null;return neg(new RegExp('^'+plat(b).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'[\\s\\S]*').replace(/_/g,'[\\s\\S]')+'$').test(plat(a)),e.n)}
+ case'ar':{const a=ev(e.a,r),b=ev(e.b,r);return a===null||b===null?null:e.o=='+'?+a+ +b:e.o=='-'?a-b:e.o=='*'?a*b:+b?a/b:null}
+ case'fn':{const a=ev(e.a,r);if(a===null)return null;const s=String(a);return e.f=='LENGTH'?s.length:e.f=='DATE'?s.slice(0,10):+s.split(/[- ]/)[{YEAR:0,MONTH:1,DAY:2}[e.f]]}}}
+const cols=(e,o=[])=>{if(e&&typeof e=='object'){if(e.e=='c')o.push(e);else for(const k in e)if(k!='ln')Array.isArray(e[k])?e[k].forEach(x=>cols(x,o)):cols(e[k],o)}return o};
+
+class Base{constructor(){this.t={};this.dbs=[];this.cur=null}
+ clone(){const b=new Base();b.t=JSON.parse(JSON.stringify(this.t,(k,v)=>v===undefined?null:v));b.dbs=[...this.dbs];b.cur=this.cur;return b}
+ has(n){return this.t[low(n)]}
+ tab(n,ln){const t=this.t[low(n)];if(!t)throw new Err(1146,`La table ${n} n'existe pas.`,{ln,tip:'Vérifie le nom de la table. Une table mère doit être créée avant sa table fille.'});return t}
+ col(t,n){return t.cols.find(c=>low(c.name)==low(n))}
+ mustCol(t,n,ln){const c=this.col(t,n);if(!c)throw new Err(1054,`Le champ ${n} n'existe pas dans ${t.name}.`,{ln,tip:'Vérifie l\'orthographe du champ.'});return c}
+ pk(t){return t.cons.find(c=>c.kind=='pk')}
+ children(t){const r=[];for(const x of Object.values(this.t))for(const c of x.cons)if(c.kind=='fk'&&low(c.ref)==low(t.name))r.push([x,c]);return r}
+ addCol(t,c,at){if(this.col(t,c.name))throw new Err(1060,`Le champ ${c.name} existe déjà.`,{ln:c.ln});if(c.ai&&c.t!='INT')throw new Err(1063,`AUTO_INCREMENT demande un champ INT : ${c.name}.`,{ln:c.ln});const {cons,ln,...k}=c;if(k.def&&k.def.v!=null)cast(k.def.v,k);t.cols.splice(at??t.cols.length,0,k)}
+ // Ajoute une contrainte et contrôle les lignes déjà présentes
+ addCon(t,c,ln){ln=c.ln||ln;c={...c};delete c.ln;
+  if(c.name&&t.cons.some(x=>x.name&&low(x.name)==low(c.name)))throw new Err(1826,`La contrainte ${c.name} existe déjà.`,{ln});
+  if(c.kind=='pk'){if(this.pk(t))throw new Err(1068,`La table ${t.name} a déjà une clé primaire.`,{ln,tip:'Une seule clé primaire par table. Si elle a plusieurs champs : PRIMARY KEY (champ1, champ2).'});c.cols.forEach(n=>{const k=this.mustCol(t,n,ln);k.nn=true})}
+  if(c.kind=='uq')c.cols.forEach(n=>this.mustCol(t,n,ln));
+  if(c.kind=='ck')cols(c.x).forEach(n=>this.mustCol(t,n.c,n.ln));
+  if(c.kind=='fk'){const kc=c.cols.map(n=>this.mustCol(t,n,ln)),m=low(c.ref)==low(t.name)?t:this.has(c.ref);
+   if(!m)throw new Err(1005,`La table mère ${c.ref} n'existe pas.`,{ln,tip:'Crée la table mère avant la table fille, ou vérifie son nom.'});
+   if(c.rcols.length!=c.cols.length)throw new Err(1239,'Le nombre de champs n\'est pas le même des deux côtés de REFERENCES.',{ln});
+   c.rcols.forEach((n,i)=>{const k=this.mustCol(m,n,ln);const g=x=>STR.includes(x.t)?'S':x.t;if(g(k)!=g(kc[i])||(k.t=='DECIMAL'&&(k.n!=kc[i].n||k.d!=kc[i].d)))throw new Err(1005,`${c.cols[i]} et ${m.name}.${n} n'ont pas le même type.`,{ln,tip:'La clé étrangère a le même type que la clé primaire de la table mère.'})});
+   if(!m.cons.some(x=>(x.kind=='pk'||x.kind=='uq')&&c.rcols.every((n,i)=>x.cols[i]&&low(x.cols[i])==low(n))))throw new Err(1005,`${m.name}(${c.rcols.join(', ')}) n'est pas une clé.`,{ln,tip:'Une clé étrangère fait référence à la clé primaire de la table mère.'});}
+  t.cons.push(c);try{this.all(t)}catch(e){t.cons.pop();e.ln??=ln;e.tip||='Des lignes déjà enregistrées ne respectent pas cette contrainte.';throw e}}
+ all(t){t.rows.forEach((r,i)=>this.verif(t,r,t.rows.slice(0,i)))}
+ verif(t,r,others){
+  for(const c of t.cols)if(c.nn&&r[c.name]===null)throw new Err(1048,`Le champ ${c.name} ne peut pas être vide (NOT NULL).`,{kind:'nn',col:c.name});
+  for(const c of t.cons)if(c.kind=='ck'&&[false,0].includes(ev(c.x,r)))throw new Err(4025,`La condition CHECK sur ${[...new Set(cols(c.x).map(x=>x.c))].join(', ')} n'est pas respectée.`,{kind:'ck',col:cols(c.x)[0]?.c});
+  for(const c of t.cons)if(c.kind=='pk'||c.kind=='uq'){const v=c.cols.map(n=>r[this.col(t,n).name]);if(v.includes(null))continue;if(others.some(o=>c.cols.every((n,i)=>plat(o[this.col(t,n).name])===plat(v[i]))))throw new Err(1062,`Valeur en double « ${v.join('-')} » pour ${c.kind=='pk'?'la clé primaire':'le champ unique '+c.cols.join(', ')}.`,{kind:c.kind,col:c.cols[0]})}
+  for(const c of t.cons)if(c.kind=='fk'){const v=c.cols.map(n=>r[this.col(t,n).name]);if(v.includes(null))continue;const m=this.tab(c.ref);if(!m.rows.some(o=>c.rcols.every((n,i)=>plat(o[this.col(m,n).name])===plat(v[i]))))throw new Err(1452,`${c.cols.join(', ')} = « ${v.join('-')} » n'existe pas dans la table ${m.name}.`,{kind:'fk',col:c.cols[0]})}}
+ insert(t,names,vals,ln){if(names.length!=vals.length)throw new Err(1136,`${names.length} champ(s) mais ${vals.length} valeur(s).`,{ln});const r={},g={};names.forEach((n,i)=>g[this.mustCol(t,n,ln).name]=ev(vals[i],{}));
+  for(const c of t.cols){let v;if(c.name in g)v=g[c.name];else if(c.def)v=ev(c.def,{});else if(c.ai)v=null;else if(c.nn)throw new Err(1364,`Le champ ${c.name} est obligatoire : aucune valeur n'est donnée.`,{kind:'nn',col:c.name,ln});else v=null;
+   if(c.ai&&(v===null||v===0))v=t.rows.reduce((m,x)=>Math.max(m,x[c.name]),0)+1;r[c.name]=cast(v,c)}
+  this.verif(t,r,t.rows);t.rows.push(r)}
+ del(t,f){const out=t.rows.filter(f);if(!out.length)return 0;for(const[x,c]of this.children(t)){const hit=r=>out.some(o=>c.cols.every((n,i)=>r[this.col(x,n).name]!==null&&plat(r[this.col(x,n).name])===plat(o[this.col(t,c.rcols[i]).name])));if(!x.rows.some(hit))continue;
+   if(c.del=='CASCADE')this.del(x,hit);else if(c.del=='SET NULL')x.rows.filter(hit).forEach(r=>c.cols.forEach(n=>r[this.col(x,n).name]=null));else throw new Err(1451,`Suppression refusée : des lignes de ${x.name} dépendent de cette ligne.`,{kind:'fk',tip:'Sans ON DELETE CASCADE, le SGBD protège les lignes filles.'})}
+  t.rows=t.rows.filter(r=>!out.includes(r));return out.length}
+ // La clé d'une ligne mère a changé : les lignes filles suivent (ON UPDATE CASCADE) ou la commande est refusée
+ suivre(t,old,r){for(const[x,c]of this.children(t)){const m=c.rcols.map(n=>this.col(t,n).name),f=c.cols.map(n=>this.col(x,n).name);if(m.every(n=>old[n]===r[n]))continue;const L=x.rows.filter(q=>f.every((n,i)=>q[n]!==null&&plat(q[n])===plat(old[m[i]])));if(!L.length)continue;
+   if(c.upd=='CASCADE')L.forEach(q=>f.forEach((n,i)=>q[n]=r[m[i]]));else if(c.upd=='SET NULL')L.forEach(q=>f.forEach(n=>q[n]=null));else throw new Err(1451,`Modification refusée : des lignes de ${x.name} dépendent de cette clé.`,{kind:'fk',tip:'Avec ON UPDATE CASCADE, les lignes filles suivent la clé de la ligne mère.'})}}
+ // Exécute une seule commande ; en cas d'erreur la base ne change pas
+ one(T){const sv=JSON.stringify(this.t,(k,v)=>v===undefined?null:v),ln=T[0].ln;try{return this.exec(new P(T))}catch(e){this.t=JSON.parse(sv);if(!(e instanceof Err))throw e;e.ln??=ln;throw e}}
+ run(src){const T=lex(src);let c=[];const out=[];for(const t of T){if(t.k=='o'&&t.v==';'){if(c.length)out.push(this.one(c));c=[]}else c.push(t)}if(c.length)out.push(this.one(c));return out}
+ exec(p){const ln=p.c.ln;
+  if(p.eat('CREATE','DATABASE')){p.eat('IF','NOT','EXISTS');const n=p.name('le nom de la base');p.end();if(this.dbs.some(d=>low(d)==low(n)))throw new Err(1007,`La base ${n} existe déjà.`,{ln});this.dbs.push(n);this.cur=low(n);return{do:'db',n}}
+  if(p.eat('DROP','DATABASE')){const n=p.name('le nom de la base');p.end();if(!this.dbs.some(d=>low(d)==low(n)))throw new Err(1008,`La base ${n} n'existe pas.`,{ln});this.dbs=this.dbs.filter(d=>low(d)!=low(n));if(this.cur==low(n)){this.t={};this.cur=null}return{do:'dropdb'}}
+  if(p.eat('USE')){p.name('le nom de la base');p.end();return{}}
+  if(p.eat('CREATE')){p.need('TABLE','Écris CREATE TABLE ou CREATE DATABASE.');p.eat('IF','NOT','EXISTS');const n=p.name('le nom de la table');if(this.has(n))throw new Err(1050,`La table ${n} existe déjà.`,{ln});
+   const t={name:n,cols:[],cons:[],rows:[]},K=[];p.need('(','Après le nom de la table, ouvre une parenthèse.');
+   for(;;){if(p.is(')'))p.fail('il y a une virgule en trop','Pas de virgule après la dernière ligne.');
+    if(p.isCons())K.push(p.cons());else{const c=p.col();this.addCol(t,c);c.cons.forEach(k=>K.push({...k,ln:c.ln}))}
+    if(p.eat(','))continue;if(p.eat(')'))break;p.fail('on attend une virgule ou )','Il manque une virgule à la fin de la ligne précédente, ou un mot est mal écrit.')}
+   p.end();this.t[low(n)]=t;K.sort((a,b)=>(a.kind=='fk')-(b.kind=='fk')).forEach(k=>this.addCon(t,k,ln));this.auto(t,ln);return{do:'create',n}}
+  if(p.eat('DROP','TABLE')){p.eat('IF','EXISTS');const n=p.name('le nom de la table'),t=this.has(n);p.end();if(!t)throw new Err(1051,`La table ${n} n'existe pas.`,{ln,tip:'Vérifie le nom de la table.'});const f=this.children(t).find(([x])=>x!==t);if(f)throw new Err(1451,`Impossible de supprimer ${t.name} : la table ${f[0].name} y fait référence.`,{ln,kind:'fk',tip:'Supprime d\'abord la table fille, ou sa clé étrangère.'});delete this.t[low(n)];return{do:'drop',n}}
+  if(p.eat('ALTER')){p.need('TABLE','Une modification commence par ALTER TABLE.');const t=this.tab(p.name('le nom de la table'),ln);do this.alter(t,p);while(p.eat(','));p.end();this.auto(t,ln);return{do:'alter',n:t.name}}
+  if(p.eat('INSERT')){p.need('INTO');const t=this.tab(p.name('le nom de la table'),ln);let n=t.cols.map(c=>c.name);if(p.is('('))n=p.list(()=>p.name('un champ'));p.need('VALUES');const L=[p.list(()=>p.lit())];while(p.eat(','))L.push(p.list(()=>p.lit()));p.end();L.forEach(v=>this.insert(t,n,v,ln));return{do:'insert',n:t.name,k:L.length}}
+  if(p.eat('DELETE')){p.need('FROM');const t=this.tab(p.name('le nom de la table'),ln);let w=null;if(p.eat('WHERE'))w=p.or();p.end();return{do:'delete',k:this.del(t,r=>!w||!!ev(w,r))}}
+  if(p.eat('UPDATE')){const t=this.tab(p.name('le nom de la table'),ln);p.need('SET','UPDATE modifie les données. Pour la structure, utilise ALTER TABLE.');const S=[];do{const n=p.name('un champ');p.need('=');S.push([this.mustCol(t,n,ln),p.sum()])}while(p.eat(','));let w=null;if(p.eat('WHERE'))w=p.or();p.end();let k=0;t.rows.forEach((r,i)=>{if(w&&!ev(w,r))return;const old={...r};S.forEach(([c,e])=>r[c.name]=cast(ev(e,r),c));this.verif(t,r,t.rows.filter(x=>x!==r));this.suivre(t,old,r);k++});return{do:'update',k}}
+  if(p.is('SELECT'))throw new Err(0,'Ici on travaille sur la structure : pas de SELECT.',{ln});
+  p.fail('on attend CREATE, ALTER ou DROP')}
+ auto(t,ln){const a=t.cols.filter(c=>c.ai);if(!a.length)return;if(a.length>1||!t.cons.some(k=>(k.kind=='pk'||k.kind=='uq')&&low(k.cols[0])==low(a[0].name)))throw new Err(1075,'Un seul champ AUTO_INCREMENT par table, et il doit être une clé.',{ln,tip:`Déclare ${a[0].name} comme clé primaire.`})}
+ used(t,n,ln){const f=t.cons.find(c=>c.kind=='fk'&&c.cols.some(x=>low(x)==low(n)));if(f)throw new Err(1553,`${n} est une clé étrangère : supprime d'abord la contrainte.`,{ln});
+  if(this.children(t).some(([,c])=>c.rcols.some(x=>low(x)==low(n))))throw new Err(1829,`Une autre table fait référence à ${n}.`,{ln});if(t.cons.some(c=>c.kind=='ck'&&c.col==null&&cols(c.x).some(x=>low(x.c)==low(n))))throw new Err(1054,`${n} est utilisé dans une contrainte CHECK.`,{ln,tip:'Supprime d\'abord cette contrainte.'})}
+ redef(t,old,c,ln){const o=this.mustCol(t,old,ln),i=t.cols.indexOf(o);if(low(c.name)!=low(old)&&this.col(t,c.name))throw new Err(1060,`Le champ ${c.name} existe déjà.`,{ln});
+  const {cons,ln:_,...k}=c;t.cons=t.cons.filter(x=>!(x.kind=='ck'&&x.col&&low(x.col)==low(old)));if(this.pk(t)?.cols.some(x=>low(x)==low(old)))k.nn=true;if(k.def&&k.def.v!=null)cast(k.def.v,k);
+  t.cols[i]=k;t.rows=t.rows.map(r=>{const q={};for(const z of t.cols)q[z.name]=z===k?tronc(r[o.name],k):r[z.name];return q});this.ren(t,o.name,k.name);cons.forEach(x=>this.addCon(t,x,ln));try{this.all(t)}catch(e){e.ln??=ln;throw e}}
+ ren(t,a,b){if(a===b)return;const f=x=>low(x)==low(a)?b:x;t.cons.forEach(c=>{if(c.cols)c.cols=c.cols.map(f);if(c.x)cols(c.x).forEach(e=>e.c=f(e.c));if(c.col)c.col=f(c.col)});this.children(t).forEach(([,c])=>c.rcols=c.rcols.map(f))}
+ alter(t,p){const ln=p.c.ln;
+  if(p.eat('ADD')){if(p.isCons())return this.addCon(t,p.cons(),ln);p.eat('COLUMN');const c=p.col();let at;if(p.eat('FIRST'))at=0;else if(p.eat('AFTER'))at=t.cols.indexOf(this.mustCol(t,p.name('un champ'),ln))+1;this.addCol(t,c,at);const v=c.def?ev(c.def,{}):c.nn?(c.t=='INT'||c.t=='DECIMAL'?0:c.t=='DATE'?'0000-00-00':''):null;
+   t.rows=t.rows.map((r,i)=>{const q={};for(const k of t.cols)q[k.name]=low(k.name)==low(c.name)?(c.ai?i+1:v===null||c.t=='DATE'&&c.nn&&!c.def?v:cast(v,c)):r[k.name];return q});return c.cons.forEach(k=>this.addCon(t,k,ln))}
+  if(p.eat('DROP')){if(p.eat('PRIMARY')){p.need('KEY');if(!this.pk(t))throw new Err(1091,'Cette table n\'a pas de clé primaire.',{ln});t.cons=t.cons.filter(c=>c.kind!='pk');return}
+   if(p.eat('CONSTRAINT')||p.eat('FOREIGN','KEY')||p.eat('CHECK')){const n=p.name('le nom de la contrainte'),c=t.cons.find(c=>c.name&&low(c.name)==low(n));if(!c)throw new Err(1091,`La contrainte ${n} n'existe pas.`,{ln,tip:'Pour supprimer un champ, écris DROP champ. Pour une contrainte, donne son nom exact.'});t.cons=t.cons.filter(x=>x!==c);return}
+   p.eat('COLUMN');const n=p.name('le nom d\'un champ'),c=this.col(t,n);if(!c)throw new Err(1091,`Impossible de supprimer ${n} : ce champ n'existe pas.`,{ln,tip:t.cons.some(x=>x.name&&low(x.name)==low(n))?'C\'est une contrainte : écris DROP CONSTRAINT.':'Vérifie son orthographe.'});this.used(t,n,ln);
+   t.cols=t.cols.filter(x=>x!==c);if(!t.cols.length)throw new Err(1090,'On ne peut pas supprimer tous les champs. Utilise DROP TABLE.',{ln});t.cons=t.cons.filter(k=>{if(k.col&&low(k.col)==low(n))return false;if(k.cols){k.cols=k.cols.filter(x=>low(x)!=low(n));return k.cols.length}return true});t.rows.forEach(r=>delete r[c.name]);return this.all(t)}
+  if(p.eat('MODIFY')||p.eat('ALTER')){p.eat('COLUMN');const s=p.i,n=p.name('le nom d\'un champ');if(p.eat('SET')){p.need('DEFAULT');this.mustCol(t,n,ln).def=p.lit();return}this.mustCol(t,n,ln);p.i=s;const c=p.col();return this.redef(t,n,c,ln)}
+  if(p.eat('CHANGE')){p.eat('COLUMN');const a=p.name('l\'ancien nom');this.mustCol(t,a,ln);if(p.is('TO'))p.fail('CHANGE s\'écrit sans TO','Écris CHANGE ancien nouveau type.');const nx=p.c;if(nx.k=='i'&&TYPES.includes(nx.u))p.fail('il manque le nouveau nom','CHANGE demande l\'ancien nom, le nouveau nom, puis le type. Sans changer le nom, utilise MODIFY.');return this.redef(t,a,p.col(),ln)}
+  if(p.eat('RENAME')){if(p.eat('TO')){const n=p.name('le nouveau nom');if(this.has(n))throw new Err(1050,`La table ${n} existe déjà.`,{ln});this.children(t).forEach(([,c])=>c.ref=n);delete this.t[low(t.name)];t.name=n;this.t[low(n)]=t;return}p.eat('COLUMN');const a=p.name('l\'ancien nom'),o=this.mustCol(t,a,ln);p.need('TO','Écris RENAME COLUMN ancien TO nouveau.');const b=p.name('le nouveau nom');if(low(a)!=low(b)&&this.col(t,b))throw new Err(1060,`Le champ ${b} existe déjà.`,{ln});const z=o.name;o.name=b;t.rows=t.rows.map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k===z?b:k,v])));return this.ren(t,z,b)}
+  if(p.is('DELETE'))p.fail('DELETE efface des lignes','Pour supprimer un champ, écris DROP.');if(p.is('UPDATE'))p.fail('UPDATE modifie les données','Pour un champ, utilise MODIFY ou CHANGE.');
+  p.fail('on attend ADD, DROP, MODIFY, CHANGE ou RENAME')}
+}
+return{Base,cast,lex,TYPES}})();
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tf=v=>`<span class="${v?'T':'F'}">${v?'oui':'non'}</span>`;
+const $=s=>document.querySelector(s);
+const rows=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${E(x)}</th>`).join('')}</tr>${r.map(x=>`<tr class="${x.hit?'hit':''}">${x.c.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+// Coloration : commentaires, chaînes, mots du SQL, nombres, types
+function color(s){let o='',p=0;const R=/(--[^\n]*)|('[^'\n]*'?|"[^"\n]*"?)|\b(CREATE|TABLE|DATABASE|ALTER|DROP|ADD|COLUMN|MODIFY|CHANGE|RENAME|TO|PRIMARY|FOREIGN|KEY|REFERENCES|CONSTRAINT|CHECK|UNIQUE|NOT|NULL|DEFAULT|AUTO_INCREMENT|ON|DELETE|UPDATE|CASCADE|INSERT|INTO|VALUES|FROM|WHERE|SET|AND|OR|IN|BETWEEN|LIKE|IS)\b|\b(\d+(?:\.\d+)?)\b|\b(INT|DECIMAL|CHAR|VARCHAR|TEXT|DATE|TIME|DATETIME)\b/gi;for(const m of s.matchAll(R)){o+=E(s.slice(p,m.index));const k=m.slice(1).findIndex(x=>x!==undefined)+1;o+=`<span class="c${k}">${E(m[0])}</span>`;p=m.index+m[0].length}return o+E(s.slice(p))}
+// Première porte : ce qui est entre crochets est souligné
+const colTxt=s=>s.split('\n').map(l=>/^\s*--/.test(l)?`<span class="c1">${E(l)}</span>`:E(l).replace(/\[([^\]]*)\]/g,'<span class="br">[</span><span class="key">$1</span><span class="br">]</span>').replace(/#/g,'<span class="c2">#</span>')).join('\n');
+// ---------------------------------------------------------------
+// Contenu des sept portes. Pour chaque porte :
+// t titre, r règle, but consigne de l'essai, form essai, see() résultat,
+// q consigne d'écriture, desc description des champs, syn aide-mémoire,
+// base SQL déjà exécuté, k code à compléter, v code vide, sol corrigé, T tests
+// ---------------------------------------------------------------
+const B26P='Bac théorique 2026, principale',B26C='Bac théorique 2026, contrôle',B25P='Bac théorique 2025, principale',B25C='Bac théorique 2025, contrôle',B24P='Bac théorique 2024, principale',B24C='Bac théorique 2024, contrôle',B23P='Bac théorique 2023, principale',ENT='Entraînement';
+const QCM={
+relation:[
+[B26P,'Astronaute (<u>idAst</u>, nomAst, specialite) ; Intervention (<u>idInt</u>, ...) ; Participation (<u>idAst#</u>, <u>idInt#</u>, role). La relation entre Astronaute et Intervention est de type :',['un à un','un à plusieurs','plusieurs à plusieurs'],2,'Elle passe par une troisième table, Participation.'],
+['D\'après : '+B25P,'Location (<u>codeManif#</u>, <u>codeStand#</u>, dateLoc, prix, codeCl#) possède une clé primaire :',['simple','composée','étrangère'],1,'Une seule clé primaire, formée de deux champs.'],
+['D\'après : '+B25P,'Le champ codeCl est clé primaire dans Client. Dans Location, codeCl# est :',['une clé étrangère','une deuxième clé primaire','un champ sans contrainte'],0,'Le signe # indique une clé étrangère.'],
+[ENT,'« Une ville contient plusieurs forêts, une forêt est dans une seule ville. » La clé étrangère se place dans :',['Ville','Foret','une troisième table'],1,'Elle va du côté « plusieurs », dans la table fille.'],
+['D\'après : Bac théorique 2023, contrôle','Evaluation (<u>idEv#</u>, <u>idEbook#</u>, note). Pour qu\'un évaluateur puisse évaluer le même ebook à des dates différentes :',['on supprime la clé primaire','on ajoute idEbook dans la table des évaluateurs','on ajoute la date dans la clé primaire'],2,'Le couple peut alors se répéter, si la date change.']],
+creation:[
+[ENT,'Un prix comme 1250.500 se déclare :',['DECIMAL(3,7)','DECIMAL(7,3)','INT(7)'],1,'7 chiffres en tout, dont 3 après la virgule.'],
+['D\'après : '+B26P,'Le champ dateInt contient la date et l\'heure d\'une intervention. Son type est :',['DATE','TIME','DATETIME'],2,'DATE ne garde pas l\'heure.'],
+['D\'après : '+B24C,'La langue est une chaîne de longueur fixe de 2 caractères. Son type est :',['CHAR(2)','VARCHAR(2)','TEXT'],0,'CHAR : longueur fixe. VARCHAR : longueur variable.'],
+[ENT,'Avec idTraj INT PRIMARY KEY AUTO_INCREMENT, à l\'ajout d\'un trajet :',['on doit donner idTraj','idTraj reste vide','le SGBD donne le numéro suivant'],2,'1, 2, 3... sans intervention de l\'utilisateur.'],
+[ENT,'Dans CREATE TABLE, la virgule se place :',['après chaque définition, sauf la dernière','après chaque définition','seulement après la clé primaire'],0,'Elle sépare deux définitions.']],
+contrainte:[
+[B26P,'Pour s\'assurer que les valeurs du champ annee sont strictement supérieures à 1970, on définit une contrainte d\'intégrité :',['de domaine','référentielle','de table (clé primaire)'],0,'Elle limite les valeurs permises d\'un champ.'],
+[B26P,'Pour obliger à saisir "E", "P" ou "S" dans le champ statut, on définit :',['CHECK (statut BETWEEN \'E\' AND \'S\')','CHECK (statut IN (\'E\', \'P\', \'S\'))','CHECK (statut = \'E\' AND statut = \'P\' AND statut = \'S\')'],1,'BETWEEN accepterait aussi F, G, H... et AND est toujours faux ici.'],
+[B24C,'En SQL, quel mot-clé n\'est pas utilisé pour définir une contrainte de domaine ?',['UNIQUE','CHECK','DEFAULT'],0,'UNIQUE compare les lignes de la table entre elles.'],
+[B25C,'Pour initialiser le champ statutInc à la lettre "A", on utilise :',['DISTINCT','NULL','DEFAULT'],2,'DEFAULT \'A\' s\'applique quand aucune valeur n\'est donnée.'],
+[B25C,'Pour obliger l\'utilisateur à saisir un contenu dans le champ nomForet, on utilise :',['DEFAULT','NOT NULL','UNIQUE'],1,'NOT NULL refuse l\'absence de valeur.']],
+etrangere:[
+[B25C,'Pour créer une relation entre la table Gouvernorat et la table Ville, on utilise :',['PRIMARY KEY','NOT NULL','REFERENCES'],2,'REFERENCES désigne la table mère et sa clé.'],
+[B25C,'Pour supprimer une ville et toutes les forêts qui lui sont associées, on utilise :',['ON DELETE CASCADE','ON UPDATE CASCADE','ON DROP CASCADE'],0,'La suppression passe de la mère aux filles.'],
+['D\'après : '+B26P,'Satellite (<u>idSat</u>, nomSat, poids, idOp#). Les valeurs de la colonne idOp de Satellite :',['peuvent être différentes de celles d\'Operateur','doivent être uniques','doivent exister dans la table Operateur'],2,'C\'est l\'intégrité référentielle. Un opérateur peut avoir plusieurs satellites.'],
+['D\'après : '+B26P,'Operateur contient A01, N02 et T03. La commande INSERT INTO Satellite VALUES (107, \'Badr 7\', 1985, \'B01\') échoue à cause du champ :',['idSat','idOp','poids'],1,'B01 n\'existe pas dans la table mère Operateur.'],
+[ENT,'On veut créer Ville et Foret (avec codeVille#). On crée d\'abord :',['Ville','Foret','l\'une ou l\'autre'],0,'La table mère doit exister avant sa table fille.']],
+modification:[
+[B25C,'Pour supprimer de la table Ville le champ nbForet :',['ALTER TABLE Ville DELETE nbForet','ALTER TABLE Ville DROP nbForet','ALTER TABLE Ville DROP CONSTRAINT nbForet'],1,'DELETE efface des lignes ; DROP supprime un champ.'],
+[B25C,'Pour augmenter la taille du champ nomForet de 50 à 100 caractères :',['ALTER TABLE Foret CHANGE nomForet varchar(100)','ALTER TABLE Foret MODIFY nomForet varchar(100)','ALTER TABLE Foret MODIFY nomForet varchar(50) To nomForet varchar(100)'],1,'CHANGE demanderait aussi le nouveau nom.'],
+[B25C,'Pour modifier le nom du champ dateHeureExt en dateHExt :',['ALTER TABLE Incendie RENAME dateHeureExt To dateHExt','ALTER Incendie RENAME dateHeureExt To dateHExt','UPDATE TABLE Incendie SET dateHeureExt = dateHExt'],0,'Dans phpMyAdmin, écris RENAME COLUMN ... TO ... ou CHANGE.'],
+['D\'après : '+B26P,'Quel est le rôle de ALTER TABLE Navette ADD CONSTRAINT CHECK (charge > 1000) ?',['Ajouter un champ charge','Supprimer les navettes de charge inférieure à 1000','N\'accepter que les charges supérieures à 1000'],2,'On ajoute une contrainte de domaine sur charge.'],
+['D\'après : '+B25P,'Quel est le rôle de ALTER TABLE Halle MODIFY nbStandsMax int DEFAULT 1 ?',['Modifier la valeur par défaut d\'un champ de Halle','Mettre 1 dans toutes les lignes de Halle','Ajouter un champ à Halle'],0,'Les lignes déjà enregistrées ne changent pas.']],
+bac:[
+['D\'après : '+B23P,'En exécutant la requête « DROP TABLE Seisme ; », le système :',['supprime les enregistrements dont la magnitude n\'est pas définie','supprime tous les enregistrements et garde la table','supprime la table Seisme'],2,'La structure et les données disparaissent.'],
+[B25C,'Pour ajouter une contrainte d\'intégrité nommée FKTypeInt sur la clé étrangère codeTypeInt de la table Intervention, on utilise :',['DROP TABLE','ALTER TABLE','UPDATE'],1,'ALTER TABLE ... ADD CONSTRAINT FKTypeInt FOREIGN KEY ...'],
+['D\'après : '+B25C,'ImpactEspece doit enregistrer un seul impact pour une espèce dans un incendie. Sa clé primaire est :',['codeImpact','(codeEspece, codeIncendie)','populationAffectee'],1,'Le couple ne peut pas se répéter.'],
+['D\'après : '+B26P,'Un opérateur finance un satellite avec un montant, et un satellite a plusieurs opérateurs. Le champ montant se place dans :',['la nouvelle table qui relie Satellite et Operateur','Satellite','Operateur'],0,'Le montant dépend du couple satellite et opérateur.'],
+[ENT,'Pour supprimer Ville (table mère) et Foret (table fille), on supprime d\'abord :',['Ville','Foret','l\'ordre est sans importance'],1,'L\'ordre de suppression est l\'inverse de l\'ordre de création.']]};
+
+// Porte « Erreurs »
+QCM.erreur=[
+['D\'après : '+B26P,'Operateur contient A01, N02 et T03. INSERT INTO Satellite VALUES (107, \'Badr 7\', 1985, \'B01\') échoue : la contrainte non respectée est :',['de table','de domaine','référentielle'],2,'B01 n\'existe pas dans la table mère Operateur.'],
+['D\'après : '+B26P,'La clé T03 existe déjà dans Operateur. INSERT INTO Operateur VALUES (\'T03\', \'Eutelsat\') ne respecte pas :',['l\'intégrité de table','l\'intégrité de domaine','l\'intégrité référentielle'],0,'La clé primaire ne peut pas se répéter.'],
+['D\'après : '+B25C,'La superficie d\'une forêt est un réel strictement positif. Une forêt de superficie -47 ne respecte pas :',['l\'intégrité référentielle','l\'intégrité de domaine','l\'intégrité de table'],1,'La valeur est hors des valeurs permises.'],
+[ENT,'nomSat est NOT NULL. INSERT INTO Satellite (idSat, poids, idOp) VALUES (108, 600, \'A01\') échoue à cause du champ :',['idOp','poids','nomSat'],2,'nomSat est obligatoire et aucune valeur n\'est donnée.'],
+[ENT,'On supprime une ville qui a encore des forêts, sans ON DELETE CASCADE. Le SGBD refuse pour protéger :',['l\'intégrité de domaine','l\'intégrité référentielle','l\'intégrité de table'],1,'Les forêts auraient un code de ville inexistant.']];
+// Deuxième question de chaque série, posée après une erreur
+const BIS={
+relation:[
+[ENT,'Eleve (<u>numE</u>, ...) ; Club (<u>codeC</u>, ...) ; Inscription (<u>numE#</u>, <u>codeC#</u>, dateIns). La relation entre Eleve et Club est de type :',['1-1','n-n','1-n'],1,'Elle passe par la table Inscription, qui contient les deux clés.'],
+[ENT,'Note (<u>numE#</u>, <u>codeM#</u>, val). Combien Note a-t-elle de clés primaires ?',['une seule, composée de deux champs','deux clés primaires','aucune'],0,'Une table a toujours une seule clé primaire.'],
+[ENT,'Dans Livre (<u>codeL</u>, titre, codeCat#), codeCat est :',['la clé primaire de Livre','un champ sans lien','la clé primaire de Categorie, copiée dans Livre'],2,'Le signe # indique une clé étrangère, liée à une clé primaire.'],
+[ENT,'« Un médecin donne plusieurs consultations, une consultation est donnée par un seul médecin. » La clé étrangère se place dans :',['Medecin','une troisième table','Consultation'],2,'Relation 1-n : elle va du côté n.'],
+[ENT,'Emprunt (<u>numL#</u>, <u>codeLiv#</u>, dateEmp). Pour qu\'un lecteur puisse emprunter de nouveau le même livre un autre jour :',['on met dateEmp dans la clé primaire','on enlève numL#','on ajoute un champ titre'],0,'(numL, codeLiv, dateEmp) devient la clé primaire.']],
+creation:[
+[ENT,'Une note comme 15.75 se déclare :',['DECIMAL(2,2)','INT(4)','DECIMAL(4,2)'],2,'4 chiffres en tout, dont 2 après la virgule.'],
+[ENT,'Un champ contient seulement l\'heure de départ d\'un bus. Son type est :',['TIME','DATETIME','DATE'],0,'TIME garde une heure sans date.'],
+[ENT,'Le nom d\'un client a au plus 50 caractères, de longueur variable. Son type est :',['CHAR(50)','VARCHAR(50)','VARCHAR'],1,'VARCHAR(n) : longueur variable, n au maximum.'],
+[ENT,'AUTO_INCREMENT s\'emploie sur :',['une clé primaire de type INT','un champ de type VARCHAR','plusieurs champs de la même table'],0,'Un seul champ par table, entier et déclaré comme clé.'],
+[ENT,'Une commande CREATE TABLE se termine par :',['une virgule','une parenthèse fermante et un point-virgule','le mot END'],1,'La dernière définition n\'a pas de virgule.']],
+contrainte:[
+[ENT,'« Le prix est positif » est une contrainte :',['de table','référentielle','de domaine'],2,'Elle limite les valeurs permises d\'un champ.'],
+[ENT,'Pour accepter seulement les notes de 0 à 20 :',['CHECK (note BETWEEN 0 AND 20)','CHECK (note IN (0, 20))','CHECK note >= 0'],0,'IN (0, 20) n\'accepterait que 0 et 20, et la condition se met entre parenthèses.'],
+[ENT,'Quel mot-clé définit une contrainte de table ?',['CHECK','PRIMARY KEY','NOT NULL'],1,'Elle compare les lignes de la table entre elles.'],
+[ENT,'disponible CHAR(1) DEFAULT \'D\'. On ajoute une ligne sans donner disponible. Sa valeur est :',['NULL','une erreur','D'],2,'La valeur par défaut est utilisée.'],
+[B25C,'Pour garantir que le contenu du champ nomGouv ne se répète pas, on utilise :',['CHECK','UNIQUE','REFERENCES'],1,'UNIQUE interdit les doublons.']],
+etrangere:[
+[ENT,'FOREIGN KEY (codeCl) REFERENCES Client(...). Dans la parenthèse, on écrit :',['la clé primaire de Client','n\'importe quel champ de Client','la clé primaire de la table fille'],0,'Une clé étrangère est liée à la clé primaire de la table mère.'],
+[ENT,'Si le code d\'une ville change, on veut que ses forêts suivent. On utilise :',['ON DELETE CASCADE','ON UPDATE CASCADE','ALTER CASCADE'],1,'La modification passe de la mère aux filles.'],
+[ENT,'La clé primaire codeHalle est de type CHAR(3). La clé étrangère codeHalle est de type :',['INT','DATE','CHAR(3)'],2,'Les deux champs liés ont le même type.'],
+[ENT,'Halle contient H01 et H02. Un stand de codeHalle \'H09\' est :',['refusé','accepté','accepté, et H09 est ajoutée dans Halle'],0,'H09 n\'existe pas dans la table mère.'],
+[ENT,'On crée client, croisiere et reservation (idCl#, idCro#). La table créée en dernier est :',['client','reservation','croisiere'],1,'La table fille vient après ses tables mères.']],
+erreur:[
+[ENT,'Ville ne contient pas V0009. Ajouter une forêt de codeVille V0009 ne respecte pas l\'intégrité :',['référentielle','de table','de domaine'],0,'La valeur n\'existe pas dans la table mère.'],
+[ENT,'libOp est UNIQUE. Ajouter un deuxième opérateur « Nilesat » ne respecte pas l\'intégrité :',['de domaine','référentielle','de table'],2,'Il y aurait un doublon dans la table.'],
+[ENT,'genre est limité à "M" et "F" par CHECK. Ajouter "X" ne respecte pas l\'intégrité :',['de domaine','de table','référentielle'],0,'"X" ne fait pas partie des valeurs permises.'],
+[ENT,'nomForet est NOT NULL. INSERT INTO Foret VALUES (\'F9\', NULL, 12, \'V0001\') échoue à cause du champ :',['codeForet','nomForet','codeVille'],1,'NULL signifie : aucune valeur.'],
+[ENT,'DROP TABLE Ville est refusé, car Foret contient codeVille#. On peut d\'abord :',['vider Ville','renommer Ville','supprimer la table Foret'],2,'La table fille se supprime avant la table mère.']],
+modification:[
+[ENT,'Pour ajouter le champ email dans Client :',['ALTER TABLE Client ADD email VARCHAR(50)','INSERT INTO Client email VARCHAR(50)','UPDATE Client ADD email VARCHAR(50)'],0,'ALTER TABLE agit sur la structure.'],
+[ENT,'nom est VARCHAR(30) NOT NULL. Pour 60 caractères, toujours obligatoire :',['MODIFY nom VARCHAR(60)','CHANGE nom VARCHAR(60) NOT NULL','MODIFY nom VARCHAR(60) NOT NULL'],2,'MODIFY réécrit toute la définition du champ.'],
+[ENT,'Pour renommer tel en telephone, de type CHAR(8) :',['MODIFY tel telephone CHAR(8)','CHANGE tel telephone CHAR(8)','CHANGE tel TO telephone'],1,'CHANGE : ancien nom, nouveau nom, type.'],
+[ENT,'La table metal est créée sans clé primaire. Pour définir idMet comme clé :',['ALTER TABLE metal ADD PRIMARY KEY (idMet)','ALTER TABLE metal MODIFY PRIMARY KEY idMet','UPDATE metal SET PRIMARY KEY idMet'],0,'On ajoute une contrainte de table.'],
+[ENT,'Pour supprimer la contrainte nommée ck_age :',['DROP ck_age','DELETE CONSTRAINT ck_age','DROP CONSTRAINT ck_age'],2,'DROP seul chercherait un champ de ce nom.']],
+bac:[
+[ENT,'Quelle commande efface toutes les lignes de Seisme et garde la table ?',['DROP TABLE Seisme','DELETE FROM Seisme','ALTER TABLE Seisme DROP'],1,'DROP TABLE supprime aussi la structure.'],
+[ENT,'Capteur contient déjà idCat. Pour le relier à Categorie, on écrit ALTER TABLE Capteur ADD :',['FOREIGN KEY (idCat) REFERENCES Categorie(idCat)','REFERENCES Categorie','PRIMARY KEY (idCat)'],0,'La clé étrangère est liée à la clé primaire de Categorie.'],
+[ENT,'Règle : « un élève s\'inscrit une seule fois dans un club ». La clé primaire de Inscription est :',['dateIns','codeC','(numE, codeC)'],2,'Le couple ne peut pas se répéter.'],
+[ENT,'Un produit figure dans plusieurs commandes, avec une quantité. Le champ quantite se place dans :',['Produit','la table qui relie Commande et Produit','Commande'],1,'La quantité dépend du couple commande et produit.'],
+[ENT,'Règle : « un capteur appartient à une seule catégorie, une catégorie regroupe plusieurs capteurs ». On ajoute :',['idCat# dans Capteur','idCapt# dans Categorie','une troisième table'],0,'Relation 1-n : la clé étrangère va du côté n.']]};
+// L'erreur sur B01 est maintenant étudiée dans la porte « Erreurs »
+QCM.etrangere[3]=[ENT,'Une clé étrangère de la table fille est liée à :',['n\'importe quel champ de la table mère','la clé primaire de la table mère','la clé primaire de la table fille'],1,'Et les deux champs ont le même type.'];
+
+// Petits outils d'affichage
+const typ=c=>c.t+(c.t=='DECIMAL'?`(${c.n},${c.d})`:c.n&&c.t!='INT'?`(${c.n})`:'');
+const nul='<i class="nu">NULL</i>';
+// Une table avec ses types ; hit : numéros des lignes, new : noms des champs à montrer
+const tabl=(b,n,o={})=>{const t=b.has(n);if(!t)return`<p class="cap"><b>${n}</b> : la table n'existe plus.</p>`;const pk=b.pk(t)?.cols||[],fk=t.cons.filter(c=>c.kind=='fk').flatMap(c=>c.cols);
+ return`<p class="cap"><b>${E(t.name)}</b></p><div class="scroll"><table class="data"><tr>${t.cols.map(c=>`<th class="${(o.neu||[]).includes(c.name)?'neu':''}"><span class="${pk.includes(c.name)?'pk':''}">${E(c.name)}</span>${fk.includes(c.name)?'#':''}<small>${typ(c)}</small></th>`).join('')}</tr>${t.rows.map((r,i)=>`<tr class="${(o.hit||(()=>0))(r,i)?'hit':''}">${t.cols.map(c=>`<td>${r[c.name]===null?nul:E(r[c.name])}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${t.cols.length}">Aucune ligne</td></tr>`}</table></div>`};
+const base=(...s)=>{const b=new Sgbd.Base();s.forEach(x=>b.run(x));return b};
+const essai=(b,s)=>{try{b.run(s);return null}catch(e){return e}};
+const errH=e=>`<p class="er"><b>${e.no?'#'+e.no+' : ':''}</b>${E(e.message)}</p>`;
+const cmd=s=>`<pre class="cmd">${color(s)}</pre>`;
+// Schéma de deux ou trois tables : [nom, champs], lien : extrémités
+const box=(x,w,n,f)=>`<g transform="translate(${x} 6)"><rect width="${w}" height="${34+f.length*21}" rx="7" fill="#fff" stroke="#0b4f9c" stroke-width="2"/><path d="M1 28V8a7 7 0 0 1 7-7h${w-16}a7 7 0 0 1 7 7v20z" fill="#0b4f9c"/><text x="${w/2}" y="20" text-anchor="middle" fill="#fff" font-weight="700">${n}</text>${f.map((c,i)=>`<text x="10" y="${48+i*21}" ${/^\*/.test(c)?'text-decoration="underline" font-weight="700"':''}>${c.replace('*','')}</text>`).join('')}</g>`;
+const lien=(x,y,a,b,l=50)=>`<path d="M${x} ${y}h${l}" stroke="#b3165f" stroke-width="3"/><text x="${x+5}" y="${y-7}" class="ex">${a}</text><text x="${x+l-5}" y="${y-7}" text-anchor="end" class="ex">${b}</text>`;
+
+// Tests : structure (f renvoie true ou l'explication) et comportement (commande s, acceptée ou refusée pour la raison no)
+const st=(n,w,f,tip)=>({n,w,f,tip}),ok=(n,s,tip,after)=>({n,s,w:'acceptée',tip,after}),ko=(n,s,no,tip)=>({n,s,no,w:'refusée',tip});
+const same=(a,b)=>a.length==b.length&&a.every(x=>b.some(y=>x.toLowerCase()==y.toLowerCase()));
+const fT=(t,c,ty,n,nn)=>b=>{const T=b.has(t);if(!T)return`table ${t} absente`;const k=b.col(T,c);if(!k)return`champ ${c} absent`;const o=typ(k)+(k.nn?' NOT NULL':'');return[].concat(ty).includes(k.t)&&(n==null||k.n==n)&&(!nn||k.nn)||o};
+const fPK=(t,c)=>b=>{const T=b.has(t);if(!T)return`table ${t} absente`;const p=b.pk(T);return!!p&&same(p.cols,c)||(p?`clé (${p.cols.join(', ')})`:'pas de clé primaire')};
+const fFK=(t,c,m)=>b=>{const T=b.has(t);if(!T)return`table ${t} absente`;return T.cons.some(k=>k.kind=='fk'&&same(k.cols,[c])&&k.ref.toLowerCase()==m.toLowerCase())||'pas de clé étrangère'};
+const fNo=(t,c)=>b=>{const T=b.has(t);return T?!b.col(T,c)||`${c} existe encore`:`table ${t} absente`};
+
+const suit=(b,c,v)=>{const t=b.has('reservation');return t.rows[0][b.col(t,c).name]==v||'la réservation garde l\'ancienne valeur'};
+const NAV=`CREATE TABLE Navette (idNav CHAR(3) PRIMARY KEY, nomNav VARCHAR(20) NOT NULL UNIQUE, annee INT CHECK (annee > 1970), charge INT CHECK (charge > 0));INSERT INTO Navette VALUES ('N01','Atlantis',1985,2500),('N02','Carthage',2021,900);`;
+const halle=c=>`CREATE TABLE Halle (codeHalle CHAR(3) PRIMARY KEY, libHalle VARCHAR(50));CREATE TABLE Stand (codeStand CHAR(3) PRIMARY KEY, designation VARCHAR(50), codeHalle CHAR(3), FOREIGN KEY (codeHalle) REFERENCES Halle(codeHalle)${c?' ON DELETE CASCADE ON UPDATE CASCADE':''});INSERT INTO Halle VALUES ('H01','Halle A'),('H02','Halle B');INSERT INTO Stand VALUES ('S01','Livres','H01'),('S02','Jeux','H01');`;
+const CRO=`CREATE TABLE client (idCl CHAR(10) PRIMARY KEY, nomCl VARCHAR(100), telCl INT);CREATE TABLE croisiere (idCro CHAR(5) PRIMARY KEY, libCro VARCHAR(100) UNIQUE, prix INT);INSERT INTO client VALUES ('C1','Sami Trabelsi',22345678),('C2','Ines Gharbi',55123456);INSERT INTO croisiere VALUES ('CR01','Perles de la Méditerranée',1200),('CR02','Iles grecques',1800);`;
+const INC=`CREATE TABLE Ville (codeVille CHAR(5) PRIMARY KEY, nomVille VARCHAR(50) NOT NULL, nbForet INT);CREATE TABLE Foret (codeForet CHAR(6) PRIMARY KEY, nomForet VARCHAR(50) NOT NULL, superficieForet DECIMAL(10,3) NOT NULL, codeVille CHAR(5) REFERENCES Ville(codeVille));CREATE TABLE Incendie (codeInc CHAR(10) PRIMARY KEY, dateHeureInc DATETIME NOT NULL, statutInc CHAR(1) DEFAULT 'A', dateHeureExt DATETIME, codeForet CHAR(6), CONSTRAINT ck_statut CHECK (statutInc = 'A'), FOREIGN KEY (codeForet) REFERENCES Foret(codeForet));CREATE TABLE TypeIntervention (codeTypeInt CHAR(3), description VARCHAR(9) NOT NULL);INSERT INTO TypeIntervention VALUES ('TI1','Aérienne'),('TI2','Terrestre'),('TI3','Maritime'),('TI4','Mixte');INSERT INTO Ville VALUES ('V0001','Hammam Lif',2),('V0004','Ain Draham',5);INSERT INTO Foret VALUES ('F00001','Parc national de Boukornine',1939,'V0001'),('F00005','Forêt Beni Mtir',1541,'V0004');INSERT INTO Incendie VALUES ('INC0000001','2024-07-01 15:30:00','A',NULL,'F00001');`;
+const BAR=`CREATE TABLE Vanne (idVan INT PRIMARY KEY, etatVan INT);CREATE TABLE Capteur (idCapt INT PRIMARY KEY, refCapt VARCHAR(30), idVan INT, FOREIGN KEY (idVan) REFERENCES Vanne(idVan));CREATE TABLE Alerte (idAlert INT PRIMARY KEY, degAlert INT, statAlert CHAR(1));INSERT INTO Vanne VALUES (101,1),(102,0);INSERT INTO Capteur VALUES (1,'CapteurDeFlux-500',101),(2,'AquaSense-2000',102),(3,'DeltaNiveau-2000',102);INSERT INTO Alerte VALUES (1,2,'R');CREATE TABLE Technicien (idTech INT PRIMARY KEY, nomTech VARCHAR(50));INSERT INTO Technicien VALUES (1,'Sami Brini'),(2,'Olfa Zaghdane');`;
+const SAT=[['P1','Astronaute (<u>idAst</u>, nomAst, specialite, idAg#)','Agence (<u>idAg</u>, nomAg)','Nationalite (<u>idNat</u>, nomPays, idAst#)',[0,'idAst# est dans Nationalite : un astronaute peut apparaître dans plusieurs nationalités'],[1,'idAg# est dans Astronaute : une seule agence par astronaute'],[1,'La même agence peut se répéter dans Astronaute']],
+['P2','Astronaute (<u>idAst</u>, nomAst, specialite, idNat#)','Agence (<u>idAg</u>, nomAg, idAst#)','Nationalite (<u>idNat</u>, nomPays)',[1,'idNat# est dans Astronaute : une seule nationalité'],[0,'idAst# est dans Agence : un astronaute peut apparaître dans plusieurs agences'],[0,'Une agence n\'a qu\'un seul idAst#']],
+['P3','Astronaute (<u>idAst</u>, nomAst, specialite, idNat#, idAg#)','Agence (<u>idAg</u>, nomAg)','Nationalite (<u>idNat</u>, nomPays)',[1,'idNat# est dans Astronaute : une seule nationalité'],[1,'idAg# est dans Astronaute : une seule agence'],[1,'La même agence peut se répéter dans Astronaute']],
+['P4','Astronaute (<u>idAst</u>, <u>idNat#</u>, <u>idAg#</u>, nomAst, specialite)','Agence (<u>idAg</u>, nomAg)','Nationalite (<u>idNat</u>, nomPays)',[0,'idNat# est dans la clé : le même idAst peut se répéter avec une autre nationalité'],[0,'idAg# est dans la clé : le même idAst peut se répéter avec une autre agence'],[1,'La même agence peut se répéter dans Astronaute']]];
+const MODIFS=[
+['ajouter le champ siteLancement','ALTER TABLE Navette ADD siteLancement VARCHAR(50);','Les anciennes lignes reçoivent NULL dans le nouveau champ.',['siteLancement']],
+['agrandir nomNav à 50 caractères','ALTER TABLE Navette MODIFY nomNav VARCHAR(50) NOT NULL;','On réécrit NOT NULL, sinon il est perdu.',['nomNav']],
+['réduire nomNav à 5 caractères','ALTER TABLE Navette MODIFY nomNav VARCHAR(5);','« Atlantis » a 8 caractères : il ne tient pas dans VARCHAR(5).',[]],
+['renommer charge en chargeMax','ALTER TABLE Navette CHANGE charge chargeMax INT;','CHANGE demande l\'ancien nom, le nouveau nom et le type.',['chargeMax']],
+['supprimer le champ annee','ALTER TABLE Navette DROP annee;','Le champ et toutes ses valeurs disparaissent.',[]],
+['exiger une année après 1980','ALTER TABLE Navette ADD CONSTRAINT ck_an CHECK (annee > 1980);','Les lignes déjà enregistrées respectent la contrainte.',['annee']],
+['exiger une charge supérieure à 1000','ALTER TABLE Navette ADD CONSTRAINT ck_ch CHECK (charge > 1000);','La navette N02 a une charge de 900 : corrige d\'abord la donnée.',[]],
+['définir une deuxième clé primaire','ALTER TABLE Navette ADD PRIMARY KEY (annee);','Navette a déjà une clé primaire, idNav. Une table en a une seule.',[]],
+['supprimer un champ mal écrit','ALTER TABLE Navette DROP charges;','Le champ s\'appelle charge, sans s.',[]]];
+const opts=(a,on)=>a.map(([v,t],i)=>`<option value="${v}" ${i==on?'selected':''}>${t}</option>`).join('');
+const radio=(n,a,on)=>a.map(([v,t],i)=>`<label><input type="radio" id="f-${n}${i}" name="${n}" value="${v}" ${i==on?'checked':''}>${t}</label>`).join('');
+const rad=n=>document.querySelector(`[name=${n}]:checked`).value;
+
+// Commandes de l'essai « Clé étrangère » : titre, base, commande, explication, contexte
+const HALLES=`CREATE TABLE Halle (codeHalle CHAR(3) PRIMARY KEY, libHalle VARCHAR(50));INSERT INTO Halle VALUES ('H01','Halle A'),('H02','Halle B');`;
+const fk=x=>`CREATE TABLE Stand (\n    codeStand CHAR(3) PRIMARY KEY,\n    ${x}\n);`;
+const CLES=[
+['Créer Stand, lié à codeHalle',HALLES,fk('codeHalle CHAR(3),\n    FOREIGN KEY (codeHalle) REFERENCES Halle(codeHalle)'),'codeHalle est la clé primaire de Halle, et le type est le même.'],
+['Créer Stand, lié à libHalle',HALLES,fk('libHalle VARCHAR(50),\n    FOREIGN KEY (libHalle) REFERENCES Halle(libHalle)'),'libHalle n\'est pas la clé primaire de Halle : le lien est impossible.'],
+['Créer Stand, codeHalle de type INT',HALLES,fk('codeHalle INT,\n    FOREIGN KEY (codeHalle) REFERENCES Halle(codeHalle)'),'La clé primaire est de type CHAR(3) : la clé étrangère doit avoir le même type.'],
+['Ajouter un stand dans H02',halle(0),"INSERT INTO Stand VALUES ('S03', 'Robots', 'H02');",'H02 existe dans la table mère.'],
+['Ajouter un stand dans H09',halle(0),"INSERT INTO Stand VALUES ('S03', 'Robots', 'H09');",'H09 n\'existe pas dans la table mère.'],
+['Supprimer H01, sans CASCADE',halle(0),"DELETE FROM Halle WHERE codeHalle = 'H01';",'Des stands dépendent de H01 : sans ON DELETE CASCADE, le SGBD refuse.','Stand a été créée sans ON DELETE CASCADE.'],
+['Supprimer H01, avec ON DELETE CASCADE',halle(1),"DELETE FROM Halle WHERE codeHalle = 'H01';",'Les deux stands de H01 sont supprimés avec la halle.','Stand a été créée avec ON DELETE CASCADE.'],
+['Renommer H01 en H05, avec ON UPDATE CASCADE',halle(1),"UPDATE Halle SET codeHalle = 'H05' WHERE codeHalle = 'H01';",'Les stands suivent : leur codeHalle devient H05.','Stand a été créée avec ON UPDATE CASCADE.']];
+// Porte « Erreurs » : lignes de l'essai (titre, commande, réponse, explication), puis commandes à diagnostiquer
+const FOR="CREATE TABLE Ville (codeVille CHAR(5) PRIMARY KEY, nomVille VARCHAR(50) NOT NULL);CREATE TABLE Foret (codeForet CHAR(6) PRIMARY KEY, nomForet VARCHAR(50) NOT NULL, superficieForet DECIMAL(10,3) NOT NULL CHECK (superficieForet > 0), codeVille CHAR(5), FOREIGN KEY (codeVille) REFERENCES Ville(codeVille));INSERT INTO Ville VALUES ('V0001','Hammam Lif'),('V0004','Ain Draham'),('V0006','Ghardimaou');INSERT INTO Foret VALUES ('F00001','Parc national de Boukornine',1939,'V0001'),('F00006','Parc national d''El Feija',2632,'V0006');";
+const LIGNES=[
+['Forêt de Jbel Zaghouan',"INSERT INTO Foret VALUES ('F00003', 'Forêt de Jbel Zaghouan', 2010, 'V0003');",3,'V0003 n\'existe pas dans Ville : contrainte référentielle, champ codeVille.'],
+['Réserve naturelle de Ain Zana',"INSERT INTO Foret VALUES ('F00004', 'Réserve naturelle de Ain Zana', -47, 'V0004');",2,'La superficie doit être strictement positive : contrainte de domaine, champ superficieForet.'],
+['Ville de Nasrallah',"INSERT INTO Ville VALUES ('V0006', 'Nasrallah');",1,'V0006 est déjà le code de Ghardimaou : contrainte de table, champ codeVille.'],
+['La Tourbière de Dar Fatma',"INSERT INTO Foret VALUES ('F00007', 'La Tourbière de Dar Fatma', 15, 'V0004');",0,'Le code est nouveau, la superficie est positive et V0004 existe.'],
+['Forêt sans nom',"INSERT INTO Foret VALUES ('F00005', NULL, 1541, 'V0004');",2,'nomForet est NOT NULL : contrainte de domaine.'],
+['Forêt Bent Hmed',"INSERT INTO Foret VALUES ('F00001', 'Forêt Bent Hmed', 1541, 'V0004');",1,'F00001 est déjà utilisé : contrainte de table, champ codeForet.']];
+const SATE="CREATE TABLE Operateur (idOp CHAR(3) PRIMARY KEY, libOp VARCHAR(50) NOT NULL UNIQUE);CREATE TABLE Satellite (idSat INT PRIMARY KEY, nomSat VARCHAR(50) NOT NULL UNIQUE, poids INT CHECK (poids > 500), idOp CHAR(3), FOREIGN KEY (idOp) REFERENCES Operateur(idOp));INSERT INTO Operateur VALUES ('A01','Arabsat'),('N02','Nilesat'),('T03','Turksat');INSERT INTO Satellite VALUES (101,'Badr 4',2330,'A01'),(102,'Nilesat 101',1840,'N02'),(103,'Arabsat 5C',4700,'A01');";
+const FAUX="-- 1\nINSERT INTO Operateur VALUES ('T03', 'Eutelsat');\n-- 2\nINSERT INTO Operateur VALUES ('G04', 'Nilesat');\n-- 3\nINSERT INTO Satellite VALUES (104, 'Nilesat 103', 200, 'N02');\n-- 4\nINSERT INTO Satellite VALUES (107, 'Badr 7', 1985, 'B01');\n-- 5\nINSERT INTO Satellite (idSat, poids, idOp) VALUES (108, 600, 'A01');\n-- 6\nINSERT INTO Satellite VALUES (101, 'Nilesat 201', 1700, 'N02');";
+function lireDiag(src){const o={};src.split('\n').forEach((l,i)=>{l=l.replace(/--.*/,'').trim();if(!l)return;const m=/^(\d)\s*[):.]?\s*([\p{L}_][\p{L}\p{N}_]*)\s*[,;:]\s*(.+?)\s*[.;]?$/u.exec(l);if(!m)throw Object.assign(new Error('Cette ligne n\'a pas la bonne forme.'),{ln:i+1,tip:'Écris : numéro) champ, contrainte.'});
+  const c=nm(m[3]),t=/tabl|entite/.test(c)?'table':/domaine/.test(c)?'domaine':/referen/.test(c)?'referentielle':c;o[m[1]]=[m[2],t]});return o}
+
+// Situations de la première porte : règles, tables A et B, type (0 : 1-1, 1 : 1-n, 2 : n-n), table du côté « n », table de liaison
+const REL=[
+[B25P,'Un client appartient à un seul pays.','Un pays a plusieurs clients.',['Pays','codePays','nomPays'],['Client','codeCl','nomCl'],1],
+['D\'après : bac pratique, juin 2024','Un chauffeur conduit un seul taxi.','Un taxi est conduit par un seul chauffeur.',['Chauffeur','idChauf','nom'],['Taxi','immat','numTaxi'],0],
+[B26P,'Un astronaute peut participer à plusieurs interventions.','Une intervention peut réunir plusieurs astronautes.',['Astronaute','idAst','nomAst'],['Intervention','idInt','dateInt'],2,['Participation','role']],
+[B25C,'Une ville contient plusieurs forêts.','Une forêt est rattachée à une seule ville.',['Ville','codeVille','nomVille'],['Foret','codeForet','nomForet'],1],
+[B26C,'Un chercheur peut avoir plusieurs adresses URL.','Une adresse URL est associée à un seul chercheur.',['Chercheur','idCh','nomCh'],['Adresse','url','reseau'],1],
+[ENT,'Un lycée est dirigé par un seul proviseur.','Un proviseur dirige un seul lycée.',['Lycee','codeLyc','nomLyc'],['Proviseur','cin','nomPro'],0],
+['Bac théorique 2023, contrôle','Un évaluateur peut évaluer plusieurs ebooks.','Un ebook peut être évalué par plusieurs évaluateurs.',['Evaluateur','idEv','nomEv'],['Ebook','idEbook','titre'],2,['Evaluation','note']]];
+const L=[
+{id:'relation',nom:'Relation',t:'Relation entre deux tables',mode:'txt',
+ r:'Lis la règle de gestion dans les deux sens. 1-n : la clé primaire du côté 1 devient clé étrangère du côté n. n-n : une troisième table contient les deux clés. 1-1 : la clé étrangère se place d\'un seul côté, sans doublon.',
+ but:'Lis les deux règles de gestion, puis prévois le type de la relation. Il faut prévoir juste les trois types.',yn:['Relation 1-1','Relation 1-n','Relation n-n'],ask:'Quel est le type de la relation ?',h2:'Ce que devient la base',src:'Règles de gestion',neutre:1,
+ form:`<label for="f-si">Situation :</label><select id="f-si">${REL.map((x,i)=>`<option value="${i}">${x[3][0]} et ${x[4][0]}</option>`).join('')}</select><div id="regles"></div>`,
+ see(){const [src,r1,r2,A,B,k,N]=REL[$('#f-si').value];$('#regles').innerHTML=`<p class="rg">${r1}<br>${r2}</p><p class="nt">${E(src)}</p>`;
+  const S=(h,x)=>`<svg class="sch" viewBox="0 0 500 ${h}" role="img" aria-label="Schéma des tables">${x}</svg>`,a=['*'+A[1],A[2]],b=['*'+B[1],B[2]];
+  const g=k==2?S(120,box(2,122,A[0],a)+lien(124,54,'1','n',46)+box(170,150,N[0],['*'+A[1]+'#','*'+B[1]+'#',N[1]])+lien(320,54,'n','1',46)+box(366,130,B[0],b)):S(120,box(2,170,A[0],a)+lien(172,54,'1',k?'n':'1',150)+box(322,170,B[0],[...b,A[1]+'#']));
+  const t=[`${A[0]} (<u>${A[1]}</u>, ${A[2]})`,`${B[0]} (<u>${B[1]}</u>, ${B[2]}${k<2?`, ${A[1]}#`:''})`];if(k==2)t.push(`${N[0]} (<u>${A[1]}#</u>, <u>${B[1]}#</u>, ${N[1]})`);
+  const m=k==2?`Les deux règles disent « plusieurs » : il faut la table ${N[0]}. Ses deux clés étrangères forment ensemble sa clé primaire.`:k?`Une règle dit « un seul », l'autre « plusieurs ». ${A[1]}# se place dans ${B[0]}, du côté n.`:`Les deux règles disent « un seul ». ${A[1]}# se place d'un seul côté, ici dans ${B[0]}, avec UNIQUE pour interdire les doublons.`;
+  return[k,g+`<div class="txt">${t.map(x=>`<p>${x}</p>`).join('')}</div><p>${m}</p>`]},
+ qs:'D\'après : bac théorique 2025 et 2026, principale ; bac pratique, juin 2024',h3:'Écris les représentations textuelles',
+ q:'<p>Mets chaque champ de la clé primaire entre crochets, le site le souligne : <code>[idCheval]</code>. Ajoute <code>#</code> après une clé étrangère : <code>idProp#</code> ou <code>[idProp#]</code>.</p><p><b>1.</b> Client (<u>codeCl</u>, nomCl, telCl, emailCl, pays). Pour éliminer l\'incohérence du champ pays, crée la table Pays (codePays, nomPays) et modifie Client. Un client appartient à un seul pays, un pays a plusieurs clients.</p><p><b>2.</b> Satellite (<u>idSat</u>, nomSat, poids, idOp#) et Operateur (<u>idOp</u>, libOp). Maintenant, un opérateur peut financer plusieurs satellites, il finance un satellite avec un seul montant, et un satellite peut être financé par plusieurs opérateurs. Donne les trois tables.</p><p><b>3.</b> Chauffeur (<u>idChauf</u>, nom) et Taxi (<u>immat</u>, numTaxi). Un chauffeur conduit un seul taxi, un taxi est conduit par un seul chauffeur. Relie les deux tables.</p>',
+ syn:'-- Clé primaire simple\nCheval ([idCheval], nomCheval)\n\n-- Clé étrangère, du côté « plusieurs »\nCheval ([idCheval], nomCheval, idProp#)\n\n-- Clé primaire composée de deux clés étrangères\nPropriete ([idProp#], [idCheval#], dateAchat)',
+ k:'-- 1) Client et Pays\nPays ([____], nomPays)\nClient ([codeCl], nomCl, telCl, emailCl, ____)\n\n-- 2) Satellite et Operateur\nOperateur ([idOp], libOp)\nSatellite ([idSat], nomSat, ____)\nFinancement ([____], [____], ____)\n\n-- 3) Chauffeur et Taxi\nChauffeur ([idChauf], nom)\nTaxi ([____], numTaxi, ____)',
+ v:'-- 1) Client et Pays\n\n\n-- 2) Satellite et Operateur\n\n\n-- 3) Chauffeur et Taxi\n',
+ sol:'-- 1) Client et Pays\nPays ([codePays], nomPays)\nClient ([codeCl], nomCl, telCl, emailCl, codePays#)\n\n-- 2) Satellite et Operateur\nOperateur ([idOp], libOp)\nSatellite ([idSat], nomSat, poids)\nFinancement ([idSat#], [idOp#], montant)\n\n-- 3) Chauffeur et Taxi\nChauffeur ([idChauf], nom)\nTaxi ([immat], numTaxi, idChauf#)',
+ T:[
+ {n:'Pays',w:'Pays ([codePays], nomPays)',f:t=>txt(t.pays,['codePays'],[],['nomPays'])},
+ {n:'Client',w:'clé codeCl, puis codePays#',f:t=>txt(t.client,['codeCl'],['codePays'],['nomCl','telCl','emailCl']),tip:'Le champ pays disparaît de Client : codePays# le remplace.'},
+ {n:'Operateur',w:'Operateur ([idOp], libOp)',f:t=>txt(t.operateur,['idOp'],[],['libOp'])},
+ {n:'Satellite',w:'clé idSat, sans idOp#',f:t=>txt(t.satellite,['idSat'],[],['nomSat','poids']),tip:'Un satellite a maintenant plusieurs opérateurs : idOp# ne peut plus rester dans Satellite.'},
+ {n:'Nouvelle table',w:'clé (idSat#, idOp#)',f:t=>{const x=neuf(t);return!x?'table absente':txt(x,['idSat','idOp'],['idSat','idOp'],null)},tip:'La nouvelle table contient les deux clés étrangères, et leur couple forme la clé primaire.'},
+ {n:'Champ montant',w:'dans la nouvelle table',f:t=>{const w=Object.values(t).filter(x=>x.f.some(c=>nm(c.n)=='montant'));return w.length==1&&w[0]===neuf(t)&&!w[0].f.find(c=>nm(c.n)=='montant').pk||(w.length?'dans '+w.map(x=>x.n).join(', ')+(w[0]===neuf(t)?', dans la clé':''):'absent')},tip:'Le montant dépend du couple satellite et opérateur.'},
+ {n:'Chauffeur et Taxi',w:'une clé étrangère, d\'un seul côté',f:t=>{const a=txt(t.chauffeur,['idChauf'],[],['nom']),b=txt(t.taxi,['immat'],['idChauf'],['numTaxi']),c=txt(t.chauffeur,['idChauf'],['immat'],['nom']),d=txt(t.taxi,['immat'],[],['numTaxi']);return a===true&&b===true||c===true&&d===true||(a!==true?a:b)},tip:'Relation 1-1 : la clé primaire d\'une table devient clé étrangère dans l\'autre, d\'un seul côté.'}]},
+
+{id:'creation',nom:'Création',t:'Création d\'une table',
+ r:'CREATE TABLE donne un nom à la table, puis une définition par champ : nom, type, contraintes. Le type décide des valeurs que le champ peut garder.',
+ but:'Choisis un type et une valeur, puis prévois. Il faut prévoir juste une valeur acceptée et une valeur refusée.',yn:['Valeur acceptée','Valeur refusée'],h2:'Ce que fait le SGBD',
+ form:`<label for="f-ty">Type du champ :</label><select id="f-ty">${opts(['INT','DECIMAL(5,2)','CHAR(4)','VARCHAR(10)','DATE','TIME'].map(x=>[x,x]),1)}</select><label for="f-va">Valeur saisie :</label><input type="text" id="f-va" value="1250.5" autocomplete="off"><p class="nt">Essaie aussi : 16.756, 2026-06-10, 2026-02-30, 08:30, Tunis, Sidi Bouzid.</p>`,
+ see(){const y=$('#f-ty').value,v=$('#f-va').value,A=[['INT',{t:'INT'}],['DECIMAL(5,2)',{t:'DECIMAL',n:5,d:2}],['CHAR(4)',{t:'CHAR',n:4}],['VARCHAR(10)',{t:'VARCHAR',n:10}],['DATE',{t:'DATE'}],['TIME',{t:'TIME'}]].map(([n,c])=>{try{return[n,Sgbd.cast(v,c)]}catch(e){return[n,null,e]}}),s=A.find(x=>x[0]==y);
+  return[!s[2],rows(['Type','Accepté ?','Valeur gardée'],A.map(x=>({hit:x[0]==y,c:[x[0],tf(!x[2]),x[2]?'aucune':E(x[1])]})))+(s[2]?errH(s[2]):`<p>Le champ garde <b>${E(s[1])}</b>${String(s[1])!=v.trim()?' : la valeur est adaptée au type.':'.'}</p>`)+'<p class="nt">Certaines installations de XAMPP coupent la valeur au lieu de la refuser. Choisis donc bien le type et la taille.</p>']},
+ qs:'D\'après : bac pratique, juin 2024 (CherikTaxi)',h3:'Écris les commandes CREATE',
+ q:'<p>Supprime l\'ancienne base <code>TaxiTest</code>, crée la base <code>CherikTaxi</code>, puis la table <code>Trajet</code> en suivant la description des champs.</p>',
+ desc:[['idTraj','Identifiant d\'un trajet','Entier auto-incrémenté, clé primaire'],['depart','Adresse de départ','Chaîne non vide de 30 caractères'],['arrivee','Adresse d\'arrivée','Chaîne non vide de 30 caractères'],['dateDep','Date de départ','Date non vide'],['heureDep','Heure de départ','Heure non vide'],['prix','Prix d\'une place, en dinars','Décimal de 6 chiffres, dont 3 après la virgule']],
+ syn:'CREATE DATABASE nom_base;\nDROP DATABASE nom_base;\n\nCREATE TABLE nom_table (\n    champ1 INT PRIMARY KEY AUTO_INCREMENT,\n    champ2 VARCHAR(50) NOT NULL,\n    champ3 DATE\n);\n\n-- Types : INT, DECIMAL(n,d), CHAR(n), VARCHAR(n), TEXT, DATE, TIME, DATETIME',
+ base:'CREATE DATABASE TaxiTest;',
+ k:'____ DATABASE TaxiTest;\nCREATE ____ CherikTaxi;\n\nCREATE ____ Trajet (\n    idTraj ____ PRIMARY KEY ____,\n    depart ____(30) NOT NULL,\n    arrivee VARCHAR(____) ____,\n    dateDep ____ NOT NULL,\n    heureDep ____ NOT NULL,\n    prix ____\n);',v:'',
+ sol:'DROP DATABASE TaxiTest;\nCREATE DATABASE CherikTaxi;\n\nCREATE TABLE Trajet (\n    idTraj INT PRIMARY KEY AUTO_INCREMENT,\n    depart VARCHAR(30) NOT NULL,\n    arrivee VARCHAR(30) NOT NULL,\n    dateDep DATE NOT NULL,\n    heureDep TIME NOT NULL,\n    prix DECIMAL(6,3)\n);',
+ T:[st('Base TaxiTest','supprimée',b=>!b.dbs.includes('TaxiTest')||'existe encore','Une base se supprime avec DROP DATABASE.'),
+ st('Base CherikTaxi','créée',b=>b.dbs.some(d=>d.toLowerCase()=='cheriktaxi')||'absente','Commence par CREATE DATABASE CherikTaxi;'),
+ st('Clé primaire','idTraj',fPK('Trajet',['idTraj'])),
+ st('idTraj','INT, AUTO_INCREMENT',b=>{const r=fT('Trajet','idTraj','INT')(b);return r!==true?r:b.col(b.has('Trajet'),'idTraj').ai||'sans AUTO_INCREMENT'},'« Auto-incrémenté » s\'écrit AUTO_INCREMENT, avec le tiret bas.'),
+ st('depart','chaîne de 30, non vide',fT('Trajet','depart',['VARCHAR','CHAR'],30,1)),st('arrivee','chaîne de 30, non vide',fT('Trajet','arrivee',['VARCHAR','CHAR'],30,1)),
+ st('dateDep','DATE, non vide',fT('Trajet','dateDep','DATE',null,1)),st('heureDep','TIME, non vide',fT('Trajet','heureDep','TIME',null,1),'Une heure seule a le type TIME.'),st('prix','DECIMAL(6,3)',b=>{const r=fT('Trajet','prix','DECIMAL',6)(b);return r!==true?r:b.col(b.has('Trajet'),'prix').d==3||typ(b.col(b.has('Trajet'),'prix'))},'DECIMAL(n,d) : n chiffres en tout, dont d après la virgule.'),
+ ok('Ajout d\'un trajet complet',"INSERT INTO Trajet (depart, arrivee, dateDep, heureDep, prix) VALUES ('Tunis', 'Sousse', '2026-06-10', '08:30:00', 15)"),
+ ko('Trajet sans adresse de départ',"INSERT INTO Trajet (arrivee, dateDep, heureDep, prix) VALUES ('Sousse', '2026-06-10', '08:30:00', 15)",[1364,1048],'« Non vide » s\'écrit NOT NULL.')]},
+
+{id:'contrainte',nom:'Contrainte',t:'Contraintes d\'intégrité',
+ r:'Une contrainte refuse les données fausses. De domaine : NOT NULL, DEFAULT, CHECK surveillent un champ. De table : PRIMARY KEY et UNIQUE interdisent les doublons. Référentielle : FOREIGN KEY relie deux tables, à la porte suivante.',
+ but:'Prépare une ligne, puis prévois la réaction du SGBD. Il faut prévoir juste un ajout accepté et un ajout refusé.',yn:['Ligne ajoutée','Ligne refusée'],h2:'Ce que contrôle le SGBD',src:'D\'après : '+B26P,
+ form:`<label for="f-id">idNav :</label><input type="text" id="f-id" value="N01" maxlength="3" autocomplete="off"><label for="f-no">nomNav :</label><input type="text" id="f-no" value="Hannibal" maxlength="20" autocomplete="off"><label><input type="checkbox" id="f-nu">Ne pas donner le nom (NULL)</label><label for="f-an">annee :</label><input type="text" id="f-an" value="2024" inputmode="numeric" autocomplete="off"><label for="f-ch">charge :</label><input type="text" id="f-ch" value="1500" inputmode="numeric" autocomplete="off">`,
+ html:"CREATE TABLE Navette (\n    idNav CHAR(3) PRIMARY KEY,\n    nomNav VARCHAR(20) NOT NULL UNIQUE,\n    annee INT CHECK (annee > 1970),\n    charge INT CHECK (charge > 0)\n);",
+ see(){const id=$('#f-id').value,nn=$('#f-nu').checked,no=nn?null:$('#f-no').value,an=$('#f-an').value,ch=$('#f-ch').value,b=base(NAV),R=b.has('Navette').rows,q=x=>`'${x.replace(/'/g,"''")}'`,s=`INSERT INTO Navette VALUES (${q(id)}, ${nn?'NULL':q(no)}, ${q(an)}, ${q(ch)})`;$('#f-no').disabled=nn;
+  const eq=(a,c)=>a!==null&&String(a).toLowerCase()==String(c).toLowerCase(),e=essai(b,s),n=x=>/^\s*-?\d+\s*$/.test(x);
+  const K=[['nomNav NOT NULL','de domaine',!nn],['CHECK (annee > 1970)','de domaine',n(an)&&+an>1970],['CHECK (charge > 0)','de domaine',n(ch)&&+ch>0],['idNav PRIMARY KEY','de table',!R.some((r,i)=>i<2&&eq(id,r.idNav))],['nomNav UNIQUE','de table',!R.some((r,i)=>i<2&&eq(no,r.nomNav))]];
+  return[!e,rows(['Contrainte','Type','Respectée ?'],K.map(x=>({hit:!x[2],c:[E(x[0]),x[1],tf(x[2])]})))+(e?errH(e):'')+tabl(b,'Navette',{hit:(r,i)=>i>1}),tabl(base(NAV),'Navette')]},
+ qs:'D\'après : '+B25P+' (Gestion_Exposition)',h3:'Écris la table avec ses contraintes',
+ q:'<p>Crée la table <code>Stand</code> en suivant la description des champs. Chaque propriété devient une contrainte.</p>',
+ desc:[['codeStand','Code d\'un stand','Chaîne de 3 caractères, clé primaire'],['designation','Désignation d\'un stand','Chaîne non vide de 50 caractères et unique'],['superficie','Superficie en m²','Entier compris entre 30 et 100'],['etat','État d\'un stand','Un caractère : "L" (libre) ou "O" (occupé). Par défaut "L"']],
+ syn:"champ INT NOT NULL                      -- obligatoire\nchamp VARCHAR(20) UNIQUE                -- sans doublon\nchamp CHAR(1) DEFAULT 'A'               -- valeur par défaut\nchamp INT CHECK (champ > 0)             -- condition\nchamp INT CHECK (champ BETWEEN 1 AND 9) -- intervalle\nchamp CHAR(1) CHECK (champ IN ('A', 'B')) -- liste de valeurs",
+ base:'',
+ k:"CREATE TABLE Stand (\n    codeStand CHAR(3) ____,\n    designation VARCHAR(50) ____ ____,\n    superficie INT ____ (superficie ____ 30 ____ 100),\n    etat CHAR(1) ____ 'L' CHECK (etat ____ ('L', 'O'))\n);",v:'',
+ sol:"CREATE TABLE Stand (\n    codeStand CHAR(3) PRIMARY KEY,\n    designation VARCHAR(50) NOT NULL UNIQUE,\n    superficie INT CHECK (superficie BETWEEN 30 AND 100),\n    etat CHAR(1) DEFAULT 'L' CHECK (etat IN ('L', 'O'))\n);",
+ pre:"INSERT INTO Stand (codeStand, designation, superficie, etat) VALUES ('S01', 'Livres', 40, 'O')",
+ T:[ok('Superficie 30, limite basse',"INSERT INTO Stand (codeStand, designation, superficie, etat) VALUES ('S02', 'Jeux', 30, 'L')",'« Compris entre 30 et 100 » accepte 30 et 100.'),
+ ok('Superficie 100, limite haute',"INSERT INTO Stand (codeStand, designation, superficie, etat) VALUES ('S02', 'Jeux', 100, 'O')",'« Compris entre 30 et 100 » accepte 30 et 100.'),
+ ko('Superficie 25',"INSERT INTO Stand (codeStand, designation, superficie, etat) VALUES ('S02', 'Jeux', 25, 'L')",[4025],'Utilise CHECK (superficie BETWEEN 30 AND 100).'),
+ ko('Superficie 101',"INSERT INTO Stand (codeStand, designation, superficie, etat) VALUES ('S02', 'Jeux', 101, 'L')",[4025],'Utilise CHECK (superficie BETWEEN 30 AND 100).'),
+ ko('Deux stands de code S01',"INSERT INTO Stand (codeStand, designation, superficie, etat) VALUES ('S01', 'Jeux', 50, 'L')",[1062],'codeStand est la clé primaire.'),
+ ko('Deux stands « Livres »',"INSERT INTO Stand (codeStand, designation, superficie, etat) VALUES ('S02', 'Livres', 50, 'L')",[1062],'« Unique » s\'écrit UNIQUE.'),
+ ko('Stand sans désignation',"INSERT INTO Stand (codeStand, superficie, etat) VALUES ('S02', 50, 'L')",[1364,1048],'« Non vide » s\'écrit NOT NULL.'),
+ ko('État "X"',"INSERT INTO Stand (codeStand, designation, superficie, etat) VALUES ('S02', 'Jeux', 50, 'X')",[4025],'Utilise CHECK (etat IN (\'L\', \'O\')).'),
+ {...ok('État non donné',"INSERT INTO Stand (codeStand, designation, superficie) VALUES ('S02', 'Jeux', 50)",'La valeur par défaut s\'écrit DEFAULT \'L\'.',b=>{const r=b.has('Stand').rows.find(r=>Object.values(r).includes('S02')),k=Object.keys(r).find(k=>k.toLowerCase()=='etat');return r[k]=='L'||'etat vaut '+(r[k]??'NULL')}),w:'etat vaut L'},
+ st('superficie','INT',fT('Stand','superficie','INT'),'La superficie est un entier : INT.'),
+ st('Tailles','CHAR(3), 50 et CHAR(1)',b=>[fT('Stand','codeStand',['CHAR','VARCHAR'],3),fT('Stand','designation',['CHAR','VARCHAR'],50),fT('Stand','etat',['CHAR','VARCHAR'],1)].map(f=>f(b)).find(x=>x!==true)||true)]},
+
+{id:'etrangere',nom:'Clé étrangère',t:'Clé étrangère et table fille',
+ r:'Une clé étrangère est toujours liée à la clé primaire de la table mère, et elle a le même type. Ses valeurs doivent exister dans la table mère. ON DELETE CASCADE et ON UPDATE CASCADE transmettent aux lignes filles la suppression ou la modification.',
+ but:'Lis la commande et les tables, puis prévois. Il faut prévoir juste une commande acceptée et une commande refusée.',yn:['Commande acceptée','Commande refusée'],h2:'Ce que fait le SGBD',src:'D\'après : '+B25P,
+ form:`<label for="f-cf">Commande :</label><select id="f-cf">${CLES.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('')}</select>`,
+ html:"CREATE TABLE Halle (\n    codeHalle CHAR(3) PRIMARY KEY,\n    libHalle VARCHAR(50)\n);\nCREATE TABLE Stand (\n    codeStand CHAR(3) PRIMARY KEY,\n    designation VARCHAR(50),\n    codeHalle CHAR(3),\n    FOREIGN KEY (codeHalle) REFERENCES Halle(codeHalle)\n        ON DELETE CASCADE ON UPDATE CASCADE -- selon la commande choisie\n);",
+ see(){const m=CLES[$('#f-cf').value],b=base(m[1]),tt=()=>tabl(b,'Halle')+(b.has('Stand')?tabl(b,'Stand',{hit:r=>r.codeStand=='S03'}):''),cx=(m[4]?`<p>${m[4]}</p>`:'')+cmd(m[2])+tt(),e=essai(b,m[2]);
+  return[!e,cmd(m[2])+(e?errH(e):'')+`<p>${m[3]}</p>`+tt(),cx]},
+ qs:'D\'après : bac pratique, mai 2026, séance 2 (Marivana Voyages)',h3:'Écris la table fille',
+ q:'<p>Les tables client (<u>idCl</u>, nomCl, telCl) et croisiere (<u>idCro</u>, libCro, prix) existent déjà. Crée la table reservation (<u>idCl#</u>, <u>idCro#</u>, dateRes, nbPlace) avec ses deux relations. Si on supprime un client ou une croisière, ses réservations sont supprimées. Si on modifie son identifiant, ses réservations suivent.</p>',
+ desc:[['idCl','Identifiant d\'un client','Chaîne de 10 caractères'],['idCro','Identifiant d\'une croisière','Chaîne de 5 caractères'],['dateRes','Date et heure d\'une réservation','Date et heure'],['nbPlace','Nombre de places réservées','Entier']],
+ syn:'CREATE TABLE fille (\n    idA INT,\n    idB INT,\n    PRIMARY KEY (idA, idB),              -- clé primaire composée\n    FOREIGN KEY (idA) REFERENCES mereA(idA) ON DELETE CASCADE ON UPDATE CASCADE,\n    FOREIGN KEY (idB) REFERENCES mereB(idB) ON DELETE CASCADE ON UPDATE CASCADE\n);',
+ base:CRO,
+ k:'CREATE TABLE reservation (\n    idCl CHAR(10),\n    idCro ____,\n    dateRes ____,\n    nbPlace INT,\n    PRIMARY KEY (____, ____),\n    FOREIGN KEY (idCl) ____ client(____)\n        ON DELETE ____ ON UPDATE ____,\n    ____ (idCro) REFERENCES ____(idCro)\n        ____ ____\n);',v:'',
+ sol:'CREATE TABLE reservation (\n    idCl CHAR(10),\n    idCro CHAR(5),\n    dateRes DATETIME,\n    nbPlace INT,\n    PRIMARY KEY (idCl, idCro),\n    FOREIGN KEY (idCl) REFERENCES client(idCl)\n        ON DELETE CASCADE ON UPDATE CASCADE,\n    FOREIGN KEY (idCro) REFERENCES croisiere(idCro)\n        ON DELETE CASCADE ON UPDATE CASCADE\n);',
+ pre:"INSERT INTO reservation (idCl, idCro, dateRes, nbPlace) VALUES ('C1', 'CR01', '2026-06-01 10:00:00', 2)",
+ T:[st('Clé primaire','(idCl, idCro)',fPK('reservation',['idCl','idCro']),'Une clé composée s\'écrit sur sa propre ligne : PRIMARY KEY (idCl, idCro).'),
+ st('idCl et idCro','chaînes de 10 et de 5',b=>[fT('reservation','idCl',['CHAR','VARCHAR'],10),fT('reservation','idCro',['CHAR','VARCHAR'],5)].map(f=>f(b)).find(x=>x!==true)||true),st('dateRes','DATETIME',fT('reservation','dateRes','DATETIME'),'Date et heure ensemble : DATETIME.'),st('nbPlace','INT',fT('reservation','nbPlace','INT')),
+ ok('Le même client, une autre croisière',"INSERT INTO reservation (idCl, idCro, dateRes, nbPlace) VALUES ('C1', 'CR02', '2026-06-02 10:00:00', 1)"),
+ ko('Le même client, la même croisière',"INSERT INTO reservation (idCl, idCro, dateRes, nbPlace) VALUES ('C1', 'CR01', '2026-06-03 10:00:00', 1)",[1062]),
+ ko('Client C9, inexistant',"INSERT INTO reservation (idCl, idCro, dateRes, nbPlace) VALUES ('C9', 'CR01', '2026-06-02 10:00:00', 1)",[1452],'Relie idCl à client avec FOREIGN KEY ... REFERENCES.'),
+ ko('Croisière CR99, inexistante',"INSERT INTO reservation (idCl, idCro, dateRes, nbPlace) VALUES ('C2', 'CR99', '2026-06-02 10:00:00', 1)",[1452],'Relie idCro à croisiere avec FOREIGN KEY ... REFERENCES.'),
+ {...ok('Supprimer le client C1',"DELETE FROM client WHERE idCl = 'C1'",'Ajoute ON DELETE CASCADE après REFERENCES client(idCl).',b=>!b.has('reservation').rows.length||'réservation encore là'),w:'réservations supprimées'},
+ {...ok('Supprimer la croisière CR01',"DELETE FROM croisiere WHERE idCro = 'CR01'",'Ajoute ON DELETE CASCADE après REFERENCES croisiere(idCro).',b=>!b.has('reservation').rows.length||'réservation encore là'),w:'réservations supprimées'},
+ {...ok('Le client C1 devient C7',"UPDATE client SET idCl = 'C7' WHERE idCl = 'C1'",'Ajoute ON UPDATE CASCADE après REFERENCES client(idCl).',b=>suit(b,'idCl','C7')),w:'réservation mise à jour'},
+ {...ok('La croisière CR01 devient CR07',"UPDATE croisiere SET idCro = 'CR07' WHERE idCro = 'CR01'",'Ajoute ON UPDATE CASCADE après REFERENCES croisiere(idCro).',b=>suit(b,'idCro','CR07')),w:'réservation mise à jour'}]},
+
+{id:'erreur',nom:'Erreurs',t:'Contraintes non respectées',mode:'txt',
+ r:'Quand une commande INSERT est refusée, cherche le champ fautif, puis la contrainte. De table : la valeur existe déjà (PRIMARY KEY, UNIQUE). De domaine : la valeur n\'est pas permise ou elle manque (CHECK, NOT NULL). Référentielle : la valeur n\'existe pas dans la table mère (FOREIGN KEY).',
+ but:'Lis la ligne à insérer et les tables, puis prévois la contrainte non respectée. Il faut prévoir juste les quatre réponses.',yn:['Aucune erreur','De table','De domaine','Référentielle'],ask:'Quelle contrainte n\'est pas respectée ?',h2:'Les tables et la réponse du SGBD',src:'D\'après : '+B25C,neutre:1,
+ form:`<label for="f-er">Ligne à insérer :</label><select id="f-er">${LIGNES.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('')}</select>`,
+ html:"CREATE TABLE Ville (\n    codeVille CHAR(5) PRIMARY KEY,\n    nomVille VARCHAR(50) NOT NULL\n);\nCREATE TABLE Foret (\n    codeForet CHAR(6) PRIMARY KEY,\n    nomForet VARCHAR(50) NOT NULL,\n    superficieForet DECIMAL(10,3) NOT NULL\n        CHECK (superficieForet > 0),\n    codeVille CHAR(5),\n    FOREIGN KEY (codeVille) REFERENCES Ville(codeVille)\n);",
+ see(){const m=LIGNES[$('#f-er').value],b=base(FOR),tt=()=>tabl(b,'Ville',{hit:(r,i)=>i>2})+tabl(b,'Foret',{hit:(r,i)=>i>1}),cx=cmd(m[1])+tt(),e=essai(b,m[1]);return[m[2],cmd(m[1])+(e?errH(e):'')+`<p>${m[3]}</p>`+tt(),cx]},
+ qs:'D\'après : '+B26P+' (Gestion_Satellites)',h3:'Diagnostique, puis corrige',lv:['Diagnostiquer','Corriger les commandes'],
+ get q(){const b=base(SATE);return`<p>Voici les tables et leur contenu.</p><div class="deux"><div>${tabl(b,'Operateur')}</div><div>${tabl(b,'Satellite')}</div></div><p>Contraintes : idOp et idSat sont les clés primaires ; libOp et nomSat sont non vides et uniques ; poids est strictement supérieur à 500 ; idOp de Satellite est une clé étrangère. Les six commandes suivantes sont refusées :</p><pre class="cmd">${color(FAUX)}</pre><p><b>Diagnostiquer :</b> pour chaque commande, écris le champ fautif, puis le type de contrainte : <code>table</code>, <code>domaine</code> ou <code>référentielle</code>.</p><p><b>Corriger les commandes :</b> change seulement la valeur fautive, ou ajoute celle qui manque. Les six commandes doivent être acceptées à la suite.</p>`},
+ syn:'-- Une ligne par commande : numéro) champ, contrainte\n1) prix, domaine\n2) codeCl, référentielle\n\n-- table        : valeur en double (PRIMARY KEY, UNIQUE)\n-- domaine      : valeur non permise ou absente (CHECK, NOT NULL)\n-- référentielle : valeur absente de la table mère (FOREIGN KEY)',
+ k:'-- numéro) champ fautif, contrainte\n1) ____, ____\n2) ____, ____\n3) ____, ____\n4) ____, ____\n5) ____, ____\n6) ____, ____',
+ v:FAUX,sol1:'1) idOp, table\n2) libOp, table\n3) poids, domaine\n4) idOp, référentielle\n5) nomSat, domaine\n6) idSat, table',
+ sol:FAUX.replace("'T03', 'Eutelsat'","'E01', 'Eutelsat'").replace("'G04', 'Nilesat'","'G04', 'Galileo'").replace("'Nilesat 103', 200","'Nilesat 103', 2000").replace("1985, 'B01'","1985, 'A01'").replace('(idSat, poids, idOp)','(idSat, nomSat, poids, idOp)').replace("(108, 600","(108, 'Badr 8', 600").replace("(101, 'Nilesat 201'","(109, 'Nilesat 201'"),
+ base:SATE,
+ T1:[['idOp','table','T03 existe déjà dans Operateur. Une clé primaire ne se répète pas.'],['libOp','table','Nilesat existe déjà. Un champ UNIQUE ne se répète pas : c\'est une contrainte de table.'],['poids','domaine','200 n\'est pas supérieur à 500 : la valeur n\'est pas permise.'],['idOp','referentielle','B01 n\'existe pas dans la table mère Operateur.'],['nomSat','domaine','La liste des champs ne contient pas nomSat, qui est NOT NULL.'],['idSat','table','Le satellite 101 existe déjà.']].map(([c,t,x],i)=>({n:'Commande '+(i+1),w:'champ et contrainte',tip:`Commande ${i+1} : ${x}`,f:o=>{const a=o[i+1];if(!a)return'réponse absente';const y=nm(a[0])==nm(c),z=a[1]==t;return y&&z||(y?'champ juste, contrainte fausse':z?'contrainte juste, champ faux':'champ et contrainte faux')}})),
+ T:[[0,'Operateur',{libOp:'Eutelsat'},'idOp'],[1,'Operateur',{idOp:'G04'},'libOp'],[2,'Satellite',{idSat:104,nomSat:'Nilesat 103',idOp:'N02'},'poids'],[3,'Satellite',{idSat:107,nomSat:'Badr 7',poids:1985},'idOp'],[4,'Satellite',{idSat:108,poids:600,idOp:'A01'},'nomSat'],[5,'Satellite',{nomSat:'Nilesat 201',poids:1700,idOp:'N02'},'idSat']].map(([i,t,g,c])=>({n:'Commande '+(i+1),w:'acceptée, autres valeurs gardées',tip:`Commande ${i+1} : change seulement ${c}.`,f:(o,code)=>{const x=code.replace(/--.*/g,'').split(';').map(y=>y.trim()).filter(Boolean)[i];if(!x)return'commande absente';const b=base(SATE),n=b.has(t).rows.length,e=essai(b,x);if(e)return'refusée : '+e.message;const r=b.has(t).rows;if(r.length!=n+1)return'une ligne doit être ajoutée dans '+t;return Object.entries(g).every(([k,v])=>r[n][k]==v)&&r[n][c]!==''||'une autre valeur a changé'}})).concat([{n:'Les six commandes à la suite',w:'acceptées',f:o=>o.has('Operateur').rows.length==5&&o.has('Satellite').rows.length==7||'une commande est refusée',tip:'Deux commandes ne peuvent pas utiliser la même clé.'}])},
+
+
+
+{id:'modification',nom:'Modification',t:'Modification d\'une table',
+ r:'ALTER TABLE change la structure sans supprimer la table : ADD ajoute, DROP supprime, MODIFY change le type, CHANGE change le nom. Les lignes déjà enregistrées doivent respecter la nouvelle structure.',
+ but:'Choisis une commande, observe les lignes de la table, puis prévois. Il faut prévoir juste une modification acceptée et une modification refusée.',yn:['Modification acceptée','Modification refusée'],h2:'La table avant et après',src:'D\'après : '+B26P,
+ form:`<label for="f-mo">Je veux :</label><select id="f-mo">${opts(MODIFS.map((m,i)=>[i,m[0]]),0)}</select>`,
+ html:"CREATE TABLE Navette (\n    idNav CHAR(3) PRIMARY KEY,\n    nomNav VARCHAR(20) NOT NULL UNIQUE,\n    annee INT CHECK (annee > 1970),\n    charge INT CHECK (charge > 0)\n);",
+ see(){const m=MODIFS[$('#f-mo').value],b=base(NAV),av=tabl(b,'Navette'),ct=cmd(m[1])+av,e=essai(b,m[1]);return[!e,cmd(m[1])+(e?errH(e):'')+`<p>${E(m[2])}</p><h4>Avant</h4>${av}<h4>Après${e?' : rien ne change':''}</h4>${tabl(b,'Navette',{neu:m[3]})}`,ct]},
+ qs:'D\'après : '+B25C+' (Gestion_Incendies) ; bac pratique, mai 2026, séance 1 pour la clé primaire',h3:'Écris les sept modifications',
+ q:'<p>La base contient déjà des lignes. Structure actuelle : Ville (<u>codeVille</u>, nomVille, nbForet) ; Foret (<u>codeForet</u>, nomForet, superficieForet, codeVille#) ; Incendie (<u>codeInc</u>, dateHeureInc, statutInc, dateHeureExt, codeForet#) ; TypeIntervention (codeTypeInt, description), sans clé primaire.</p><p>Le champ nomForet est de type VARCHAR(50) NOT NULL et dateHeureExt de type DATETIME. La contrainte ck_statut n\'accepte que la lettre "A" : on la supprime pour pouvoir enregistrer un incendie éteint, "E".</p>',
+ syn:'ALTER TABLE t ADD champ type;\nALTER TABLE t DROP champ;              -- ou DROP COLUMN champ\nALTER TABLE t MODIFY champ nouveau_type;\nALTER TABLE t CHANGE ancien nouveau type;\nALTER TABLE t RENAME COLUMN ancien TO nouveau;\nALTER TABLE t ADD CONSTRAINT nom CHECK (condition);\nALTER TABLE t ADD PRIMARY KEY (champ);\nALTER TABLE t ADD CONSTRAINT nom FOREIGN KEY (champ) REFERENCES mere(champ);\nALTER TABLE t DROP CONSTRAINT nom;',
+ base:INC,
+ k:'-- 1) Ville : supprimer le champ nbForet\nALTER TABLE Ville ____ nbForet;\n-- 2) Foret : nomForet passe à 100 caractères, toujours non vide\nALTER TABLE Foret ____ nomForet VARCHAR(____) ____;\n-- 3) Incendie : dateHeureExt devient dateHExt\nALTER TABLE Incendie ____ dateHeureExt dateHExt ____;\n-- 4) Foret : contrainte ck_sup, superficieForet strictement positive\nALTER TABLE Foret ADD ____ ck_sup ____ (____);\n-- 5) Foret : ajouter le champ zone, 2 caractères, longueur fixe\nALTER TABLE Foret ____ zone ____;\n-- 6) Incendie : supprimer la contrainte ck_statut\nALTER TABLE Incendie ____ ____ ck_statut;\n-- 7) TypeIntervention : définir la clé primaire codeTypeInt\nALTER TABLE TypeIntervention ____ ____ (____);',
+ v:'-- 1) Ville : supprimer le champ nbForet\n\n-- 2) Foret : nomForet passe à 100 caractères, toujours non vide\n\n-- 3) Incendie : dateHeureExt devient dateHExt\n\n-- 4) Foret : contrainte ck_sup, superficieForet strictement positive\n\n-- 5) Foret : ajouter le champ zone, 2 caractères, longueur fixe\n\n-- 6) Incendie : supprimer la contrainte ck_statut\n\n-- 7) TypeIntervention : définir la clé primaire codeTypeInt\n',
+ sol:'ALTER TABLE Ville DROP nbForet;\nALTER TABLE Foret MODIFY nomForet VARCHAR(100) NOT NULL;\nALTER TABLE Incendie CHANGE dateHeureExt dateHExt DATETIME;\nALTER TABLE Foret ADD CONSTRAINT ck_sup CHECK (superficieForet > 0);\nALTER TABLE Foret ADD zone CHAR(2);\nALTER TABLE Incendie DROP CONSTRAINT ck_statut;\nALTER TABLE TypeIntervention ADD PRIMARY KEY (codeTypeInt);',
+ T:[st('1. nbForet','supprimé',fNo('Ville','nbForet')),
+ st('2. nomForet','VARCHAR(100) NOT NULL',fT('Foret','nomForet','VARCHAR',100,1),'MODIFY réécrit toute la définition : sans NOT NULL, le champ devient facultatif.'),
+ st('3. dateHExt','DATETIME, ancien nom absent',b=>{const r=fT('Incendie','dateHExt','DATETIME')(b);return r!==true?r:fNo('Incendie','dateHeureExt')(b)}),
+ ko('4. Forêt de superficie -47',"INSERT INTO Foret (codeForet, nomForet, superficieForet, codeVille) VALUES ('F00004', 'Ain Zana', -47, 'V0004')",[4025],'Ajoute la contrainte CHECK (superficieForet > 0).'),
+ ko('4. Forêt de superficie 0',"INSERT INTO Foret (codeForet, nomForet, superficieForet, codeVille) VALUES ('F00004', 'Ain Zana', 0, 'V0004')",[4025],'Strictement positive : la valeur 0 est refusée, donc > et pas >=.'),
+ st('4. Nom de la contrainte','ck_sup',b=>b.has('Foret').cons.some(c=>c.name&&c.name.toLowerCase()=='ck_sup')||'absente','Écris ADD CONSTRAINT ck_sup CHECK (...).'),
+ st('5. zone','CHAR(2)',fT('Foret','zone','CHAR',2),'Longueur fixe : CHAR.'),
+ ok('6. Incendie de statut "E"',"INSERT INTO Incendie (codeInc, dateHeureInc, statutInc, codeForet) VALUES ('INC0000002', '2024-08-02 09:00:00', 'E', 'F00005')",'Supprime la contrainte avec DROP CONSTRAINT ck_statut.'),
+ st('7. Clé de TypeIntervention','codeTypeInt',fPK('TypeIntervention',['codeTypeInt']),'Écris ADD PRIMARY KEY (champ).'),
+ ko('7. Deux types de code TI1',"INSERT INTO TypeIntervention (codeTypeInt, description) VALUES ('TI1', 'Autre')",[1062],'La clé primaire interdit les doublons.'),
+ st('Données conservées','2 villes, 2 forêts',b=>b.has('Ville')?.rows.length==2&&b.has('Foret')?.rows.length==2||'des lignes ont disparu')]},
+
+{id:'bac',nom:'Bac',t:'Extension d\'une base, comme au bac',
+ r:'Au bac, une base existe déjà et on ajoute des règles de gestion. On cherche où placer les clés, puis on écrit les commandes dans le bon ordre : la table mère, le champ, la clé étrangère.',
+ but:'R4 : un astronaute a une seule nationalité. R5 : un astronaute est affecté à une seule agence. R6 : une agence peut avoir plusieurs astronautes. Lis une proposition, puis prévois si elle respecte les trois règles.',yn:['Toutes les règles sont respectées','Une règle n\'est pas respectée'],h2:'Ce que dit chaque règle',src:B26P,
+ form:`${radio('prop',SAT.map(s=>[s[0],'Proposition '+s[0]]),0)}<div id="prop" class="txt"></div>`,
+ see(){const s=SAT.find(x=>x[0]==rad('prop'));$('#prop').innerHTML=s.slice(1,4).map(x=>`<p>${x}</p>`).join('');const R=['R4 : un astronaute a une seule nationalité','R5 : un astronaute est affecté à une seule agence','R6 : une agence peut avoir plusieurs astronautes'];
+  return[s.slice(4).every(x=>x[0]),rows(['Règle','Respectée ?','Pourquoi'],s.slice(4).map((x,i)=>({hit:!x[0],c:[R[i],tf(x[0]),x[1]]}))).replace('<table','<table class="say"')]},
+ qs:'D\'après : '+B24P+' (Gestion_Barrage)',h3:'Écris l\'extension complète',
+ q:'<p>La base contient Vanne (<u>idVan</u>, etatVan), Capteur (<u>idCapt</u>, refCapt, idVan#), Technicien (<u>idTech</u>, nomTech) et Alerte (<u>idAlert</u>, degAlert, statAlert), avec des lignes. On veut l\'étendre en respectant ces règles de gestion :</p><ul><li><b>R1</b> : un capteur appartient à une seule catégorie. <b>R2</b> : une catégorie regroupe plusieurs capteurs.</li><li><b>R3</b> : un technicien peut entretenir plusieurs capteurs. <b>R4</b> : un capteur peut être entretenu par plusieurs techniciens, une seule fois par technicien.</li></ul><p>Écris les commandes :</p><ol><li>Crée la table Categorie (voir la description).</li><li>Limite les valeurs de nomCat à "débit", "pression" et "température".</li><li>Respecte R1 et R2 : ajoute le champ idCat dans la table qui convient, puis déclare-le clé étrangère.</li><li>Respecte R3 et R4 : crée la table Entretien, avec ses clés et le champ dateEnt.</li><li>Supprime la table Alerte, devenue inutile.</li></ol>',
+ desc:[['idCat','Identifiant d\'une catégorie','Entier (clé primaire)'],['nomCat','Nom d\'une catégorie','Chaîne de 50 caractères au maximum'],['idCapt, idTech','Identifiants d\'un capteur et d\'un technicien','Entiers'],['dateEnt','Date d\'un entretien','Date']],
+ syn:"CREATE TABLE mere (id INT PRIMARY KEY, nom VARCHAR(20));\nALTER TABLE mere ADD CONSTRAINT ck CHECK (nom IN ('a', 'b'));\n\n-- Relation 1-n : la clé étrangère va du côté n\nALTER TABLE fille ADD id INT;\nALTER TABLE fille ADD CONSTRAINT fk FOREIGN KEY (id) REFERENCES mere(id);\n\n-- Relation n-n : une troisième table\nCREATE TABLE liaison (\n    idA INT,\n    idB INT,\n    PRIMARY KEY (idA, idB),\n    FOREIGN KEY (idA) REFERENCES A(idA),\n    FOREIGN KEY (idB) REFERENCES B(idB)\n);\nDROP TABLE nom_table;",
+ base:BAR,
+ k:"-- 1) Créer Categorie\nCREATE TABLE ____ (\n    ____,\n    ____\n);\n-- 2) Limiter nomCat\nALTER TABLE Categorie ____\n    CHECK (nomCat ____ ('débit', 'pression', 'température'));\n-- 3) R1 et R2 : relation 1-n\nALTER TABLE ____ ADD ____;\nALTER TABLE ____ ADD ____ (____)\n    REFERENCES ____;\n-- 4) R3 et R4 : relation n-n\nCREATE TABLE Entretien (\n    idCapt INT,\n    idTech INT,\n    dateEnt ____,\n    PRIMARY KEY (____),\n    FOREIGN KEY (idCapt) REFERENCES ____,\n    FOREIGN KEY (idTech) REFERENCES ____\n);\n-- 5) Supprimer Alerte\n____ Alerte;",
+ v:'-- 1) Créer Categorie\n\n-- 2) Limiter nomCat\n\n-- 3) R1 et R2 : relation 1-n\n\n-- 4) R3 et R4 : relation n-n\n\n-- 5) Supprimer Alerte\n',
+ sol:"CREATE TABLE Categorie (\n    idCat INT PRIMARY KEY,\n    nomCat VARCHAR(50)\n);\nALTER TABLE Categorie ADD CONSTRAINT ck_nom\n    CHECK (nomCat IN ('débit', 'pression', 'température'));\nALTER TABLE Capteur ADD idCat INT;\nALTER TABLE Capteur ADD CONSTRAINT fk_cat FOREIGN KEY (idCat)\n    REFERENCES Categorie(idCat);\nCREATE TABLE Entretien (\n    idCapt INT,\n    idTech INT,\n    dateEnt DATE,\n    PRIMARY KEY (idCapt, idTech),\n    FOREIGN KEY (idCapt) REFERENCES Capteur(idCapt),\n    FOREIGN KEY (idTech) REFERENCES Technicien(idTech)\n);\nDROP TABLE Alerte;",
+ T:[st('1. Clé de Categorie','idCat',fPK('Categorie',['idCat'])),st('1. Types','INT et VARCHAR(50)',b=>[fT('Categorie','idCat','INT'),fT('Categorie','nomCat','VARCHAR',50)].map(f=>f(b)).find(x=>x!==true)||true,'« 50 caractères au maximum » : longueur variable.'),
+ ok('2. Catégorie "pression"',"INSERT INTO Categorie (idCat, nomCat) VALUES (1, 'pression')"),ko('2. Catégorie "vent"',"INSERT INTO Categorie (idCat, nomCat) VALUES (1, 'vent')",[4025],'Utilise CHECK (nomCat IN (...)).'),
+ st('3. Champ idCat de Capteur','INT',fT('Capteur','idCat','INT'),'R1 et R2 : relation 1-n. La clé étrangère va dans Capteur, du côté n.'),st('3. Relation','idCat vers Categorie',fFK('Capteur','idCat','Categorie')),
+ ko('3. Capteur de catégorie 9, inexistante',"INSERT INTO Capteur (idCapt, refCapt, idVan, idCat) VALUES (4, 'Test', 101, 9)",[1452],'Déclare FOREIGN KEY (idCat) REFERENCES Categorie(idCat).'),
+ st('4. Clé de Entretien','(idCapt, idTech)',fPK('Entretien',['idCapt','idTech']),'R4 : une seule fois par technicien, donc le couple (idCapt, idTech) ne se répète pas.'),
+ st('4. Relations','vers Capteur et Technicien',b=>[fFK('Entretien','idCapt','Capteur'),fFK('Entretien','idTech','Technicien')].map(f=>f(b)).find(x=>x!==true)||true,'Relation n-n : la table Entretien contient deux clés étrangères.'),st('4. dateEnt','DATE',fT('Entretien','dateEnt','DATE')),
+ ok('4. Un capteur, deux techniciens',"INSERT INTO Entretien (idCapt, idTech, dateEnt) VALUES (1, 1, '2026-01-10'), (1, 2, '2026-01-10')"),
+ st('Capteurs conservés','3 capteurs',b=>b.has('Capteur')?.rows.length==3||'des lignes ont disparu'),st('5. Table Alerte','supprimée',b=>!b.has('Alerte')||'existe encore','DROP TABLE supprime la table ; DELETE efface seulement ses lignes.')]}
+];
+// Lecture des représentations textuelles de la première porte
+const nm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function lireTxt(src){const o={};src.split('\n').forEach((l,i)=>{l=l.replace(/--.*/,'').replace(/;\s*$/,'').trim();if(!l)return;const no=m=>{throw Object.assign(new Error(m[0]),{ln:i+1,tip:m[1]})},m=/^([\p{L}_][\p{L}\p{N}_ -]*?)\s*\((.*)\)$/u.exec(l);if(!m)no(['Cette ligne n\'est pas une représentation textuelle.','Écris Table (champ1, champ2) sur une seule ligne.']);
+  if((m[2].match(/\[/g)||[]).length!=(m[2].match(/\]/g)||[]).length)no(['Un crochet n\'est pas fermé.','Écris [champ] pour la clé primaire.']);if(o[nm(m[1])])no([`La table ${m[1]} est écrite deux fois.`,'']);
+  let k=0;const f=m[2].split(',').map(x=>{x=x.trim();const a=k||x[0]=='[';k=(k||x.includes('['))&&!x.includes(']');const n=x.replace(/[\[\]#\s]/g,'');if(!/^[\p{L}_][\p{L}\p{N}_]*$/u.test(n))no(['Un champ est vide ou mal écrit.','Sépare les champs par une virgule, sans espace dans un nom.']);return{n,pk:!!a,fk:x.includes('#')}});o[nm(m[1])]={n:m[1],f}});return o}
+const neuf=t=>Object.entries(t).find(([k])=>!['pays','client','operateur','satellite','chauffeur','taxi'].includes(k))?.[1];
+const ecrit=x=>x.n+' ('+x.f.map(c=>{const s=c.n+(c.fk?'#':'');return c.pk?`[${s}]`:s}).join(', ')+')';
+function txt(x,pk,fk,au){if(!x)return'table absente';const g=f=>x.f.filter(f).map(c=>nm(c.n)),q=a=>a.map(nm);return same(g(c=>c.pk),q(pk))&&same(g(c=>c.fk),q(fk))&&(au===null||same(g(c=>!c.pk&&!c.fk),q(au)))||ecrit(x)}
+// Calculs communs au site de l'élève et au tableau de bord du professeur
+const VIDE=()=>({ver:2,code:{},lv:{},b1:{},b2:{},vu:{},z:{},done:{},voeux:[],ess:{},suite:{},rate:{},tp:{},m:0});
+const question=(id,i,z)=>z&&z.v?BIS[id][i]:QCM[id][i];
+const reussi=(S,id,i)=>{const z=S.z[id]?.[i];return!!z&&z.a===question(id,i,z)[3]};
+// Progression : prévisions 20, code 30 ou 50 selon le niveau, QCM 30
+const parts=(S,l)=>[Math.floor(20*l.yn.filter((x,i)=>S.vu[l.id]?.[i]).length/l.yn.length),Math.floor(Math.max(30*(S.b1[l.id]||0),50*(S.b2[l.id]||0))),6*QCM[l.id].filter((q,i)=>reussi(S,l.id,i)).length];
+const pctDe=(S,l)=>S.done[l.id]?100:parts(S,l).reduce((a,b)=>a+b);
+const total=S=>L.reduce((a,l)=>a+pctDe(S,l),0)/L.length;
+// Exécute le code de l'élève, puis chaque test sur une copie de la base
+function verifier(l,code,n=2){let err=null,o;const diag=l.id=='erreur'&&n==1,T=diag?l.T1:l.T;
+ if(diag||l.id=='relation'){try{o=diag?lireDiag(code):lireTxt(code)}catch(e){return{err:e,R:null,T}}}
+ else{o=base(l.base);try{o.run(code)}catch(e){err=e}}
+ const R=T.map(t=>{try{if(t.f){const r=t.f(o,code);return{ok:r===true,g:r===true?'conforme':r}}
+  const b=o.clone();if(l.pre)b.run(l.pre);const e=essai(b,t.s);
+  if(t.no)return e?{ok:t.no.includes(e.no),g:'refusée : '+e.message}:{ok:false,g:'acceptée'};
+  if(e)return{ok:false,g:'refusée : '+e.message};if(!t.after)return{ok:true,g:'acceptée'};const a=t.after(b);return{ok:a===true,g:a===true?t.w:a}
+ }catch(e){return{ok:false,g:e.message}}});
+ return{err,T,R,good:R.filter(x=>x.ok).length}}
+let ELEVES=[],MODE='',LIEN='',CLS=[],FICH=[],classe='',tri='aider',cherche='';
+const JOUR=864e5,lst=(k,s)=>{try{return s.getItem(k)}catch(e){return null}},ecr=(k,v,s)=>{try{v===null?s.removeItem(k):s.setItem(k,v)}catch(e){}};
+const num=(v,a=0,b=1e9)=>Math.max(a,Math.min(b,Number(v)||0)),obj=o=>o&&typeof o=='object'?o:{},txt1=(v,n=200)=>String(v??'').slice(0,n);
+// Les données viennent des navigateurs des élèves : on ne garde que les valeurs attendues
+function propre(o){o=obj(o);const S=VIDE();S.m=num(o.m,0,9e15);for(const l of L){const i=l.id,g=k=>obj(o[k])[i];
+ S.b1[i]=num(g('b1'),0,1);S.b2[i]=num(g('b2'),0,1);S.ess[i]=num(g('ess'));S.suite[i]=num(g('suite'));S.tp[i]=num(g('tp'));S.lv[i]=g('lv')==2?2:1;if(g('done'))S.done[i]=1;
+ S.rate[i]=Array.isArray(g('rate'))?g('rate').slice(0,20).map(x=>txt1(x)):[];S.vu[i]={};l.yn.forEach((x,k)=>{if(obj(g('vu'))[k])S.vu[i][k]=1});
+ S.z[i]={};QCM[i].forEach((q,k)=>{const z=obj(g('z'))[k];if(z)S.z[i][k]={v:z.v?1:0,n:num(z.n,0,999),...(Number.isInteger(z.a)&&{a:z.a})}});
+ for(const c of[i,i+'2'])if(typeof obj(o.code)[c]=='string')S.code[c]=o.code[c].slice(0,20000)}return S}
+const ouvre=e=>{if(!e)return null;if(typeof e=='string')try{e=JSON.parse(e)}catch(x){return null}return propre(e)};
+const fiche=e=>{const S=ouvre(e.etat);return{id:txt1(e.nom+'|'+e.classe),nom:txt1(e.nom,80)||'Sans nom',classe:txt1(e.classe,30)||'Sans classe',vu:S?num(e.vu,0,9e15)||S.m:0,S}};
+const errQ=(S,id)=>QCM[id].reduce((a,q,i)=>{const z=S.z[id][i];return a+(z?z.n+(z.a!==undefined&&!reussi(S,id,i)?1:0):0)},0);
+const porte=S=>L.find(l=>pctDe(S,l)<100);
+const duree=s=>{const m=Math.round(s/60);return m<1?(s?'moins de 1 min':'0 min'):m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const temps=S=>L.reduce((a,l)=>a+S.tp[l.id],0),pl=(n,m)=>n+' '+m+(n>1?'s':'');
+const quand=t=>{if(!t)return'jamais';const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/JOUR);return d<=0?'aujourd\'hui':d==1?'hier':d<31?`il y a ${d} jours`:new Date(t).toLocaleDateString('fr-FR')};
+// Qui aider : [urgence, raison]
+function besoin(e){const S=e.S;if(!S)return[1,'n\'a pas encore commencé'];const l=porte(S);if(!l)return null;const n=S.suite[l.id];
+ if(n>=5)return[3+n/1e3,`${n} essais ratés de suite dans la porte ${l.nom}`];
+ const q=errQ(S,l.id);if(q>=4)return[2.5,`${q} erreurs au QCM de la porte ${l.nom}`];
+ const j=Math.floor((Date.now()-e.vu)/JOUR);if(j>=7)return[2+Math.min(j,90)/1e3,`aucun travail depuis ${j} jours`];return null}
+const moy=S=>S?Math.round(total(S)):0;
+const liste=()=>{const n=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return ELEVES.filter(e=>(!classe||e.classe==classe)&&n(e.nom).includes(n(cherche)))};
+const range=a=>{const nom=(x,y)=>x.nom.localeCompare(y.nom,'fr');return[...a].sort({nom,aider:(x,y)=>(besoin(y)?.[0]||0)-(besoin(x)?.[0]||0)||moy(x.S)-moy(y.S)||nom(x,y),haut:(x,y)=>moy(y.S)-moy(x.S)||nom(x,y),vu:(x,y)=>y.vu-x.vu||nom(x,y)}[tri])};
+const cell=p=>`<td class="p ${p==100?'f':''}"><span>${p==100?'✓ ':''}${p} %</span><i class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></i></td>`;
+const mur=(t,rows,vide)=>`<div><h3>${t}</h3>${rows.length?`<ul class="bl">${rows.map(r=>`<li><p>${r[0]}</p><small>${r[1]}</small><div class="ligne"><i class="tr"><b style="width:${100*r[2]/r[3]}%"></b></i><span>${r[2]} sur ${r[3]}</span></div></li>`).join('')}</ul>`:`<p>${vide}</p>`}</div>`;
+
+function classeV(){const cl=[...new Set(ELEVES.map(e=>e.classe))].sort((a,b)=>a.localeCompare(b,'fr'));if(!cl.includes(classe))classe='';
+ $('#vue').innerHTML=`<div class="wrap"><div class="outils"><label>Classe <select id="cl"><option value="">Toutes</option>${cl.map(c=>`<option ${c==classe?'selected':''}>${E(c)}</option>`).join('')}</select></label>
+ <label>Chercher <input id="ch" type="search" placeholder="Nom" value="${E(cherche)}"></label>
+ <label>Trier par <select id="tr">${[['aider','À aider en premier'],['nom','Nom'],['haut','Progression'],['vu','Dernier travail']].map(([a,b])=>`<option value="${a}" ${a==tri?'selected':''}>${b}</option>`).join('')}</select></label></div><div id="res"></div></div>`;
+ $('#cl').onchange=e=>{classe=e.target.value;tab()};$('#ch').oninput=e=>{cherche=e.target.value;tab()};$('#tr').onchange=e=>{tri=e.target.value;tab()};tab()}
+function tab(){const a=liste(),act=a.filter(e=>e.S),aide=a.map(e=>[e,besoin(e)]).filter(x=>x[1]).sort((x,y)=>y[1][0]-x[1][0]),fini=act.filter(e=>!porte(e.S)).length;
+ if(!a.length){$('#res').innerHTML='<p class="vide">Aucun élève ne correspond.</p>';return}
+ const R=[],Q=[];for(const l of L){const n=act.filter(e=>e.S.ess[l.id]&&pctDe(e.S,l)<100),m={};n.forEach(e=>e.S.rate[l.id].forEach(x=>m[x]=(m[x]||0)+1));for(const x in m)R.push([E(x),'Porte '+l.nom,m[x],n.length]);
+  QCM[l.id].forEach((q,i)=>{const r=act.filter(e=>{const z=e.S.z[l.id][i];return z&&(z.n||z.a!==undefined)}),f=r.filter(e=>{const z=e.S.z[l.id][i];return z.n||!reussi(e.S,l.id,i)});if(f.length)Q.push([q[1],'Porte '+l.nom,f.length,r.length])})}
+ const top=x=>x.sort((p,q)=>q[2]-p[2]||q[2]/q[3]-p[2]/p[3]).slice(0,5);
+ $('#res').innerHTML=`<p class="bilan"><b>${act.length} sur ${a.length}</b> ont commencé. Progression moyenne : <b>${Math.round(a.reduce((s,e)=>s+(e.S?total(e.S):0),0)/a.length)} %</b>. <b>${fini}</b> ${fini>1?'ont':'a'} terminé les sept portes.</p>
+ <section><h2>À aider en premier</h2>${aide.length?`<ul class="aid">${aide.slice(0,6).map(([e,b])=>`<li><a href="#e=${encodeURIComponent(e.id)}">${E(e.nom)}</a> <span>${E(b[1])}</span></li>`).join('')}</ul>${aide.length>6?`<p>Et ${pl(aide.length-6,'autre')}, en haut du tableau avec le tri « À aider en premier ».</p>`:''}`:'<p>Personne n\'est bloqué pour le moment.</p>'}
+ <p class="nt">Un élève apparaît ici après 5 essais ratés de suite, 4 erreurs au QCM de sa porte, 7 jours sans travail, ou s'il n'a pas commencé.</p></section>
+ <section><h2>Chaque élève</h2><div class="scroll" tabindex="0" role="region" aria-label="Progression de chaque élève"><table class="gr"><thead><tr><th>Élève</th><th>Total</th>${L.map(l=>`<th>${l.nom}</th>`).join('')}<th>Temps</th><th>Dernier travail</th></tr></thead><tbody>${range(a).map(e=>`<tr><th scope="row"><a href="#e=${encodeURIComponent(e.id)}">${E(e.nom)}</a><small>${E(e.classe)}</small></th>${e.S?`<td class="t">${moy(e.S)} %</td>${L.map(l=>cell(pctDe(e.S,l))).join('')}<td>${duree(temps(e.S))}</td><td>${quand(e.vu)}</td>`:`<td class="t">0 %</td><td colspan="${L.length+2}" class="nt">Pas encore commencé</td>`}</tr>`).join('')}</tbody>
+ <tfoot><tr><th scope="row">Moyenne</th><td class="t">${Math.round(a.reduce((s,e)=>s+(e.S?total(e.S):0),0)/a.length)} %</td>${L.map(l=>cell(Math.min(act.length==a.length&&act.every(e=>pctDe(e.S,l)==100)?100:99,Math.round(a.reduce((s,e)=>s+(e.S?pctDe(e.S,l):0),0)/a.length)))).join('')}<td></td><td></td></tr></tfoot></table></div></section>
+ <section><h2>Où la classe bloque</h2><div class="deuxc">${mur('Tests ratés dans le code',top(R),'Aucun test raté pour le moment.')}${mur('Questions de QCM manquées',top(Q),'Aucune erreur au QCM pour le moment.')}</div><p class="nt">Tests : élèves qui ratent encore ce test, parmi ceux qui travaillent sur la porte. QCM : élèves qui se sont trompés au moins une fois, parmi ceux qui ont répondu.</p></section>`}
+
+function eleveV(e){const S=e.S,b=besoin(e);$('#vue').innerHTML=`<div class="wrap fic"><p><a href="#" class="ret">Retour à la classe</a></p><h2 id="ti" tabindex="-1">${E(e.nom)}</h2><p>${E(e.classe)}. ${S?`Progression : <b>${moy(S)} %</b>. Temps de travail : <b>${duree(temps(S))}</b>. Dernier travail : <b>${quand(e.vu)}</b>.`:'Pas encore commencé.'}</p>${b&&S?`<p class="al">À aider : ${E(b[1])}.</p>`:''}
+ ${S?L.map(l=>{const p=pctDe(S,l),[x,y,z]=parts(S,l),i=l.id,q=errQ(S,i),r=S.rate[i],fq=QCM[i].map((_,k)=>k).filter(k=>{const w=S.z[i][k];return w&&(w.n||w.a!==undefined&&!reussi(S,i,k))}),c=[[l.lv?l.lv[0]:'Code à compléter',S.code[i],i=='relation'||i=='erreur'],[l.lv?l.lv[1]:'Tout écrire',S.code[i+'2'],i=='relation']].filter(w=>w[1]);
+  if(!p&&!S.ess[i]&&!c.length&&!fq.length)return`<section class="po"><h3>${l.nom}<span>0 %</span></h3><p class="nt">Pas encore commencée.</p></section>`;
+  return`<section class="po"><h3>${l.nom}<span>${p==100?'✓ ':''}${p} %</span></h3><i class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></i><p>Prévisions ${x} / 20, code ${y} / 50, QCM ${z} / 30. ${pl(S.ess[i],'essai')} du code, ${pl(q,'erreur')} au QCM, ${duree(S.tp[i])} de travail.</p>
+  ${r.length?`<p><b>Raté au dernier essai :</b> ${r.map(E).join(' ; ')}</p>`:''}${fq.length?`<p><b>Questions manquées :</b></p><ul>${fq.map(k=>`<li>${QCM[i][k][1]}</li>`).join('')}</ul>`:''}
+  ${c.map(([t,v,tx])=>`<details><summary>Son code : ${t}</summary><pre>${tx?colTxt(v):color(v)}</pre></details>`).join('')}</section>`}).join(''):''}</div>`;$('#ti').focus({preventScroll:true});scrollTo(0,0)}
+
+function rendre(){const h=location.hash,e=h.startsWith('#e=')&&ELEVES.find(x=>'#e='+encodeURIComponent(x.id)==h);
+ $('#etat').textContent=MODE;const plein=!!ELEVES.length;$('#act').hidden=!plein;const N=$('#ins');N.hidden=!LIEN;if(LIEN){if(!plein)N.open=true;$('#insc').innerHTML=`<p>Donnez cette adresse aux élèves : <a href="${E(LIEN)}">${E(LIEN)}</a></p>`+(CLS.length?`<table><tr><th>Classe</th><th>Code de classe</th><th>Inscrits</th></tr>${CLS.map(([a,b])=>`<tr><td>${E(a)}</td><td><code>${E(b)}</code></td><td>${ELEVES.filter(e=>e.classe==a).length}</td></tr>`).join('')}</table><p class="nt">L'élève choisit « Je m'inscris », puis donne son nom, sa classe, ce code et un mot de passe. Vous pouvez changer un code dans l'onglet Classes quand tout le monde est inscrit.</p>`:'<p>Écrivez vos classes dans l\'onglet Classes de la feuille, puis choisissez Suivi LDD > Créer les codes de classe.</p>')}$('#act2').hidden=!LIEN;$('#acc').hidden=plein||!!MODE;
+ if(!plein){$('#vue').innerHTML=MODE?'<div class="wrap"><p class="vide">Aucun élève inscrit pour le moment.</p></div>':'';return}e?eleveV(e):classeV()}
+addEventListener('hashchange',rendre);
+
+// Relier la feuille Google Sheets
+const adr=u=>{const m=String(u).match(/\/s\/([\w-]{20,150})\/exec/);return m?m[1]:''};
+async function charger(id,cle){const r=await fetch(`https://script.google.com/macros/s/${id}/exec`,{method:'POST',body:JSON.stringify({a:'lire',cle}),signal:AbortSignal.timeout(30000)}).then(r=>r.json());if(!r.ok)throw new Error(r.e=='cle'?'cle':'rep');
+ ELEVES=r.eleves.map(fiche);CLS=(r.classes||[]).map(c=>[txt1(c.classe,30),txt1(c.code,10)]);const u=location.protocol=='file:'?null:new URL('index.html',location.href.split(/[?#]/)[0]);LIEN=(u?u.href:'https://…/index.html')+'?suivi='+id;if(u)try{if((await(await fetch(u)).text()).includes(`<meta name="suivi" content="${id}">`))LIEN=u.href.replace(/index\.html$/,'')}catch(e){}MODE=`Feuille Google Sheets, lue à ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}.`;rendre()}
+let CNX=null;const faute=e=>e.message=='cle'?'La clé n\'est pas la bonne. Dans la feuille : Suivi LDD > Voir ma clé.':'Connexion impossible. Vérifiez l\'adresse, Internet, et que l\'accès du déploiement est « Tout le monde ».';
+$('#cnx').onsubmit=async e=>{e.preventDefault();const f=e.target,id=adr(f.u.value),m=$('#cm'),b=f.querySelector('button');if(!id){m.textContent='L\'adresse doit finir par /exec.';return}
+ b.disabled=true;m.textContent='Connexion…';try{CNX=[id,f.c.value.trim()];await charger(...CNX);const v=JSON.stringify(CNX);ecr('ldd-prof',f.g.checked?v:null,localStorage);ecr('ldd-prof',v,sessionStorage);m.textContent=''}catch(x){m.textContent=faute(x)}b.disabled=false};
+$('#act2').onclick=async e=>{const b=e.target;b.disabled=true;try{await charger(...CNX)}catch(x){$('#etat').textContent=faute(x)}b.disabled=false};
+$('#quit').onclick=()=>{ELEVES=[];CLS=[];FICH=[];MODE=LIEN='';CNX=null;for(const s of[localStorage,sessionStorage])ecr('ldd-prof',null,s);ecr('ldd-fichiers',null,localStorage);history.replaceState(null,'',location.pathname+location.search);rendre();scrollTo(0,0)};
+// Fichiers remis par les élèves : le plus récent de chaque élève est gardé
+function fichiers(a){for(const d of a){const k=(d.nom+'|'+d.classe).toLowerCase(),i=FICH.findIndex(x=>(x.nom+'|'+x.classe).toLowerCase()==k);if(i<0)FICH.push(d);else if(num(d.date,0,9e15)>=num(FICH[i].date,0,9e15))FICH[i]=d}ELEVES=FICH.map(d=>fiche({...d,vu:d.date}));LIEN='';MODE=`${pl(FICH.length,'fichier')} d'élèves.`;ecr('ldd-fichiers',JSON.stringify(FICH),localStorage);rendre()}
+const imp=async e=>{const ok=[];let ko=0;for(const f of e.target.files)try{const d=JSON.parse(await f.text());if(d.suivi!='ldd'||!d.nom||!d.etat)throw 0;ok.push({nom:txt1(d.nom,80),classe:txt1(d.classe,30),date:d.date,etat:d.etat})}catch(x){ko++}e.target.value='';if(ok.length)fichiers(ok);$(ok.length?'#etat':'#fm').textContent=(ok.length?MODE:'')+(ko?` ${pl(ko,'fichier')} illisible${ko>1?'s':''}.`:'')};
+$('#fi').onchange=imp;
+// Export pour Excel : point-virgule, accents, et pas de formule cachée dans un nom
+$('#csv').onclick=()=>{const q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},T=[['Classe','Nom et prénom','Total %',...L.map(l=>l.nom+' %'),'Essais','Erreurs QCM','Temps (min)','Dernier travail','À aider'],...range(liste()).map(e=>[e.classe,e.nom,moy(e.S),...L.map(l=>e.S?pctDe(e.S,l):0),e.S?L.reduce((a,l)=>a+e.S.ess[l.id],0):0,e.S?L.reduce((a,l)=>a+errQ(e.S,l.id),0):0,e.S?Math.round(temps(e.S)/60):0,e.vu?new Date(e.vu).toLocaleDateString('fr-FR'):'',besoin(e)?.[1]||''])],a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+T.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download='suivi_LDD.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9999)};
+if(window.claude)$('#csv').hidden=true;
+$('#cg').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(GS);b.textContent='Script copié'}catch(x){const r=document.createRange();r.selectNodeContents($('#gs'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Sélectionné : faites Ctrl + C'}};
+$('#gs').textContent=GS;
+
+// Classe d'exemple : élèves inventés
+function exemple(){const now=Date.now(),D=[['Amine Exemple',7,0,0],['Bochra Exemple',3,7,0],['Dorra Exemple',5,2,1],['Fares Exemple',2,6,2],['Hiba Exemple',4,0,0],['Ines Exemple',7,0,3],['Karim Exemple',1,3,12],['Lina Exemple',4,1,1],['Marwen Exemple',2,0,0],['Nour Exemple',5,5,0],['Omar Exemple',-1],['Rim Exemple',3,2,9]];
+ ELEVES=D.map(([nom,n,s,j],k)=>{if(n<0)return fiche({nom,classe:'Exemple 2'});const S=VIDE();L.forEach((l,i)=>{const d=l.id,t=(a,m)=>(k*7+i*5+a*3)%m;if(i>n)return;const ok=i<n;S.vu[d]={};l.yn.forEach((x,a)=>{if(ok||!a)S.vu[d][a]=1});S.z[d]={};
+   QCM[d].forEach((q,a)=>{if(ok){const e=t(a,4)==0?1:0;S.z[d][a]={v:e,n:e,a:(e?BIS:QCM)[d][a][3]}}else if(a<t(0,4))S.z[d][a]={v:0,n:0,a:t(a,2)?q[3]:(q[3]+1)%3}});
+   S.b1[d]=1;S.b2[d]=ok?1:0;S.done[d]=ok?1:0;S.ess[d]=2+t(1,5)+(ok?0:s);S.suite[d]=ok?0:s;S.tp[d]=600+t(2,9)*170;S.lv[d]=2;S.code[d]=d=='erreur'?l.sol1:l.sol;
+   if(ok)S.code[d+'2']=l.sol;else if(s){const w=l.sol.split('\n');w.splice(w.length>5?3+k%2:1,1);S.code[d+'2']=w.join('\n');cur=l;const r=verifier(l,S.code[d+'2'],2);S.rate[d]=r.err?['Commande refusée : '+r.err.message.slice(0,90)]:r.T.filter((x,i)=>!r.R[i].ok).map(x=>x.n);S.b2[d]=r.R&&!r.err?Math.min(.9,r.good/r.T.length):0}else{S.b1[d]=0}});
+  if(n==7)S.done.bac=1;return fiche({nom,classe:k<8?'Exemple 1':'Exemple 2',vu:now-j*JOUR-36e5*(k%3)*(j?1:0),etat:S})});MODE='Classe d\'exemple : ces élèves sont inventés.';LIEN='';rendre()}
+let cur;$('#exe').onclick=exemple;
+(async()=>{rendre();const v=lst('ldd-prof',sessionStorage)||lst('ldd-prof',localStorage);if(v)try{CNX=JSON.parse(v);$('#cnx').u.value=`https://script.google.com/macros/s/${CNX[0]}/exec`;$('#cm').textContent='Connexion…';await charger(...CNX);$('#cm').textContent='';return}catch(e){$('#cm').textContent=faute(e)}
+ const f=lst('ldd-fichiers',localStorage);if(f)try{fichiers(JSON.parse(f))}catch(e){}})();
+}
+</script></body></html>
