@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Quinze portes JavaScript</title>
+<meta name="claude:search" content="Site d'entraînement en français pour programmer une page web en JavaScript : variables et portée, boucles, chaînes, dates, attributs, styles, événements et contrôle des formulaires. L'élève prévoit le résultat, le vérifie, écrit son code dans un éditeur testé automatiquement, puis répond à un QCM inspiré du bac. Une barre de progression par porte. Exerciseur, TP interactif, remédiation, quiz.">
+<meta name="suivi" content="AKfycbzN2jZFHbkOrDOMoNHXFb7uQ96QuaqRokpU9URf8vOZ2r7lr06dGqyCrfGpNSzIF55F-g">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Great+Vibes&family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Sidi Bou Saïd : murs blancs, portes bleues, bougainvillier */
+:root{color-scheme:light;--b:#0b4f9c;--b2:#083a75;--sky:#8ecbf0;--pale:#e8f2fc;--rose:#b3165f;--ink:#14263d;--ok:#1b7f3b;--no:#b3261e;--line:#b9cbe0}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,sans-serif;overflow-x:clip;color-scheme:light}
+h1,h2,h3{font-family:"El Messiri",Georgia,serif;line-height:1.1;margin:0;color:var(--b)}h2{font-size:34px}h3{font-size:23px;margin-bottom:10px}
+p{margin:0 0 12px;max-width:68ch}code,pre,textarea{font-family:"Source Code Pro",Consolas,monospace}code{background:var(--pale);padding:1px 5px;border-radius:4px;font-size:.9em;overflow-wrap:anywhere}
+.wrap{max-width:1160px;margin:auto;padding:0 max(16px,3vw)}.scroll{overflow-x:auto}
+button,select,input{font:inherit}button{cursor:pointer;min-height:44px;border-radius:8px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:600;padding:6px 16px}button.go{background:var(--b);color:#fff}button.go:hover{background:var(--b2)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+header{background:linear-gradient(#5fb0e6,#b9e0f6 60%,#fff 60.2%);position:relative;overflow:hidden}
+header .wrap{position:relative;padding-top:26px}
+header h1{font-size:clamp(32px,5.6vw,50px);color:#062c5b}
+header .sub{margin:6px 0 0;color:#062c5b;font-weight:600}.sig{font:clamp(24px,3.4vw,32px)/1.2 "Great Vibes",cursive;color:#8d0f49;margin:4px 0 0}
+.wall{margin-top:22px;background:#fff;border-radius:26px 26px 0 0;padding:26px clamp(8px,3vw,40px) 0;box-shadow:inset 0 10px 0 #eef4fa,0 -2px 0 #dbe7f2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,2.6vw,32px);align-items:end}
+.door{text-decoration:none;color:var(--b2);text-align:center;font-weight:700;font-size:clamp(13px,2.1vw,19px);line-height:1.2;display:block;padding-bottom:14px;border-bottom:6px solid transparent}
+.door i{display:block;position:relative;height:clamp(118px,21vw,210px);max-width:150px;margin:0 auto 10px;border-radius:999px 999px 0 0;background:#f5d99a;border:clamp(4px,1vw,9px) solid #d9c7a3;border-bottom:0;overflow:hidden}
+.door i::before,.door i::after{content:"";position:absolute;inset:0 50% 0 0;background:radial-gradient(circle,#06254b 0 2px,transparent 2.6px) 0 0/14px 16px,linear-gradient(90deg,#1565bd,#0b4f9c);border-right:2px solid #06254b;transform-origin:left;transition:transform .5s}
+.door i::after{inset:0 0 0 50%;border-right:0;transform-origin:right;background:radial-gradient(circle,#06254b 0 2px,transparent 2.6px) 0 0/14px 16px,linear-gradient(90deg,#0b4f9c,#083f7f)}
+.door.ok i::before{transform:scaleX(.28)}.door.ok i::after{transform:scaleX(.28)}
+.door svg{position:absolute;z-index:1;left:50%;top:52%;width:clamp(24px,4.4vw,42px);transform:translate(-50%,-50%)}.door.lk{color:#4a5d74}.door.lk small{color:#4a5d74}
+.door[aria-current]{border-color:var(--rose);color:var(--rose)}.door small{display:block;font-weight:600;font-size:13px;color:var(--ok);min-height:17px}
+.fl{position:absolute;right:-30px;top:-34px;width:clamp(150px,27vw,330px);pointer-events:none}
+@media(max-width:600px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}header h1{max-width:270px}header .sub{max-width:62vw}}
+</style>
+<header><svg class="fl" viewBox="0 0 330 260" aria-hidden="true"><path d="M330 20C250 40 200 70 150 150M300 40c-20 60-40 100-60 150" stroke="#4d6b35" stroke-width="6" fill="none"/><g id="fl"></g></svg>
+<div class="wrap"><h1>Quinze portes JavaScript</h1><p class="sub">4ème Sciences Informatiques : atteins 100 % dans une porte, la suivante s'ouvre.</p><p class="sig">TP proposé par Zouaghi Mohamed</p>
+<nav class="wall" id="doors" aria-label="Les quinze portes"></nav></div></header>
+
+<style>
+.nx{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:8px;background:var(--b);color:#fff;font-weight:600;text-decoration:none}.nx:hover{background:var(--b2)}
+.tr{display:block;height:7px;border-radius:9px;background:#d5e1ee;overflow:hidden}.tr b{display:block;height:100%;background:var(--rose);border-radius:9px;transition:width .5s}.tr.full b{background:var(--ok)}
+.door .tr{margin:5px auto 0;max-width:150px}
+.pg{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 5px 12px rgba(20,38,61,.13);padding:10px 0 12px}.pg .ln{display:flex;align-items:center;gap:14px}.pg .tr{flex:1;height:16px}.pg strong{font:700 24px/1 "El Messiri",Georgia,serif;color:var(--b);min-width:66px;text-align:right}
+.pg ul{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:7px 0 0;padding:0;font-size:15px}.pg li.T{font-weight:700}.pg .end{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:9px;font-weight:700;color:#0e5a27}
+main{background:#fff;padding:34px 0 56px}.intro{margin-bottom:22px}.intro p{font-size:19px;margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.try{background:var(--b);color:#fff;padding:30px 0;margin-bottom:34px}.try h3{color:#fff}
+.win{background:#fff;color:#111;border-radius:12px;overflow:hidden}.win .u{background:#dfe6ee;color:#34465c;font-size:14px;padding:6px 14px}.win form{padding:20px;font-family:Arial,sans-serif;font-size:16px}
+.win label{display:flex;align-items:center;gap:8px;min-height:44px}.win input[type=radio],.win input[type=checkbox]{width:20px;height:20px;accent-color:var(--b)}.win input[type=text],.win select{min-height:44px;font-size:16px;border:1px solid #767676;border-radius:4px;padding:4px 10px;width:100%;max-width:260px;background:#fff;color:#111}
+.dec{border-radius:8px;padding:9px 14px;margin:14px 0 0;font-weight:700;font-size:16px}.dec.y{background:#dff3e5;color:#0e5a27}.dec.n{background:#fde4e2;color:#8c1a14}
+details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline}
+pre{margin:0;background:#fff;color:#24292f;border-radius:8px;padding:12px;font-size:14px;line-height:1.5;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{font-weight:700}
+.see table{background:#fff;color:var(--ink);border-radius:10px;overflow:hidden}.see th{background:var(--pale);color:var(--b2)}.see td{font-family:"Source Code Pro",monospace;font-size:15px}.see tr.hit td{background:#fff3c4}.see p{margin:12px 0 0}
+.T{color:var(--ok);font-weight:600}.F{color:var(--no);font-weight:600}
+.chs{display:flex;flex-wrap:wrap;gap:6px}.chs span{background:#fff;color:var(--ink);border-radius:8px;width:44px;text-align:center;font:600 20px/1.3 "Source Code Pro",monospace;padding:4px 0}.chs small{display:block;font-size:13px;color:#4a5d74;font-weight:400}.chs .g{background:#cfeed9}.chs .r{background:#f9c9c5}.chs .o{opacity:.55}
+</style>
+<main id="lesson" tabindex="-1"></main>
+<style>
+.lv{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.ed{border:1px solid #c5ccd4;border-radius:12px;box-shadow:0 8px 22px rgba(20,38,61,.13);background:#fff;overflow:hidden}.ed .bar{padding:10px 14px 4px;font-size:14px;color:#5a6776;display:flex;gap:7px;align-items:center}.ed .bar b{width:12px;height:12px;border-radius:50%;background:#ff5f57}.ed .bar b:nth-child(2){background:#febc2e}.ed .bar b:nth-child(3){background:#28c840;margin-right:8px}
+.area{position:relative;overflow:auto;max-height:560px}.in{position:relative;display:grid;grid-template-columns:42px max-content;min-width:100%;width:max-content}.in pre,.in textarea{margin:0;padding:8px 14px 14px 0;font:16px/1.5 "Source Code Pro",Consolas,monospace;tab-size:4;white-space:pre;border:0;border-radius:0;overflow:hidden}
+.nb{color:#8a96a3;text-align:right;padding-right:12px!important;user-select:none}.hl{grid-column:2;grid-row:1;min-width:calc(min(100vw,1160px) - 110px)}.in textarea{grid-column:2;grid-row:1;width:100%;height:100%;resize:none;background:none;color:transparent;caret-color:#111;outline-offset:-3px}
+.c1{color:#008000}.c2{color:#a31515}.c3{color:#0000ff}.c4{color:#098658}.c5{color:#795e26}
+.keys{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#f1f5f9}.keys button{flex:none;min-width:44px;padding:4px 10px;border:1px solid #b6c2cf;color:#24292f;font-family:"Source Code Pro",monospace}
+.msg{border-radius:10px;padding:12px 16px;margin:14px 0;font-weight:600}.msg.n{background:#fde4e2;color:#7d1510}.msg.y{background:#dff3e5;color:#0e5a27}.msg small{display:block;font-weight:400;font-size:15px;margin-top:3px}
+.sec{margin-top:36px}.qq{border:0;padding:16px 0;margin:0;border-bottom:1px solid var(--line)}.qq legend{font-weight:700;padding:14px 0 0;font-size:18px}.ops{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.ops button{font-weight:400;color:var(--ink);border-color:var(--line);text-align:left}.ops .y{background:#dff3e5;border-color:var(--ok)}.ops .n{background:#fde4e2;border-color:var(--no)}.qq p{margin:10px 0 0}
+.fin{background:linear-gradient(#5fb0e6,#d8eefb);color:#062c5b;margin:44px 0 -56px;padding:44px 0 52px;scroll-margin-top:0}.fin h2,.fin h3{color:#062c5b}.fin h2{font-size:clamp(30px,5vw,44px);margin-bottom:14px;outline:0}.fin p{font-size:19px}.fin .ann{background:var(--rose);color:#fff;border-radius:12px;padding:16px 20px;font-weight:700;margin:22px 0 28px;max-width:none}
+.vx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.vx button{padding:16px;font-weight:400;text-align:left}.vx b{display:block;font-size:21px}.vx [aria-pressed=true]{background:var(--b);color:#fff}@media(max-width:600px){.vx{grid-template-columns:minmax(0,1fr)}}
+.fin textarea{width:100%;max-width:68ch;font:17px/1.5 "Source Sans 3",Arial,sans-serif;border:2px solid var(--b);border-radius:8px;padding:12px;background:#fff;color:var(--ink);resize:vertical}
+footer{background:var(--b2);color:#fff;padding:26px 0}footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}footer p{margin:0}footer button{border-color:#fff;background:none;color:#fff}
+</style>
+<style>
+/* Ajouts propres au site SQL */
+.wall{grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,2vw,24px)}@media(max-width:760px){.wall{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;align-items:start}.door{font-size:13px}}
+.dec.q{background:var(--pale);color:var(--ink)}.dec.q p{margin:0 0 8px}.dec small{display:block;font-weight:400;font-size:15px}.pr{display:flex;flex-wrap:wrap;gap:8px}.pr button{font-size:15px}
+.att{border:2px dashed #8ecbf0;border-radius:10px;padding:16px;font-weight:600}.rg{margin:10px 0 4px;font-size:17px;font-weight:700;line-height:1.5}
+.niv [aria-pressed=true]{background:var(--b);color:#fff}.niv small{font-weight:400}#rec{border-color:var(--line)}
+.ops button:disabled{cursor:default;opacity:1}.qq legend:focus{outline:0}.cons ul{padding-left:22px;margin:0 0 14px}.cons .cmd{border:1px solid var(--line);margin-bottom:14px}
+.deux{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;margin-bottom:14px}.deux .cap{margin:0 0 4px}.deux th{background:var(--pale)}@media(max-width:600px){.deux{grid-template-columns:minmax(0,1fr)}}
+u{text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
+.src{font-size:15px;color:#4a5d74;font-weight:600;margin-bottom:10px}.qq .src{margin:4px 0 0}.cons p,.cons li{max-width:80ch}.cons ol{padding-left:24px;margin:0 0 14px}
+.desc{margin-bottom:6px}.desc th{background:var(--pale);color:var(--b2)}.desc td:first-child{font-family:"Source Code Pro",monospace;font-size:15px}
+.vus{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600}.vus .T{color:#a9f0bd}
+.dec.i{background:#d8eefb;color:#062c5b}.win select{max-width:100%}.win .nt{margin:10px 0 0;font-size:15px;color:#34465c}
+.see h4{margin:16px 0 0;font-size:17px}.see .cap{margin:12px 0 4px}.see .nt{font-size:15px}.see .data td{font-size:14px}.data th small{display:block;font:400 13px "Source Code Pro",monospace;color:#4a5d74}.data .pk{text-decoration:underline;text-decoration-thickness:2px}.data .neu{background:#fff3c4}.nu{color:#6b5a00}
+.see .say td{font-family:inherit;font-size:16px}
+.er{background:#fde4e2;color:#7d1510;border-radius:8px;padding:9px 14px;max-width:none}.cmd{margin-bottom:12px;white-space:pre-wrap}
+.txt{background:#fff;color:var(--ink);border-radius:10px;padding:10px 14px;font:15px/1.5 "Source Code Pro",monospace;margin-top:10px}.txt p{margin:4px 0!important;max-width:none;overflow-wrap:anywhere}.win .txt{padding:6px 0;margin:0;font-size:14px}
+.sch{display:block;width:100%;max-width:560px;background:#d8eefb;border-radius:10px;padding:8px;font:14px "Source Sans 3",Arial,sans-serif;fill:var(--ink)}.sch .ex{font-weight:700;font-size:17px;fill:var(--rose)}
+.aide pre{border:1px solid var(--line);margin-bottom:14px}
+.c5{color:#7a3e9d}.key{text-decoration:underline;text-decoration-thickness:2px;color:#0b4f9c}.br{color:#9aa7b5}.res td:nth-child(3){min-width:150px}
+th,.desc td,.data td,.see td{overflow-wrap:normal}.desc{min-width:520px}.res{min-width:480px}
+@media(max-width:600px){th,td{padding:6px 7px}.see .say td{font-size:15px}}
+footer .wrap{color:#fff}#barre{position:relative;z-index:9;background:#fff;border-bottom:1px solid var(--line)}#barre .wrap{display:flex;align-items:center;gap:10px;min-height:62px}#barre .wrap>b{font:700 21px "El Messiri",Georgia,serif;color:var(--b);margin-right:auto}button.go{background:var(--b);color:#fff}
+#sv{font-size:15px;color:#4a5d74;text-align:right}.cpt{margin:0;position:relative}.cpt summary{list-style:none;text-decoration:none;gap:10px;color:var(--ink)}.cpt summary::-webkit-details-marker{display:none}.cpt i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--b);color:#fff;font-style:normal;font-weight:700;font-size:15px}
+.cpt>div{position:absolute;right:0;top:calc(100% + 6px);width:270px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(20,38,61,.2);padding:16px;display:grid;gap:8px}.cpt p{margin:0 0 6px;overflow-wrap:anywhere}
+.acc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px 60px;align-items:start;padding-top:14px}.acc h2{font-size:clamp(30px,4.4vw,42px);margin-bottom:14px}.acc p{font-size:19px;margin-bottom:20px}.acc ul{list-style:none;margin:0;padding:0}.acc li{padding:12px 0;border-bottom:1px solid var(--line)}.acc li b{display:block;font-size:19px;color:var(--b2)}@media(max-width:760px){.acc{grid-template-columns:minmax(0,1fr)}}
+.fen{border:0;padding:0;border-radius:18px;width:min(860px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(6,37,75,.45);overflow:auto}.fen[open]{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)}.fen::backdrop{background:rgba(6,37,75,.62)}
+.fg{background:linear-gradient(#5fb0e6,#d8eefb 78%,#fff 78.2%);padding:40px 24px 30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;color:var(--b2)}.fg b{font:700 25px "El Messiri",Georgia,serif;margin-top:16px}
+.pt{display:block;width:150px;height:235px;border-radius:999px 999px 0 0;border:9px solid #d9c7a3;border-bottom:0;background:radial-gradient(circle,#06254b 0 2px,transparent 2.6px) 0 0/14px 16px,linear-gradient(90deg,#1565bd 49%,#06254b 49% 51%,#0b4f9c 51%)}
+.fd{position:relative;padding:28px clamp(20px,4vw,40px) 26px}.fd h2{font-size:29px;margin:0 0 16px}.x{position:absolute;right:12px;top:12px;width:44px;padding:0;border:0;font-size:28px;line-height:1;color:#4a5d74}
+.on{display:inline-flex;background:var(--pale);border-radius:10px;padding:4px;margin-bottom:20px}.on button{border:0;background:none;color:#34465c}.on [aria-pressed=true]{background:#fff;color:var(--b);box-shadow:0 1px 4px rgba(20,38,61,.25)}
+.ch{margin-bottom:14px}.ch label{display:block;font-weight:600;margin-bottom:4px}.ch input,.ch select{width:100%;min-height:48px;border:1px solid #6b7d92;border-radius:9px;padding:6px 12px;background:#fff;color:var(--ink)}.ch small{color:#4a5d74;font-size:15px}.ch [name=code]{text-transform:uppercase}.d2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.oe{position:relative;display:block}.oe input{padding-right:54px}.oe button{position:absolute;right:2px;top:2px;width:44px;min-height:44px;padding:10px;border:0;background:none;color:#4a5d74}.oe [aria-pressed=true]{color:var(--b)}
+.fen .ck{display:flex;gap:9px;align-items:center;min-height:44px}.ck input{width:20px;height:20px;accent-color:var(--b)}.fe{color:var(--no);font-weight:600;margin:0 0 8px;min-height:26px}.fd .go{width:100%;min-height:50px}.fn{font-size:15px;color:#4a5d74;margin:14px 0 0}.fn a{color:var(--b);font-weight:600}.idt{font:600 25px "Source Code Pro",monospace;background:var(--pale);border-radius:10px;padding:14px;text-align:center;overflow-wrap:anywhere}
+footer a{color:#fff;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:700px){.fen[open]{grid-template-columns:minmax(0,1fr)}.fg{display:none}#sv{display:none}.cpt summary span{display:none}#barre .wrap>b{font-size:18px}#barre button{padding:6px 10px;font-size:15px}}@media(max-width:420px){.d2{grid-template-columns:minmax(0,1fr)}}
+.rem{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;width:100%}.rem input{min-height:44px;border:0;border-radius:6px;padding:4px 10px;margin-left:6px}
+.aut{color:var(--b);font-weight:600;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}@media(max-width:700px){#barre .aut{display:none}}
+/* Dix portes, résultats de requêtes */
+.wall{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:26px}@media(max-width:760px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.et{margin:0;padding-left:22px}.et li{margin-bottom:12px}.ex2{font-weight:600;margin-bottom:14px!important;font-size:18px}.rq th{text-transform:none}.so{font-size:15px;color:#4a5d74;white-space:nowrap}.cons li{margin-bottom:8px}.don{display:inline-block;margin-top:4px}
+.see .hit td{background:#fff3c4}.rep{border-top:1px solid var(--line);padding:6px 0}.rep>summary{font-weight:600}.cons details{margin-bottom:12px}#rq .cmd{margin:10px 0 12px;background:#fff;color:var(--ink);border-radius:8px;padding:10px 12px}#nvr{margin-top:10px}
+/* Aperçus de page */
+.ap{display:block;width:100%;height:90px;border:1px solid var(--line);border-radius:8px;background:#fff;margin:4px 0 12px}.avap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}@media(max-width:600px){.avap{grid-template-columns:minmax(0,1fr)}}
+.sor{background:#14263d;color:#fff;border-radius:8px;padding:10px 14px;font:15px/1.5 "Source Code Pro",monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 12px;max-width:none}.sor i{color:#a9d4f5;font-style:normal}code{font:.93em "Source Code Pro",monospace;background:#eef3f8;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere;color:#062c5b}.ops code,.msg code{background:none;padding:0;color:inherit}.cons ol pre{margin:6px 0;max-width:80ch}
+.ops button{max-width:100%;overflow-wrap:anywhere}
+</style>
+<footer><div class="wrap"><p>Ton travail reste dans ce navigateur : il n'est envoyé à personne.</p><button id="reset">Effacer mon travail</button></div></footer>
+<script>
+{
+// Ce qui distingue le site du JavaScript
+const MOD={id:'js',cle:'portes-js-v1',nom:'Quinze portes JavaScript',court:'JavaScript',nb:'quinze',sous:'Le JavaScript, comme au bac',ext:'js',com:['//',''],
+K:['    ','{','}','(',')','[',']','"','=','!','&&','||','<','>','+','.','_',';'],h2:'Ce que fait le programme',h3:'Écris le code JavaScript',
+accT:'Apprends à faire réagir une page web',accP:'Tu prévois ce que fait le programme, tu vérifies, puis tu écris ton code. Chaque erreur est expliquée.',acc:'De la variable au formulaire contrôlé, comme au bac.',
+bilan:'Tu sais choisir une variable et sa portée, écrire des conditions et des boucles, traiter une chaîne ou une date, changer les attributs et les styles, et contrôler un formulaire.',fin:'Un message d\'erreur donne souvent la ligne et la cause. Maintenant, tu sais le lire.',
+autre:{t:'SQL',u:'../sql-ldd/',m:'La suite : créer la base de données qui garde les informations du formulaire.',b:'Ouvrir les sept portes du LDD'},
+suite:[['Projet','Programmer un petit jeu'],['Sujet complet','S\'entraîner sur un sujet entier du bac']]};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tf=v=>`<span class="${v?'T':'F'}">${v?'oui':'non'}</span>`;
+const $=s=>document.querySelector(s);
+const rows=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${E(x)}</th>`).join('')}</tr>${r.map(x=>`<tr class="${x.hit?'hit':''}">${x.c.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+// Coloration : commentaires, chaînes, mots du SQL, nombres, types
+// Première porte : ce qui est entre crochets est souligné
+const colTxt=s=>s.split('\n').map(l=>/^\s*--/.test(l)?`<span class="c1">${E(l)}</span>`:E(l).replace(/\[([^\]]*)\]/g,'<span class="br">[</span><span class="key">$1</span><span class="br">]</span>').replace(/#/g,'<span class="c2">#</span>')).join('\n');
+// ---------------------------------------------------------------
+// Outils communs aux sites HTML, CSS, JavaScript et PHP
+// ---------------------------------------------------------------
+const QCM={},BIS={},L=[],VAR={};
+const SRC={P26:'2026, principale',C26:'2026, contrôle',P25:'2025, principale',C25:'2025, contrôle',P24:'2024, principale',C24:'2024, contrôle',P23:'2023, principale',C23:'2023, contrôle',P22:'2022, principale',C22:'2022, contrôle'};
+const source=c=>SRC[c]?'D\'après : Bac théorique '+SRC[c]:'Entraînement';
+const plu=(n,s,p)=>n+' '+(n>1?p||s+'s':s);
+// `code` dans un texte devient <code>code</code>
+const md=s=>E(s).replace(/`([^`]*)`/g,'<code>$1</code>');
+const cmd=s=>`<pre class="cmd">${color(s)}</pre>`;
+const simp=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+// Une image de remplacement par nom de fichier : les pages d'essai n'ont pas de vraies images
+const dessin=n=>{const c=['#0b4f9c','#c2185b','#1f7a4d','#8a5a00'][[...n].reduce((a,x)=>a+x.charCodeAt(0),0)%4];return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70"><rect width="120" height="70" fill="${c}"/><circle cx="60" cy="27" r="13" fill="#fff" opacity=".85"/><text x="60" y="58" font-size="12" font-family="Arial" fill="#fff" text-anchor="middle">${n.replace(/[^\w.-]/g,'')}</text></svg>`)};
+const images=s=>s.replace(/[\w./-]*?([\w-]+\.(?:png|jpg|jpeg|gif|bmp))\b/gi,(_,n)=>dessin(n));
+const cadreP=(doc,js)=>`<iframe class="ap" title="Aperçu de la page" sandbox="${js?'allow-scripts':'allow-same-origin'}" srcdoc="${E(doc)}"></iframe>`;
+const page=(h,css='')=>pageH(h.replace(/ on\w+="[^"]*"/g,'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,''),css);
+const pageH=(h,css)=>/<html/i.test(h)?images(h):`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>body{font:16px Arial,sans-serif;margin:12px}</style>${css?`<style>${images(css)}</style>`:''}</head><body>${images(h)}</body></html>`;
+// La hauteur de l'aperçu suit son contenu
+if(typeof document!='undefined')document.addEventListener('load',e=>{const f=e.target;if(f.classList?.contains('ap'))try{const b=f.contentDocument;if(b)f.style.height=Math.max(60,Math.min(460,Math.max(b.body.scrollHeight,b.documentElement.offsetHeight)+22))+'px'}catch(x){}},true);
+
+// Découpe le code : la ligne « 1) ... » en commentaire annonce la réponse à la question 1
+const CO=MOD.com;
+const marque=(i,t)=>CO[0]+` ${i}) ${t}`+CO[1];
+function decoupe(code,n){const o={},R=/^\s*(?:<\!--|\/\*|\/\/|#)\s*(\d+)\s*\)/;let k=0,vu=0;code.split('\n').forEach((l,i)=>{const m=R.exec(l);if(m&&+m[1]>=1&&+m[1]<=n){k=+m[1];vu=1;o[k]??={s:'',d:i+1};return}if(k)o[k].s+=l+'\n'});if(!vu&&code.trim())o[1]={s:code,d:0};return o}
+// Vérifie chaque réponse : MOT.juge renvoie {err, rows:[{n,ok,g,w,tip}], vue}
+async function verifier(l,code){const B=decoupe(code,l.Q.length),T=[],R=[],det=[];
+ const J=await Promise.all(l.Q.map((q,i)=>MOT.juge(l,q,B[i+1]?B[i+1].s.trimEnd():'',B[i+1]?.d||0)));
+ l.Q.forEach((q,i)=>{const b=B[i+1],vide=!b||!sansCom(b.s).trim(),r=J[i];det.push({no:i+1,q,vide,...r});r.rows.forEach(x=>{T.push({n:`${i+1}. ${q.t} : ${x.n}`,w:x.w||'conforme',tip:x.tip||q.tip});R.push({ok:!!x.ok&&!vide&&!r.err,g:vide?'aucune réponse':r.err?'erreur : '+r.err.message:x.ok?x.g||'conforme':x.g||'à corriger'})})});
+ return{err:null,T,R,det,good:R.filter(x=>x.ok).length}}
+const sansCom=s=>s.replace(/<\!--[\s\S]*?-->/g,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'').replace(/^\s*#(?!\w).*$/gm,'');
+function apresTest(l,V){return V.det.filter(d=>!d.vide).map(d=>{const ok=!d.err&&d.rows.every(x=>x.ok);
+ return`<details class="rep" ${ok?'':'open'}><summary class="${ok?'T':'F'}">${ok?'✓':'✗'} Question ${d.no} : ${E(d.q.t)}</summary>${d.err?`<p class="er"><b>Erreur${d.err.ln?', ligne '+d.err.ln:''} : </b>${E(d.err.message)}</p>${d.err.tip?`<p>${md(d.err.tip)}</p>`:''}`:''}${(d.avis||[]).map(a=>`<p class="er">${md(a)}</p>`).join('')}${d.vue||''}</details>`}).join('')}
+
+// Une porte. Q : [titre, énoncé, corrigé avec ⟦trous⟧, conseil, options]. cas : [nom, essai A, essai B] ; essai : [code, réponses, bonne réponse, explication, options]
+function porte(l){if(l.cas)l.yn=l.cas.map(c=>c[0]);l.src||='Choisis un cas, puis prévois';l.h2||=MOD.h2;l.h3||=MOD.h3;l.qs=l.qs?l.qs.split(' ').map(source).map((x,i)=>i?x.replace('D\'après : Bac théorique ',''):x).join(' ; '):'Entraînement';
+ if(l.cas)l.form=`<label for="f-cas">Cas :</label><select id="f-cas">${l.cas.map((c,i)=>`<option value="${i}">${E(c[0])}</option>`).join('')}</select><div id="rq"></div>`;
+ if(l.cas)l.see=()=>{const i=+$('#f-cas').value,v=VAR[l.id+i]||0,c=l.cas[i][1+v],o=c[4]||{};$('#rq').innerHTML=MOT.avant?MOT.avant(l,c,o):cmd(c[0]);return[c[2],`<p class="ex2">${md(c[3])}</p>`+MOT.montre(l,c,o),MOT.contexte?MOT.contexte(l,c,o):'',c[1].map(String),i,o.ask||l.ask]};
+ l.Q=l.Q.map(([t,e,s,tip,o])=>({t,e,tip,sol:s.replace(/[⟦⟧]/g,''),k:s.replace(/⟦[^⟧]*⟧/g,'____'),...o}));
+ l.q=`${l.intro?`<p>${md(l.intro)}</p>`:''}${l.donne||''}<p>Écris la réponse de chaque question sous son numéro. Garde les lignes numérotées : elles séparent tes réponses.</p><ol>${l.Q.map(q=>`<li>${md(q.e)}${q.donne?`<pre>${color(q.donne)}</pre>`:''}</li>`).join('')}</ol>`;
+ const T=f=>l.Q.map((q,i)=>marque(i+1,q.t)+'\n'+f(q)).join('\n');l.k=T(q=>q.k+'\n').trimEnd();l.v=T(()=>'\n');l.sol=T(q=>q.sol+'\n').trimEnd();
+ // La bonne réponse change de place d'une question à l'autre
+ const z=(a,n)=>a.map(([s,q,o,r,j],i)=>{const m=o.length,k=(i*2+n+l.id.length+L.length)%m;return[source(s),md(q),o.map((_,x)=>o[(x+k)%m]),(r-k+m)%m,j]});QCM[l.id]=z(l.qcm,0);BIS[l.id]=z(l.bis,1);l.base='';L.push(l)}
+// ---------------------------------------------------------------
+// Moteur JavaScript : le code tourne dans une page isolée, sans accès au site. Le résultat est comparé à celui du corrigé.
+// ---------------------------------------------------------------
+function color(s){let o='',p=0;const R=/(\/\/[^\n]*|<\!--[\s\S]*?-->)|("[^"\n]*"?|'[^'\n]*'?)|\b(let|const|var|for|while|do|if|else|switch|case|break|default|return|function|new|false|true|null)\b|\b(\d+(?:\.\d+)?)\b|([A-Za-z_]\w*)(?=\()/g;for(const m of s.matchAll(R)){o+=E(s.slice(p,m.index));const k=m.slice(1).findIndex(x=>x!==undefined)+1;o+=`<span class="c${k}">${E(m[0])}</span>`;p=m.index+m[0].length}return o+E(s.slice(p))}
+const JOUR_ESSAI='2026-06-10T09:00:00';
+// Ajoute un compteur dans la condition de chaque boucle : une boucle infinie s'arrête avec un message
+function garde(s){let o='',i=0;const saut=k=>{const c=s[k];if(c=='"'||c=="'"||c=='`'){let j=k+1;while(j<s.length&&s[j]!=c&&(c=='`'||s[j]!='\n'))j+=s[j]=='\\'?2:1;return j+1}if(s.startsWith('//',k)){const j=s.indexOf('\n',k);return j<0?s.length:j}if(s.startsWith('/*',k)){const j=s.indexOf('*/',k);return j<0?s.length:j+2}return 0};
+ while(i<s.length){const j=saut(i);if(j){o+=s.slice(i,j);i=j;continue}const m=/^(for|while)(\s*)\(/.exec(s.slice(i));if(m&&!/[\w.$]/.test(s[i-1]||'')){let n=1,k=i+m[0].length;const a=k,pv=[];while(k<s.length&&n){const q=saut(k);if(q){k=q;continue}if('([{'.includes(s[k]))n++;if(')]}'.includes(s[k]))n--;if(s[k]==';'&&n==1)pv.push(k);k++}
+   if(!n){const c=s.slice(a,k-1);if(m[1]=='while'&&c.trim()){o+=m[0]+'__g()&&('+c+'))';i=k;continue}if(m[1]=='for'&&pv.length==2){const x=s.slice(pv[0]+1,pv[1]);o+=m[0]+s.slice(a,pv[0]+1)+'__g()&&('+(x.trim()?x:'true')+')'+s.slice(pv[1],k);i=k;continue}}o+=m[0];i+=m[0].length;continue}o+=s[i++]}return o}
+// Préparation de la page isolée
+function amorce(P,jour,vif){const AL=[],D0=Date;let n=0;const w=window;w.__al=AL;w.__er=null;w.__g=()=>{if(++n>200000)throw new Error('BOUCLE');return true};
+ const log=(t,c)=>{if(!vif)return;const p=document.createElement('p');p.textContent=c+t;p.style.cssText='margin:6px 0;padding:6px 10px;background:#14263d;color:#fff;border-radius:6px;font:14px monospace;white-space:pre-wrap';(document.getElementById('__s')||document.body||document.documentElement).append(p);w.__h()};
+ w.alert=(...a)=>{n=0;AL.push(a.length?String(a[0]):'undefined');log(AL[AL.length-1],'alert : ')};w.prompt=m=>{const v=P.length?String(P.shift()):null;log(v===null?'annulée':v,'saisie : ');return v};w.confirm=()=>true;
+ const F=function(...a){if(!new.target)return new D0(jour).toString();return a.length?new D0(...a):new D0(jour)};F.prototype=D0.prototype;F.now=()=>new D0(jour).getTime();F.parse=D0.parse;F.UTC=D0.UTC;w.Date=F;w.__d0=D0;
+ w.__h=()=>{if(vif)parent.postMessage({h:document.documentElement.offsetHeight},'*')};
+ w.onerror=(m,s,l)=>{if(!w.__er){w.__er={m:String(m).replace(/^Uncaught /,''),l};log(w.__er.m.includes('BOUCLE')?'La boucle ne s\'arrête jamais.':w.__er.m,'erreur : ')}return true};
+ w.__photo=()=>{const o={};for(const e of document.querySelectorAll('[id]')){if(e.id=='__s')continue;const c=getComputedStyle(e),x=o[e.id]={};if(!('value'in e)||e.tagName=='OUTPUT'||e.tagName=='LI')x.contenu=e.innerHTML;for(const k of['value','checked','disabled','readOnly','hidden','muted','selectedIndex'])if(k in e&&!(e.tagName=='LI'&&k=='value'))x[k]=e[k];if('src'in e)x.src=e.getAttribute('src');x.paused=undefined;
+   x.color=c.color;x.background=c.backgroundColor+(c.backgroundImage=='none'?'':c.backgroundImage);x.border=c.borderTopWidth+' '+c.borderTopStyle+' '+c.borderTopColor;x.font=[c.fontStyle,c.fontWeight,c.fontSize,c.fontFamily].join(' ');x.width=e.style.width||'';x.height=e.style.height||'';x.visibility=c.visibility}return o};
+ if(vif)addEventListener('error',e=>{const t=e.target;if(t&&t.tagName=='IMG'&&!t.__d){t.__d=1;const n=t.getAttribute('src').replace(/[^\w.-]/g,' ').trim();t.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70"><rect width="120" height="70" fill="#0b4f9c"/><circle cx="60" cy="27" r="13" fill="#fff"/><text x="60" y="58" font-size="12" font-family="Arial" fill="#fff" text-anchor="middle">'+n+'</text></svg>');setTimeout(()=>{t.__d=0},50)}},true)}
+const js=s=>s.replace(/<\/(script)/gi,'<\\/$1').replace(/<\!--/g,'<\\!--');
+function docJs(h,code,o={}){const vif=!!o.vif,tete=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>body{font:16px Arial,sans-serif;margin:12px}</style><script>${js(`(${amorce})(${JSON.stringify(o.p||[])},"${JOUR_ESSAI}",${vif})`)}<\/script></head><body>${h}<div id="__s"></div>${o.av0?'':''}<script>var __p0=__photo();${js(o.av||'')}<\/script><script>`;
+ return{doc:tete+js(garde(code))+`\n<\/script><script>${vif?`${js(o.act||'')};__h();setTimeout(__h,80)`:`(()=>{let v;if(!__er)try{v=eval(${js(JSON.stringify(o.act||''))})}catch(e){__er={m:e.name+': '+e.message,l:0}}parent.postMessage({id:"${o.id}",al:__al,v:v===undefined?undefined:v instanceof __d0?v.toDateString():Array.isArray(v)?JSON.stringify(v):String(v),t:Array.isArray(v)?'tableau':typeof v,p0:__p0,p1:__photo(),er:__er},'*')})()`}<\/script></body></html>`,pre:(tete.match(/\n/g)||[]).length}}
+const ATT={};if(typeof window!='undefined')addEventListener('message',e=>{const d=e.data;if(d&&d.id&&ATT[d.id])ATT[d.id](d);else if(d&&d.h){const f=[...document.querySelectorAll('iframe.ap')].find(x=>x.contentWindow==e.source);if(f)f.style.height=Math.max(60,Math.min(460,d.h+22))+'px'}});
+let NUM=0;
+function joue(h,code,o){return new Promise(ok=>{const id='e'+(++NUM),f=document.createElement('iframe'),x=docJs(h,code,{...o,id});f.setAttribute('sandbox','allow-scripts');f.style.cssText='position:absolute;left:-9999px;top:0;width:700px;height:400px;visibility:hidden';const fin=d=>{clearTimeout(t);delete ATT[id];f.remove();d.pre=x.pre;ok(d)};const t=setTimeout(()=>fin({al:[],p0:{},p1:{},er:{m:'Error: BOUCLE',l:0}}),6000);ATT[id]=fin;f.srcdoc=x.doc;document.body.append(f)})}
+const cadreJs=(h,code,o={})=>cadreP(docJs(h,code,{...o,vif:1}).doc,1);
+// Ce qu'on a observé, en une phrase
+const PROPF={contenu:'contenu',value:'value',checked:'checked',disabled:'disabled',readOnly:'readOnly',hidden:'hidden',muted:'muted',selectedIndex:'selectedIndex',src:'src',color:'couleur',background:'fond',border:'bordure',font:'police',width:'largeur',height:'hauteur',visibility:'visibilité'};
+const couleur=v=>String(v).replace('rgb(255, 0, 0)','rouge').replace('rgb(0, 128, 0)','vert').replace('rgb(0, 0, 255)','bleu').replace('rgb(255, 255, 0)','jaune').replace('rgb(255, 255, 255)','blanc').replace('rgb(0, 0, 0)','noir').replace('rgba(0, 0, 0, 0)','sans couleur');
+const changes=o=>{const r=[];for(const i in o.p1)for(const k in PROPF)if(o.p0[i]&&o.p1[i][k]!==undefined&&String(o.p0[i][k])!=String(o.p1[i][k]))r.push([i,k,String(o.p1[i][k])]);return r};
+const MSGJ=m=>/BOUCLE/.test(m)?'la boucle ne s\'arrête jamais':m;
+const decris=o=>{if(o.er)return'erreur : '+MSGJ(o.er.m);const r=o.al.map(x=>`alert : ${x}`);if(o.v!==undefined)r.push('retourne '+(o.t=='string'?`"${o.v}"`:{true:'vrai',false:'faux'}[o.v]||o.v));changes(o).forEach(([i,k,v])=>r.push(`${i}, ${PROPF[k]} : ${couleur(v)||'vide'}`));return r.join(' ; ')||'rien'};
+const egal=(a,b)=>{const n=x=>simp(x).replace(/[.!]$/,'');if(b.er)return false;if(a.al.length!=b.al.length||a.al.some((x,i)=>n(x)!=n(b.al[i])))return false;if(a.v!==undefined&&(b.v===undefined||n(a.v)!=n(b.v)||a.t!=b.t))return false;if(a.v===undefined&&b.v!==undefined&&b.v!=='false')return false;const f=x=>changes(x).map(([i,k,v])=>i+k+n(v)).sort().join('|');return f(a)==f(b)};
+function aideJs(m,c){const H=[[/BOUCLE/,'Vérifie que le compteur change à chaque tour et que la condition devient fausse.'],[/False|True/,'`false` et `true` s\'écrivent en minuscules.'],[/Alert/,'`alert` s\'écrit en minuscules.'],[/getElementByID|getElementsById|getElementbyid/i,'Attention aux majuscules : `getElementById`, sans s à Element.'],[/newDate/,'Il faut un espace : `new Date()`.'],[/selectedIndex is not a function|length is not a function|value is not a function/,'C\'est une propriété : enlève les parenthèses.'],[/of null/,'L\'élément est introuvable. Vérifie l\'id.'],[/constant variable/,'Une constante `const` ne peut pas changer. Utilise `let`.'],[/already been declared/i,'Cette variable est déclarée deux fois avec `let`.'],[/before initialization/,'La variable est utilisée avant sa déclaration.'],[/end of input|missing \}/i,'Il manque sans doute une accolade fermante `}`.'],[/not defined/i,'Ce nom n\'existe pas ici. Vérifie l\'orthographe, les majuscules, les guillemets autour du texte et la portée.'],[/is not a function/,'Cette fonction n\'existe pas pour cette valeur. Vérifie son nom dans l\'annexe.'],[/token|expected|missing|invalid/i,'Vérifie les guillemets, les parenthèses, les `+` et les points-virgules de cette ligne ou de la précédente.']];return(H.find(h=>h[0].test(m))||[,''])[1]}
+const AVIS=[[/===|!==/,'`===`'],[/\.includes\(/,'`includes`'],[/addEventListener/,'`addEventListener`'],[/querySelector/,'`querySelector`'],[/\.textContent|\.innerText/,'`textContent`'],[/console\./,'`console.log`'],[/Math\.(floor|ceil|max|min|pow)/,'`Math.floor`, `ceil`, `max`, `min` et `pow`'],[/toFixed/,'`toFixed`'],[/getDay\(/,'`getDay`'],[/\.(slice|substr|charAt|split|join|push)\(/,'cette méthode'],[/=>/,'la flèche `=>`'],[/`/,'les chaînes entre accents graves'],[/\bnew Array/,'`new Array`']];
+const avisJs=s=>{const c=sansCom(s).replace(/"[^"\n]*"|'[^'\n]*'/g,'""');const o=AVIS.filter(a=>a[0].test(c)).map(a=>`Dans l'annexe du bac, il n'y a pas ${a[1]}. Ton code peut marcher, mais préfère l'annexe.`);if(/if\s*\([^()=!<>]*[^=!<>]=[^=][^()]*\)/.test(c))o.push('Dans un `if`, on compare avec `==`. Un seul `=` donne une valeur.');return[...new Set(o)]};
+const pageQ=(l,q)=>q.page??l.page??'';
+const MOT={
+ async juge(l,q,s,d){const h=pageQ(l,q),pre=q.pre?q.pre+'\n':'';const A=q.obs??=await Promise.all(q.s.map(x=>joue(h,pre+q.sol,{act:x[1],p:x[2],av:x[3]})));const B=await Promise.all(q.s.map(x=>joue(h,pre+s,{act:x[1],p:x[2],av:x[3]})));
+  const nu=sansCom(s).trim();const synt=B.find(b=>b.er&&/^SyntaxError/.test(b.er.m)&&b.er.l),er=synt||B.find(b=>b.er);let err=null;const lg=b=>b.er.l?Math.max(1,b.er.l-b.pre-(pre.match(/\n/g)||[]).length)+d:0;
+  if(synt&&nu)err={message:synt.er.m,ln:lg(synt),tip:aideJs(synt.er.m,s)};
+  const rows=q.s.map((x,i)=>({n:x[0],w:decris(A[i]),g:decris(B[i]),ok:egal(A[i],B[i])}));const avis=avisJs(s);if(er&&!err&&nu)avis.unshift(`Erreur${er.er.l?', ligne '+lg(er):''} : ${MSGJ(er.er.m)}. ${aideJs(er.er.m,s)}`);
+  return{err,rows,avis,vue:h&&nu&&!err?`<p class="cap"><b>Ta page, à essayer</b></p>${cadreJs(h,pre+s,{av:q.s[q.s.length-1][3],p:q.s[0][2]})}`:''}},
+ avant:(l,c,o)=>o.page||l.pageCas?`<p class="cap"><b>La page</b></p>${cmd(o.page||l.pageCas)}<p class="cap"><b>Le script</b></p>${cmd(c[0])}`:cmd(c[0]),
+ montre:(l,c,o)=>`<p class="cap"><b>À l'exécution</b></p>${cadreJs(o.page||l.pageCas||'',c[0],{p:o.p,act:o.act})}${o.t?rows(o.t[0],o.t.slice(1).map(x=>({c:x.map(E)}))):''}`,
+ async prevoir(l,v){if(!v||v[4]?.v===0)return null;const o=v[4]||{},r=await joue(o.page||l.pageCas||'',v[0],{p:o.p,act:o.act});if(r.er)return'Une erreur';return r.al.length?r.al.join(' puis '):null}};
+const pageJ=h=>({page:h,donne:`<p>Voici la page :</p><pre>${color(h)}</pre>${cadreP(page(h))}`});
+// Les six formulaires : l'élève remplit le formulaire, prévoit accepté ou refusé, puis écrit verifier()
+const TROUS={select:['salle','selectedIndex','0','false','value'],chiffres:['ch.length','"0"','"9"','i++','ch.length','||'],liste:['value','&&','"Français"','&&','"Anglais"','&&','"Italien"','a'],radio:['getElementsByName','b.length','checked','value','""'],checkbox:['0','c[i].checked','n++','c[i].value','n == 0'],complet:['""','selectedIndex','0','return false','getElementsByName','b[i].checked','mode == ""','checked','nom']};
+const TIPF={select:'`selectedIndex` vaut 0 quand rien n\'est choisi.',chiffres:'Compare la position d\'arrêt i avec la longueur.',liste:'La valeur est refusée si elle est différente de toutes : `&&`.',radio:'Cherche le bouton coché dans la boucle, décide après.',checkbox:'i avance, n compte les cases cochées.',complet:'Après chaque `alert`, il faut `return false`.'};
+// Essais ajoutés à ceux du premier site
+const PLUS={chiffres:['02345678','a2345678','98765430'].map((v,i)=>({n:v,s:{ids:{tel:{value:v}}}})),liste:['Arabe','Français'].map(v=>({n:v,s:{ids:{langue:{value:v}}}}))};
+function formulaires(F,QF){for(const f of F){const id=f.id;f.T.push(...PLUS[id]||[]);let i=0;const g=f.k.replace(/____/g,()=>'⟦'+TROUS[id][i++]+'⟧');if(i!=TROUS[id].length)throw new Error('trous '+id);
+ const val=t=>{let s='';for(const k in t.s.ids||{})for(const p in t.s.ids[k])if(p!='value'||!('selectedIndex'in t.s.ids[k]))s+=`document.getElementById("${k}").${p}=${JSON.stringify(t.s.ids[k][p])};`;for(const n in t.s.names||{})t.s.names[n].forEach((x,j)=>{s+=`document.getElementsByName("${n}")[${j}].checked=${x.checked};`});return s};
+ const h=f.html+'\n<input type="button" value="Valider" onclick="verifier()">\n<div id="res"></div>';
+ porte({id,nom:f.nom,t:f.t,r:f.r,yn:['Saisie acceptée','Saisie refusée'],but:'Change le formulaire, puis prévois. Trouve une saisie acceptée et une saisie refusée.',ask:'La saisie est-elle acceptée ?',src:'page.html',h2:'Ce que lit JavaScript',h3:'Écris verifier()',
+  form:f.form+(f.un?'<p style="margin:10px 0 0"><button type="button" id="un">Tout décocher</button></p>':''),un:f.un,see:f.see,page:h,donne:`<details open><summary>Voir le code HTML</summary><pre>${color(h)}</pre></details>`,syn:SYNF,
+  Q:[['verifier()',f.q,g,TIPF[id],{s:f.T.map(t=>[t.n,'let __r=verifier();__r===true&&__al.length?"true":undefined',[],val(t)])}]],qcm:QF[id],bis:BISF[id]})}}
+const SYNF=`document.getElementById("id").value            texte saisi, ou valeur choisie
+document.getElementById("liste").selectedIndex  numéro de l'option (0 : la première)
+document.getElementById("case").checked         vrai si la case est cochée
+let b = document.getElementsByName("groupe");   tous les boutons du groupe
+b.length      b[i].checked      b[i].value
+alert("message");   return false;               message, puis arrêt
+document.getElementById("res").innerHTML = "texte";`;
+const BISF={
+select:[['P25','`if (document.getElementById("manif").selectedIndex == 0)` teste que :',['aucune manifestation n\'est choisie','la première manifestation est choisie','la liste est vide'],0,'L\'option 0 est « Choisir » : rien n\'est choisi.'],['E','Une liste a 4 options. `selectedIndex` peut valoir au maximum :',['4','3','5'],1,'Les numéros vont de 0 à 3.'],['E','`s.value` d\'une liste donne :',['le numéro de l\'option','le name de la liste','la value de l\'option choisie'],2,'Le numéro est selectedIndex.'],['E','Après `alert`, pour arrêter la fonction, on écrit :',['stop;','return false;','break;'],1,'break sort d\'une boucle ou d\'un switch.'],['E','`s = document.getElementById("salle").value` puis `s.selectedIndex` donne :',['le numéro choisi','undefined','0'],1,'s est déjà un texte : il n\'a pas de selectedIndex.']],
+chiffres:[['P26','Un identifiant a 5 caractères : une lettre, puis 4 chiffres. On teste les chiffres à partir de la position :',['0','1','5'],1,'La lettre est en position 0.'],['E','Pourquoi `isNaN` ne suffit pas pour 8 chiffres ?',['"1234.567" est un nombre de 8 caractères','isNaN refuse les zéros','isNaN n\'existe pas'],0,'Un point ou un signe moins passe le test isNaN.'],['E','La boucle `while (i < 8 && ch[i] >= "0" && ch[i] <= "9")` s\'arrête avec i = 3. Le caractère fautif est :',['ch[2]','ch[4]','ch[3]'],2,'La condition est fausse pour i = 3.'],['E','`ch.length != 8 || !estChiffres(ch)` est vrai quand :',['la saisie est juste','au moins une règle n\'est pas respectée','les deux règles sont respectées'],1,'Avec ||, une seule erreur suffit pour refuser.'],['E','Une fonction qui répond après la boucle par `return i == ch.length;` retourne :',['vrai ou faux','la longueur','le numéro du caractère'],0,'Une comparaison donne un booléen.']],
+liste:[['E','`a != "Oui" || a != "Non"` vaut :',['toujours vrai','toujours faux','vrai si a est vide seulement'],0,'a ne peut pas être égal aux deux : une des différences est toujours vraie.'],['E','"anglais" et "Anglais" sont :',['égaux','différents','égaux avec =='],1,'JavaScript distingue majuscules et minuscules.'],['E','Pour accepter anglais, ANGLAIS et Anglais, on compare :',['a.toLowerCase() avec "anglais"','a.trim() avec "Anglais"','a.length avec 7'],0,'On met d\'abord le texte en minuscules.'],['E','Quel élément HTML propose des valeurs à un champ texte ?',['select','datalist','legend'],1,'L\'utilisateur peut quand même écrire autre chose : on contrôle.'],['E','Le contraire de `a == "X" || a == "Y"` est :',['a != "X" || a != "Y"','a = "X" && a = "Y"','a != "X" && a != "Y"'],2,'Le contraire de « ou » est « et » avec les conditions contraires.']],
+radio:[['E','`b.checked` avec b = getElementsByName("liv") donne :',['undefined','true','le bouton coché'],0,'b est un groupe. Il faut b[i].checked.'],['E','Pour parcourir tous les boutons, i va :',['de 1 à b.length','de 0 à b.length - 1','de 0 à b.length'],1,'Le premier bouton a le numéro 0.'],['E','Dans la boucle, on écrit `choix = b[i].value` quand :',['b[i].checked est vrai','i vaut 0','choix est vide'],0,'On garde la valeur du bouton coché.'],['E','Combien de boutons d\'un groupe radio peuvent être cochés ?',['Autant qu\'on veut','Deux','Un au maximum'],2,'Un choix chasse l\'autre.'],['P26','Deux boutons radio ont les id dep et maint. Pour savoir si maint est coché :',['document.getElementById("maint").checked','document.getElementById("maint").value','document.getElementById("maint").selected'],0,'checked vaut vrai ou faux.']],
+checkbox:[['E','n vaut 0 après la boucle. Cela veut dire :',['une case est cochée','aucune case n\'est cochée','il n\'y a pas de case'],1,'n compte les cases cochées.'],['E','Pourquoi ne pas compter avec i ?',['i change à chaque tour, même si la case n\'est pas cochée','i est toujours 0','i est un texte'],0,'i donne la position, pas le nombre de cases cochées.'],['C26','`document.getElementById("sante").checked = false;` :',['efface la case','décoche la case','désactive la case'],1,'Désactiver : disabled = true.'],['E','Au moins deux cases doivent être cochées. On refuse si :',['n < 2','n == 2','n > 2'],0,'0 et 1 sont refusés.'],['E','`liste = liste + c[i].value + " "` :',['remplace la liste','ajoute la valeur au bout de la liste','compte les valeurs'],1,'+ colle le nouveau texte au bout.']],
+complet:[['P26','Dans `<form onsubmit="return verifier()">`, si verifier() retourne false :',['le formulaire est envoyé','le formulaire n\'est pas envoyé','la page est effacée'],1,'L\'envoi est annulé.'],['E','À la fin, si tout est juste, une fonction de contrôle retourne :',['true','false','0'],0,'Le formulaire peut alors être envoyé.'],['E','Quel test refuse une classe non choisie dans une liste `select` ?',['classe.checked == false','classe.selectedIndex == 0','classe.length == 0'],1,'L\'option 0 est « Choisir ».'],['E','Un nom ne contient que des espaces. Pour le refuser, on teste :',['nom == " "','nom.trim() == ""','nom.length == 0'],1,'trim enlève les espaces : il ne reste rien.'],['E','Pourquoi mettre tous les contrôles avant le message de réussite ?',['Pour aller plus vite','Pour l\'afficher seulement si tout est juste','C\'est obligatoire en HTML'],1,'Chaque erreur arrête la fonction avant ce message.']]};
+porte({id:'variable',nom:'Variable',t:'Variables, types et calculs',r:'let déclare une variable, const une constante. Avec un texte, + colle. Avec des nombres, + calcule. Une saisie est toujours un texte : on la convertit.',
+but:'Regarde le type de chaque valeur, puis prévois l\'affichage.',ask:'Qu\'affiche alert ?',qs:'P24 C25 C26 C22',syn:`let x = 5;            const PI = 3.14;
+types : string, number, boolean, array, date
+Number("12.5")   parseInt("12px")   parseFloat("12.5kg")   String(12)
+isNaN("abc")     vrai si ce n'est pas un nombre
++  -  *  /  %     % donne le reste de la division
+Math.abs(-5)   Math.sqrt(25)   Math.round(2.5)   Math.trunc(2.9)
+Math.random()    nombre entre 0 et 1 (1 exclu)
+alert(message);  let v = prompt(message);`,
+cas:[
+['Le signe +',['alert("1" + "2");',['3','12','Une erreur'],1,'Deux textes : `+` les colle.'],
+['alert(1 + 2 + "3");',['6','33','123'],1,'On lit de gauche à droite : 1 + 2 donne 3, puis 3 est collé au texte "3".']],
+['Conversions',['alert(parseInt("12.8"));',['12','12.8','13'],0,'`parseInt` garde la partie entière, sans arrondir.'],
+['alert(parseFloat("12.5kg"));',['12','NaN','12.5'],2,'`parseFloat` lit le nombre au début du texte et s\'arrête à la première lettre.']],
+['Pas un nombre',['alert(Number("12a"));',['12','NaN','Une erreur'],1,'`Number` veut un texte entièrement numérique. NaN veut dire « pas un nombre ».'],
+['alert(isNaN("12a"));',['true','false','12'],0,'"12a" n\'est pas un nombre : `isNaN` donne vrai.']],
+['Arrondir et reste',['alert(Math.trunc(7.9) + 17 % 5);',['9','10','8'],0,'`Math.trunc` donne 7. Le reste de 17 par 5 est 2.'],
+['alert(Math.round(7.5));',['7','7.5','8'],2,'`Math.round` arrondit au plus proche. À la moitié, il monte.']]],
+Q:[
+['Somme','Écris la fonction somme(a, b) : a et b sont des textes saisis, elle retourne leur somme.','function somme(a, b) {\n    return ⟦Number(a)⟧ + ⟦Number(b)⟧;\n}','Sans conversion, les textes sont collés.',{s:[['"12" et "30"','somme("12","30")'],['"1.5" et "2"','somme("1.5","2")']]}],
+['Moyenne','Écris la fonction moyenne(devoir, synthese). Les paramètres sont des nombres. La synthèse compte deux fois. Retourne la moyenne arrondie à l\'entier le plus proche.','function moyenne(devoir, synthese) {\n    let m = (devoir + synthese ⟦* 2⟧) / ⟦3⟧;\n    return ⟦Math.round⟧(m);\n}','Trois parts : une pour le devoir, deux pour la synthèse.',{s:[['12 et 15','moyenne(12,15)'],['10 et 14','moyenne(10,14)'],['8 et 9','moyenne(8,9)']]}],
+['Minutes','Écris la fonction duree(min) : pour 135, elle retourne le texte « 2 h 15 min ».','function duree(min) {\n    let h = ⟦Math.trunc⟧(min / 60);\n    let r = min ⟦%⟧ 60;\n    return h + " h " + r ⟦+ " min"⟧;\n}','Les heures : partie entière. Les minutes : le reste.',{s:[['135','duree(135)'],['60','duree(60)'],['59','duree(59)']]}],
+['Saisie','Saisis un prix avec prompt. Si la saisie n\'est pas un nombre, affiche « Prix invalide ». Sinon, affiche le prix augmenté de 10 (par exemple 35 pour 25).','let p = prompt("Prix");\nif (⟦isNaN(p)⟧) {\n    alert("Prix invalide");\n} else {\n    alert(⟦Number(p)⟧ + 10);\n}','`isNaN` teste la saisie, `Number` la convertit.',{s:[['saisie 25','',['25']],['saisie abc','',['abc']],['saisie 7.5','',['7.5']]]}]],
+qcm:[
+['P24','Qu\'affiche `alert("1" + "2")` ?',['3','12','Une erreur'],1,'Avec des textes, + colle.'],
+['P24','Que renvoie `parseFloat("12.5")` ?',['12','12.5','NaN'],1,'parseInt donnerait 12.'],
+['C25','Quelle fonction convertit un nombre en texte ?',['Number()','parseInt()','String()'],2,'String(12) donne "12".'],
+['C22','Pour vérifier que "2022" est bien un nombre, on utilise :',['isNaN("2022")','isNan("2022")','alert("2022")'],0,'Attention aux majuscules : isNaN.'],
+['C26','`tot = tot + Number(r)` et r vaut "50". Sans `Number`, avec tot = 100, on obtient :',['150','10050','NaN'],1,'100 + "50" colle les deux : "10050".']],
+bis:[
+['P23','Quelle fonction donne l\'entier le plus proche ?',['Math.trunc()','Math.round()','Math.abs()'],1,'trunc enlève la partie décimale.'],
+['E','Que vaut `20 % 6` ?',['3','2','0.2'],1,'20 = 6 × 3 + 2.'],
+['E','`const TVA = 19; TVA = 20;` produit :',['la valeur 20','la valeur 19','une erreur'],2,'Une constante ne change pas.'],
+['E','Quel est le type de `"15"` ?',['number','string','boolean'],1,'Les guillemets font un texte.'],
+['E','`Math.trunc(Math.random() * 6) + 1` donne un entier :',['de 1 à 6','de 0 à 6','de 0 à 5'],0,'random est entre 0 et 1 exclu : trunc donne 0 à 5, puis on ajoute 1.']]});
+
+porte({id:'portee',nom:'Portée',t:'Fonctions et portée des variables',r:'Une variable déclarée hors des fonctions est globale : tout le script la voit. Une variable déclarée dans une fonction est locale : elle disparaît à la fin de l\'appel.',
+but:'Demande-toi où la variable est déclarée.',ask:'Qu\'affiche alert ?',qs:'P24 P22 C23',syn:`let total = 0;               variable globale
+
+function ajouter(n) {        n : paramètre, local
+    let d = n * 2;           d : locale à la fonction
+    total = total + d;       modifie la globale
+    return d;                donne la réponse et arrête la fonction
+}
+ajouter(5);                  appel
+
+if (x > 0) { let y = 1; }    y existe seulement entre { et }`,
+cas:[
+['Modifier une globale',['let n = 1;\nfunction f() {\n    n = n + 1;\n}\nf();\nf();\nalert(n);',['1','2','3'],2,'La fonction n\'a pas de `let n` : elle modifie la variable globale à chaque appel.'],
+['let n = 1;\nfunction f() {\n    let n = 5;\n    n = n + 1;\n}\nf();\nalert(n);',['1','6','2'],0,'`let n = 5` crée une autre variable, locale. La globale ne change pas.']],
+['Lire une locale dehors',['function f() {\n    let m = "Bac";\n}\nf();\nalert(m);',['Bac','undefined','Une erreur'],2,'`m` est locale à `f`. En dehors, ce nom n\'existe pas.'],
+['let m = "Test";\nfunction f() {\n    m = "Bac";\n}\nf();\nalert(m);',['Bac','Test','Une erreur'],0,'`m` est globale : la fonction la modifie.']],
+['Paramètre et retour',['function double(x) {\n    x = x * 2;\n    return x;\n}\nlet a = 4;\nlet b = double(a);\nalert(a + " " + b);',['8 8','4 8','4 4'],1,'`x` est une copie de `a`. La valeur de `a` ne change pas.'],
+['function double(x) {\n    x = x * 2;\n}\nlet b = double(4);\nalert(b);',['8','4','undefined'],2,'Sans `return`, la fonction ne donne aucune valeur.']],
+['Déclarée dans un bloc',['let s = 0;\nfor (let i = 1; i < 4; i++) {\n    s = s + i;\n}\nalert(s);',['6','10','3'],0,'s vaut 1 + 2 + 3. `s` est déclarée avant la boucle : elle garde sa valeur.'],
+['for (let i = 1; i < 4; i++) {\n    let s = i;\n}\nalert(s);',['3','4','Une erreur'],2,'`s` est déclarée entre les accolades : elle n\'existe plus après la boucle.']]],
+Q:[
+['Fonction','Écris la fonction ttc(ht) qui retourne le prix ht augmenté de 19 %.','⟦function⟧ ttc(ht) {\n    ⟦return⟧ ht * 1.19;\n}','Augmenter de 19 %, c\'est multiplier par 1.19.',{s:[['100','ttc(100)'],['50','ttc(50)']]}],
+['Compteur global','Déclare la variable globale compteur à 0. Écris la fonction cliquer() qui ajoute 1 à compteur, puis affiche avec alert « Clics : » suivi du nombre.','⟦let compteur = 0⟧;\nfunction cliquer() {\n    ⟦compteur = compteur + 1⟧;\n    alert("Clics : " + compteur);\n}','Si `let compteur` est dans la fonction, il repart de 0 à chaque appel.',{s:[['un clic','cliquer()'],['trois clics','cliquer();cliquer();cliquer()']]}],
+['Variable locale','La variable globale r vaut 10. Écris aire(c), qui calcule l\'aire d\'un carré de côté c dans une variable locale r et la retourne. La globale ne doit pas changer.','function aire(c) {\n    ⟦let⟧ r = c * c;\n    ⟦return r⟧;\n}','Sans `let`, la fonction changerait la variable globale r.',{pre:'let r = 10;',donne:'let r = 10;',s:[['aire(4)','aire(4)'],['r après aire(4)','aire(4);r']]}],
+['Appel','La fonction max2(a, b) est donnée. Écris max3(a, b, c) qui retourne le plus grand des trois nombres en appelant max2.','function max3(a, b, c) {\n    let m = max2(⟦a, b⟧);\n    return ⟦max2(m, c)⟧;\n}','Compare d\'abord deux nombres, puis le résultat avec le troisième.',{pre:'function max2(a, b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}',donne:'function max2(a, b) {\n    if (a > b) {\n        return a;\n    }\n    return b;\n}',s:[['3, 9, 5','max3(3,9,5)'],['3, 5, 9','max3(3,5,9)'],['9, 5, 3','max3(9,5,3)']]}]],
+qcm:[
+['P24','Une variable déclarée en dehors de toute fonction est :',['locale','globale','constante'],1,'Tout le script peut l\'utiliser.'],
+['P24','`function f(y) { let i = 0; }` : la portée de i est :',['locale à f','globale','la page entière'],0,'Elle est déclarée dans la fonction.'],
+['P22','Comment appelle-t-on la fonction Somme ?',['function Somme()','def Somme()','Somme()'],2,'function sert à la déclarer.'],
+['C23','Dans une fonction, pour appeler f1 sans paramètre, on écrit :',['call f1();','f1();','function f1();'],1,'Le nom, puis les parenthèses.'],
+['E','Un paramètre de fonction est :',['global','local à la fonction','toujours un nombre'],1,'Il existe seulement pendant l\'appel.']],
+bis:[
+['E','Que fait `return` ?',['Il affiche la valeur','Il recommence la fonction','Il donne la valeur et arrête la fonction'],2,'Les lignes qui suivent ne sont pas exécutées.'],
+['E','Une globale x vaut 3. Une fonction contient `let x = 8;`. Après l\'appel, la globale vaut :',['3','8','11'],0,'La fonction a sa propre variable x.'],
+['E','Pour compter des clics d\'un appel à l\'autre, le compteur est :',['local','un paramètre','global'],2,'Une variable locale disparaît à la fin de l\'appel.'],
+['E','`if (a > 0) { let b = 1; } alert(b);` produit :',['1','une erreur','0'],1,'b existe seulement entre les accolades du if.'],
+['E','Où se trouve la valeur retournée par `f(5)` ?',['Là où on a écrit f(5)','Dans une alerte','Dans la variable return'],0,'L\'appel est remplacé par sa valeur.']]});
+
+porte({id:'condition',nom:'Condition',t:'if, switch et les conditions',r:'if choisit selon une condition. && veut dire « et », || veut dire « ou », ! veut dire « non ». On compare avec ==, jamais avec un seul =.',
+but:'Calcule la condition, vrai ou faux.',ask:'Qu\'affiche alert ?',qs:'P26 C26',syn:`if (condition) {
+    ...
+} else if (autre condition) {
+    ...
+} else {
+    ...
+}
+==  !=  <  >  <=  >=     &&  ||  !
+
+switch (choix) {
+    case 1: ...; break;
+    case 2: ...; break;
+    default: ...;
+}`,
+cas:[
+['Et, ou',['let a = 12;\nif (a >= 10 && a <= 20) {\n    alert("oui");\n} else {\n    alert("non");\n}',['oui','non','Une erreur'],0,'Les deux conditions sont vraies : `&&` donne vrai.'],
+['let a = 25;\nif (a < 10 || a > 20) {\n    alert("oui");\n} else {\n    alert("non");\n}',['oui','non','Une erreur'],0,'Une seule condition vraie suffit avec `||`.']],
+['Un encadrement faux',['let a = 5;\nif (10 <= a <= 20) {\n    alert("oui");\n} else {\n    alert("non");\n}',['oui','non','Une erreur'],0,'JavaScript calcule 10 <= 5 : faux, qui vaut 0. Puis 0 <= 20 : vrai ! Il faut deux comparaisons avec `&&`.'],
+['let a = 5;\nif (10 <= a && a <= 20) {\n    alert("oui");\n} else {\n    alert("non");\n}',['oui','non','Une erreur'],1,'10 <= 5 est faux : `&&` donne faux.']],
+['Un seul =',['let a = 3;\nif (a = 5) {\n    alert(a);\n} else {\n    alert("non");\n}',['3','5','non'],1,'`a = 5` donne la valeur 5 à `a`. Le résultat est considéré comme vrai.'],
+['let a = 3;\nif (a == 5) {\n    alert(a);\n} else {\n    alert("non");\n}',['3','5','non'],2,'`==` compare : 3 n\'est pas égal à 5.']],
+['switch',['let j = 2;\nswitch (j) {\n    case 1: alert("lundi"); break;\n    case 2: alert("mardi"); break;\n    default: alert("autre");\n}',['lundi','mardi','mardi puis autre'],1,'`break` sort du `switch` après le bon cas.'],
+['let j = 2;\nswitch (j) {\n    case 1: alert("lundi"); break;\n    case 2: alert("mardi");\n    default: alert("autre");\n}',['mardi','autre','mardi puis autre'],2,'Il manque `break` : le programme continue dans le cas suivant.']]],
+Q:[
+['Résultat','Écris resultat(m) : retourne « Admis » si m est au moins 10, « Contrôle » si m est au moins 7, sinon « Refusé ».','function resultat(m) {\n    if (m ⟦>=⟧ 10) {\n        return "Admis";\n    } else ⟦if (m >= 7)⟧ {\n        return "Contrôle";\n    }\n    return ⟦"Refusé"⟧;\n}','Teste d\'abord la plus grande valeur.',{s:[['10','resultat(10)'],['9.5','resultat(9.5)'],['7','resultat(7)'],['6','resultat(6)']]}],
+['Intervalle','Écris valide(note) : retourne vrai si note est entre 0 et 20, faux sinon.','function valide(note) {\n    return note >= ⟦0⟧ ⟦&&⟧ note <= ⟦20⟧;\n}','Une comparaison donne déjà vrai ou faux.',{s:[['0','valide(0)'],['20','valide(20)'],['21','valide(21)'],['-1','valide(-1)']]}],
+['Lettre','Écris estLettre(c) : retourne vrai si le caractère c est une lettre majuscule de A à Z ou une lettre minuscule de a à z.','function estLettre(c) {\n    return (c >= "A" ⟦&&⟧ c <= "Z") ⟦||⟧ (c >= "a" && c <= ⟦"z"⟧);\n}','Deux intervalles reliés par « ou ».',{s:[['B','estLettre("B")'],['z','estLettre("z")'],['A','estLettre("A")'],['5','estLettre("5")'],['Z','estLettre("Z")'],['a','estLettre("a")'],['_','estLettre("_")']]}],
+['Tarif','Écris tarif(type) avec switch : « E » donne 5, « A » donne 10, tout autre type donne 0. La fonction retourne le tarif.','function tarif(type) {\n    let t;\n    ⟦switch⟧ (type) {\n        case "E": t = 5; ⟦break⟧;\n        ⟦case⟧ "A": t = 10; break;\n        ⟦default⟧: t = 0;\n    }\n    return t;\n}','N\'oublie pas `break`.',{s:[['E','tarif("E")'],['A','tarif("A")'],['X','tarif("X")']]}]],
+qcm:[
+['P26','Pour tester que c est une lettre majuscule, on écrit :',['c >= "A" && c <= "Z"','"A" <= c <= "Z"','c >= "A" || c <= "Z"'],0,'Avec ||, la condition serait toujours vraie.'],
+['E','`if (x = 0)` :',['compare x et 0','donne la valeur 0 à x','provoque une erreur'],1,'Pour comparer : ==.'],
+['E','`!(a == b)` veut dire la même chose que :',['a = b','a != b','a !! b'],1,'! inverse vrai et faux.'],
+['E','Dans un `switch`, `break` :',['arrête le script','sort du switch','passe au cas suivant'],1,'Sans break, le cas suivant est aussi exécuté.'],
+['E','a = 5 et b = 8. `a > 3 && b < 8` vaut :',['vrai','faux','8'],1,'8 < 8 est faux.']],
+bis:[
+['E','a = 5 et b = 8. `a > 3 || b < 8` vaut :',['vrai','faux','5'],0,'Une condition vraie suffit.'],
+['E','Le contraire de `x >= 10` est :',['x <= 10','x < 10','x != 10'],1,'10 vérifie x >= 10, il ne doit pas vérifier le contraire.'],
+['E','Dans un `switch`, le cas `default` s\'exécute quand :',['aucun cas ne correspond','le premier cas est faux','tous les cas sont vrais'],0,'default veut dire par défaut.'],
+['C26','`case.checked = etat` et etat vaut false. La case est :',['cochée','décochée','désactivée'],1,'checked reçoit directement vrai ou faux.'],
+['E','Pour refuser une note hors de 0 à 20, on écrit :',['if (n < 0 || n > 20)','if (n < 0 && n > 20)','if (0 > n > 20)'],0,'Un nombre ne peut pas être à la fois plus petit que 0 et plus grand que 20.']]});
+
+porte({id:'boucle',nom:'Boucle',t:'Boucles et tableaux',r:'for compte les tours. while continue tant que la condition est vraie. Un tableau garde plusieurs valeurs : la première est t[0], la dernière est t[t.length - 1].',
+but:'Suis les tours un par un.',ask:'Qu\'affiche alert ?',qs:'P23 C26',syn:`for (let i = 0; i < 5; i++) { ... }
+while (condition) { ... }
+do { ... } while (condition);
+
+let t = [12, 8, 15];
+t[0]            premier élément
+t.length        nombre d'éléments
+t[1] = 10;      modifie le deuxième
+let v = [];     tableau vide`,
+cas:[
+['Compter les tours',['let n = 0;\nfor (let i = 0; i < 5; i++) {\n    n++;\n}\nalert(n);',['4','5','6'],1,'i prend 0, 1, 2, 3, 4 : cinq tours.',{t:[['i','i < 5','n après le tour'],['0','vrai','1'],['1','vrai','2'],['2','vrai','3'],['3','vrai','4'],['4','vrai','5'],['5','faux','fin']]}],
+['let n = 0;\nfor (let i = 1; i <= 10; i = i + 3) {\n    n++;\n}\nalert(n);',['3','4','10'],1,'i prend 1, 4, 7, 10 : quatre tours.',{t:[['i','i <= 10','n après le tour'],['1','vrai','1'],['4','vrai','2'],['7','vrai','3'],['10','vrai','4'],['13','faux','fin']]}]],
+['while et do...while',['let x = 10;\nwhile (x < 5) {\n    x++;\n}\nalert(x);',['5','10','11'],1,'La condition est fausse dès le départ : aucun tour.'],
+['let x = 10;\ndo {\n    x++;\n} while (x < 5);\nalert(x);',['5','10','11'],2,'`do...while` fait toujours un premier tour, puis il teste.']],
+['Tableau',['let t = [12, 8, 15];\nalert(t[1]);',['12','8','15'],1,'Les numéros commencent à 0 : t[1] est le deuxième élément.'],
+['let t = [12, 8, 15];\nalert(t[t.length]);',['15','undefined','Une erreur'],1,'t.length vaut 3. La dernière case est t[2] : t[3] n\'existe pas.']],
+['Somme',['let t = [3, 4, 5];\nlet s = 0;\nfor (let i = 0; i < t.length; i++) {\n    s = s + t[i];\n}\nalert(s);',['12','345','5'],0,'On ajoute 3, puis 4, puis 5.',{t:[['i','t[i]','s'],['0','3','3'],['1','4','7'],['2','5','12']]}],
+['let t = [3, 4, 5];\nlet s = "";\nfor (let i = 0; i < t.length; i++) {\n    s = s + t[i];\n}\nalert(s);',['12','345','5'],1,'s est un texte au départ : `+` colle les valeurs.',{t:[['i','t[i]','s'],['0','3','"3"'],['1','4','"34"'],['2','5','"345"']]}]]],
+Q:[
+['Somme','Écris somme(t) : retourne la somme des éléments du tableau t.','function somme(t) {\n    let s = ⟦0⟧;\n    for (let i = 0; i < ⟦t.length⟧; i++) {\n        s = s + ⟦t[i]⟧;\n    }\n    ⟦return s⟧;\n}','Le `return` est après la boucle.',{s:[['[12, 8, 15]','somme([12,8,15])'],['[7]','somme([7])'],['tableau vide','somme([])']]}],
+['Maximum','Écris maximum(t) : retourne le plus grand élément du tableau t.','function maximum(t) {\n    let m = ⟦t[0]⟧;\n    for (let i = 1; i < t.length; i++) {\n        if (⟦t[i] > m⟧) {\n            m = ⟦t[i]⟧;\n        }\n    }\n    return m;\n}','Au départ, le maximum est le premier élément, pas 0.',{s:[['[12, 8, 15]','maximum([12,8,15])'],['[20, 3, 5]','maximum([20,3,5])'],['[3, 20, 5]','maximum([3,20,5])'],['[-4, -9]','maximum([-4,-9])']]}],
+['Compter','Écris nbAdmis(t) : retourne le nombre de moyennes supérieures ou égales à 10.','function nbAdmis(t) {\n    let n = 0;\n    for (let i = 0; i < t.length; i++) {\n        if (t[i] ⟦>= 10⟧) {\n            ⟦n++⟧;\n        }\n    }\n    return ⟦n⟧;\n}','i avance dans le tableau, n compte.',{s:[['[12, 8, 10]','nbAdmis([12,8,10])'],['[5, 6]','nbAdmis([5,6])'],['[18, 9.99, 14]','nbAdmis([18,9.99,14])']]}],
+['Saisie contrôlée','Demande une note avec prompt, encore et encore, jusqu\'à obtenir un nombre entre 0 et 20. Affiche ensuite « Note : » suivi du nombre.','let n;\ndo {\n    n = ⟦Number(prompt("Note"))⟧;\n} while (isNaN(n) || n < 0 ⟦||⟧ n > 20);\nalert("Note : " + n);','On recommence tant que la note est mauvaise.',{s:[['saisie 15','',['15','4']],['saisies 25, -3, 12','',['25','-3','12']],['saisies abc, 20','',['abc','20']],['saisies 21, 0','',['21','0']]]}]],
+qcm:[
+['P23','Quelle boucle fait exactement cinq tours en JavaScript ?',['for (i = 0, i < 5, i++)','for (i = 0; i < 5; i++)','for ($i = 0; $i < 5; $i++)'],1,'On sépare avec des points-virgules. Le $ est pour PHP.'],
+['E','Le dernier élément d\'un tableau t est :',['t[t.length]','t[t.length - 1]','t[last]'],1,'Le premier numéro est 0.'],
+['E','Quelle boucle fait au moins un tour ?',['while','for','do...while'],2,'La condition est testée à la fin.'],
+['E','`while (i < 5) { alert(i); }` avec i = 0 :',['affiche 0 à 4','ne s\'arrête jamais','n\'affiche rien'],1,'i ne change pas dans la boucle : il manque i++.'],
+['E','`let t = [4, 7, 9]; t[1] = 0;` Le tableau devient :',['[0, 7, 9]','[4, 0, 9]','[4, 7, 0]'],1,'t[1] est le deuxième élément.']],
+bis:[
+['E','`for (let i = 0; i <= 3; i++)` fait :',['3 tours','4 tours','2 tours'],1,'i prend 0, 1, 2 et 3.'],
+['E','Pour chercher le maximum, on commence avec :',['m = 0','m = t[0]','m = t.length'],1,'Avec 0, le résultat est faux si tout est négatif.'],
+['E','`[].length` vaut :',['0','1','undefined'],0,'Le tableau est vide.'],
+['E','Si `return s` est dans la boucle, la fonction :',['retourne la somme totale','s\'arrête au premier tour','ne retourne rien'],1,'return arrête la fonction.'],
+['C26','Pour additionner trois revenus r1, r2, r3 dans une boucle, `"r" + i` construit :',['le numéro','l\'identifiant du champ','la somme'],1,'"r" + 1 donne "r1", puis "r2", puis "r3".']]});
+porte({id:'chaine',nom:'Chaîne',t:'Traiter une chaîne de caractères',r:'Chaque caractère a un numéro, à partir de 0. substring(d, f) s\'arrête juste avant f. indexOf donne la position, ou -1 si le texte est absent.',
+but:'Numérote les caractères à partir de 0.',ask:'Qu\'affiche alert ?',qs:'P24 P26 P23 C23 C22',syn:`ch.length              nombre de caractères
+ch[0]                  premier caractère
+ch.indexOf("a", 2)     première position à partir de 2, ou -1
+ch.lastIndexOf("a")    dernière position, ou -1
+ch.substring(2, 5)     caractères 2, 3 et 4
+ch.replace("a", "b")   remplace le premier a
+ch.toUpperCase()       ch.toLowerCase()
+ch.trim()              enlève les espaces au début et à la fin
+ch.charCodeAt(0)       code du caractère ("A" : 65)
+String.fromCharCode(66)   "B"`,
+cas:[
+['Positions',['let ch = "Sejnane";\nalert(ch[2] + ch.length);',['j7','e7','j6'],0,'S est le numéro 0, e le 1, j le 2. La chaîne a 7 caractères.'],
+['let ch = "Tunis";\nalert(ch[ch.length - 1]);',['T','s','undefined'],1,'La dernière position est la longueur moins 1.']],
+['Chercher',['let ch = "Tunisie";\nalert(ch.indexOf("i") + " " + ch.lastIndexOf("i"));',['3 5','4 6','3 3'],0,'T0 u1 n2 i3 s4 i5 e6.'],
+['let ch = "Tunisie";\nalert(ch.indexOf("I"));',['3','-1','0'],1,'La majuscule I n\'est pas dans la chaîne : `indexOf` donne -1.']],
+['Extraire',['alert("Bizerte".substring(1, 4));',['ize','izer','Bize'],0,'On prend les positions 1, 2 et 3. La position 4 est exclue.'],
+['let ch = "Joumine 418#";\nlet p = ch.indexOf(" ");\nalert(ch.substring(0, p));',['Joumine','418#','Joumine 418'],0,'L\'espace est à la position 7 : on prend de 0 à 6.']],
+['Remplacer et nettoyer',['alert("banane".replace("a", "o"));',['bonone','bonane','banane'],1,'`replace` change seulement le premier trouvé.'],
+['let a = "  Bac ";\nalert(a.trim().toUpperCase() + a.length);',['BAC3','BAC6','  BAC 6'],1,'`trim` donne une nouvelle chaîne. `a` n\'a pas changé : elle a toujours 6 caractères.']]],
+Q:[
+['Initiales','Écris initiales(prenom, nom) : retourne les deux premières lettres en majuscules, chacune suivie d\'un point. Exemple : « sami », « trabelsi » donnent « S.T. ».','function initiales(prenom, nom) {\n    let i = prenom⟦[0]⟧ + "." + nom[0] + ⟦"."⟧;\n    return i.⟦toUpperCase()⟧;\n}','Le premier caractère a le numéro 0.',{s:[['sami trabelsi','initiales("sami","trabelsi")'],['Lina Haddad','initiales("Lina","Haddad")']]}],
+['Que des chiffres','Écris chiffres(ch) : retourne vrai si ch n\'est pas vide et si tous ses caractères sont des chiffres.','function chiffres(ch) {\n    let i = 0;\n    while (i < ch.length && ch[i] >= ⟦"0"⟧ && ch[i] <= ⟦"9"⟧) {\n        ⟦i++⟧;\n    }\n    return ch != "" && i == ⟦ch.length⟧;\n}','La boucle s\'arrête au premier caractère qui n\'est pas un chiffre.',{s:[['2026','chiffres("2026")'],['20a6','chiffres("20a6")'],['12.5','chiffres("12.5")'],['chaîne vide','chiffres("")'],['9 et 0','chiffres("90")'],['deux-points','chiffres("1:")'],['a26','chiffres("a26")']]}],
+['Mission','Écris valide(id) : retourne vrai si id a 5 caractères, une lettre majuscule suivie de 4 chiffres. La fonction chiffres(ch) est donnée.','function valide(id) {\n    return id.length == ⟦5⟧ && id[0] >= "A" ⟦&&⟧ id[0] <= "Z" && chiffres(id.⟦substring(1, 5)⟧);\n}','Trois conditions : la longueur, la lettre, les chiffres.',{pre:'function chiffres(ch) {\n    let i = 0;\n    while (i < ch.length && ch[i] >= "0" && ch[i] <= "9") {\n        i++;\n    }\n    return ch != "" && i == ch.length;\n}',donne:'function chiffres(ch) { ... }   // vrai si ch contient seulement des chiffres',s:[['A1234','valide("A1234")'],['a1234','valide("a1234")'],['AB234','valide("AB234")'],['A123','valide("A123")'],['A12345','valide("A12345")'],['51234','valide("51234")'],['Z0009','valide("Z0009")']]}],
+['Extraire','La chaîne ch contient des noms de barrages, chacun suivi de #. Écris premier(ch) : retourne le premier nom, en majuscules.','function premier(ch) {\n    let p = ch.⟦indexOf("#")⟧;\n    return ch.substring(⟦0⟧, ⟦p⟧).toUpperCase();\n}','Cherche la position de #, puis extrais de 0 à cette position.',{s:[['Benmtir#Sejnane#','premier("Benmtir#Sejnane#")'],['Sidi Salem#','premier("Sidi Salem#Joumine#")']]}]],
+qcm:[
+['P23','Pour stocker dans ch1 la chaîne ch sans les espaces du début et de la fin :',['ch1 = ch.replace(" ", "");','ch1 = ch.trim();','ch1 = ch.indexOf(" ");'],1,'replace enlèverait seulement le premier espace.'],
+['P24','`ch.indexOf("#", debut)` donne :',['la première position de # à partir de debut','le nombre de #','le caractère à la position debut'],0,'Le deuxième paramètre dit où commencer.'],
+['P26','Pour remplacer le contenu d\'un champ par ses majuscules, on utilise :',['toUpperCase()','Upper()','strtoupper()'],0,'strtoupper est une fonction PHP.'],
+['E','`"bac".length` vaut :',['2','3','4'],1,'Trois caractères, numérotés de 0 à 2.'],
+['E','`"Tunis".substring(0, 3)` vaut :',['Tuni','Tun','uni'],1,'La position 3 est exclue.']],
+bis:[
+['E','`indexOf` donne -1 quand :',['le texte est au début','le texte est absent','la chaîne est trop longue'],1,'Au début, la position est 0.'],
+['E','`"A".charCodeAt(0)` vaut 65. `String.fromCharCode(67)` vaut :',['"B"','"C"','"67"'],1,'65 : A, 66 : B, 67 : C.'],
+['E','`"2" + 3` vaut :',['5','"23"','NaN'],1,'Un des deux est un texte : on colle.'],
+['E','ch = "abc". Quelle expression donne "c" ?',['ch[3]','ch[2]','ch[length]'],1,'Les numéros sont 0, 1 et 2.'],
+['P24','`ch.replace(" ", "")` sur "Sidi El Barrak" donne :',['"SidiElBarrak"','"SidiEl Barrak"','"Sidi El Barrak"'],1,'Seul le premier espace est remplacé.']]});
+
+porte({id:'date',nom:'Date',t:'Les dates',r:'new Date() donne la date du système. getMonth() va de 0 (janvier) à 11 (décembre) : on ajoute 1. Deux dates se comparent avec < et >.',
+but:'Sur ce site, la date du jour est toujours le 10 juin 2026.',ask:'Qu\'affiche alert ?',qs:'P24 C25 C26',syn:`let d = new Date();               date et heure du système
+let e = new Date("2026-06-25");   date d'un champ de type date
+d.getDate()        jour, de 1 à 31
+d.getMonth()       mois, de 0 à 11
+d.getFullYear()    année sur 4 chiffres
+d.toString()       texte complet
+d < e              d est avant e`,intro:'Un champ de type date donne un texte comme "2026-06-25". La date du jour est le 10 juin 2026.',
+cas:[
+['La date du jour',['let d = new Date();\nalert(d.getFullYear());',['26','2026','Une erreur'],1,'`getFullYear` donne l\'année sur quatre chiffres.'],
+['let d = new Date();\nalert(d.getDate());',['10','3','2026-06-10'],0,'`getDate` donne le jour du mois.']],
+['Le mois',['let d = new Date();\nalert(d.getMonth());',['6','5','Juin'],1,'Janvier est 0, donc juin est 5.'],
+['let d = new Date("2026-01-15");\nalert(d.getMonth() + 1);',['0','1','2'],1,'Janvier vaut 0. Avec + 1, on retrouve le numéro habituel.']],
+['Comparer',['let d = new Date("2026-06-25");\nif (d > new Date()) {\n    alert("à venir");\n} else {\n    alert("passée");\n}',['à venir','passée','Une erreur'],0,'Le 25 juin est après le 10 juin : la date est plus grande.'],
+['let d = new Date("2025-12-20");\nif (d > new Date()) {\n    alert("à venir");\n} else {\n    alert("passée");\n}',['à venir','passée','Une erreur'],1,'2025 est avant 2026.']],
+['Écrire la date',['let d = new Date();\nalert(d.getDate() + "/" + d.getMonth() + "/" + d.getFullYear());',['10/6/2026','10/5/2026','6/10/2026'],1,'Il manque + 1 au mois : c\'est l\'erreur la plus fréquente.'],
+['let d = new Date();\nalert(d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear());',['10/6/2026','10/51/2026','10/5/2026'],0,'Les parenthèses font le calcul avant de coller. Sans elles, on aurait 51.']]],
+Q:[
+['Année','Écris anneeActuelle() : retourne l\'année de la date du système.','function anneeActuelle() {\n    let d = ⟦new Date()⟧;\n    return d.⟦getFullYear()⟧;\n}','`getFullYear` avec des parenthèses.',{s:[['appel','anneeActuelle()']]}],
+['Format','Écris format(ch) : ch est une date comme "2026-04-09". Retourne « 9/4/2026 ».','function format(ch) {\n    let d = new Date(⟦ch⟧);\n    return d.⟦getDate()⟧ + "/" + (d.getMonth() ⟦+ 1⟧) + "/" + d.getFullYear();\n}','Le mois commence à 0.',{s:[['2026-04-09','format("2026-04-09")'],['2025-12-31','format("2025-12-31")'],['2026-01-01','format("2026-01-01")']]}],
+['Période','Écris periode(debut, fin) : les deux paramètres sont des textes de dates. Retourne vrai si la fin est après le début.','function periode(debut, fin) {\n    let a = new Date(debut);\n    let b = ⟦new Date(fin)⟧;\n    return ⟦b > a⟧;\n}','Une date plus récente est plus grande.',{s:[['avril à mai','periode("2026-04-24","2026-05-03")'],['mai à avril','periode("2026-05-03","2026-04-24")'],['même jour','periode("2026-05-03","2026-05-03")']]}],
+['Âge','Écris majeur(ch) : ch est une date de naissance. Retourne vrai si la personne a 18 ans ou plus, en comparant seulement les années.','function majeur(ch) {\n    let n = new Date(ch);\n    let a = ⟦new Date().getFullYear()⟧ - n.⟦getFullYear()⟧;\n    return a ⟦>= 18⟧;\n}','Âge : année du jour moins année de naissance.',{s:[['2008-03-01','majeur("2008-03-01")'],['2009-03-01','majeur("2009-03-01")'],['1990-05-05','majeur("1990-05-05")']]}]],
+qcm:[
+['P24','Quelle méthode donne l\'année sur 4 chiffres ?',['getDate()','getFullYear()','getYears()'],1,'getDate donne le jour.'],
+['C25','Quelle expression donne la date du système ?',['new Date()','getDate()','Date.now'],0,'new crée un objet de type date.'],
+['C25','Quelle méthode donne le jour, entre 1 et 31 ?',['getMonth()','getDay31()','getDate()'],2,'getMonth donne le mois, de 0 à 11.'],
+['E','En mars, `getMonth()` donne :',['2','3','4'],0,'Janvier 0, février 1, mars 2.'],
+['C26','Pour mettre l\'année courante dans le champ aninv, on écrit :',['aninv.value = Date','document.getElementById("aninv").value = new Date().getFullYear();','document.getElementById("aninv").innerHTML = getFullYear();'],1,'Un champ se remplit avec value.']],
+bis:[
+['E','d1 est le 3 mai, d2 est le 24 avril de la même année. Quelle condition est vraie ?',['d1 < d2','d1 > d2','d1 == d2'],1,'La date la plus récente est la plus grande.'],
+['E','`d.getDate() + "/" + d.getMonth() + 1` en juin donne pour le mois :',['6','51','5'],1,'"10/5" + 1 colle le 1. Il faut des parenthèses.'],
+['E','Que donne `new Date("2026-06-25").getDate()` ?',['25','6','2026'],0,'C\'est le jour du mois.'],
+['E','Un champ `type="date"` contient le 5 mars 2026. Sa `value` est :',['"05/03/2026"','"2026-03-05"','"5 mars 2026"'],1,'L\'ordre est année, mois, jour.'],
+['E','Dans `d.getFullYear`, il manque :',['new','des parenthèses','un point-virgule'],1,'C\'est une méthode : on l\'appelle avec ().']]});
+
+porte({id:'attribut',nom:'Attribut',t:'Lire et modifier un élément',r:'getElementById donne un élément de la page. On change ses attributs avec un point : value, checked, disabled, readOnly, src, hidden, muted. innerHTML change le contenu d\'une balise.',
+but:'Prévois ce que devient la page.',ask:'Que devient la page ?',qs:'P25 C26 P26 P24',syn:`let e = document.getElementById("nom");
+let t = document.getElementsByName("sexe");   tous les éléments de ce name
+e.innerHTML = "texte";      contenu d'une balise p, div, span...
+e.value = "Tunis";          contenu d'un champ
+e.checked = true;           case ou bouton radio coché
+e.disabled = true;          champ inactif
+e.readOnly = true;          champ en lecture seule
+e.hidden = true;            élément caché
+e.src = "photo.png";        fichier d'une image, d'un son...
+e.selectedIndex             numéro de l'option choisie
+v.play();  v.pause();  v.muted = true;`,
+pageCas:'<p id="res">Bonjour</p>\n<input type="text" id="ville" value="Tunis">\n<input type="checkbox" id="ok"> Confirmer\n<img id="logo" src="n101.png" alt="Logo">',
+...pageJ('<p>Mission <input type="text" id="idMis" value="a1234">\n<input type="checkbox" id="ok"> Confirmer\n<input type="button" id="bt" value="Enregistrer"></p>\n<p>Note <input type="number" id="note" value="3">\n<img id="img" src="0.png" alt="Note"></p>\n<p><select id="sat">\n    <option value="">Choisir</option>\n    <option value="n101">Nilesat 101</option>\n    <option value="b4">Badr 4</option>\n</select></p>\n<p id="res"></p>'),
+cas:[
+['Contenu ou valeur',['document.getElementById("res").innerHTML = "Au revoir";',['Le paragraphe contient Au revoir','Le champ contient Au revoir','Un nouveau paragraphe apparaît'],0,'`innerHTML` remplace ce qui est entre `<p>` et `</p>`.'],
+['document.getElementById("ville").value = "Sfax";',['Le paragraphe contient Sfax','Le champ contient Sfax','Rien ne change'],1,'Un champ se lit et se remplit avec `value`.']],
+['Activer, désactiver',['document.getElementById("ville").disabled = true;',['Le champ est caché','Le champ est gris, on ne peut plus écrire','Le champ est vide'],1,'`disabled = true` rend le champ inactif.'],
+['document.getElementById("ville").hidden = true;',['Le champ est caché','Le champ est gris','Le champ est vide'],0,'`hidden = true` cache l\'élément.']],
+['Cocher',['document.getElementById("ok").checked = true;',['La case est cochée','La case est inactive','Le texte true apparaît'],0,'`checked` reçoit vrai ou faux.'],
+['document.getElementById("ok").checked = "false";',['La case est cochée','La case n\'est pas cochée','Une erreur'],0,'"false" entre guillemets est un texte non vide : il est considéré comme vrai !',{v:0}]],
+['Changer l\'image',['let n = 4;\ndocument.getElementById("logo").src = "b" + n + ".png";',['L\'image b4.png','L\'image n101.png','L\'image b + n.png'],0,'`+` construit le nom du fichier : "b" + 4 + ".png".'],
+['document.getElementById("logo").src = "b4";',['L\'image b4.png','L\'image du fichier b4, qui n\'existe pas','L\'image n101.png'],1,'Il manque l\'extension .png : le navigateur cherche un fichier nommé b4.',{v:0}]]],
+Q:[
+['Majuscules','Écris convMaj() : remplace le contenu du champ idMis par son équivalent en majuscules.','function convMaj() {\n    let ch = document.getElementById("idMis").⟦value⟧;\n    document.⟦getElementById⟧("idMis").value = ch.⟦toUpperCase()⟧;\n}','Lis `value`, transforme, puis écris dans `value`.',{s:[['a1234','convMaj()'],['bx9','convMaj()',[],'document.getElementById("idMis").value="bx9"']]}],
+['Image','Écris imageNote() : l\'image img affiche le fichier dont le nom est la note du champ note, suivie de .png.','function imageNote() {\n    let n = document.getElementById("note").value;\n    document.getElementById("img").⟦src⟧ = ⟦n + ".png"⟧;\n}','L\'attribut du fichier est `src`.',{s:[['note 3','imageNote()'],['note 5','imageNote()',[],'document.getElementById("note").value=5']]}],
+['Activer','Écris etat(b) : si b est vrai, le champ idMis et le bouton bt sont actifs. Si b est faux, ils sont inactifs.','function etat(b) {\n    document.getElementById("idMis").⟦disabled⟧ = ⟦!b⟧;\n    document.getElementById("bt").disabled = ⟦!b⟧;\n}','`disabled` est le contraire de actif : utilise `!`.',{s:[['etat(false)','etat(false)'],['etat(false) puis etat(true)','etat(false);etat(true)']]}],
+['Satellite','Écris choisir() : si aucune option n\'est choisie dans sat, écris « Choisir un satellite » dans res. Sinon, écris la valeur choisie dans res et coche la case ok.','function choisir() {\n    let s = document.getElementById("sat");\n    if (s.⟦selectedIndex⟧ == 0) {\n        document.getElementById("res").⟦innerHTML⟧ = "Choisir un satellite";\n    } else {\n        document.getElementById("res").innerHTML = ⟦s.value⟧;\n        document.getElementById("ok").⟦checked = true⟧;\n    }\n}','La première option a le numéro 0.',{s:[['aucun choix','choisir()'],['Nilesat 101','choisir()',[],'document.getElementById("sat").selectedIndex=1'],['Badr 4','choisir()',[],'document.getElementById("sat").selectedIndex=2']]}]],
+qcm:[
+['P25','Pour savoir si une option est choisie dans une liste `select`, on utilise :',['.checked','.selectedIndex','.indexOf'],1,'Elle donne le numéro de l\'option, à partir de 0.'],
+['P25','Pour afficher l\'image de la note, on écrit :',['document.getElementById(i).src = note + ".png";','document.getElementById(i).name = note + ".png";','document.getElementsByName(i).src = note + ".png";'],0,'getElementsByName donne un groupe d\'éléments, pas un seul.'],
+['C26','Pour cocher ou décocher une case selon la variable etat, on écrit :',['c.selected = etat','c.checked = etat','c.disabled = etat'],1,'checked reçoit vrai ou faux.'],
+['P24','`document.getElementById("info2").innerHTML = x;` :',['écrit x dans l\'élément info2','affiche une alerte','change la couleur de info2'],0,'innerHTML est le contenu de l\'élément.'],
+['P26','Pour rendre un champ inactif, on écrit :',['e.active = false;','e.disabled = true;','e.disabled = false;'],1,'disabled veut dire désactivé.']],
+bis:[
+['E','Pour écrire dans un paragraphe, on utilise :',['value','innerHTML','src'],1,'value est pour les champs.'],
+['E','`getElementsByName("sexe")` donne :',['un seul élément','la valeur choisie','tous les éléments de ce name'],2,'On les parcourt avec [i] et length.'],
+['E','Pour lancer la vidéo v, on écrit :',['v.play();','v.start();','v.controls = true;'],0,'Pour l\'arrêter : v.pause().'],
+['E','`e.readOnly = true` :',['cache le champ','empêche de modifier le champ','vide le champ'],1,'On peut encore lire et copier la valeur.'],
+['E','`document.getElementById("x")` donne null quand :',['x est vide','aucun élément n\'a l\'id x','x est caché'],1,'Lire .value de null provoque une erreur.']]});
+
+porte({id:'style',nom:'Style',t:'Modifier le style et réagir aux événements',r:'element.style.propriété = "valeur" change l\'aspect. La valeur est un texte. Un événement comme onclick ou onmouseover appelle la fonction.',
+but:'Prévois l\'aspect de la page. Tu peux ensuite essayer.',ask:'Que devient la page ?',qs:'P26 C26 C24',syn:`e.style.color = "red";
+e.style.background = "yellow";
+e.style.border = "2px dashed red";
+e.style.font = "italic bold 20px Arial";
+e.style.width = "200px";    e.style.height = "50px";
+e.style.visibility = "hidden";    ou "visible"
+
+<input type="button" onclick="agir()">
+<img onmouseover="agrandir()" onmouseout="reduire()">
+<input type="text" onfocus="..." onblur="..." oninput="...">
+<select onchange="..."></select>
+this : l'élément qui reçoit l'événement`,
+pageCas:'<p id="titre">Résultats</p>\n<img id="logo" src="logo.png" alt="Logo">',
+...pageJ('<p id="titre">Contrôle du revenu</p>\n<p><input type="number" id="revenu" value="500">\n<input type="button" id="bt" value="Vérifier" onclick="verifier()">\n<img id="logo" src="logo.png" alt="Logo"></p>\n<p id="msg"></p>'),
+cas:[
+['Couleurs',['document.getElementById("titre").style.color = "red";',['Le texte est rouge','Le fond est rouge','Rien ne change'],0,'`style.color` est la couleur du texte.'],
+['document.getElementById("titre").style.background = "yellow";',['Le texte est jaune','Le fond est jaune','Rien ne change'],1,'`style.background` est le fond.']],
+['Une faute fréquente',['document.getElementById("titre").color = "red";',['Le texte est rouge','Le fond est rouge','Rien ne change'],2,'Il manque `style`. JavaScript ne signale pas l\'erreur.'],
+['document.getElementById("titre").style.color = red;',['Le texte est rouge','Une erreur','Le texte red apparaît'],1,'Sans guillemets, red est un nom de variable. Elle n\'existe pas.',{v:0}]],
+['Cacher',['document.getElementById("logo").style.visibility = "hidden";',['L\'image est cachée, sa place reste vide','L\'image est cachée, le reste remonte','L\'image est pâle'],0,'Comme en CSS : `visibility` garde la place.'],
+['document.getElementById("logo").style.width = "40px";',['L\'image est plus petite','L\'image est coupée','L\'image se déplace de 40px'],0,'La hauteur suit pour garder les proportions.']],
+['Quand ?',['function rouge() {\n    document.getElementById("titre").style.color = "red";\n}',['Le texte est rouge','Rien ne change','Une erreur'],1,'La fonction est écrite, mais personne ne l\'appelle.'],
+['function rouge() {\n    document.getElementById("titre").style.color = "red";\n}\nrouge();',['Le texte est rouge','Rien ne change','Une erreur'],0,'L\'appel `rouge()` exécute la fonction.']]],
+Q:[
+['Erreur','Écris erreur() : la bordure du champ revenu devient « 2px dashed red » et le paragraphe msg affiche « Revenu invalide ».','function erreur() {\n    document.getElementById("revenu").⟦style.border⟧ = "2px dashed red";\n    document.getElementById("msg").⟦innerHTML⟧ = "Revenu invalide";\n}','La valeur du style est un texte entre guillemets.',{s:[['appel','erreur()']]}],
+['Couleur selon la valeur','Écris verifier(), appelée par le bouton : le fond du champ revenu est vert (green) si le revenu est au moins 1000, rouge (red) sinon.','function verifier() {\n    let r = document.getElementById("revenu");\n    if (⟦Number(r.value)⟧ >= 1000) {\n        r.style.⟦background⟧ = "green";\n    } else {\n        r.⟦style⟧.background = ⟦"red"⟧;\n    }\n}','Convertis la valeur avant de comparer.',{s:[['clic avec 500','document.getElementById("bt").click();undefined'],['clic avec 1000','document.getElementById("bt").click();undefined',[],'document.getElementById("revenu").value=1000'],['clic avec 999','document.getElementById("bt").click();undefined',[],'document.getElementById("revenu").value=999']]}],
+['Logo','Écris cacher() qui rend l\'image logo invisible, et montrer() qui la rend visible.','function cacher() {\n    document.getElementById("logo").style.⟦visibility⟧ = ⟦"hidden"⟧;\n}\nfunction montrer() {\n    document.getElementById("logo").style.visibility = ⟦"visible"⟧;\n}','Deux valeurs : hidden et visible.',{s:[['cacher()','cacher()'],['cacher() puis montrer()','cacher();montrer()']]}],
+['Zoom','Écris zoom(l) : la largeur de l\'image logo devient l pixels et le texte du titre passe en italique gras 20px Arial.','function zoom(l) {\n    document.getElementById("logo").style.⟦width⟧ = l + ⟦"px"⟧;\n    document.getElementById("titre").style.⟦font⟧ = "italic bold 20px Arial";\n}','Le nombre doit être suivi de l\'unité.',{s:[['zoom(200)','zoom(200)'],['zoom(60)','zoom(60)']]}]],
+qcm:[
+['C26','Pour changer la couleur de fond d\'une zone de saisie, on écrit :',['e.style.color = couleur','e.style.background = couleur','e.style.font = couleur'],1,'color change le texte.'],
+['P26','Pour une bordure en tirets, on écrit :',['e.border = "dashed";','e.style.border = "dashed";','e.style = border "dashed";'],1,'On passe toujours par style.'],
+['P26','Pour rendre une image invisible, on écrit :',['i.style.visibility = "hidden";','i.style.visibility = false;','i.visibility = "none";'],0,'Les deux valeurs sont "hidden" et "visible".'],
+['E','`e.style.width = 200;` ne marche pas, car :',['il manque l\'unité px','width n\'existe pas','200 est trop grand'],0,'Il faut "200px".'],
+['C24','Quel événement agit quand un champ devient actif ?',['onfocus','onblur','onclick'],0,'onblur : quand on le quitte.']],
+bis:[
+['E','Pour changer un style quand la souris arrive sur l\'image :',['onmouseout','onmouseover','onfocus'],1,'onmouseout : quand elle part.'],
+['E','La valeur donnée à un style est :',['un nombre','un texte','vrai ou faux'],1,'"red", "20px", "hidden" sont des textes.'],
+['E','`e.style.color = "";` :',['met le texte en blanc','enlève la couleur donnée par le script','provoque une erreur'],1,'L\'élément reprend la couleur du CSS.'],
+['E','`<p onclick="this.style.color = \'red\'">` : `this` désigne :',['la page','le paragraphe cliqué','la fonction'],1,'this est l\'élément qui reçoit l\'événement.'],
+['E','Pour remettre une image visible après `"hidden"` :',['visibility = "visible"','visibility = "show"','hidden = "visible"'],0,'Les valeurs sont celles du CSS.']]});
+// Les six formulaires déjà créés par Mohamed Zouaghi, avec leurs aperçus, leurs tests et leurs QCM (fichier produit par gen_form.js)
+{const tfj=v=>`<span class="${v?'T':'F'}">${v?'vrai':'faux'}</span>`;
+const LG=['Arabe','Français','Anglais','Italien'],AC=['Théâtre','Musique','Échecs','Sport'],LV=['Domicile','Magasin','Relais'],SA=['','Info 1','Info 2','Labo'],CL=['','3SI','4SI'],MO=['Présentiel','Distance'];
+const group=(t,n,v,on)=>v.map((x,i)=>`<label><input type="${t}" id="f-${n}${i}" name="${n}" value="${x}" ${on.includes(i)?'checked':''}>${x}</label>`).join('');
+const boxes=(n,v,on)=>({names:{[n]:v.map((value,i)=>({value,checked:on.includes(i)}))}});
+const chk=n=>[...document.querySelectorAll(`[name=${n}]`)];
+
+const QF={"select":[["E","Une liste select se lit avec :",["getElementById","getElementsByName et une boucle"],0,"C'est un seul élément."],
+["E","La première option a pour numéro :",["0","1"],0,"selectedIndex commence à 0."],
+["E","L'écriture juste est :",["s.selectedIndex()","s.selectedIndex","s.indexOf()"],1,"C'est une propriété : pas de parenthèses."],
+["E","Pour comparer v à 0, on écrit :",["v = 0","v == 0"],1,"Un seul = donne une valeur à v."],
+["E","Pour afficher le texte « Sfax » choisi, on utilise :",["s.selectedIndex","s.value","s.checked"],1,"value donne la valeur de l'option choisie."]],"checkbox":[["E","Pour compter les cases cochées, on augmente :",["i","n"],1,"i sert à avancer dans la boucle."],
+["E","`let n = 0;` se place :",["avant la boucle","dans la boucle"],0,"Dans la boucle, le compteur recommence à chaque tour."],
+["E","Avec des cases à cocher, on peut choisir :",["une seule case","plusieurs cases"],1,"C'est la différence avec les boutons radio."],
+["E","Pour une case unique d'id \"regle\", on teste :",["document.getElementById(\"regle\").checked","document.getElementById(\"regle\").value"],0,"checked vaut vrai ou faux ; value ne dit pas si la case est cochée."],
+["E","« Au plus 2 cases » est refusé si :",["n > 2","n == 2","n < 2"],0,"0, 1 et 2 respectent « au plus 2 »."]],"chiffres":[["E","« 8 chiffres exactement » se contrôle avec :",["une seule règle","deux règles"],1,"La longueur, puis le type des caractères."],
+["E","Le numéro est refusé si la longueur est fausse … un caractère n'est pas un chiffre.",["&&","||"],1,"Une seule erreur suffit pour refuser."],
+["E","L'encadrement juste est :",["\"0\" <= ch[i] <= \"9\"","ch[i] >= \"0\" && ch[i] <= \"9\""],1,"Deux comparaisons reliées par &&."],
+["E","`return i == ch.length` se place :",["dans la boucle","après la boucle"],1,"Il faut avoir examiné les caractères."],
+["E","Pour ch = \"12a4\", la boucle s'arrête avec i égal à :",["2","3","4"],0,"ch[2] = \"a\" n'est pas un chiffre."]],"radio":[["E","Pour qu'un seul bouton puisse être coché, les boutons doivent avoir :",["le même id","le même name","la même value"],1,"Les boutons de même name forment un groupe."],
+["E","`document.getElementsByName(\"pay\")` donne :",["le bouton coché","la valeur cochée","tous les boutons du groupe"],2,"C'est ensuite la boucle qui cherche le bouton coché."],
+["E","`b[i].checked` vaut :",["vrai ou faux","la valeur du bouton","le numéro du bouton"],0,"checked indique seulement si le bouton est coché."],
+["E","Si aucun bouton n'est coché, choix contient après la boucle :",["\"faux\"","la chaîne vide","0"],1,"choix garde sa valeur de départ, \"\"."],
+["E","Le test `if (choix == \"\")` se place :",["dans la boucle","après la boucle"],1,"Il faut avoir regardé tous les boutons avant de décider."]],"liste":[["E","Que contient a après `let a = document.getElementById(\"atel\").value;` ?",["la liste des ateliers","le texte saisi","le nombre d'ateliers"],1,".value donne ce que l'utilisateur a tapé ou choisi."],
+["E","Avec a = \"Web\", que vaut `a != \"Robotique\" && a != \"Web\"` ?",["vrai","faux"],1,"Le deuxième test est faux ; avec &&, un seul faux suffit."],
+["E","Combien de tours fait `for (let i = 0; i < ch.length; i++)` si ch = \"\" ?",["0","1","une infinité"],0,"ch.length vaut 0 et 0 < 0 est faux."],
+["E","Pour savoir quel bouton radio est coché, on utilise :",["getElementById et value","getElementsByName et checked","selectedIndex"],1,"Il y a plusieurs boutons de même name ; checked dit lequel est coché."],
+["E","Pour refuser une valeur absente d'une liste, on relie les `!=` avec :",["||","&&"],1,"La valeur doit être différente de la première et de la deuxième, etc."]],"complet":[["E","Dans quel ordre contrôle-t-on les champs ?",["dans l'ordre du formulaire, en s'arrêtant à la première erreur","tous en même temps, avec tous les messages"],0,"Un seul message à la fois aide l'utilisateur."],
+["E","Un champ texte est vide si :",["nom == \"\"","nom.checked == false","nom.selectedIndex == 0"],0,"Sa valeur est la chaîne vide."],
+["E","Si on oublie `return false` après alert :",["la page se ferme","les contrôles suivants continuent"],1,"alert affiche un message, il n'arrête pas la fonction."],
+["E","Le message de réussite se place :",["au début de verifier()","dans chaque if","après tous les contrôles"],2,"On y arrive seulement si aucun contrôle n'a arrêté la fonction."],
+["E","Pour refuser si la case n'est pas cochée, avec `let r = document.getElementById(\"regle\");`, on écrit :",["if (r.checked)","if (!r.checked)","if (r.value == \"\")"],1,"! veut dire « non »."]]};
+formulaires([{id:'select',nom:'Select',t:'Liste select',r:'Une liste est un seul élément. selectedIndex donne le numéro de l\'option choisie, à partir de 0 : pas de boucle.',
+ form:`<label for="f-salle">Salle :</label><select id="f-salle">${SA.map(x=>`<option value="${x}">${x||'-- Choisir --'}</option>`).join('')}</select>`,
+ html:`Salle :\n<select id="salle">\n    <option value="">-- Choisir --</option>\n    <option value="Info 1">Info 1</option>\n    <option value="Info 2">Info 2</option>\n    <option value="Labo">Labo</option>\n</select>`,
+ see(){const s=$('#f-salle');return[s.selectedIndex>0,rows(['Numéro','Option','Choisie ?'],SA.map((x,i)=>({hit:i==s.selectedIndex,c:[i,E(x||'-- Choisir --'),tfj(i==s.selectedIndex)]})))+`<p>selectedIndex vaut <b>${s.selectedIndex}</b> et value vaut <b>"${E(s.value)}"</b>.</p>`]},
+ q:'Si aucune salle n\'est choisie, affiche « Choisir une salle » avec alert et arrête. Sinon, écris « Salle réservée : ... » dans l\'élément res.',
+ k:`function verifier() {\n    let s = document.getElementById("____");\n    if (s.____ == ____) {\n        alert("Choisir une salle");\n        return ____;\n    }\n    document.getElementById("res").innerHTML = "Salle réservée : " + s.____;\n}`,
+ T:[0,1,3].map(i=>({n:i?SA[i]:'Aucun choix',s:{ids:{salle:{selectedIndex:i,value:SA[i]}}},w:i?'Salle réservée : '+SA[i]:null}))},
+{id:'chiffres',nom:'8 chiffres',t:'Champ de 8 chiffres',r:'Deux règles : la longueur vaut 8, et chaque caractère est un chiffre. On examine ch[i] un par un, puis on répond après la boucle.',
+ form:`<label for="f-tel">Téléphone :</label><input type="text" id="f-tel" value="2234a678" autocomplete="off">`,
+ html:`Téléphone : <input type="text" id="tel">`,
+ see(){const c=$('#f-tel').value;let i=0;while(i<c.length&&c[i]>='0'&&c[i]<='9')i++;return[c.length==8&&i==8,`<div class="chs">${[...c].map((x,j)=>`<span class="${j<i?'g':j==i?'r':'o'}"><small>${j}</small>${E(x==' '?'␣':x)}</span>`).join('')||'<p>Chaîne vide</p>'}</div>`+`<p>La boucle s'arrête avec i = <b>${i}</b>. ch.length vaut <b>${c.length}</b>.</p><p>Longueur égale à 8 : <b>${c.length==8?'vrai':'faux'}</b>. Que des chiffres (i == ch.length) : <b>${i==c.length?'vrai':'faux'}</b>.</p>`]},
+ q:'Écris estChiffres(ch), puis verifier(). Si le numéro n\'est pas formé de 8 chiffres, affiche « Le téléphone doit contenir 8 chiffres » avec alert et arrête. Sinon, écris « Numéro accepté : ... » dans res.',
+ k:`function estChiffres(ch) {\n    let i = 0;\n    while (i < ____ && ch[i] >= ____ && ch[i] <= ____) {\n        ____;\n    }\n    return i == ____;\n}\nfunction verifier() {\n    let tel = document.getElementById("tel").value;\n    if (tel.length != 8 ____ !estChiffres(tel)) {\n        alert("Le téléphone doit contenir 8 chiffres");\n        return false;\n    }\n    document.getElementById("res").innerHTML = "Numéro accepté : " + tel;\n}`,
+ T:['22345678','2234567','223456789','2234567a','1234.567',''].map(v=>({n:v||'Champ vide',s:{ids:{tel:{value:v}}},w:v=='22345678'?'Numéro accepté : '+v:null}))},
+{id:'liste',nom:'Valeur',t:'Valeur dans une liste',r:'La réponse est dans une seule variable. On la refuse si elle est différente de la première valeur et de la deuxième et de la troisième...',
+ form:`<label for="f-langue">Langue :</label><input type="text" id="f-langue" list="f-lgs" value="Anglais" autocomplete="off"><datalist id="f-lgs">${LG.map(x=>`<option value="${x}">`).join('')}</datalist>`,
+ html:`Langue : <input type="text" id="langue" list="langues">\n<datalist id="langues">\n${LG.map(x=>`    <option value="${x}">`).join('\n')}\n</datalist>`,
+ see(){const a=$('#f-langue').value,d=LG.map(x=>a!=x);return[!d.every(x=>x),rows(['Test','Résultat'],d.map((x,i)=>({hit:!x,c:[`a != "${LG[i]}"`,tfj(x)]})))+`<p>Les quatre tests reliés par && : <b>${d.every(x=>x)?'vrai, on refuse':'faux, on accepte'}</b>.</p><p>Reliés par || : <b>vrai</b>, on refuserait toujours.</p>`]},
+ q:'Si la langue n\'est pas Arabe, Français, Anglais ou Italien, affiche « Langue invalide » avec alert et arrête. Sinon, écris « Langue choisie : ... » dans res.',
+ k:`function verifier() {\n    let a = document.getElementById("langue").____;\n    if (a != "Arabe" ____ a != ____ ____\n        a != ____ ____ a != ____) {\n        alert("Langue invalide");\n        return false;\n    }\n    document.getElementById("res").innerHTML = "Langue choisie : " + ____;\n}`,
+ T:['Anglais','Italien','Chinois','anglais',''].map((v,i)=>({n:v||'Champ vide',s:{ids:{langue:{value:v}}},w:i<2?'Langue choisie : '+v:null}))},
+{id:'radio',nom:'Radio',t:'Boutons radio',r:'Plusieurs boutons portent le même name. On cherche le bouton coché dans la boucle, on décide après.',
+ form:group('radio','liv',LV,[1]),
+ html:`Livraison :\n${LV.map(x=>`<input type="radio" name="liv" value="${x}"> ${x}`).join('\n')}`,
+ see(){let c='';const r=chk('liv').map((b,i)=>{if(b.checked)c=b.value;return{hit:b.checked,c:[i,tfj(b.checked),`"${E(c)}"`]}});return[c!='',rows(['i','b[i].checked','choix'],r)+`<p>Après la boucle, choix vaut <b>"${E(c)}"</b>.</p>`]},
+ un:'liv',
+ q:'Si aucun bouton n\'est coché, affiche « Choisir une livraison » avec alert et arrête. Sinon, écris « Livraison : ... » dans res.',
+ k:`function verifier() {\n    let b = document.____("liv");\n    let choix = "";\n    for (let i = 0; i < ____; i++) {\n        if (b[i].____) {\n            choix = b[i].____;\n        }\n    }\n    if (choix == ____) {\n        alert("Choisir une livraison");\n        return false;\n    }\n    document.getElementById("res").innerHTML = "Livraison : " + choix;\n}`,
+ T:[[],[0],[1],[2]].map(o=>({n:o.length?LV[o[0]]+' coché':'Rien n\'est coché',s:boxes('liv',LV,o),w:o.length?'Livraison : '+LV[o[0]]:null}))},
+{id:'checkbox',nom:'Checkbox',t:'Cases à cocher',r:'Plusieurs cases peuvent être cochées. i sert à avancer, un autre compteur n sert à compter.',
+ form:group('checkbox','act',AC,[1,3]),
+ html:`Activités :\n${AC.map(x=>`<input type="checkbox" name="act" value="${x}"> ${x}`).join('\n')}`,
+ see(){let n=0,l='';const r=chk('act').map((c,i)=>{if(c.checked){n++;l+=c.value+' '}return{hit:c.checked,c:[i,tfj(c.checked),n,`"${E(l)}"`]}});return[n>0,rows(['i','c[i].checked','n','liste'],r)+`<p>Après la boucle, n vaut <b>${n}</b>.</p>`]},
+ un:'act',
+ q:'Si aucune case n\'est cochée, affiche « Choisir au moins une activité » avec alert et arrête. Sinon, écris « Nombre : ..., activités : ... » dans res, avec les activités séparées par un espace.',
+ k:`function verifier() {\n    let c = document.getElementsByName("act");\n    let n = ____;\n    let liste = "";\n    for (let i = 0; i < c.length; i++) {\n        if (____) {\n            ____;\n            liste = liste + ____ + " ";\n        }\n    }\n    if (____) {\n        alert("Choisir au moins une activité");\n        return false;\n    }\n    document.getElementById("res").innerHTML =\n        "Nombre : " + n + ", activités : " + liste;\n}`,
+ T:[[],[1],[0,3],[0,1,2,3]].map(o=>({n:o.map(i=>AC[i]).join(', ')||'Aucune case',s:boxes('act',AC,o),w:o.length?`Nombre : ${o.length}, activités : ${o.map(i=>AC[i]).join(' ')}`:null}))},
+{id:'complet',nom:'Complet',t:'Formulaire complet',r:'On contrôle les champs dans l\'ordre. À la première erreur, on affiche un message et on arrête. Le message de réussite vient après tous les contrôles.',
+ form:`<label for="f-nom">Nom :</label><input type="text" id="f-nom" autocomplete="off" value="Sami"><label for="f-classe">Classe :</label><select id="f-classe">${CL.map(x=>`<option value="${x}">${x||'-- Choisir --'}</option>`).join('')}</select>${group('radio','mode',MO,[])}<label><input type="checkbox" id="f-regle">J'accepte le règlement</label>`,
+ html:`Nom : <input type="text" id="nom">\nClasse :\n<select id="classe">\n    <option value="">-- Choisir --</option>\n    <option value="3SI">3SI</option>\n    <option value="4SI">4SI</option>\n</select>\n${MO.map(x=>`<input type="radio" name="mode" value="${x}"> ${x}`).join('\n')}\n<input type="checkbox" id="regle"> J'accepte le règlement`,
+ see(){const c=chk('mode').find(b=>b.checked),v=[['Nom','"'+$('#f-nom').value+'"',$('#f-nom').value!=''],['Classe','selectedIndex : '+$('#f-classe').selectedIndex,$('#f-classe').selectedIndex>0],['Mode',c?'"'+c.value+'"':'""',!!c],['Règlement','checked : '+($('#f-regle').checked?'vrai':'faux'),$('#f-regle').checked]],k=v.find(x=>!x[2]);return[!k,rows(['Champ','Valeur lue','Valide ?'],v.map(x=>({hit:x==k,c:[x[0],E(x[1]),tfj(x[2])]})))+`<p>${k?`Le contrôle s'arrête au champ <b>${k[0]}</b>.`:'Tous les contrôles sont passés : on affiche le message de réussite.'}</p>`]},
+ q:'Contrôle dans l\'ordre, avec alert puis arrêt : nom vide « Nom obligatoire », classe non choisie « Choisir une classe », aucun mode coché « Choisir un mode », règlement non coché « Accepter le règlement ». Si tout est juste, écris dans res : « Bienvenue ..., inscription enregistrée » avec le nom.',
+ k:`function verifier() {\n    // 1) nom\n    let nom = document.getElementById("nom").value;\n    if (nom == ____) {\n        alert("Nom obligatoire");\n        return false;\n    }\n    // 2) classe\n    let classe = document.getElementById("classe").____;\n    if (classe == ____) {\n        alert("Choisir une classe");\n        ____;\n    }\n    // 3) mode\n    let b = document.____("mode");\n    let mode = "";\n    for (let i = 0; i < b.length; i++) {\n        if (____) {\n            mode = b[i].value;\n        }\n    }\n    if (____) {\n        alert("Choisir un mode");\n        return false;\n    }\n    // 4) règlement\n    if (!document.getElementById("regle").____) {\n        alert("Accepter le règlement");\n        return false;\n    }\n    // 5) message\n    document.getElementById("res").innerHTML = "Bienvenue " + ____ + ", inscription enregistrée";\n}`,
+ T:[['Tout est vide','',0,[],0,'Nom obligatoire'],['Nom seul','Sami',0,[],0,'Choisir une classe'],['Nom et classe','Sami',2,[],0,'Choisir un mode'],['Sans le règlement','Sami',2,[1],0,'Accepter le règlement'],['Règlement coché, nom vide','',1,[0],1,'Nom obligatoire'],['Tout est juste','Sami',2,[0],1]].map(([n,nom,c,m,g,a])=>({n,m:a,s:{ids:{nom:{value:nom},classe:{selectedIndex:c,value:CL[c]},regle:{checked:!!g}},...boxes('mode',MO,m)},w:a?null:'Bienvenue Sami, inscription enregistrée'}))}
+],QF)}
+porte({id:'bac',nom:'Bac',t:'Comme au bac',r:'Au bac, tu complètes les fonctions d\'un fichier .js à partir de la page et de la description. Lis les identifiants avant d\'écrire.',
+but:'Suis les variables, comme dans le sujet.',ask:'Qu\'affiche alert ?',qs:'P26 C26 P25 P24',syn:`document.getElementById("id").value | .innerHTML | .checked | .disabled | .src
+document.getElementById("id").style.border = "dashed";
+ch.toUpperCase()   ch.length   ch[0]   ch.indexOf("#", d)   ch.substring(d, f)
+Number(ch)   isNaN(ch)   new Date().getFullYear()
+<body onload="initialiser()">     <form onsubmit="return verifier()">`,
+intro:'Fichier mesControles.js : complète les fonctions appelées par cette page.',
+...pageJ('<p>Mission <input type="text" id="idMis" value="m0012">\nDate <input type="date" id="dateInt" value="">\nAnnée <input type="number" id="aninv"></p>\n<p><select id="sat">\n    <option value="">Choisir</option>\n    <option value="n101">Nilesat 101</option>\n    <option value="b4">Badr 4</option>\n</select>\n<img id="logo" src="vide.png" alt="Logo"></p>\n<p>Revenus : <input type="number" id="r1" value="100"> <input type="number" id="r2" value="50"> <input type="number" id="r3" value="">\nTotal <input type="text" id="tot" value=""></p>\n<p id="erreur"></p>'),
+cas:[
+['Barrages',['let ch = "Benmtir 183#Sejnane 367#";\nlet d = 0;\nlet f = ch.indexOf("#", d);\nalert(ch.substring(d, f));',['Benmtir 183','Benmtir 183#','Benmtir'],0,'# est à la position 11. `substring` s\'arrête juste avant.'],
+['let ch = "Benmtir 183#Sejnane 367#";\nlet d = 12;\nlet f = ch.indexOf("#", d);\nalert(ch.substring(d, f));',['Benmtir 183','Sejnane 367','Sejnane'],1,'On cherche # à partir de la position 12 : c\'est la fin du deuxième barrage.']],
+['Portée',['let total = 5;\nfunction calcul(n) {\n    let total = 0;\n    total = total + n;\n    return total;\n}\nalert(calcul(3) + total);',['8','6','11'],0,'La fonction donne 3 avec sa variable locale. La globale vaut toujours 5.'],
+['let total = 5;\nfunction calcul(n) {\n    total = total + n;\n    return total;\n}\nalert(calcul(3) + total);',['8','13','16'],2,'La fonction modifie la globale : 8 + 8.']],
+['Total des revenus',['let r = ["100", "50"];\nlet tot = 0;\nfor (let i = 0; i < r.length; i++) {\n    tot = tot + r[i];\n}\nalert(tot);',['150','010050','10050'],1,'Les valeurs sont des textes : 0 + "100" donne "0100", puis "010050".'],
+['let r = ["100", "50"];\nlet tot = 0;\nfor (let i = 0; i < r.length; i++) {\n    tot = tot + Number(r[i]);\n}\nalert(tot);',['150','010050','2'],0,'`Number` convertit chaque texte.']],
+['Contrôle',['let id = "A12B4";\nlet i = 1;\nwhile (i < 5 && id[i] >= "0" && id[i] <= "9") {\n    i++;\n}\nalert(i);',['3','4','5'],0,'1 et 2 sont des chiffres, B ne l\'est pas : la boucle s\'arrête à 3.'],
+['let id = "A1234";\nlet i = 1;\nwhile (i < 5 && id[i] >= "0" && id[i] <= "9") {\n    i++;\n}\nalert(i);',['4','5','1'],1,'Tous sont des chiffres : la boucle s\'arrête quand i atteint 5.']]],
+Q:[
+['Au chargement','Écris initialiser() : elle appelle cacherLogo() puis desactiver(), déjà écrites. Écris aussi initAnnee() qui place l\'année courante dans le champ aninv.','function initialiser() {\n    ⟦cacherLogo()⟧;\n    ⟦desactiver()⟧;\n}\nfunction initAnnee() {\n    document.getElementById("aninv").⟦value⟧ = ⟦new Date().getFullYear()⟧;\n}','Pour appeler une fonction : son nom et des parenthèses.',{pre:'function cacherLogo() {\n    document.getElementById("logo").style.visibility = "hidden";\n}\nfunction desactiver() {\n    document.getElementById("idMis").disabled = true;\n}',s:[['initialiser()','initialiser()'],['initAnnee()','initAnnee()']]}],
+['Mission','Écris validerMission() : elle met le contenu de idMis en majuscules dans le champ. L\'identifiant est valide s\'il a une lettre suivie de 4 chiffres. Sinon, la bordure de idMis devient "dashed", erreur contient « Identifiant invalide » et la fonction retourne false. S\'il est valide, elle retourne true.','function validerMission() {\n    let e = document.getElementById("idMis");\n    e.value = e.value.⟦toUpperCase()⟧;\n    let ch = e.value;\n    let i = 1;\n    while (i < ch.length && ch[i] >= "0" && ch[i] <= "9") {\n        ⟦i++⟧;\n    }\n    if (ch.length != 5 ⟦||⟧ ch[0] < "A" || ch[0] > ⟦"Z"⟧ || i != ⟦5⟧) {\n        e.⟦style.border⟧ = "dashed";\n        document.getElementById("erreur").⟦innerHTML⟧ = "Identifiant invalide";\n        return false;\n    }\n    return ⟦true⟧;\n}','On refuse si une seule règle n\'est pas respectée : `||`.',{s:[['m0012','validerMission()'],['m001','validerMission()',[],'document.getElementById("idMis").value="m001"'],['50012','validerMission()',[],'document.getElementById("idMis").value="50012"'],['m00x2','validerMission()',[],'document.getElementById("idMis").value="m00x2"'],['MA012','validerMission()',[],'document.getElementById("idMis").value="MA012"'],['A98/1','validerMission()',[],'document.getElementById("idMis").value="A98/1"'],['z99999','validerMission()',[],'document.getElementById("idMis").value="z99999"'],['Z9999','validerMission()',[],'document.getElementById("idMis").value="Z9999"'],['[0012','validerMission()',[],'document.getElementById("idMis").value="[0012"']]}],
+['Logo','Écris afficherLogo() : si un satellite est choisi dans sat, l\'image logo affiche le fichier formé de la valeur choisie et de .png. Sinon, l\'image devient invisible.','function afficherLogo() {\n    let s = document.getElementById("sat");\n    let i = document.getElementById("logo");\n    if (s.⟦selectedIndex⟧ == 0) {\n        i.style.⟦visibility⟧ = "hidden";\n    } else {\n        i.style.visibility = "visible";\n        i.⟦src⟧ = ⟦s.value + ".png"⟧;\n    }\n}','Numéro 0 : aucun satellite choisi.',{s:[['aucun choix','afficherLogo()'],['Nilesat 101','afficherLogo()',[],'document.getElementById("sat").selectedIndex=1'],['Badr 4','afficherLogo()',[],'document.getElementById("sat").selectedIndex=2'],['aucun choix, puis Badr 4','afficherLogo();document.getElementById("sat").selectedIndex=2;afficherLogo()']]}],
+['Total','Écris total() : additionne les revenus r1, r2 et r3 avec une boucle et place la somme dans le champ tot. Un champ vide compte pour 0.','function total() {\n    let s = ⟦0⟧;\n    for (let i = 1; i <= ⟦3⟧; i++) {\n        s = s + ⟦Number⟧(document.getElementById(⟦"r" + i⟧).value);\n    }\n    document.getElementById("tot").⟦value⟧ = s;\n}','`Number("")` vaut 0. L\'identifiant est "r" + i.',{s:[['100, 50, vide','total()'],['100, 50, 25','total()',[],'document.getElementById("r3").value=25'],['1.5, 50, 1','total()',[],'document.getElementById("r1").value=1.5;document.getElementById("r3").value=1']]}],
+['Date','Écris verifDate() : si la date dateInt est vide ou après la date du système, affiche « Date invalide » avec alert et retourne false. Sinon, retourne true. La date du jour est le 10 juin 2026.','function verifDate() {\n    let ch = document.getElementById("dateInt").value;\n    if (ch == ⟦""⟧ || ⟦new Date(ch)⟧ ⟦>⟧ new Date()) {\n        ⟦alert⟧("Date invalide");\n        return false;\n    }\n    return true;\n}','Une date après aujourd\'hui est plus grande que `new Date()`.',{s:[['date vide','verifDate()'],['2026-06-25','verifDate()',[],'document.getElementById("dateInt").value="2026-06-25"'],['2026-06-01','verifDate()',[],'document.getElementById("dateInt").value="2026-06-01"']]}]],
+qcm:[
+['P26','Pour afficher msg dans le paragraphe erreur, on écrit :',['document.getElementById("erreur").value = msg;','document.getElementById("erreur").innerHTML = msg;','document.getElementsByName("erreur") = msg;'],1,'value est pour les champs.'],
+['P25','`function calcultotal() { let s = 0; for (let i = 1; i <= 4; i++) ... }` fait :',['4 tours','3 tours','5 tours'],0,'i prend 1, 2, 3 et 4.'],
+['C26','Pour calculer la somme des revenus, avec des décimales possibles, on écrit :',['tot = tot + e.value','tot = tot + parseInt(e.value)','tot = tot + Number(e.value)'],2,'parseInt perd la partie décimale.'],
+['P24','La portée d\'un paramètre y de fonction est :',['locale','globale','constante'],0,'Un paramètre existe seulement dans la fonction.'],
+['P26','Pour appeler initialiser() au chargement de la page, on écrit :',['<body onload="initialiser()">','<script onload="initialiser">','<head onclick="initialiser()">'],0,'onload dans body : la page est prête.']],
+bis:[
+['P26','Le premier caractère de ch est :',['ch[1]','ch[0]','ch.first'],1,'Les numéros commencent à 0.'],
+['P25','`document.getElementById(idnote).value` donne :',['un nombre','un texte','un élément'],1,'La valeur d\'un champ est toujours un texte.'],
+['C25','`String(26)` donne :',['26, un nombre','"26", un texte','une erreur'],1,'String convertit en texte.'],
+['P24','`fin = -1` puis `fin = ch.indexOf("#", 0)`. Si # est absent, fin vaut :',['-1','0','undefined'],0,'indexOf donne -1 quand le texte est absent.'],
+['C26','`onblur="convMaj()"` appelle la fonction quand :',['on tape une lettre','on quitte le champ','on envoie le formulaire'],1,'À chaque lettre : oninput.']]});
+// Calculs communs au site de l'élève et au tableau de bord du professeur
+const VIDE=()=>({ver:2,code:{},lv:{},b1:{},b2:{},vu:{},z:{},done:{},voeux:[],ess:{},suite:{},rate:{},tp:{},m:0});
+const question=(id,i,z)=>z&&z.v?BIS[id][i]:QCM[id][i];
+const reussi=(S,id,i)=>{const z=S.z[id]?.[i];return!!z&&z.a===question(id,i,z)[3]};
+// Progression : prévisions 20, code 30 ou 50 selon le niveau, QCM 30
+const parts=(S,l)=>[Math.floor(20*l.yn.filter((x,i)=>S.vu[l.id]?.[i]).length/l.yn.length),Math.floor(Math.max(30*(S.b1[l.id]||0),50*(S.b2[l.id]||0))),6*QCM[l.id].filter((q,i)=>reussi(S,l.id,i)).length];
+const pctDe=(S,l)=>S.done[l.id]?100:parts(S,l).reduce((a,b)=>a+b);
+const total=S=>L.reduce((a,l)=>a+pctDe(S,l),0)/L.length;
+// Travail de l'élève. code et lv : texte et niveau choisi (1 à compléter, 2 tout écrire) ; b1, b2 : meilleurs résultats ;
+// ess : essais du code ; suite : essais ratés de suite ; rate : tests ratés au dernier essai ; tp : secondes de travail ;
+// vu : réponses bien prévues ; z : QCM (v : question posée, a : réponse, n : nombre d'erreurs)
+let S=VIDE(),cur=L[0],PROF=false,PRED=null;
+const quiz=(id,i)=>{const z=(S.z[id]??={})[i]??={v:0,n:0};return[z,z.v?BIS[id][i]:QCM[id][i]]};
+const part=l=>parts(S,l),pct=l=>pctDe(S,l);
+const bar=p=>`<span class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></span>`;
+const KEY0=MOD.cle;let KEY=KEY0;
+const save=()=>{if(SID&&!SES)return;S.m=Date.now();plan(20+Math.random()*15);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// Une porte s'ouvre si la précédente est à 100 %. L'adresse terminée par #prof ouvre toutes les portes au professeur.
+const free=l=>{const i=L.indexOf(l);return PROF||!i||!!S.done[l.id]||!!S.done[L[i-1].id]};
+const LOCK='<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M6 13V8a6 6 0 0 1 12 0v5" fill="none" stroke="#f5d99a" stroke-width="3"/><rect x="2" y="12" width="20" height="15" rx="3" fill="#f5d99a"/><path d="M12 17a2 2 0 0 1 1 3.700V23h-2v-2.300A2 2 0 0 1 12 17" fill="#083a75"/></svg>';
+function doors(){$('#doors').innerHTML=L.map(l=>`<a class="door ${free(l)?'ok':'lk'}" href="#${l.id}" ${l==cur?'aria-current="page"':''}><i>${free(l)?'':LOCK}</i>${l.nom}<small>${free(l)?pct(l)+' %':'Fermée'}</small>${bar(free(l)?pct(l):0)}</a>`).join('')}
+function prog(){const l=cur,p=pct(l),nx=L[L.indexOf(l)+1];if(p==100&&!S.done[l.id])S.done[l.id]=1;save();doors();
+ const [a,b,c]=part(l),li=(t,v,m)=>`<li class="${v==m?'T':''}">${t} : ${v} / ${m}</li>`,e=$('#pg');if(!e.firstChild)e.innerHTML=`<div class="wrap"><div class="ln">${bar(p)}<strong></strong></div><div id="pgt" role="status"></div></div>`;
+ e.querySelector('.tr').className='tr '+(p==100?'full':'');e.querySelector('.tr b').style.width=p+'%';e.querySelector('strong').textContent=p+' %';
+ const h=p==100?`<div class="end">${nx?`Bravo, 100 % ! Tu peux ouvrir la porte ${nx.nom}.<a class="nx" href="#${nx.id}">Ouvrir la porte ${nx.nom}</a>`:'Bravo, 100 % ! Tu as terminé la dernière porte.<a class="nx" href="#bac" id="vf">Lire ton message</a>'}</div>`:`<ul>${li('Prévisions',a,20)}${li('Code',b,50)}${li('QCM',c,30)}</ul>`;if($('#pgt').innerHTML!=h)$('#pgt').innerHTML=h;const f=$('#fin');e.style.position=!nx&&p==100?'static':'';if(!nx&&p==100&&!f.firstChild)fin()}
+// L'élève prévoit d'abord ; la réponse du SGBD s'affiche ensuite
+function look(e){if(e)PRED=null;const [r,h,cx,op,ca,qu]=cur.see(),O=op||cur.yn,k=typeof r=='boolean'?(r?0:1):r,vu=S.vu[cur.id]||{},d=$('#dec');
+ if(PRED===null){d.className='dec q';d.innerHTML=`<p>${qu||cur.ask||'Que va-t-il se passer ?'}</p><div class="pr">${O.map((x,i)=>`<button type="button" data-p="${i}">${op?E(x):x}</button>`).join('')}</div>`;$('#see').innerHTML=(cx||'')+'<p class="att">Donne ta prévision pour voir la réponse.</p>'}
+ else{const b=PRED==k;if(b){(S.vu[cur.id]??={})[ca??k]=1;prog()}d.className='dec '+(b?'y':'n');d.innerHTML=(b?'Bien prévu : ':'Non, la réponse est : ')+(op?E(O[k]):O[k])+(b?'':op?'<small>Lis les étapes, puis essaie '+(MOD.com?'encore':'une autre requête')+'.</small><button type="button" id="nvr">'+(MOD.com?'Nouvel essai':'Nouvelle requête')+'</button>':'<small>Lis l\'explication, puis essaie un autre cas.</small>');$('#see').innerHTML=h}
+ const w=S.vu[cur.id]||{};$('#vus').innerHTML=cur.yn.map((x,i)=>`<span class="${w[i]?'T':''}">${w[i]?'✓':'○'} ${x}</span>`).join('')}
+// Niveau du code : 1 à compléter, 2 tout écrire
+const niv=()=>S.lv[cur.id]||1,cle=()=>cur.id+(niv()==2?'2':''),depart=()=>niv()==2?cur.v:cur.k;
+const texte=()=>cur.mode=='txt'&&!(cur.id=='erreur'&&niv()==2);
+const teinte=(s,t=texte())=>t?colTxt(s):color(s);
+function paint(){const v=$('#code').value;$('#hl').innerHTML=teinte(v)+'\n';$('#nb').textContent=v.split('\n').map((_,i)=>i+1).join('\n')}
+function put(t){const a=$('#code');a.focus();a.setRangeText(t,a.selectionStart,a.selectionEnd,'end');typed()}
+function typed(){const a=$('#code'),p=a.selectionStart,f=a.value.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");if(f!=a.value){a.value=f;a.setSelectionRange(p,p)}S.code[cle()]=a.value;save();paint()}
+function setCode(t){$('#code').value=t;typed();$('#out').innerHTML=''}
+
+function show(l){cur=l;PRED=null;doors();
+if(!free(l)){const p=L.find(x=>free(x)&&!S.done[x.id]);$('#lesson').innerHTML=`<div class="wrap intro"><h2>${l.t} : porte fermée</h2><p>Pour l'ouvrir, atteins d'abord 100 % dans la porte « ${L[L.indexOf(l)-1].nom} ».</p><p><a class="nx" href="#${p.id}">Aller à la porte ${p.nom}</a></p></div>`;return}
+const K=MOD.K||(MOD.id=='lmd'?['(',')',',',"'",';','*','%','=','<','>','.','_']:l.id=='erreur'?['    ','(',')',',',"'",';']:l.mode=='txt'?['[',']','#','(',')',',','_']:['    ','(',')',',',';',"'",'_','=','<','>','.']);
+$('#lesson').innerHTML=`<div class="wrap intro"><h2>${l.t}</h2><p>${E(l.r)}</p></div><div class="pg" id="pg"></div>
+<section class="try"><div class="wrap two"><div><h3>Prévois, puis vérifie</h3><p>${E(l.but)}</p><p class="vus" id="vus"></p><div class="win"><div class="u">${E(l.src||'Choisis un type, puis une valeur')}</div><form id="demo">${l.form}<div id="dec" role="status" tabindex="-1"></div></form></div>
+${l.html?`<details><summary>Voir le code SQL de l'exemple</summary><pre>${color(l.html)}</pre></details>`:''}</div>
+<div class="see"><h3>${l.h2}</h3><div id="see"></div></div></div></section>
+<div class="wrap"><section><h3>${l.h3}</h3><p class="src">${E(l.qs)}</p><div class="cons">${l.q}</div>
+${l.desc?`<div class="scroll"><table class="desc"><tr><th>Champ</th><th>Description</th><th>Type et propriété(s)</th></tr>${l.desc.map(d=>`<tr>${d.map(x=>`<td>${E(x)}</td>`).join('')}</tr>`).join('')}</table></div>`:''}
+<details class="aide"><summary>Aide-mémoire : la syntaxe</summary><pre>${teinte(l.syn,l.mode=='txt')}</pre></details>
+<div class="lv niv"><button id="lv1">${l.lv?l.lv[0]:'Code à compléter'} <small>30 points</small></button><button id="lv2">${l.lv?l.lv[1]:'Tout écrire'} <small>50 points</small></button><button id="rec">Recommencer</button></div><p class="src" id="nvm"></p>
+<div class="ed"><div class="bar"><b></b><b></b><b></b><span id="ext"></span></div><div class="area"><div class="in"><pre class="nb" id="nb" aria-hidden="true"></pre><pre class="hl" id="hl" aria-hidden="true"></pre><textarea id="code" aria-label="Ton code" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off"></textarea></div></div>
+<div class="keys" aria-label="Symboles">${K.map(k=>`<button data-k="${E(k)}" ${k.trim()?'':'aria-label="Indenter"'}>${k.trim()?E(k):'Tab'}</button>`).join('')}</div></div>
+<div class="lv" style="margin-top:14px"><button class="go" id="run">Tester mon code</button></div><div id="out" role="status"></div></section>
+<section class="sec"><h3>QCM</h3><div id="qcm"></div></section></div><div id="fin"></div>`;
+ouvrir();look();qcm();prog();
+$('#demo').addEventListener('input',look);$('#demo').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){PRED=+b.dataset.p;look();$('#dec').focus()}if(e.target.id=='nvr'){const k=l.id+$('#f-cas').value;VAR[k]=1-(VAR[k]||0);PRED=null;look();$('#dec').focus()}});$('#demo').addEventListener('submit',e=>e.preventDefault());if(l.un)$('#un').onclick=()=>{document.querySelectorAll(`#demo [name=${l.un}]`).forEach(b=>b.checked=false);look(1)};
+$('#code').addEventListener('input',typed);
+$('#code').addEventListener('keydown',e=>{const a=e.target;if(e.key=='Enter'){e.preventDefault();const b=a.value.slice(0,a.selectionStart),t=b.slice(b.lastIndexOf('\n')+1);put('\n'+t.match(/^ */)[0]+(/[({]\s*$/.test(t)||MOD.id=='html'&&/<(?!meta|link|img|br|hr|input|source|\/|!)\w[^<>]*>\s*$/.test(t)?'    ':''))}});
+$('.keys').onpointerdown=e=>e.preventDefault();$('.keys').onclick=e=>{const b=e.target.closest('button');if(b)put(b.dataset.k)};
+$('#lv1').onclick=()=>{S.lv[l.id]=1;save();ouvrir()};$('#lv2').onclick=()=>{S.lv[l.id]=2;save();ouvrir()};$('#run').onclick=run;
+let sur=0;$('#rec').onclick=e=>{const b=e.target;if(!sur){sur=1;b.textContent='Confirmer';setTimeout(()=>{sur=0;b.textContent='Recommencer'},3000);return}sur=0;b.textContent='Recommencer';setCode(depart())};
+// Au niveau « Tout écrire », on ne colle pas un code déjà fait
+const bloc=e=>{const t=(e.clipboardData||e.dataTransfer)?.getData('text')||'';if(niv()==2&&t.length>30){e.preventDefault();$('#out').innerHTML='<p class="msg n">Ici, on écrit le code soi-même.<small>Tu peux coller un petit morceau, pas une commande entière.</small></p>'}};$('#code').addEventListener('paste',bloc);$('#code').addEventListener('drop',bloc);}
+// Affiche le code du niveau choisi ; chaque niveau garde son propre code
+function ouvrir(){const n=niv();$('#code').value=S.code[cle()]??depart();$('#ext').textContent=cur.id+(texte()?'.txt':'.'+(MOD.ext||'sql'));$('#lv1').setAttribute('aria-pressed',n==1);$('#lv2').setAttribute('aria-pressed',n==2);$('#nvm').textContent=n==1?'Ce niveau donne 30 points. Il prépare le niveau à 50 points, nécessaire pour atteindre 100 %.':'Ce niveau donne 50 points.';$('#out').innerHTML='';paint()}
+
+// Les points se gagnent au premier clic. Après une erreur : l'explication, puis une nouvelle question
+function qcm(){const id=cur.id;$('#qcm').innerHTML=QCM[id].map((_,i)=>{const [z,[src,q,o,r,j]]=quiz(id,i),f=z.a!==undefined,b=z.a===r,k=Math.floor(z.n/2)%o.length,O=o.map((x,m)=>m).map((m,p,a)=>a[(p+k)%o.length]);
+ return`<fieldset class="qq" id="q${i}"><legend tabindex="-1">${q}</legend><p class="src">${E(src)}</p><div class="ops">${O.map(m=>`<button data-q="${i}" data-o="${m}" ${f?'disabled':''} class="${f&&m==r?'y':f&&m==z.a?'n':''}">${E(o[m])}</button>`).join('')}</div>${!f?'':b?`<p class="T">Juste. ${E(j)}</p>`:`<p class="F">Non. La bonne réponse est : ${E(o[r])}</p><p>${E(j)}</p><p><button data-n="${i}">Nouvelle question</button></p>`}</fieldset>`}).join('')}
+$('#lesson').addEventListener('click',e=>{const b=e.target.closest('[data-q]'),n=e.target.closest('[data-n]');if(b){const i=b.dataset.q,[z]=quiz(cur.id,i);if(z.a!==undefined)return;z.a=+b.dataset.o;qcm();prog();$('#q'+i+' legend').focus({preventScroll:true})}
+ if(n){const i=n.dataset.n,[z]=quiz(cur.id,i);delete z.a;z.n++;z.v=1-z.v;qcm();save();$('#q'+i+' legend').focus({preventScroll:true})}});
+
+// Message de fin et choix des prochaines portes
+const SUITE=MOD.suite;
+const voeu=()=>S.voeux.length?'Bonjour Monsieur, j\'ai ouvert les '+MOD.nb+' portes du '+MOD.court+'. Pour la suite, je voudrais : '+SUITE.map(x=>x[0]).filter(x=>S.voeux.includes(x)).join(', ')+'.':'';
+function fin(){$('#fin').innerHTML=`<section class="fin"><div class="wrap"><h2 id="finh" tabindex="-1">Bravo, tu as terminé la porte Bac !</h2>
+<p>${MOD.bilan}</p><p>Tu as vu des messages d'erreur ? C'est normal. ${MOD.fin||'Le SGBD t\'a dit ce qu\'il refusait, et tu as appris à le lire. Au bac, on te demande souvent cette explication.'} Courage, continue !</p>
+<p>${MOD.autre.m} <a class="nx" href="${MOD.autre.u}${location.search}">${MOD.autre.b}</a></p>
+<h3>Quelles portes veux-tu ouvrir ensuite ?</h3><p>Choisis une ou plusieurs portes.</p><div class="vx">${SUITE.map(([a,b])=>`<button data-v="${a}" aria-pressed="false"><b>${a}</b>${b}</button>`).join('')}</div><div id="vm" role="status"></div></div></section>`;
+$('.vx').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;S.voeux=S.voeux.includes(v)?S.voeux.filter(x=>x!=v):[...S.voeux,v];save();vote()};vote()}
+function vote(){document.querySelectorAll('.vx button').forEach(b=>b.setAttribute('aria-pressed',S.voeux.includes(b.dataset.v)));const t=voeu();$('#vm').innerHTML=t?`<p>Envoie ce message à ton professeur :</p><textarea id="vt" readonly rows="3" aria-label="Message pour ton professeur">${E(t)}</textarea><p><button id="cp">Copier le message</button></p>`:'';
+ if(t)$('#cp').onclick=async e=>{const a=$('#vt'),b=e.target;try{await navigator.clipboard.writeText(a.value);b.textContent='Message copié'}catch(x){a.focus();a.select();b.textContent='Texte sélectionné : copie-le'}}}
+$('#lesson').addEventListener('click',e=>{if(e.target.id=='vf'){e.preventDefault();$('.fin').scrollIntoView();$('#finh').focus({preventScroll:true})}});
+
+function run(){const c=$('#code').value,l=cur,o=$('#out'),msg=(k,m,s)=>`<p class="msg ${k}">${m}${s?`<small>${s}</small>`:''}</p>`;
+ const nu=MOD.com?sansCom(c):c.replace(/--.*/g,'');if(/_{3,}/.test(nu)){const i=c.split('\n').findIndex(x=>/_{3,}/.test(MOD.com?x:x.replace(/--.*/,'')));o.innerHTML=msg('n','Le code n\'est pas encore complet.',`Il reste des ____ à compléter, à partir de la ligne ${i+1}.`);return}
+ if(!nu.trim()){o.innerHTML=msg('n','Ton code est vide.',MOD.com?'Écris une réponse, ou reviens au premier niveau.':'Écris les commandes, ou reviens au premier niveau.');return}
+ const nv=niv(),V=verifier(l,c,nv);if(!V.then)return resultat(l,nv,V);
+ // Sites du web : le code tourne dans une page isolée, la réponse arrive un peu après
+ const b=$('#run');b.disabled=true;o.innerHTML='<p>Test en cours...</p>';V.catch(e=>({err:{message:e.message},R:null})).then(v=>{b.disabled=false;if(cur==l&&o.isConnected&&nv==niv())resultat(l,nv,v)})}
+function resultat(l,nv,{err,R,good,T,det}){const o=$('#out'),msg=(k,m,s)=>`<p class="msg ${k}">${m}${s?`<small>${s}</small>`:''}</p>`;let h='';
+ if(err)h+=msg('n',`${err.no?'Erreur #'+err.no:'Erreur'}${err.ln?', ligne '+err.ln:''} : ${E(err.message)}`,E(err.tip||'Relis cette ligne.')+(R?'<br>Le SGBD s\'arrête ici : les commandes suivantes ne sont pas exécutées.':''));
+ if(!R){S.ess[l.id]=(S.ess[l.id]||0)+1;S.suite[l.id]=(S.suite[l.id]||0)+1;S.rate[l.id]=['Écriture : '+err.message.slice(0,90)];save()}
+ if(R){const n=T.length,all=good==n&&!err,B=nv==2?S.b2:S.b1;S.ess[l.id]=(S.ess[l.id]||0)+1;S.suite[l.id]=all?0:(S.suite[l.id]||0)+1;S.rate[l.id]=err?['Commande refusée : '+err.message.slice(0,90)]:T.filter((t,i)=>!R[i].ok).map(t=>t.n);B[l.id]=Math.max(B[l.id]||0,Math.min(good/n,err?.98:1));prog();
+  const tips=[...new Set(T.filter((t,i)=>!R[i].ok&&t.tip).map(t=>t.tip))].slice(0,err?0:2);
+  if(all)h+=nv==1?msg('y','Tous les tests sont justes : 30 points.',S.b2[l.id]==1?'':`Passe maintenant au niveau « ${l.lv?l.lv[1]:'Tout écrire'} » pour obtenir les 50 points.`):msg('y','Tous les tests sont justes : 50 points.'+(pct(l)==100?'':' Termine les prévisions et le QCM pour atteindre 100 %.'));else if(!err)h+=msg('n',`${good} test${good>1?'s':''} sur ${n}.`,tips.map(MOD.com?md:E).join('<br>')||(MOD.com?'Relis l\'énoncé de la première ligne fausse.':'Compare la première ligne fausse avec la description des champs.'));
+  h+=`<div class="scroll"><table class="res"><tr><th>Test</th><th>Attendu</th><th>Obtenu</th><th>Résultat</th></tr>${T.map((t,i)=>`<tr><td>${E(t.n)}</td><td>${E(t.w)}</td><td>${E(R[i].g)}</td><td class="${R[i].ok?'T':'F'}">${R[i].ok?'juste':'faux'}</td></tr>`).join('')}</table></div>`;
+  if(all&&nv==2)h+=`<details><summary>Comparer avec le corrigé</summary><pre>${teinte(l.sol)}</pre></details>`;h+=apresTest(l,{T,R,det})}
+ o.innerHTML=h}
+
+$('#fl').innerHTML=Array.from({length:46},(_,i)=>{const a=i*2.4,r=9*Math.sqrt(i),x=236+r*1.5*Math.cos(a),y=78+r*1.1*Math.sin(a);return`<g transform="translate(${x|0} ${y|0}) rotate(${i*47%360})"><path d="M0 0C-13-7-9-19 0-20 9-19 13-7 0 0" fill="${['#c2185b','#d63a7a','#9c0f4a'][i%3]}"/><path d="M0 0C13-4 19 6 13 13 5 16-2 9 0 0" fill="${['#d63a7a','#e35d95','#c2185b'][i%3]}"/><path d="M0 0C-2 11-12 15-17 8-18-1-8-5 0 0" fill="${['#e35d95','#c2185b','#d63a7a'][i%3]}"/><circle r="2.4" fill="#fff6c9"/></g>`}).join('');
+// Suivi par le professeur : actif seulement si l'adresse contient ?suivi=... (lien donné par le tableau de bord)
+// ou si la balise <meta name="suivi"> en haut du fichier contient l'identifiant : l'adresse des élèves reste alors courte
+const SID=(q=>/^[\w-]{20,150}$/.test(q)?q:'')(new URLSearchParams(location.search).get('suivi')||$('meta[name=suivi]')?.content||'');
+const API=`https://script.google.com/macros/s/${SID}/exec`;
+// SES : session de l'élève {jeton, id, nom, classe} ; vide s'il n'est pas connecté
+let SES=null,LIE=false,SALE=false,OCC=false,minut=0,actif=0;
+const api=o=>fetch(API,{method:'POST',body:JSON.stringify(o),signal:AbortSignal.timeout(25000)}).then(r=>r.json());
+const lire=c=>{try{return JSON.parse(localStorage.getItem(KEY0+':'+c))}catch(e){return null}};
+const etatS=t=>{const e=$('#sv');if(e)e.textContent=t};
+const heure=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const paquet=()=>{let e=JSON.stringify(S);if(e.length>40000){const n=Object.keys(S.code).length;e=JSON.stringify({...S,code:Object.fromEntries(Object.entries(S.code).map(([k,v])=>[k,String(v).slice(0,Math.floor(22000/n))]))})}return{a:'envoyer',m:MOD.id,jeton:SES.jeton,etat:e,pct:Object.fromEntries(L.map(l=>[l.id,pct(l)]))}};
+// Un script Google qui ne connaît pas ce site rangerait le travail à la place d'un autre : on attend sa mise à jour
+const vieux=r=>MOD.id!='ldd'&&!(r.mods?r.mods.includes(MOD.id):MOD.id=='lmd'&&r.v>=2);
+// Garde le travail le plus avancé entre ce navigateur et celui du professeur
+const avance=(a,b)=>{if(!a||!b)return a||b;const x=total(a),y=total(b);return x>y||x==y&&(a.m||0)>=(b.m||0)?a:b};
+const complet=o=>o?{...VIDE(),...migre(o)}:null;
+const FAUTES={nom:'Écris ton nom et ton prénom avec des lettres.',mdp:'Le mot de passe doit avoir au moins 6 caractères.',classe:'Le code de classe n\'est pas le bon. Demande-le à ton professeur.',existe:'Tu as déjà un compte dans cette classe. Connecte-toi, ou demande ton identifiant à ton professeur.',acces:'Identifiant ou mot de passe incorrect.',ancien:'Le mot de passe actuel n\'est pas le bon.',meme:'Choisis un mot de passe différent.',essais:'Trop d\'essais. Attends 15 minutes, ou demande à ton professeur.',plein:'La liste est pleine. Préviens ton professeur.',jeton:'Ta session est terminée. Connecte-toi de nouveau.',x:'Le service ne répond pas. Réessaie dans une minute.',net:'Pas de connexion. Vérifie Internet, puis réessaie.'};
+// La session reste dans l'onglet, ou dans le navigateur si l'élève choisit de rester connecté
+const lireSes=()=>{for(const m of['sessionStorage','localStorage'])try{const o=JSON.parse(window[m].getItem('ldd-ses'));if(o&&o.jeton&&o.id)return{o,m}}catch(e){}return null};
+const oublier=()=>{for(const m of['sessionStorage','localStorage'])try{window[m].removeItem('ldd-ses')}catch(e){}};
+const retenir=(o,m)=>{oublier();try{window[m].setItem('ldd-ses',JSON.stringify({jeton:o.jeton,id:o.id,nom:o.nom,classe:o.classe}))}catch(e){}};
+async function entrer(o,m){const loc=complet(lire(o.id));let r;
+ try{r=await api({a:'entrer',m:MOD.id,jeton:o.jeton})}catch(e){if(!loc)return FAUTES.net}
+ if(r&&!r.ok){if(r.e=='jeton')oublier();return FAUTES[r.e]||FAUTES.x}
+ SES=r?{jeton:r.jeton,id:r.id,nom:r.nom,classe:r.classe}:o;KEY=KEY0+':'+SES.id;retenir(SES,m);
+ if(r&&vieux(r))r={...r,etat:'',ancien:1};LIE=!!r&&!r.ancien;S=avance(loc,r?.etat?complet(JSON.parse(r.etat)):null)||VIDE();pied();route();plan(3);if(r?.provisoire)fenMdp(true);return''}
+function plan(s){if(!SES)return;SALE=true;if(!minut)minut=setTimeout(envoyer,s*1000)}
+async function envoyer(){minut=0;if(!SES||OCC)return;OCC=true;const c=SES.jeton,moi=()=>SES&&SES.jeton==c;let fini=false;
+ const ok=r=>{if(r.ok)return;if(r.e=='jeton'&&moi())fini=true;throw 0};
+ try{if(!LIE){const r=await api({a:'entrer',m:MOD.id,jeton:c});if(!moi())return;ok(r);if(vieux(r))throw 0;const d=r.etat?complet(JSON.parse(r.etat)):null,g=avance(S,d);LIE=true;if(g!==S){S=g;route()}}
+  SALE=false;const r=await api(paquet());ok(r);if(moi())etatS('Enregistré à '+heure())}
+ catch(e){if(moi()){SALE=true;etatS('Hors connexion : ton travail est gardé ici')}}
+ finally{OCC=false;if(fini){sortir();fen(1,FAUTES.jeton)}else if(SALE&&!minut)minut=setTimeout(envoyer,45000)}}
+function sortir(){partir();clearTimeout(minut);minut=0;SES=null;LIE=SALE=false;KEY=KEY0;oublier();S=VIDE();cur=L[0];pied();route()}
+const partir=()=>{if(SES&&LIE&&SALE&&!OCC&&navigator.sendBeacon(API,JSON.stringify(paquet())))SALE=false};
+if(SID){addEventListener('pagehide',partir);document.addEventListener('visibilitychange',()=>{if(document.hidden)partir()});addEventListener('online',()=>{if(SALE){clearTimeout(minut);envoyer()}})}
+// Temps de travail : compté seulement si l'élève a agi dans la dernière minute
+for(const t of['pointerdown','keydown','scroll'])addEventListener(t,()=>{actif=Date.now()},{passive:true});
+setInterval(()=>{if(document.hidden||Date.now()-actif>60000||SID&&!SES||!free(cur))return;S.tp[cur.id]=(S.tp[cur.id]||0)+15;save()},15000);
+// Page d'accueil avant la connexion
+function accueil(){doors();$('#lesson').innerHTML=`<div class="wrap acc"><div><h2>${MOD.accT}</h2><p>${MOD.accP||'Tu prévois ce que fera la base, tu vérifies, puis tu écris ton code SQL. Chaque erreur est expliquée.'}</p><div class="lv"><button class="go" id="a0">Créer mon compte</button><button id="a1">Se connecter</button></div></div>
+<ul><li><b>${MOD.nb[0].toUpperCase()+MOD.nb.slice(1)} portes</b>${MOD.acc}</li><li><b>Ton travail te suit</b>Tu le retrouves sur l'ordinateur du lycée et sur ton téléphone.</li><li><b>Ton professeur t'aide</b>Il voit où tu bloques et le code que tu as écrit.</li><li><b>Un seul compte</b>Le même compte ouvre <a href="../bac-sti/${location.search}">tous les sites</a> : HTML, CSS, JavaScript, SQL et PHP.</li></ul></div>`;
+ $('#a0').onclick=()=>fen(0);$('#a1').onclick=()=>fen(1)}
+// Fenêtre de connexion : 0 créer un compte, 1 se connecter
+let CL=null;const DLG=document.createElement('dialog');DLG.className='fen';DLG.setAttribute('aria-labelledby','ft');document.body.append(DLG);
+DLG.addEventListener('click',e=>{if(e.target==DLG&&!DLG.dataset.oblige)DLG.close()});DLG.addEventListener('cancel',e=>{if(DLG.dataset.oblige)e.preventDefault()});
+const OEIL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
+const champ=(n,t,a='',aide='')=>`<div class="ch"><label for="f_${n}">${t}</label>${a.includes('password')?`<span class="oe"><input id="f_${n}" name="${n}" required maxlength="60" ${a}><button type="button" aria-label="Afficher le mot de passe" aria-pressed="false">${OEIL}</button></span>`:`<input id="f_${n}" name="${n}" required ${a}>`}${aide?`<small>${aide}</small>`:''}</div>`;
+function cadre(h,oblige){DLG.innerHTML=`<div class="fg" aria-hidden="true"><i class="pt"></i><b>${MOD.nom}</b><span>${MOD.sous}</span></div><div class="fd">${oblige?'':'<button class="x" aria-label="Fermer">×</button>'}${h}</div>`;if(oblige)DLG.dataset.oblige=1;else delete DLG.dataset.oblige;
+ const x=DLG.querySelector('.x');if(x)x.onclick=()=>DLG.close();DLG.querySelectorAll('.oe button').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,v=i.type=='password';i.type=v?'text':'password';b.setAttribute('aria-pressed',v)});if(!DLG.open)DLG.showModal()}
+const occupe=(f,fn)=>{f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.go'),em=DLG.querySelector('.fe');if(b.disabled)return;const t=b.textContent;b.disabled=true;b.textContent='Un instant…';em.textContent='';let m;try{m=await fn()}catch(x){m=FAUTES.net}if(m&&f.isConnected){em.textContent=m;b.disabled=false;b.textContent=t}}};
+function fen(i,mot='',garde={}){cadre(`<div class="on" role="group" aria-label="Compte"><button type="button" aria-pressed="${i==1}">Connexion</button><button type="button" aria-pressed="${i==0}">Inscription</button></div>
+<h2 id="ft">${i?'Content de te revoir':'Crée ton compte'}</h2><form>${i?champ('id','Identifiant','autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="prenom.nom"')+champ('mdp','Mot de passe','type="password" autocomplete="current-password"')
+:`<div class="d2">${champ('prenom','Prénom','maxlength="40" autocomplete="given-name"')}${champ('nom','Nom','maxlength="40" autocomplete="family-name"')}</div><div class="d2"><div class="ch"><label for="f_classe">Classe</label><select id="f_classe" name="classe" required><option value="">Choisir</option></select></div>${champ('code','Code de classe','maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"')}</div>${champ('mdp','Mot de passe','type="password" minlength="6" autocomplete="new-password"','Au moins 6 caractères. Choisis-en un que tu n\'utilises pas ailleurs.')}`}
+<label class="ck"><input type="checkbox" name="g">Rester connecté (sur ton appareil personnel)</label><p class="fe" role="alert">${E(mot)}</p><button class="go">${i?'Se connecter':'Créer mon compte'}</button></form>
+<p class="fn">${i?'Mot de passe oublié ? Ton professeur peut t\'en donner un provisoire.':'Ton professeur te donne le code de classe. Il verra ta progression et ton code, jamais ton mot de passe.'}</p><p class="fn"><a href="suivi.html${location.search}">Espace professeur</a></p>`);
+ const f=DLG.querySelector('form'),[c,s]=DLG.querySelectorAll('.on button'),em=DLG.querySelector('.fe');c.onclick=()=>fen(1);s.onclick=()=>fen(0);f.querySelector('input').focus();
+ if(!i){const opt=()=>{for(const k of CL)f.classe.add(new Option(k,k));if(!CL.length)em.textContent='Aucune classe n\'est ouverte pour le moment.'};if(CL?.length)opt();else api({a:'classes'}).then(r=>{if(!r.ok)throw 0;CL=r.classes.map(String);if(f.isConnected)opt()}).catch(()=>{if(f.isConnected)em.textContent='Pas de connexion. Ferme cette fenêtre, puis réessaie.'})}
+ occupe(f,async()=>{const v=k=>f[k].value.trim(),r=await api(i?{a:'connecter',id:v('id'),mdp:f.mdp.value}:{a:'inscrire',nom:v('nom'),prenom:v('prenom'),classe:v('classe'),code:v('code'),mdp:f.mdp.value});if(!r.ok)return FAUTES[r.e]||FAUTES.x;
+  const m=await entrer(r,f.g.checked?'localStorage':'sessionStorage');if(m)return m;if(r.provisoire)return'';if(i)DLG.close();else bienvenue(r)})}
+function bienvenue(r){cadre(`<h2 id="ft">Bienvenue, ${E(r.nom)}</h2><p>Voici ton identifiant. Note-le : il te servira à chaque connexion.</p><p class="idt">${E(r.id)}</p><p class="fe"></p><button class="go">Commencer</button>`);const b=DLG.querySelector('.go');b.onclick=()=>DLG.close();b.focus()}
+function fenMdp(oblige){cadre(`<h2 id="ft">${oblige?'Choisis ton mot de passe':'Changer mon mot de passe'}</h2>${oblige?'<p>Tu as utilisé un mot de passe provisoire. Remplace-le pour continuer.</p>':''}<form>${champ('ancien',oblige?'Mot de passe provisoire':'Mot de passe actuel','type="password" autocomplete="current-password"')}${champ('mdp','Nouveau mot de passe','type="password" minlength="6" autocomplete="new-password"','Au moins 6 caractères.')}<p class="fe" role="alert"></p><button class="go">Enregistrer</button></form>`,oblige);
+ const f=DLG.querySelector('form');f.ancien.focus();occupe(f,async()=>{const m=lireSes()?.m||'sessionStorage',r=await api({a:'changer',jeton:SES.jeton,ancien:f.ancien.value,mdp:f.mdp.value});if(!r.ok)return FAUTES[r.e]||FAUTES.x;SES.jeton=r.jeton;retenir(SES,m);plan(1);delete DLG.dataset.oblige;DLG.close();etatS('Mot de passe changé')})}
+// Barre du haut : compte de l'élève
+const init=n=>n.split(' ').filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');
+function barre(){let b=$('#barre');if(!b){b=document.createElement('div');b.id='barre';document.body.prepend(b)}
+ b.innerHTML=`<div class="wrap"><b>${MOD.nom}</b><a class="aut" href="../bac-sti/${location.search}">Tous les sites</a>${SES?`<span id="sv" role="status"></span><details class="cpt"><summary><i aria-hidden="true">${E(init(SES.nom))}</i><span>${E(SES.nom)}</span></summary><div><p><b>${E(SES.nom)}</b><br>${E(SES.classe||'')}<br>Identifiant : ${E(SES.id)}</p><button id="cm">Changer mon mot de passe</button><button id="chg">Me déconnecter</button></div></details>`:'<button id="b1">Se connecter</button><button id="b0" class="go">Créer mon compte</button>'}</div>`;
+ if(SES){const d=b.querySelector('details');$('#cm').onclick=()=>{d.open=false;fenMdp(false)};$('#chg').onclick=()=>{sortir();scrollTo(0,0)};document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false})}else{$('#b1').onclick=()=>fen(1);$('#b0').onclick=()=>fen(0)}}
+// Bas de page : avec le lien de suivi, ou sans suivi (fichier à remettre au professeur)
+function pied(){const f=$('footer .wrap');if(SID){barre();f.innerHTML=`<p>${SES?'Ton professeur voit ta progression, ton temps de travail et ton code.':'TP proposé par Zouaghi Mohamed'}</p><a href="../bac-sti/${location.search}">Tous les sites</a><a href="suivi.html${location.search}">Espace professeur</a>`;return}
+ if(window.claude)return;const b=document.createElement('button');b.textContent='Remettre mon suivi au professeur';$('#reset').before(b);
+ b.onclick=()=>{b.remove();const d=document.createElement('form');d.className='rem';d.innerHTML='<label>Nom et prénom <input name="n" required maxlength="60" autocomplete="name"></label><label>Classe <input name="c" required maxlength="20"></label><button>Télécharger le fichier</button><span role="status"></span>';f.append(d);d.n.focus();
+  d.onsubmit=e=>{e.preventDefault();const nom=d.n.value.trim(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({suivi:MOD.id,nom,classe:d.c.value.trim(),date:Date.now(),etat:S})],{type:'application/json'}));a.download='suivi_'+MOD.court+'_'+nom.normalize('NFD').replace(/[^A-Za-z0-9]+/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9999);d.querySelector('span').textContent='Donne ce fichier à ton professeur.'}}}
+const route=()=>{if(SID&&!SES){accueil();return}if(location.hash=='#prof'&&!SID)PROF=true;show(L.find(l=>'#'+l.id==location.hash)||L[0])};
+let armed=0;$('#reset').onclick=e=>{const b=e.target;if(!armed){armed=1;b.textContent='Confirmer l\'effacement';setTimeout(()=>{armed=0;b.textContent='Effacer mon travail'},4000);return}armed=0;b.textContent='Effacer mon travail';S=VIDE();save();route()};
+// Reprend un travail enregistré avec la première version du site
+const migre=o=>{if(!o||o.ver==2)return o;const n={...VIDE(),done:o.done||{},voeux:o.voeux||[],code:o.code||{},b1:o.best||{}};for(const id in o.vu||{})if(id!='relation'&&id!='etrangere'){const v=o.vu[id];n.vu[id]={...(v.y&&{0:1}),...(v.n&&{1:1})}}return n};
+const start=d=>{try{S=Object.assign(S,migre(JSON.parse(localStorage.getItem(KEY)||'{"ver":2}')))}catch(e){}if(d&&d.code)S=migre(d);S={...VIDE(),...S};pied();let c=null;if(SID){S=VIDE();c=lireSes()}route();if(c)entrer(c.o,c.m).then(m=>{if(m)fen(1,m)});addEventListener('hashchange',()=>{route();if(SID&&!SES){fen(1);return}$('#lesson').scrollIntoView()})};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>

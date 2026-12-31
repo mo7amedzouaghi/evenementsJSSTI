@@ -968,7 +968,7 @@ function prog(){const l=cur,p=pct(l),nx=L[L.indexOf(l)+1];if(p==100&&!S.done[l.i
 // L'élève prévoit d'abord ; la réponse du SGBD s'affiche ensuite
 function look(e){if(e)PRED=null;const [r,h,cx,op,ca,qu]=cur.see(),O=op||cur.yn,k=typeof r=='boolean'?(r?0:1):r,vu=S.vu[cur.id]||{},d=$('#dec');
  if(PRED===null){d.className='dec q';d.innerHTML=`<p>${qu||cur.ask||'Que va-t-il se passer ?'}</p><div class="pr">${O.map((x,i)=>`<button type="button" data-p="${i}">${op?E(x):x}</button>`).join('')}</div>`;$('#see').innerHTML=(cx||'')+'<p class="att">Donne ta prévision pour voir la réponse.</p>'}
- else{const b=PRED==k;if(b){(S.vu[cur.id]??={})[ca??k]=1;prog()}d.className='dec '+(b?'y':'n');d.innerHTML=(b?'Bien prévu : ':'Non, la réponse est : ')+(op?E(O[k]):O[k])+(b?'':op?'<small>Lis les étapes, puis essaie une autre requête.</small><button type="button" id="nvr">Nouvelle requête</button>':'<small>Lis l\'explication, puis essaie un autre cas.</small>');$('#see').innerHTML=h}
+ else{const b=PRED==k;if(b){(S.vu[cur.id]??={})[ca??k]=1;prog()}d.className='dec '+(b?'y':'n');d.innerHTML=(b?'Bien prévu : ':'Non, la réponse est : ')+(op?E(O[k]):O[k])+(b?'':op?'<small>Lis les étapes, puis essaie '+(MOD.com?'encore':'une autre requête')+'.</small><button type="button" id="nvr">'+(MOD.com?'Nouvel essai':'Nouvelle requête')+'</button>':'<small>Lis l\'explication, puis essaie un autre cas.</small>');$('#see').innerHTML=h}
  const w=S.vu[cur.id]||{};$('#vus').innerHTML=cur.yn.map((x,i)=>`<span class="${w[i]?'T':''}">${w[i]?'✓':'○'} ${x}</span>`).join('')}
 // Niveau du code : 1 à compléter, 2 tout écrire
 const niv=()=>S.lv[cur.id]||1,cle=()=>cur.id+(niv()==2?'2':''),depart=()=>niv()==2?cur.v:cur.k;
@@ -981,7 +981,7 @@ function setCode(t){$('#code').value=t;typed();$('#out').innerHTML=''}
 
 function show(l){cur=l;PRED=null;doors();
 if(!free(l)){const p=L.find(x=>free(x)&&!S.done[x.id]);$('#lesson').innerHTML=`<div class="wrap intro"><h2>${l.t} : porte fermée</h2><p>Pour l'ouvrir, atteins d'abord 100 % dans la porte « ${L[L.indexOf(l)-1].nom} ».</p><p><a class="nx" href="#${p.id}">Aller à la porte ${p.nom}</a></p></div>`;return}
-const K=MOD.id=='lmd'?['(',')',',',"'",';','*','%','=','<','>','.','_']:l.id=='erreur'?['    ','(',')',',',"'",';']:l.mode=='txt'?['[',']','#','(',')',',','_']:['    ','(',')',',',';',"'",'_','=','<','>','.'];
+const K=MOD.K||(MOD.id=='lmd'?['(',')',',',"'",';','*','%','=','<','>','.','_']:l.id=='erreur'?['    ','(',')',',',"'",';']:l.mode=='txt'?['[',']','#','(',')',',','_']:['    ','(',')',',',';',"'",'_','=','<','>','.']);
 $('#lesson').innerHTML=`<div class="wrap intro"><h2>${l.t}</h2><p>${E(l.r)}</p></div><div class="pg" id="pg"></div>
 <section class="try"><div class="wrap two"><div><h3>Prévois, puis vérifie</h3><p>${E(l.but)}</p><p class="vus" id="vus"></p><div class="win"><div class="u">${E(l.src||'Choisis un type, puis une valeur')}</div><form id="demo">${l.form}<div id="dec" role="status" tabindex="-1"></div></form></div>
 ${l.html?`<details><summary>Voir le code SQL de l'exemple</summary><pre>${color(l.html)}</pre></details>`:''}</div>
@@ -995,16 +995,16 @@ ${l.desc?`<div class="scroll"><table class="desc"><tr><th>Champ</th><th>Descript
 <div class="lv" style="margin-top:14px"><button class="go" id="run">Tester mon code</button></div><div id="out" role="status"></div></section>
 <section class="sec"><h3>QCM</h3><div id="qcm"></div></section></div><div id="fin"></div>`;
 ouvrir();look();qcm();prog();
-$('#demo').addEventListener('input',look);$('#demo').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){PRED=+b.dataset.p;look();$('#dec').focus()}if(e.target.id=='nvr'){const k=l.id+$('#f-cas').value;VAR[k]=1-(VAR[k]||0);PRED=null;look();$('#dec').focus()}});$('#demo').addEventListener('submit',e=>e.preventDefault());
+$('#demo').addEventListener('input',look);$('#demo').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){PRED=+b.dataset.p;look();$('#dec').focus()}if(e.target.id=='nvr'){const k=l.id+$('#f-cas').value;VAR[k]=1-(VAR[k]||0);PRED=null;look();$('#dec').focus()}});$('#demo').addEventListener('submit',e=>e.preventDefault());if(l.un)$('#un').onclick=()=>{document.querySelectorAll(`#demo [name=${l.un}]`).forEach(b=>b.checked=false);look(1)};
 $('#code').addEventListener('input',typed);
-$('#code').addEventListener('keydown',e=>{const a=e.target;if(e.key=='Enter'){e.preventDefault();const b=a.value.slice(0,a.selectionStart),t=b.slice(b.lastIndexOf('\n')+1);put('\n'+t.match(/^ */)[0]+(/\(\s*$/.test(t)?'    ':''))}});
+$('#code').addEventListener('keydown',e=>{const a=e.target;if(e.key=='Enter'){e.preventDefault();const b=a.value.slice(0,a.selectionStart),t=b.slice(b.lastIndexOf('\n')+1);put('\n'+t.match(/^ */)[0]+(/[({]\s*$/.test(t)||MOD.id=='html'&&/<(?!meta|link|img|br|hr|input|source|\/|!)\w[^<>]*>\s*$/.test(t)?'    ':''))}});
 $('.keys').onpointerdown=e=>e.preventDefault();$('.keys').onclick=e=>{const b=e.target.closest('button');if(b)put(b.dataset.k)};
 $('#lv1').onclick=()=>{S.lv[l.id]=1;save();ouvrir()};$('#lv2').onclick=()=>{S.lv[l.id]=2;save();ouvrir()};$('#run').onclick=run;
 let sur=0;$('#rec').onclick=e=>{const b=e.target;if(!sur){sur=1;b.textContent='Confirmer';setTimeout(()=>{sur=0;b.textContent='Recommencer'},3000);return}sur=0;b.textContent='Recommencer';setCode(depart())};
 // Au niveau « Tout écrire », on ne colle pas un code déjà fait
 const bloc=e=>{const t=(e.clipboardData||e.dataTransfer)?.getData('text')||'';if(niv()==2&&t.length>30){e.preventDefault();$('#out').innerHTML='<p class="msg n">Ici, on écrit le code soi-même.<small>Tu peux coller un petit morceau, pas une commande entière.</small></p>'}};$('#code').addEventListener('paste',bloc);$('#code').addEventListener('drop',bloc);}
 // Affiche le code du niveau choisi ; chaque niveau garde son propre code
-function ouvrir(){const n=niv();$('#code').value=S.code[cle()]??depart();$('#ext').textContent=cur.id+(texte()?'.txt':'.sql');$('#lv1').setAttribute('aria-pressed',n==1);$('#lv2').setAttribute('aria-pressed',n==2);$('#nvm').textContent=n==1?'Ce niveau donne 30 points. Il prépare le niveau à 50 points, nécessaire pour atteindre 100 %.':'Ce niveau donne 50 points.';$('#out').innerHTML='';paint()}
+function ouvrir(){const n=niv();$('#code').value=S.code[cle()]??depart();$('#ext').textContent=cur.id+(texte()?'.txt':'.'+(MOD.ext||'sql'));$('#lv1').setAttribute('aria-pressed',n==1);$('#lv2').setAttribute('aria-pressed',n==2);$('#nvm').textContent=n==1?'Ce niveau donne 30 points. Il prépare le niveau à 50 points, nécessaire pour atteindre 100 %.':'Ce niveau donne 50 points.';$('#out').innerHTML='';paint()}
 
 // Les points se gagnent au premier clic. Après une erreur : l'explication, puis une nouvelle question
 function qcm(){const id=cur.id;$('#qcm').innerHTML=QCM[id].map((_,i)=>{const [z,[src,q,o,r,j]]=quiz(id,i),f=z.a!==undefined,b=z.a===r,k=Math.floor(z.n/2)%o.length,O=o.map((x,m)=>m).map((m,p,a)=>a[(p+k)%o.length]);
@@ -1016,7 +1016,7 @@ $('#lesson').addEventListener('click',e=>{const b=e.target.closest('[data-q]'),n
 const SUITE=MOD.suite;
 const voeu=()=>S.voeux.length?'Bonjour Monsieur, j\'ai ouvert les '+MOD.nb+' portes du '+MOD.court+'. Pour la suite, je voudrais : '+SUITE.map(x=>x[0]).filter(x=>S.voeux.includes(x)).join(', ')+'.':'';
 function fin(){$('#fin').innerHTML=`<section class="fin"><div class="wrap"><h2 id="finh" tabindex="-1">Bravo, tu as terminé la porte Bac !</h2>
-<p>${MOD.bilan}</p><p>Tu as vu des messages d'erreur ? C'est normal : le SGBD t'a dit ce qu'il refusait, et tu as appris à le lire. Au bac, on te demande souvent cette explication. Courage, continue !</p>
+<p>${MOD.bilan}</p><p>Tu as vu des messages d'erreur ? C'est normal. ${MOD.fin||'Le SGBD t\'a dit ce qu\'il refusait, et tu as appris à le lire. Au bac, on te demande souvent cette explication.'} Courage, continue !</p>
 <p>${MOD.autre.m} <a class="nx" href="${MOD.autre.u}${location.search}">${MOD.autre.b}</a></p>
 <h3>Quelles portes veux-tu ouvrir ensuite ?</h3><p>Choisis une ou plusieurs portes.</p><div class="vx">${SUITE.map(([a,b])=>`<button data-v="${a}" aria-pressed="false"><b>${a}</b>${b}</button>`).join('')}</div><div id="vm" role="status"></div></div></section>`;
 $('.vx').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;S.voeux=S.voeux.includes(v)?S.voeux.filter(x=>x!=v):[...S.voeux,v];save();vote()};vote()}
@@ -1025,14 +1025,17 @@ function vote(){document.querySelectorAll('.vx button').forEach(b=>b.setAttribut
 $('#lesson').addEventListener('click',e=>{if(e.target.id=='vf'){e.preventDefault();$('.fin').scrollIntoView();$('#finh').focus({preventScroll:true})}});
 
 function run(){const c=$('#code').value,l=cur,o=$('#out'),msg=(k,m,s)=>`<p class="msg ${k}">${m}${s?`<small>${s}</small>`:''}</p>`;
- const nu=c.replace(/--.*/g,'');if(/_{3,}/.test(nu)){const i=c.split('\n').findIndex(x=>/_{3,}/.test(x.replace(/--.*/,'')));o.innerHTML=msg('n','Le code n\'est pas encore complet.',`Il reste des ____ à compléter, à partir de la ligne ${i+1}.`);return}
- if(!nu.trim()){o.innerHTML=msg('n','Ton code est vide.','Écris les commandes, ou reviens au premier niveau.');return}
- const nv=niv(),{err,R,good,T,det}=verifier(l,c,nv);let h='';
+ const nu=MOD.com?sansCom(c):c.replace(/--.*/g,'');if(/_{3,}/.test(nu)){const i=c.split('\n').findIndex(x=>/_{3,}/.test(MOD.com?x:x.replace(/--.*/,'')));o.innerHTML=msg('n','Le code n\'est pas encore complet.',`Il reste des ____ à compléter, à partir de la ligne ${i+1}.`);return}
+ if(!nu.trim()){o.innerHTML=msg('n','Ton code est vide.',MOD.com?'Écris une réponse, ou reviens au premier niveau.':'Écris les commandes, ou reviens au premier niveau.');return}
+ const nv=niv(),V=verifier(l,c,nv);if(!V.then)return resultat(l,nv,V);
+ // Sites du web : le code tourne dans une page isolée, la réponse arrive un peu après
+ const b=$('#run');b.disabled=true;o.innerHTML='<p>Test en cours...</p>';V.catch(e=>({err:{message:e.message},R:null})).then(v=>{b.disabled=false;if(cur==l&&o.isConnected&&nv==niv())resultat(l,nv,v)})}
+function resultat(l,nv,{err,R,good,T,det}){const o=$('#out'),msg=(k,m,s)=>`<p class="msg ${k}">${m}${s?`<small>${s}</small>`:''}</p>`;let h='';
  if(err)h+=msg('n',`${err.no?'Erreur #'+err.no:'Erreur'}${err.ln?', ligne '+err.ln:''} : ${E(err.message)}`,E(err.tip||'Relis cette ligne.')+(R?'<br>Le SGBD s\'arrête ici : les commandes suivantes ne sont pas exécutées.':''));
  if(!R){S.ess[l.id]=(S.ess[l.id]||0)+1;S.suite[l.id]=(S.suite[l.id]||0)+1;S.rate[l.id]=['Écriture : '+err.message.slice(0,90)];save()}
  if(R){const n=T.length,all=good==n&&!err,B=nv==2?S.b2:S.b1;S.ess[l.id]=(S.ess[l.id]||0)+1;S.suite[l.id]=all?0:(S.suite[l.id]||0)+1;S.rate[l.id]=err?['Commande refusée : '+err.message.slice(0,90)]:T.filter((t,i)=>!R[i].ok).map(t=>t.n);B[l.id]=Math.max(B[l.id]||0,Math.min(good/n,err?.98:1));prog();
   const tips=[...new Set(T.filter((t,i)=>!R[i].ok&&t.tip).map(t=>t.tip))].slice(0,err?0:2);
-  if(all)h+=nv==1?msg('y','Tous les tests sont justes : 30 points.',S.b2[l.id]==1?'':`Passe maintenant au niveau « ${l.lv?l.lv[1]:'Tout écrire'} » pour obtenir les 50 points.`):msg('y','Tous les tests sont justes : 50 points.'+(pct(l)==100?'':' Termine les prévisions et le QCM pour atteindre 100 %.'));else if(!err)h+=msg('n',`${good} test${good>1?'s':''} sur ${n}.`,tips.map(E).join('<br>')||'Compare la première ligne fausse avec la description des champs.');
+  if(all)h+=nv==1?msg('y','Tous les tests sont justes : 30 points.',S.b2[l.id]==1?'':`Passe maintenant au niveau « ${l.lv?l.lv[1]:'Tout écrire'} » pour obtenir les 50 points.`):msg('y','Tous les tests sont justes : 50 points.'+(pct(l)==100?'':' Termine les prévisions et le QCM pour atteindre 100 %.'));else if(!err)h+=msg('n',`${good} test${good>1?'s':''} sur ${n}.`,tips.map(MOD.com?md:E).join('<br>')||(MOD.com?'Relis l\'énoncé de la première ligne fausse.':'Compare la première ligne fausse avec la description des champs.'));
   h+=`<div class="scroll"><table class="res"><tr><th>Test</th><th>Attendu</th><th>Obtenu</th><th>Résultat</th></tr>${T.map((t,i)=>`<tr><td>${E(t.n)}</td><td>${E(t.w)}</td><td>${E(R[i].g)}</td><td class="${R[i].ok?'T':'F'}">${R[i].ok?'juste':'faux'}</td></tr>`).join('')}</table></div>`;
   if(all&&nv==2)h+=`<details><summary>Comparer avec le corrigé</summary><pre>${teinte(l.sol)}</pre></details>`;h+=apresTest(l,{T,R,det})}
  o.innerHTML=h}
@@ -1048,9 +1051,9 @@ const api=o=>fetch(API,{method:'POST',body:JSON.stringify(o),signal:AbortSignal.
 const lire=c=>{try{return JSON.parse(localStorage.getItem(KEY0+':'+c))}catch(e){return null}};
 const etatS=t=>{const e=$('#sv');if(e)e.textContent=t};
 const heure=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-const paquet=()=>{let e=JSON.stringify(S);if(e.length>40000)e=JSON.stringify({...S,code:Object.fromEntries(Object.entries(S.code).map(([k,v])=>[k,String(v).slice(0,2000)]))});return{a:'envoyer',m:MOD.id,jeton:SES.jeton,etat:e,pct:Object.fromEntries(L.map(l=>[l.id,pct(l)]))}};
-// Un script Google d'avant le LMD rangerait ce travail à la place de celui du LDD : on attend sa mise à jour
-const vieux=r=>MOD.id!='ldd'&&!(r.v>=2);
+const paquet=()=>{let e=JSON.stringify(S);if(e.length>40000){const n=Object.keys(S.code).length;e=JSON.stringify({...S,code:Object.fromEntries(Object.entries(S.code).map(([k,v])=>[k,String(v).slice(0,Math.floor(22000/n))]))})}return{a:'envoyer',m:MOD.id,jeton:SES.jeton,etat:e,pct:Object.fromEntries(L.map(l=>[l.id,pct(l)]))}};
+// Un script Google qui ne connaît pas ce site rangerait le travail à la place d'un autre : on attend sa mise à jour
+const vieux=r=>MOD.id!='ldd'&&!(r.mods?r.mods.includes(MOD.id):MOD.id=='lmd'&&r.v>=2);
 // Garde le travail le plus avancé entre ce navigateur et celui du professeur
 const avance=(a,b)=>{if(!a||!b)return a||b;const x=total(a),y=total(b);return x>y||x==y&&(a.m||0)>=(b.m||0)?a:b};
 const complet=o=>o?{...VIDE(),...migre(o)}:null;
@@ -1078,8 +1081,8 @@ if(SID){addEventListener('pagehide',partir);document.addEventListener('visibilit
 for(const t of['pointerdown','keydown','scroll'])addEventListener(t,()=>{actif=Date.now()},{passive:true});
 setInterval(()=>{if(document.hidden||Date.now()-actif>60000||SID&&!SES||!free(cur))return;S.tp[cur.id]=(S.tp[cur.id]||0)+15;save()},15000);
 // Page d'accueil avant la connexion
-function accueil(){doors();$('#lesson').innerHTML=`<div class="wrap acc"><div><h2>${MOD.accT}</h2><p>Tu prévois ce que fera la base, tu vérifies, puis tu écris ton code SQL. Chaque erreur est expliquée.</p><div class="lv"><button class="go" id="a0">Créer mon compte</button><button id="a1">Se connecter</button></div></div>
-<ul><li><b>${MOD.nb[0].toUpperCase()+MOD.nb.slice(1)} portes</b>${MOD.acc}</li><li><b>Ton travail te suit</b>Tu le retrouves sur l'ordinateur du lycée et sur ton téléphone.</li><li><b>Ton professeur t'aide</b>Il voit où tu bloques et le code que tu as écrit.</li><li><b>Un seul compte</b>Le même compte ouvre aussi le <a href="${MOD.autre.u}${location.search}">site du ${MOD.autre.t}</a>.</li></ul></div>`;
+function accueil(){doors();$('#lesson').innerHTML=`<div class="wrap acc"><div><h2>${MOD.accT}</h2><p>${MOD.accP||'Tu prévois ce que fera la base, tu vérifies, puis tu écris ton code SQL. Chaque erreur est expliquée.'}</p><div class="lv"><button class="go" id="a0">Créer mon compte</button><button id="a1">Se connecter</button></div></div>
+<ul><li><b>${MOD.nb[0].toUpperCase()+MOD.nb.slice(1)} portes</b>${MOD.acc}</li><li><b>Ton travail te suit</b>Tu le retrouves sur l'ordinateur du lycée et sur ton téléphone.</li><li><b>Ton professeur t'aide</b>Il voit où tu bloques et le code que tu as écrit.</li><li><b>Un seul compte</b>Le même compte ouvre <a href="../bac-sti/${location.search}">tous les sites</a> : HTML, CSS, JavaScript, SQL et PHP.</li></ul></div>`;
  $('#a0').onclick=()=>fen(0);$('#a1').onclick=()=>fen(1)}
 // Fenêtre de connexion : 0 créer un compte, 1 se connecter
 let CL=null;const DLG=document.createElement('dialog');DLG.className='fen';DLG.setAttribute('aria-labelledby','ft');document.body.append(DLG);
@@ -1104,10 +1107,10 @@ function fenMdp(oblige){cadre(`<h2 id="ft">${oblige?'Choisis ton mot de passe':'
 // Barre du haut : compte de l'élève
 const init=n=>n.split(' ').filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');
 function barre(){let b=$('#barre');if(!b){b=document.createElement('div');b.id='barre';document.body.prepend(b)}
- b.innerHTML=`<div class="wrap"><b>${MOD.nom}</b><a class="aut" href="${MOD.autre.u}${location.search}">Site du ${MOD.autre.t}</a>${SES?`<span id="sv" role="status"></span><details class="cpt"><summary><i aria-hidden="true">${E(init(SES.nom))}</i><span>${E(SES.nom)}</span></summary><div><p><b>${E(SES.nom)}</b><br>${E(SES.classe||'')}<br>Identifiant : ${E(SES.id)}</p><button id="cm">Changer mon mot de passe</button><button id="chg">Me déconnecter</button></div></details>`:'<button id="b1">Se connecter</button><button id="b0" class="go">Créer mon compte</button>'}</div>`;
+ b.innerHTML=`<div class="wrap"><b>${MOD.nom}</b><a class="aut" href="../bac-sti/${location.search}">Tous les sites</a>${SES?`<span id="sv" role="status"></span><details class="cpt"><summary><i aria-hidden="true">${E(init(SES.nom))}</i><span>${E(SES.nom)}</span></summary><div><p><b>${E(SES.nom)}</b><br>${E(SES.classe||'')}<br>Identifiant : ${E(SES.id)}</p><button id="cm">Changer mon mot de passe</button><button id="chg">Me déconnecter</button></div></details>`:'<button id="b1">Se connecter</button><button id="b0" class="go">Créer mon compte</button>'}</div>`;
  if(SES){const d=b.querySelector('details');$('#cm').onclick=()=>{d.open=false;fenMdp(false)};$('#chg').onclick=()=>{sortir();scrollTo(0,0)};document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false})}else{$('#b1').onclick=()=>fen(1);$('#b0').onclick=()=>fen(0)}}
 // Bas de page : avec le lien de suivi, ou sans suivi (fichier à remettre au professeur)
-function pied(){const f=$('footer .wrap');if(SID){barre();f.innerHTML=`<p>${SES?'Ton professeur voit ta progression, ton temps de travail et ton code.':'TP proposé par Zouaghi Mohamed'}</p><a href="${MOD.autre.u}${location.search}">Site du ${MOD.autre.t}</a><a href="suivi.html${location.search}">Espace professeur</a>`;return}
+function pied(){const f=$('footer .wrap');if(SID){barre();f.innerHTML=`<p>${SES?'Ton professeur voit ta progression, ton temps de travail et ton code.':'TP proposé par Zouaghi Mohamed'}</p><a href="../bac-sti/${location.search}">Tous les sites</a><a href="suivi.html${location.search}">Espace professeur</a>`;return}
  if(window.claude)return;const b=document.createElement('button');b.textContent='Remettre mon suivi au professeur';$('#reset').before(b);
  b.onclick=()=>{b.remove();const d=document.createElement('form');d.className='rem';d.innerHTML='<label>Nom et prénom <input name="n" required maxlength="60" autocomplete="name"></label><label>Classe <input name="c" required maxlength="20"></label><button>Télécharger le fichier</button><span role="status"></span>';f.append(d);d.n.focus();
   d.onsubmit=e=>{e.preventDefault();const nom=d.n.value.trim(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({suivi:MOD.id,nom,classe:d.c.value.trim(),date:Date.now(),etat:S})],{type:'application/json'}));a.download='suivi_'+MOD.court+'_'+nom.normalize('NFD').replace(/[^A-Za-z0-9]+/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9999);d.querySelector('span').textContent='Donne ce fichier à ton professeur.'}}}

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Espace professeur : Neuf portes HTML</title>
+<meta name="suivi" content="AKfycbzN2jZFHbkOrDOMoNHXFb7uQ96QuaqRokpU9URf8vOZ2r7lr06dGqyCrfGpNSzIF55F-g">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Tableau de bord du professeur pour suivre chaque élève sur le site Neuf portes HTML : le HTML. Progression par porte, élèves à aider, essais, temps de travail, code écrit, erreurs de la classe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Great+Vibes&family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--b:#0b4f9c;--b2:#083a75;--pale:#e8f2fc;--rose:#b3165f;--ink:#14263d;--mut:#4a5d74;--ok:#1b7f3b;--no:#b3261e;--line:#b9cbe0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,sans-serif}
+h1,h2,h3{font-family:"El Messiri",Georgia,serif;line-height:1.15;margin:0;color:var(--b)}h2{font-size:28px;margin-bottom:12px;outline:0}h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:75ch}code,pre{font-family:"Source Code Pro",Consolas,monospace}code{background:var(--pale);padding:1px 5px;border-radius:4px;font-size:.9em}a{color:var(--b);font-weight:600}
+.wrap{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}.scroll{overflow-x:auto}
+button,select,input{font:inherit}button,.btn{display:inline-flex;align-items:center;cursor:pointer;min-height:44px;border-radius:8px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:600;padding:6px 16px}button.go{background:var(--b);color:#fff}button:disabled{opacity:.6;cursor:default}
+input:not([type=checkbox]):not([type=file]),select{min-height:44px;border:1px solid #6b7d92;border-radius:8px;padding:4px 10px;background:#fff;color:var(--ink);max-width:100%}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.aut{color:var(--b);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+#barre{border-bottom:1px solid var(--line);background:#fff}#barre .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:66px;padding-top:8px;padding-bottom:8px}#barre b.mq{font:700 22px "El Messiri",Georgia,serif;color:var(--b)}#barre b.mq small{display:block;font:600 14px "Source Sans 3",Arial,sans-serif;color:var(--mut)}
+#menu{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1 1 0}#menu a{padding:10px 14px;border-radius:8px;text-decoration:none}#menu a[aria-current]{background:var(--pale);color:var(--b2)}#etat{margin:0 0 0 auto;font-size:15px;color:var(--mut)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.dg{border-color:var(--no);color:var(--no)}.er{color:var(--no);font-weight:600;margin:8px 0;min-height:26px}
+.porte{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);max-width:820px;margin:20px auto 34px;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(20,38,61,.14)}.fg{background:linear-gradient(#5fb0e6,#d8eefb 78%,#fff 78.2%);display:grid;place-items:end center;padding:36px 20px 40px}.pt{display:block;width:150px;height:235px;border-radius:999px 999px 0 0;border:9px solid #d9c7a3;border-bottom:0;background:radial-gradient(circle,#06254b 0 2px,transparent 2.6px) 0 0/14px 16px,linear-gradient(90deg,#1565bd 49%,#06254b 49% 51%,#0b4f9c 51%)}
+.fd{padding:38px clamp(20px,5vw,48px)}.fd h1{font-size:32px;margin-bottom:10px}.fd label{font-weight:600;display:block;margin-bottom:4px}.fd input{width:100%;min-height:50px!important}.fd .go{width:100%;min-height:50px;justify-content:center}.oe{position:relative;display:block}.oe input{padding-right:54px!important}.oe button{position:absolute;right:2px;top:3px;width:44px;padding:10px;border:0;background:none;color:var(--mut)}.oe [aria-pressed=true]{color:var(--b)}.oe svg{width:24px}@media(max-width:700px){.porte{grid-template-columns:minmax(0,1fr)}.fg{display:none}}
+#dlg{border:0;border-radius:16px;padding:28px;width:min(520px,calc(100vw - 24px));color:var(--ink);box-shadow:0 30px 80px rgba(6,37,75,.45)}#dlg::backdrop{background:rgba(6,37,75,.62)}.idt{font:600 25px "Source Code Pro",monospace;background:var(--pale);border-radius:10px;padding:14px;text-align:center}
+#fc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px}#fc label{font-weight:600}#fc .er{width:100%;margin:0}.lien{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;max-width:none;overflow-wrap:anywhere}.cla{border-collapse:collapse;min-width:640px}.cla th,.cla td{text-align:left;padding:10px 26px 10px 0;border-bottom:1px solid var(--line)}.cla code{font-size:21px;letter-spacing:.08em}.cla button{margin-right:8px}
+main{padding:28px 0 56px}main section{margin-top:36px}
+.outils{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:18px}.outils label{display:flex;align-items:center;gap:8px;font-weight:600}
+.bilan{font-size:20px}.nt{color:var(--mut);font-size:15px}.vide{font-size:19px}
+.aid{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 32px}.aid li{padding:9px 0;border-bottom:1px solid var(--line)}.aid span{display:block}@media(max-width:400px){.aid{grid-template-columns:1fr}}
+.tr{display:block;height:7px;border-radius:9px;background:#d5e1ee;overflow:hidden}.tr b{display:block;height:100%;background:var(--b);border-radius:9px}.tr.full b{background:var(--ok)}
+.gr{border-collapse:separate;border-spacing:0;width:100%;min-width:1060px;font-size:16px}.gr th,.gr td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.gr thead th{background:var(--pale);color:var(--b2);font-size:15px;white-space:nowrap}
+.gr tr>th:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:150px;font-weight:600}.gr thead tr>th:first-child{background:var(--pale)}.gr th small{display:block;font-weight:400;color:var(--mut)}
+.gr td.p{min-width:84px}.gr td.p span{display:block;font-variant-numeric:tabular-nums;margin-bottom:3px;white-space:nowrap}.gr td.f span{font-weight:700}.gr .t{font-weight:700;white-space:nowrap}.gr tfoot th,.gr tfoot td{border-top:2px solid var(--b);font-weight:700}
+.deuxc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px;margin-bottom:14px}@media(max-width:760px){.deuxc{grid-template-columns:minmax(0,1fr)}}
+.bl{list-style:none;margin:0;padding:0}.bl li{padding:10px 0;border-bottom:1px solid var(--line)}.bl p{margin:0;overflow-wrap:anywhere}.bl small{color:var(--mut);font-size:15px}.ligne{display:flex;align-items:center;gap:12px}.ligne .tr{flex:1;height:10px}.ligne span{min-width:74px;text-align:right;font-weight:600}
+.po{border-top:1px solid var(--line);padding-top:18px;margin-top:22px!important}.po h3{display:flex;justify-content:space-between;gap:12px}.po .tr{margin-bottom:10px}.al{background:#fde4e2;color:#7d1510;font-weight:600;border-radius:8px;padding:10px 14px}
+details{margin-top:6px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;color:var(--b)}pre{margin:0 0 10px;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;line-height:1.5;overflow:auto;max-height:420px}
+.c1{color:#008000}.c2{color:#a31515}.c3{color:#0000ff}.c4{color:#098658}.c5{color:#7a3e9d}.key{text-decoration:underline;color:#0b4f9c}.br{color:#6b7885}
+#fm,#pm{color:var(--no);font-weight:600;margin:8px 0}#pf{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}#pf label{flex:1;min-width:240px;font-weight:600}#pf input{width:100%}
+ol{padding-left:24px;max-width:75ch}ol li{margin-bottom:8px}
+@media(max-width:700px){#menu{flex-basis:100%}}
+</style></head><body>
+<div id="barre"><div class="wrap"><b class="mq">Neuf portes HTML<small>Espace professeur, HTML</small></b><label class="aut">Site <select id="aut"><option value="../html/suivi.html" selected>HTML</option><option value="../css/suivi.html">CSS</option><option value="../js/suivi.html">JavaScript</option><option value="../sql-ldd/suivi.html">SQL, le LDD</option><option value="../sql-lmd/suivi.html">SQL, le LMD</option><option value="../php/suivi.html">PHP</option></select></label><nav id="menu" aria-label="Espace professeur" hidden><a href="#" id="nel">Élèves</a><a href="#classes" id="ncl">Classes</a><p id="etat" role="status"></p><button id="act2">Actualiser</button><button id="csv">Exporter pour Excel</button><button id="quit">Se déconnecter</button></nav></div></div>
+<main><div id="acc" class="wrap">
+<div class="porte"><div class="fg" aria-hidden="true"><i class="pt"></i></div><div class="fd"><h1>Espace professeur</h1>
+<form id="log"><p>Suivez vos élèves, aidez ceux qui bloquent et gérez vos classes.</p><label for="mp">Mot de passe</label><span class="oe"><input id="mp" name="p" type="password" required autocomplete="current-password"><button type="button" id="oeil" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button></span><p id="em" class="er" role="alert"></p><button class="go">Se connecter</button><p class="nt" style="margin-top:14px">Mot de passe oublié ? Dans votre feuille Google : Suivi LDD > Choisir mon mot de passe professeur.</p></form>
+<p id="pose">Ce site n'est pas encore relié à votre feuille Google. Suivez l'installation ci-dessous, ou découvrez l'espace avec des élèves inventés.</p>
+<p style="margin-top:18px"><button id="exe">Voir une classe d'exemple</button></p><p><a href="index.html">Aller au site des élèves</a></p></div></div>
+<details><summary>Ouvrir les fichiers remis par des élèves</summary><p>Si le site est utilisé sans compte, l'élève clique en bas de page sur « Remettre mon suivi au professeur » et vous donne son fichier. Vous pouvez en choisir plusieurs.</p><p><input type="file" id="fi" accept=".json,application/json" multiple aria-label="Fichiers de suivi des élèves"></p><p id="fm" role="alert"></p></details>
+<details id="inst"><summary>Installation avec Google Sheets</summary><ol>
+<li>Créez une feuille Google Sheets, puis ouvrez <b>Extensions > Apps Script</b>. Effacez le contenu, collez le script ci-dessous et enregistrez.</li>
+<li>Rechargez la feuille. Dans le menu <b>Suivi LDD</b>, choisissez <b>Choisir mon mot de passe professeur</b> et acceptez l'autorisation demandée par Google.</li>
+<li>Dans Apps Script : <b>Déployer > Nouveau déploiement > Application Web</b>. Exécuter en tant que : <b>Moi</b>. Accès : <b>Tout le monde</b>. Copiez l'adresse qui finit par /exec et collez-la ici.</li></ol>
+<form id="pf"><label>Adresse de l'application Web<input name="u" required autocomplete="off"></label><button class="go">Relier</button></form><p id="pm" role="alert"></p><p><button id="cg">Copier le script</button></p><pre id="gs"></pre></details>
+</div><div id="vue"></div></main><dialog id="dlg"></dialog>
+<script>
+{
+const GS="/** @OnlyCurrentDoc */\n// Comptes et suivi des élèves : sites HTML, CSS, JavaScript, SQL et PHP. À coller dans Extensions > Apps Script d'une feuille Google Sheets.\n// Un site : le nom de sa feuille de suivi, puis ses portes\nvar MODULES = {\n  ldd: ['Suivi', 'relation', 'creation', 'contrainte', 'etrangere', 'erreur', 'modification', 'bac'],\n  lmd: ['Suivi LMD', 'maj', 'selection', 'condition', 'date', 'jointure', 'agregat', 'groupe', 'imbriquee', 'passage', 'bac'],\n  html: ['Suivi HTML', 'page', 'zone', 'texte', 'media', 'liste', 'tableau', 'champ', 'choix', 'bac'],\n  css: ['Suivi CSS', 'selecteur', 'texte', 'fond', 'boite', 'place', 'liste', 'etat', 'animation', 'bac'],\n  js: ['Suivi JavaScript', 'variable', 'portee', 'condition', 'boucle', 'chaine', 'date', 'attribut', 'style', 'select', 'chiffres', 'liste', 'radio', 'checkbox', 'complet', 'bac'],\n  php: ['Suivi PHP', 'variable', 'chaine', 'boucle', 'date', 'formulaire', 'connexion', 'insertion', 'affichage', 'bac']\n};\nvar MODS = Object.keys(MODULES);\nvar LETTRES = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';\n\nfunction onOpen() {\n  SpreadsheetApp.getUi().createMenu('Suivi LDD')\n    .addItem('Choisir mon mot de passe professeur', 'motDePasseProf')\n    .addToUi();\n}\n\n// ---------- Feuilles ----------\nfunction classeur() { return SpreadsheetApp.getActiveSpreadsheet(); }\nfunction feuilleClasses() { return feuille('Classes', ['Classe', 'Code de classe']); }\nfunction feuilleEleves() { return feuille('Eleves', ['Classe', 'Nom', 'Prénom', 'Identifiant', 'Inscrit le', 'Sel', 'Empreinte', 'Jeton']); }\n// m : le site. Un site inconnu est traité comme le LDD, le premier site\nfunction site(m) { return MODULES[MODS.indexOf(m) < 0 ? 'ldd' : m]; }\nfunction portes(m) { return site(m).slice(1); }\nfunction nomSuivi(m) { return site(m)[0]; }\nfunction feuilleSuivi(m) { return feuille(nomSuivi(m), ['Jeton', 'Dernier envoi'].concat(portes(m), ['Etat'])); }\n// Lecture seule : ne crée pas la feuille\nfunction suivis(m, large) { var f = classeur().getSheetByName(nomSuivi(m)); return f ? lignes(f, large) : []; }\nfunction preparer() { feuilleClasses(); feuilleEleves(); MODS.forEach(feuilleSuivi); secret('poivre'); }\n\nfunction feuille(nom, titres) {\n  var f = classeur().getSheetByName(nom) || classeur().insertSheet(nom);\n  if (f.getLastRow() < 2 && f.getRange(1, 1, 1, titres.length).getValues()[0].join() !== titres.join()) {\n    f.getRange(1, 1, 1, titres.length).setValues([titres]).setFontWeight('bold');\n    f.setFrozenRows(1);\n  }\n  return f;\n}\nfunction lignes(f, large) {\n  var n = f.getLastRow() - 1;\n  return n < 1 ? [] : f.getRange(2, 1, n, large).getValues();\n}\n// Tout est écrit comme du texte : « 4E1 » ne devient pas un nombre\nfunction ecrire(f, r, l) { f.getRange(r, 1, 1, l.length).setNumberFormat('@').setValues([l]); }\n\nfunction classes() {\n  return lignes(feuilleClasses(), 2).map(function (l, i) { return { ligne: i + 2, classe: String(l[0]).trim(), code: String(l[1]).trim() }; })\n    .filter(function (c) { return c.classe; });\n}\nfunction eleves() {\n  return lignes(feuilleEleves(), 8).map(function (l, i) {\n    return { ligne: i + 2, classe: String(l[0]), nom: String(l[1]), prenom: String(l[2]), id: String(l[3]), le: String(l[4]), sel: String(l[5]), emp: String(l[6]), jeton: String(l[7]) };\n  }).filter(function (x) { return x.id; });\n}\nfunction garder(x) { ecrire(feuilleEleves(), x.ligne, [x.classe, x.nom, x.prenom, x.id, x.le, x.sel, x.emp, x.jeton]); }\nfunction trouver(champ, v) { return v ? eleves().filter(function (x) { return x[champ] === v; })[0] : null; }\n\n// ---------- Mots de passe : la feuille contient une empreinte, jamais le mot de passe ----------\nfunction secret(nom) {\n  var p = PropertiesService.getScriptProperties(), c = p.getProperty(nom);\n  if (!c) { c = alea(); p.setProperty(nom, c); }\n  return c;\n}\nfunction alea() { return Utilities.getUuid().replace(/-/g, ''); }\nfunction code(n) {\n  var h = alea() + alea(), c = '';\n  for (var i = 0; i < n; i++) c += LETTRES[parseInt(h.substr(i * 2, 2), 16) % LETTRES.length];\n  return c;\n}\nfunction b64(t) { return Utilities.base64Encode(t, Utilities.Charset.UTF_8); }\nfunction empreinte(sel, mdp) { return Utilities.base64Encode(Utilities.computeHmacSha256Signature(sel + ':' + mdp, secret('poivre'), Utilities.Charset.UTF_8)); }\nfunction mdpBon(m) { return typeof m === 'string' && m.length >= 6 && m.length <= 60; }\n// H : mot de passe choisi par l'élève ; P : mot de passe provisoire donné par le professeur\nfunction poserMdp(x, mdp, type) { x.sel = 'S' + alea(); x.emp = type + empreinte(x.sel, mdp); }\nfunction mdpJuste(x, mdp) { return x.emp.length > 1 && x.emp.slice(1) === empreinte(x.sel, String(mdp || '')); }\n// Au plus max essais en 15 minutes\nfunction limite(k, max, fn) {\n  var c = CacheService.getScriptCache(), n = Number(c.get(k)) || 0;\n  if (n >= max) return { ok: false, e: 'essais' };\n  var r = fn();\n  if (r.ok) c.remove(k); else c.put(k, String(n + 1), 900);\n  return r;\n}\n\nfunction motDePasseProf() {\n  var ui = SpreadsheetApp.getUi(), r = ui.prompt('Mot de passe professeur', 'Choisissez un mot de passe d\\'au moins 8 caractères. Il ouvre votre espace professeur sur le site.', ui.ButtonSet.OK_CANCEL);\n  if (r.getSelectedButton() !== ui.Button.OK) return;\n  var m = r.getResponseText().trim();\n  if (m.length < 8) { ui.alert('Ce mot de passe est trop court. Rien n\\'a changé.'); return; }\n  preparer();\n  var sel = alea();\n  PropertiesService.getScriptProperties().setProperty('prof', sel + ' ' + empreinte(sel, m));\n  secret('poivre');\n  ui.alert('Mot de passe enregistré. Vous pouvez ouvrir votre espace professeur.');\n}\n\n// ---------- Élèves ----------\nfunction simple(t) { return String(t).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^\\p{L}]+/gu, ' ').trim(); }\nfunction identite(x) { return simple(x.nom) + '|' + simple(x.prenom) + '|' + x.classe; }\n// Un nom commence par une lettre : il ne peut pas devenir une formule dans la feuille\nfunction nomPropre(t) {\n  t = String(t || '').replace(/\\u2019/g, \"'\").replace(/\\s+/g, ' ').trim();\n  return /^\\p{L}[\\p{L}\\p{M}' .-]{0,39}$/u.test(t) ? t : '';\n}\nfunction nouvelId(prenom, nom, tous) {\n  var l = function (t) { return simple(t).replace(/[^a-z]/g, ''); }, b = (l(prenom) + '.' + l(nom)).replace(/^\\.|\\.$/g, '').slice(0, 40) || 'eleve', id = b, n = 1;\n  while (tous.some(function (x) { return x.id === id; })) id = b + (++n);\n  return id;\n}\n// mods annonce les sites que le script connaît ; v sert aux pages plus anciennes\nfunction session(x) { return { ok: true, v: 3, mods: MODS, jeton: x.jeton, id: x.id, nom: x.prenom + ' ' + x.nom, classe: x.classe, provisoire: x.emp[0] === 'P' }; }\n\nfunction inscrire(d) {\n  var x = { nom: nomPropre(d.nom), prenom: nomPropre(d.prenom), le: new Date().toISOString(), jeton: 'J' + alea() };\n  if (!x.nom || !x.prenom) return { ok: false, e: 'nom' };\n  if (!mdpBon(d.mdp)) return { ok: false, e: 'mdp' };\n  var c = classes().filter(function (y) { return y.classe === String(d.classe) && y.code; })[0];\n  if (!c || c.code !== String(d.code || '').trim().toUpperCase()) return { ok: false, e: 'classe' };\n  x.classe = c.classe;\n  var tous = eleves();\n  if (tous.some(function (y) { return identite(y) === identite(x); })) return { ok: false, e: 'existe' };\n  if (tous.length >= 400) return { ok: false, e: 'plein' };\n  x.id = nouvelId(x.prenom, x.nom, tous);\n  poserMdp(x, d.mdp, 'H');\n  x.ligne = feuilleEleves().getLastRow() + 1;\n  garder(x);\n  SpreadsheetApp.flush();\n  return session(x);\n}\nfunction connecter(d) {\n  var id = String(d.id || '').trim().toLowerCase().slice(0, 60);\n  return limite('eleve:' + b64(id), 10, function () {\n    var x = trouver('id', id);\n    return x && mdpJuste(x, d.mdp) ? session(x) : { ok: false, e: 'acces' };\n  });\n}\n// Un nouveau jeton ferme les autres connexions de l'élève ; son travail suit\nfunction changerJeton(x) {\n  var a = x.jeton;\n  x.jeton = 'J' + alea();\n  MODS.forEach(function (m) {\n    suivis(m, 1).forEach(function (l, i) { if (l[0] === a) feuilleSuivi(m).getRange(i + 2, 1, 1, 1).setValues([[x.jeton]]); });\n  });\n}\nfunction changer(d) {\n  var x = trouver('jeton', String(d.jeton || ''));\n  if (!x) return { ok: false, e: 'jeton' };\n  if (!mdpBon(d.mdp)) return { ok: false, e: 'mdp' };\n  return limite('eleve:' + b64(x.id), 10, function () {\n    if (!mdpJuste(x, d.ancien)) return { ok: false, e: 'ancien' };\n    if (d.mdp === d.ancien) return { ok: false, e: 'meme' };\n    poserMdp(x, d.mdp, 'H'); changerJeton(x); garder(x); SpreadsheetApp.flush();\n    return session(x);\n  });\n}\n\n// ---------- Professeur ----------\nfunction entrerProf(d) {\n  var p = PropertiesService.getScriptProperties().getProperty('prof');\n  if (!p) return { ok: false, e: 'installation' };\n  return limite('prof', 20, function () {\n    p = p.split(' ');\n    if (empreinte(p[0], String(d.mdp || '').trim()) !== p[1]) return { ok: false, e: 'acces' };\n    var s = 'P' + alea();\n    CacheService.getScriptCache().put('session:' + s, p[0], 21600);\n    return { ok: true, session: s };\n  });\n}\n// La session dure 6 heures et s'arrête si le mot de passe professeur change\nfunction estProf(s) {\n  var p = PropertiesService.getScriptProperties().getProperty('prof');\n  return !!p && /^P\\w{32}$/.test(String(s)) && CacheService.getScriptCache().get('session:' + s) === p.split(' ')[0];\n}\nvar PROF = {\n  sortir: function (d) { CacheService.getScriptCache().remove('session:' + d.session); return { ok: true }; },\n  lire: function (d) {\n    var par = {}, S = portes(d.m).length + 2;\n    suivis(d.m, S + 1).forEach(function (l) { par[l[0]] = l; });\n    return { ok: true, v: 3, mods: MODS, classes: classes().map(function (c) { return { classe: c.classe, code: c.code }; }), eleves: eleves().map(function (x) {\n      var l = par[x.jeton];\n      return { id: x.id, classe: x.classe, nom: x.nom + ' ' + x.prenom, vu: l ? new Date(l[1]).getTime() : 0, etat: l ? l[S] : '' };\n    }) };\n  },\n  // Ajoute une classe, ou change son code si elle existe\n  classe: function (d) {\n    var n = String(d.nom || '').replace(/\\s+/g, ' ').trim(), f = feuilleClasses(), tous = classes();\n    if (!/^[\\p{L}\\p{N}][\\p{L}\\p{N} ._-]{0,29}$/u.test(n)) return { ok: false, e: 'nomclasse' };\n    var c = tous.filter(function (y) { return y.classe.toLowerCase() === n.toLowerCase(); })[0];\n    if (!c && tous.length >= 40) return { ok: false, e: 'plein' };\n    ecrire(f, c ? c.ligne : f.getLastRow() + 1, [c ? c.classe : n, 'C' + code(5)]);\n    return { ok: true };\n  },\n  // Ferme les inscriptions : les élèves déjà inscrits gardent leur compte\n  fermer: function (d) {\n    var c = classes().filter(function (y) { return y.classe === String(d.nom); })[0];\n    if (!c) return { ok: false, e: 'format' };\n    ecrire(feuilleClasses(), c.ligne, [c.classe, '']);\n    return { ok: true };\n  },\n  provisoire: function (d) {\n    var x = trouver('id', String(d.id || '')), m = code(8).toLowerCase();\n    if (!x) return { ok: false, e: 'jeton' };\n    poserMdp(x, m, 'P'); changerJeton(x); garder(x);\n    CacheService.getScriptCache().remove('eleve:' + b64(x.id));\n    return { ok: true, mdp: m };\n  },\n  supprimer: function (d) {\n    var x = trouver('id', String(d.id || ''));\n    if (!x) return { ok: false, e: 'jeton' };\n    MODS.forEach(function (m) {\n      var i = suivis(m, 1).map(function (l) { return l[0]; }).indexOf(x.jeton);\n      if (i >= 0) feuilleSuivi(m).deleteRow(i + 2);\n    });\n    feuilleEleves().deleteRow(x.ligne);\n    return { ok: true };\n  }\n};\n\n// ---------- Réception ----------\nfunction avecVerrou(fn) {\n  var v = LockService.getScriptLock();\n  try { v.waitLock(20000); } catch (x) { return { ok: false, e: 'occupe' }; }\n  try { var r = fn(); SpreadsheetApp.flush(); return r; } finally { v.releaseLock(); }\n}\nfunction doGet() { return ContentService.createTextOutput('Le suivi fonctionne.'); }\nfunction doPost(e) {\n  var d, r;\n  try { d = JSON.parse(e.postData.contents); } catch (x) { }\n  r = d && typeof d.a === 'string' ? traiter(d) : { ok: false, e: 'format' };\n  return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);\n}\nfunction traiter(d) {\n  if (d.a === 'classes') return { ok: true, classes: classes().filter(function (c) { return c.code; }).map(function (c) { return c.classe; }) };\n  if (d.a === 'inscrire') return avecVerrou(function () { return inscrire(d); });\n  if (d.a === 'connecter') return connecter(d);\n  if (d.a === 'changer') return avecVerrou(function () { return changer(d); });\n  if (d.a === 'prof') return entrerProf(d);\n  if (d.session !== undefined) {\n    if (!estProf(d.session)) return { ok: false, e: 'session' };\n    if (!Object.prototype.hasOwnProperty.call(PROF, d.a)) return { ok: false, e: 'format' };\n    return d.a === 'lire' ? PROF.lire(d) : avecVerrou(function () { return PROF[d.a](d); });\n  }\n  if (d.a !== 'entrer' && d.a !== 'envoyer') return { ok: false, e: 'format' };\n\n  // Un élève ne lit et n'écrit que son propre travail\n  var moi = trouver('jeton', String(d.jeton || '')), S = portes(d.m).length + 2;\n  if (!moi) return { ok: false, e: 'jeton' };\n  if (d.a === 'entrer') {\n    var t = suivis(d.m, S + 1).filter(function (l) { return l[0] === moi.jeton; })[0], s = session(moi);\n    s.etat = t ? String(t[S]) : '';\n    return s;\n  }\n  var etat = String(d.etat || '');\n  try { if (etat.length > 45000 || etat[0] !== '{') throw 0; JSON.parse(etat); } catch (x) { return { ok: false, e: 'format' }; }\n  var ligne = [moi.jeton, new Date()].concat(portes(d.m).map(function (p) {\n    return Math.max(0, Math.min(100, Math.round(Number(d.pct && d.pct[p]) || 0)));\n  }), [etat]);\n  return avecVerrou(function () {\n    if (!trouver('jeton', moi.jeton)) return { ok: false, e: 'jeton' };\n    var f = feuilleSuivi(d.m), i = lignes(f, 1).map(function (l) { return l[0]; }).indexOf(moi.jeton);\n    f.getRange(i < 0 ? f.getLastRow() + 1 : i + 2, 1, 1, ligne.length).setValues([ligne]);\n    return { ok: true };\n  });\n}\n";
+// Ce qui distingue le site du HTML
+const MOD={id:'html',cle:'portes-html-v1',nom:'Neuf portes HTML',court:'HTML',nb:'neuf',sous:'Le HTML, comme au bac',ext:'html',com:['<\!--',' -->'],
+K:['    ','<','>','/','=','"','!','-','#',':','.','_'],h2:'Ce que montre le navigateur',h3:'Écris le code HTML',
+accT:'Apprends à construire une page web',accP:'Tu prévois ce que montrera le navigateur, tu vérifies, puis tu écris tes balises. Chaque erreur est expliquée.',acc:'Du squelette de la page au formulaire complet, comme au bac.',
+bilan:'Tu sais construire une page, organiser ses zones, placer une image, un lien, une liste, un tableau, et préparer un formulaire.',fin:'Le navigateur ne signale pas toujours une balise oubliée. Maintenant, tu sais la retrouver.',
+autre:{t:'CSS',u:'../css/',m:'La suite : mettre cette page en forme.',b:'Ouvrir les neuf portes du CSS'},
+suite:[['Projet','Créer un petit site entier'],['Sujet complet','S\'entraîner sur un sujet entier du bac']]};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tf=v=>`<span class="${v?'T':'F'}">${v?'oui':'non'}</span>`;
+const $=s=>document.querySelector(s);
+const rows=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${E(x)}</th>`).join('')}</tr>${r.map(x=>`<tr class="${x.hit?'hit':''}">${x.c.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+// Coloration : commentaires, chaînes, mots du SQL, nombres, types
+// Première porte : ce qui est entre crochets est souligné
+const colTxt=s=>s.split('\n').map(l=>/^\s*--/.test(l)?`<span class="c1">${E(l)}</span>`:E(l).replace(/\[([^\]]*)\]/g,'<span class="br">[</span><span class="key">$1</span><span class="br">]</span>').replace(/#/g,'<span class="c2">#</span>')).join('\n');
+// ---------------------------------------------------------------
+// Outils communs aux sites HTML, CSS, JavaScript et PHP
+// ---------------------------------------------------------------
+const QCM={},BIS={},L=[],VAR={};
+const SRC={P26:'2026, principale',C26:'2026, contrôle',P25:'2025, principale',C25:'2025, contrôle',P24:'2024, principale',C24:'2024, contrôle',P23:'2023, principale',C23:'2023, contrôle',P22:'2022, principale',C22:'2022, contrôle'};
+const source=c=>SRC[c]?'D\'après : Bac théorique '+SRC[c]:'Entraînement';
+const plu=(n,s,p)=>n+' '+(n>1?p||s+'s':s);
+// `code` dans un texte devient <code>code</code>
+const md=s=>E(s).replace(/`([^`]*)`/g,'<code>$1</code>');
+const cmd=s=>`<pre class="cmd">${color(s)}</pre>`;
+const simp=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+// Une image de remplacement par nom de fichier : les pages d'essai n'ont pas de vraies images
+const dessin=n=>{const c=['#0b4f9c','#c2185b','#1f7a4d','#8a5a00'][[...n].reduce((a,x)=>a+x.charCodeAt(0),0)%4];return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70"><rect width="120" height="70" fill="${c}"/><circle cx="60" cy="27" r="13" fill="#fff" opacity=".85"/><text x="60" y="58" font-size="12" font-family="Arial" fill="#fff" text-anchor="middle">${n.replace(/[^\w.-]/g,'')}</text></svg>`)};
+const images=s=>s.replace(/[\w./-]*?([\w-]+\.(?:png|jpg|jpeg|gif|bmp))\b/gi,(_,n)=>dessin(n));
+const cadreP=(doc,js)=>`<iframe class="ap" title="Aperçu de la page" sandbox="${js?'allow-scripts':'allow-same-origin'}" srcdoc="${E(doc)}"></iframe>`;
+const page=(h,css='')=>pageH(h.replace(/ on\w+="[^"]*"/g,'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,''),css);
+const pageH=(h,css)=>/<html/i.test(h)?images(h):`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>body{font:16px Arial,sans-serif;margin:12px}</style>${css?`<style>${images(css)}</style>`:''}</head><body>${images(h)}</body></html>`;
+// La hauteur de l'aperçu suit son contenu
+if(typeof document!='undefined')document.addEventListener('load',e=>{const f=e.target;if(f.classList?.contains('ap'))try{const b=f.contentDocument;if(b)f.style.height=Math.max(60,Math.min(460,Math.max(b.body.scrollHeight,b.documentElement.offsetHeight)+22))+'px'}catch(x){}},true);
+
+// Découpe le code : la ligne « 1) ... » en commentaire annonce la réponse à la question 1
+const CO=MOD.com;
+const marque=(i,t)=>CO[0]+` ${i}) ${t}`+CO[1];
+function decoupe(code,n){const o={},R=/^\s*(?:<\!--|\/\*|\/\/|#)\s*(\d+)\s*\)/;let k=0,vu=0;code.split('\n').forEach((l,i)=>{const m=R.exec(l);if(m&&+m[1]>=1&&+m[1]<=n){k=+m[1];vu=1;o[k]??={s:'',d:i+1};return}if(k)o[k].s+=l+'\n'});if(!vu&&code.trim())o[1]={s:code,d:0};return o}
+// Vérifie chaque réponse : MOT.juge renvoie {err, rows:[{n,ok,g,w,tip}], vue}
+async function verifier(l,code){const B=decoupe(code,l.Q.length),T=[],R=[],det=[];
+ const J=await Promise.all(l.Q.map((q,i)=>MOT.juge(l,q,B[i+1]?B[i+1].s.trimEnd():'',B[i+1]?.d||0)));
+ l.Q.forEach((q,i)=>{const b=B[i+1],vide=!b||!sansCom(b.s).trim(),r=J[i];det.push({no:i+1,q,vide,...r});r.rows.forEach(x=>{T.push({n:`${i+1}. ${q.t} : ${x.n}`,w:x.w||'conforme',tip:x.tip||q.tip});R.push({ok:!!x.ok&&!vide&&!r.err,g:vide?'aucune réponse':r.err?'erreur : '+r.err.message:x.ok?x.g||'conforme':x.g||'à corriger'})})});
+ return{err:null,T,R,det,good:R.filter(x=>x.ok).length}}
+const sansCom=s=>s.replace(/<\!--[\s\S]*?-->/g,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'').replace(/^\s*#(?!\w).*$/gm,'');
+function apresTest(l,V){return V.det.filter(d=>!d.vide).map(d=>{const ok=!d.err&&d.rows.every(x=>x.ok);
+ return`<details class="rep" ${ok?'':'open'}><summary class="${ok?'T':'F'}">${ok?'✓':'✗'} Question ${d.no} : ${E(d.q.t)}</summary>${d.err?`<p class="er"><b>Erreur${d.err.ln?', ligne '+d.err.ln:''} : </b>${E(d.err.message)}</p>${d.err.tip?`<p>${md(d.err.tip)}</p>`:''}`:''}${(d.avis||[]).map(a=>`<p class="er">${md(a)}</p>`).join('')}${d.vue||''}</details>`}).join('')}
+
+// Une porte. Q : [titre, énoncé, corrigé avec ⟦trous⟧, conseil, options]. cas : [nom, essai A, essai B] ; essai : [code, réponses, bonne réponse, explication, options]
+function porte(l){if(l.cas)l.yn=l.cas.map(c=>c[0]);l.src||='Choisis un cas, puis prévois';l.h2||=MOD.h2;l.h3||=MOD.h3;l.qs=l.qs?l.qs.split(' ').map(source).map((x,i)=>i?x.replace('D\'après : Bac théorique ',''):x).join(' ; '):'Entraînement';
+ if(l.cas)l.form=`<label for="f-cas">Cas :</label><select id="f-cas">${l.cas.map((c,i)=>`<option value="${i}">${E(c[0])}</option>`).join('')}</select><div id="rq"></div>`;
+ if(l.cas)l.see=()=>{const i=+$('#f-cas').value,v=VAR[l.id+i]||0,c=l.cas[i][1+v],o=c[4]||{};$('#rq').innerHTML=MOT.avant?MOT.avant(l,c,o):cmd(c[0]);return[c[2],`<p class="ex2">${md(c[3])}</p>`+MOT.montre(l,c,o),MOT.contexte?MOT.contexte(l,c,o):'',c[1].map(String),i,o.ask||l.ask]};
+ l.Q=l.Q.map(([t,e,s,tip,o])=>({t,e,tip,sol:s.replace(/[⟦⟧]/g,''),k:s.replace(/⟦[^⟧]*⟧/g,'____'),...o}));
+ l.q=`${l.intro?`<p>${md(l.intro)}</p>`:''}${l.donne||''}<p>Écris la réponse de chaque question sous son numéro. Garde les lignes numérotées : elles séparent tes réponses.</p><ol>${l.Q.map(q=>`<li>${md(q.e)}${q.donne?`<pre>${color(q.donne)}</pre>`:''}</li>`).join('')}</ol>`;
+ const T=f=>l.Q.map((q,i)=>marque(i+1,q.t)+'\n'+f(q)).join('\n');l.k=T(q=>q.k+'\n').trimEnd();l.v=T(()=>'\n');l.sol=T(q=>q.sol+'\n').trimEnd();
+ // La bonne réponse change de place d'une question à l'autre
+ const z=(a,n)=>a.map(([s,q,o,r,j],i)=>{const m=o.length,k=(i*2+n+l.id.length+L.length)%m;return[source(s),md(q),o.map((_,x)=>o[(x+k)%m]),(r-k+m)%m,j]});QCM[l.id]=z(l.qcm,0);BIS[l.id]=z(l.bis,1);l.base='';L.push(l)}
+// ---------------------------------------------------------------
+// Moteur HTML : lit le code balise par balise, signale les fautes, compare avec le corrigé
+// ---------------------------------------------------------------
+function color(s){let o='',p=0;const R=/(<\!--[\s\S]*?(?:-->|$))|(<!DOCTYPE[^>]*>?)|(<\/?)([A-Za-z][\w]*)([^<>]*)(\/?>?)/gi;for(const m of s.matchAll(R)){o+=E(s.slice(p,m.index));o+=m[1]?`<span class="c1">${E(m[1])}</span>`:m[2]?`<span class="c4">${E(m[2])}</span>`:E(m[3])+`<span class="c3">${E(m[4])}</span>`+m[5].split(/("[^"]*"?|'[^']*'?)/).map((x,i)=>i%2?`<span class="c2">${E(x)}</span>`:E(x)).join('')+E(m[6]);p=m.index+m[0].length}return o+E(s.slice(p))}
+const VOID=['meta','link','img','br','hr','input','source'];
+const BAL='html head body link meta script style title header nav footer section article aside main cite u em strong p mark h1 h2 h3 h4 h5 h6 hr img figure figcaption source audio video a br address details summary span div iframe ul ol li table thead tbody tfoot tr th td caption form fieldset legend label input textarea select option datalist output'.split(' ');
+const BOOL=['controls','open','reversed','hidden','readonly','required','disabled','checked','selected'];
+const JAMAIS={p:['p','h1','h2','h3','h4','h5','h6','ul','ol','table','div','form','section','article','header','footer','nav','aside','main','fieldset','hr','figure']};
+function lireHtml(s,d=0){const racine={t:'',a:{},c:[],x:''},pile=[racine];let i=0;const ln=p=>d+1+(s.slice(0,p).match(/\n/g)||[]).length,faute=(m,p,tip)=>{throw{message:m,ln:ln(p),tip}};
+ while(i<s.length){const h=pile[pile.length-1];if(s.startsWith('<\!--',i)){const f=s.indexOf('-->',i);if(f<0)faute('le commentaire n\'est pas fermé par -->.',i);i=f+3;continue}
+  if(/^<!doctype/i.test(s.slice(i,i+9))){const f=s.indexOf('>',i);if(f<0)faute('il manque > à la fin de <!DOCTYPE html>.',i);if(!/^<!doctype\s+html\s*>$/i.test(s.slice(i,f+1)))faute('pour le HTML5, on écrit <!DOCTYPE html>.',i);racine.doc=1;i=f+1;continue}
+  if(s[i]!='<'){let f=s.indexOf('<',i);if(f<0)f=s.length;const t=s.slice(i,f);if(t.includes('>')&&h.t!='script'&&h.t!='style')faute('un signe > est isolé.',i+t.indexOf('>'),'Vérifie la balise juste avant : il manque peut-être le signe <.');h.x+=t;if(t.trim())h.c.push({t:'#',x:t});i=f;continue}
+  const m=/^<(\/?)([A-Za-z][A-Za-z0-9]*)/.exec(s.slice(i));if(!m)faute('le signe < doit être suivi du nom de la balise.',i,'Il n\'y a pas d\'espace entre < et le nom.');const p0=i,n=m[2].toLowerCase();i+=m[0].length;
+  if(m[1]){const f=s.indexOf('>',i);if(f<0||s.slice(i,f).trim())faute(`la balise fermante </${n}> est mal écrite.`,p0);i=f+1;if(VOID.includes(n))faute(`<${n}> n'a pas de balise fermante.`,p0);if(h.t!=n){if(!pile.some(x=>x.t==n))faute(`</${n}> ferme une balise qui n'est pas ouverte.`,p0);faute(`</${n}> arrive alors que <${h.t}>, ouverte ligne ${h.l}, n'est pas fermée.`,p0,'On ferme les balises dans l\'ordre inverse de leur ouverture.')}pile.pop();continue}
+  if(!BAL.includes(n))faute(`la balise <${n}> n'est pas dans l'annexe du bac.`,p0,n=='button'?'Au bac, un bouton s\'écrit avec `<input type="button">`.':'Vérifie l\'orthographe du nom de la balise.');
+  const e={t:n,a:{},c:[],x:'',l:ln(p0)};
+  for(;;){const r=/^\s*/.exec(s.slice(i))[0];i+=r.length;if(i>=s.length||s[i]=='<')faute(`il manque > à la fin de la balise <${n}>.`,p0);if(s[i]=='>'){i++;break}if(s.startsWith('/>',i)){if(!VOID.includes(n))faute(`<${n}> a besoin d'une balise fermante </${n}>.`,p0);i+=2;break}
+   const a=/^([A-Za-z][\w-]*)(\s*=\s*)?/.exec(s.slice(i));if(!a)faute(`un signe « ${s[i]} » est mal placé dans la balise <${n}>.`,i,'Un attribut s\'écrit `nom="valeur"`.');if(!r)faute(`il manque un espace avant l'attribut ${a[1]}.`,i);i+=a[0].length;const k=a[1].toLowerCase();if(k in e.a)faute(`l'attribut ${k} est écrit deux fois.`,p0);
+   if(!a[2]){if(!BOOL.includes(k))faute(`l'attribut ${k} doit avoir une valeur : ${k}="...".`,p0);e.a[k]='';continue}
+   const g=s[i];if(g!='"'&&g!="'")faute(`la valeur de ${k} doit être entre guillemets.`,i);const f=s.indexOf(g,i+1),v=f<0?'':s.slice(i+1,f);if(f<0||/[<>]\s*\n/.test(v))faute(`il manque un guillemet à la valeur de ${k}.`,i);e.a[k]=v;i=f+1}
+  if(!racine.doc&&n=='html');if(JAMAIS.p.includes(n)&&h.t=='p')faute(`<${n}> ne peut pas être à l'intérieur d'un paragraphe <p>.`,p0,`Ferme le paragraphe avec </p> avant <${n}>.`);if(n=='li'&&!['ul','ol'].includes(h.t))faute('<li> doit être dans une liste <ul> ou <ol>.',p0);if((n=='td'||n=='th')&&h.t!='tr')faute(`<${n}> doit être dans une ligne <tr>.`,p0);
+  h.c.push(e);if(!VOID.includes(n)){if(n=='script'||n=='style'){const f=s.toLowerCase().indexOf('</'+n,i);if(f<0)faute(`il manque </${n}>.`,p0);e.x=s.slice(i,f);i=s.indexOf('>',f)+1}else pile.push(e)}}
+ if(pile.length>1){const h=pile[pile.length-1];throw{message:`la balise <${h.t}> n'est pas fermée.`,ln:h.l,tip:`Ajoute </${h.t}> au bon endroit.`}}return racine}
+// Liste des balises dans l'ordre, avec leur parent. tbody est facultatif.
+const plat=r=>{const o=[],va=(n,p,d)=>n.c.forEach(e=>{if(e.t=='#')return;if(e.t=='tbody'){va(e,p,d);return}e.p=p;e.d=d;o.push(e);va(e,e.t,d+1)});va(r,'',0);return o};
+const VALN=(k,v)=>k=='style'?v.replace(/\s/g,'').replace(/;$/,'').toLowerCase():/^on/.test(k)?v.replace(/\s/g,'').replace(/;$/,'').replace(/'/g,'"'):['method','type','charset','rel'].includes(k)?v.trim().toLowerCase():v.trim();
+const DEF={input:{type:'text'},form:{method:'get'}};
+const txt=e=>simp(e.x).replace(/\s*[:.]\s*$/,'');
+function compareHtml(q,s,sol){const A=plat(sol),B=plat(s),R=[],noms=l=>l.map(e=>e.d+e.t).join(' ');
+ const compte=l=>l.reduce((o,e)=>(o[e.t]=(o[e.t]||0)+1,o),{}),a=compte(A),b=compte(B);let g='';
+ if(sol.doc&&!s.doc)g='il manque <!DOCTYPE html>';for(const t in a)if(!g&&(b[t]||0)<a[t])g=b[t]?`il manque une balise <${t}>`:`il manque la balise <${t}>`;for(const t in b)if(!g&&b[t]>(a[t]||0))g=a[t]?`il y a trop de <${t}>`:`<${t}> n'est pas demandée`;
+ if(!g&&noms(A)!=noms(B)){const i=A.findIndex((e,k)=>e.d+e.t!=B[k].d+B[k].t);g=A[i].t==B[i].t?`<${B[i].t}> n'est pas à l'intérieur du bon élément`:`<${B[i].t}> n'est pas à la bonne place`}
+ R.push({n:'balises',ok:!g,g});
+ const vus={},paire=e=>{const k=vus[e.t]=(vus[e.t]||0)+1;return B.filter(x=>x.t==e.t)[k-1]};const P=g?A.map(e=>[e,paire(e)]):A.map((e,i)=>[e,B[i]]);let ga='',gt='',na=0,nt=0;
+ for(const[e,x]of P){for(const k in e.a){na++;if(ga)continue;const v=x&&(k in x.a?x.a[k]:DEF[e.t]?.[k]);if(v===undefined)ga=x?`<${e.t}> : il manque l'attribut ${k}`:`il manque <${e.t}>`;else if(!BOOL.includes(k)&&VALN(k,v)!=VALN(k,e.a[k])&&!(q.libre||[]).includes(k))ga=`<${e.t}> : la valeur de ${k} est à corriger`}
+  for(const k in x?.a||{})if(!ga&&!(k in e.a)&&BOOL.includes(k))ga=`<${e.t}> : ${k} n'est pas demandé`;
+  const w=txt(e);if(w&&e.t!='script'){nt++;if(!gt&&(!x||txt(x)!=w))gt=x?`texte de <${e.t}> à corriger`:`il manque <${e.t}>`}}
+ for(const x of B)if(!ga)for(const k in x.a)if(!/^(id|name|class|title|lang|style|type|value|src|alt|href|for|on\w+|placeholder|width|height|charset|content|rel|method|action|target|required|disabled|readonly|checked|selected|hidden|open|controls|reversed|start|min|max|step|maxlength|size|rows|cols|list|rowspan|colspan|label|multiple)$/.test(k)){ga=`l'attribut ${k} n'existe pas`;na++}
+ if(na)R.push({n:'attributs',ok:!ga,g:ga});if(nt)R.push({n:'textes',ok:!gt,g:gt});return R}
+const vueHtml=(s,l)=>cadreP(page(s,l?.css||''));
+const MOT={
+ juge(l,q,s,d){const S=q.lu??=lireHtml(q.sol),r0=compareHtml(q,S,S);let o;try{o=lireHtml(s,d)}catch(e){if(!e.message||e instanceof Error)throw e;return{err:e,rows:r0}}
+  const essais=[S,...(q.ou||[]).map(x=>lireHtml(x))].map(x=>compareHtml(q,o,x)),n=r=>r.filter(x=>x.ok).length;let r=essais[0];for(const x of essais)if(x.every(y=>y.ok))r=x;
+  return{rows:r0.map((x,i)=>r.find(y=>y.n==x.n)||{...x,ok:r.every(y=>y.ok)}),vue:`<p class="cap"><b>Ta page</b></p>${vueHtml(s,l)}`}},
+ montre:(l,c,o)=>`<p class="cap"><b>Dans le navigateur</b></p>${vueHtml(o.page||c[0],o)}`};
+const HB=`<!DOCTYPE html>\n<html>\n<head>\n    <meta charset="utf-8">\n    <title>titre de l'onglet</title>\n    <link rel="stylesheet" href="fichier.css">\n    <script src="fichier.js"><\/script>\n</head>\n<body>\n    contenu de la page\n</body>\n</html>`;
+porte({id:'page',nom:'Page',t:'Le squelette d\'une page',r:'Une page a deux parties. head contient des informations pour le navigateur. body contient ce que l\'utilisateur voit.',
+but:'Regarde où est placé chaque élément, puis prévois ce qui apparaît.',ask:'Que voit-on dans la page ?',qs:'P26 C25 C24',syn:HB,
+cas:[
+['Le titre',['<!DOCTYPE html>\n<html>\n<head>\n    <title>Club Robotique</title>\n</head>\n<body>\n    <p>Bonjour</p>\n</body>\n</html>',['Club Robotique, puis Bonjour','Seulement Bonjour','Seulement Club Robotique'],1,'`title` donne le titre de l\'onglet. Il n\'apparaît pas dans la page.'],
+['<!DOCTYPE html>\n<html>\n<head>\n    <title>Bonjour</title>\n</head>\n<body>\n    <h1>Club Robotique</h1>\n</body>\n</html>',['Seulement Club Robotique','Bonjour, puis Club Robotique','Rien'],0,'`h1` est dans body : il est affiché. `title` est dans head : il va dans l\'onglet.']],
+['Le commentaire',['<p>Accueil</p>\n<\!-- <p>Contact</p> -->\n<p>Plan</p>',['Accueil, Contact, Plan','Accueil, Plan','Accueil seulement'],1,'Le navigateur ignore ce qui est entre `<\!--` et `-->`.'],
+['<\!-- page du club -->\n<p>Contact</p>',['page du club, puis Contact','Rien','Contact'],2,'Un commentaire aide le programmeur. Il n\'est jamais affiché.']],
+['Les retours à la ligne',['<p>Un\ndeux\ntrois</p>',['Trois lignes','Une seule ligne','Un seul mot'],1,'Dans le code, un retour à la ligne compte comme un espace. Pour aller à la ligne, il faut `<br>`.'],
+['<p>Un<br>deux<br>trois</p>',['Trois lignes','Une seule ligne','Deux lignes'],0,'Chaque `<br>` va à la ligne. Il n\'a pas de balise fermante.']],
+['La feuille de style',['<style>\n    p { color: red; }\n</style>\n<p>Bonjour</p>',['Le texte p { color: red; }, puis Bonjour','Bonjour en rouge','Bonjour en noir'],1,'Le contenu de `style` est du CSS : il s\'applique, il ne s\'affiche pas.'],
+['<style>\n    h1 { color: red; }\n</style>\n<p>Bonjour</p>',['Bonjour en rouge','Bonjour en noir','Rien'],1,'La règle concerne `h1`. La page contient seulement un `p`.']]],
+Q:[
+['Page minimale','Écris une page HTML5 complète : titre de l\'onglet « GeoIncendie », et dans le corps un paragraphe « Bienvenue ».',`<!DOCTYPE html>
+<html>
+<⟦head⟧>
+    <⟦title⟧>GeoIncendie</⟦title⟧>
+</head>
+<⟦body⟧>
+    <p>Bienvenue</p>
+</body>
+</html>`,'L\'ordre est : doctype, html, head avec title, puis body.'],
+['Encodage','Écris l\'élément qui permet d\'afficher correctement les caractères accentués (utf-8).','<meta ⟦charset⟧="⟦utf-8⟧">','L\'élément est `meta` et l\'attribut est `charset`.'],
+['Fichiers externes','Relie la page à la feuille de style mesStyles.css, puis au fichier JavaScript mesControles.js.','<link rel="⟦stylesheet⟧" ⟦href⟧="mesStyles.css">\n<script ⟦src⟧="mesControles.js"><\/script>','`link` utilise `href`, `script` utilise `src`. `script` a toujours une balise fermante.',{ou:['<link rel="stylesheet" type="text/css" href="mesStyles.css"><script src="mesControles.js"><\/script>']}],
+['Mots-clés','Écris l\'élément qui donne aux moteurs de recherche la description « Gestion des incendies ».','<meta ⟦name⟧="description" ⟦content⟧="Gestion des incendies">','`meta` a deux attributs ici : `name` dit quelle information, `content` donne sa valeur.']],
+qcm:[
+['P26','À quoi sert `rel="stylesheet"` dans l\'élément `link` ?',['À donner le chemin du fichier','À préciser le lien entre la page et la ressource','À donner la taille du fichier'],1,'rel dit que la ressource est une feuille de style de la page. Le chemin est dans href.'],
+['P26','Quel attribut de `meta` permet d\'afficher correctement les accents ?',['lang="fr"','content="fr"','charset="utf-8"'],2,'charset donne l\'encodage des caractères.'],
+['C25','L\'élément `title` donne :',['le titre de la page dans l\'onglet','le titre d\'un tableau','le nom de l\'auteur'],0,'Le titre d\'un tableau se place dans caption.'],
+['C24','Quelle déclaration correspond au HTML5 ?',['<!DOCTYPE html5>','<!DOCTYPE html>','<!DOCTYPE html PUBLIC>'],1,'En HTML5, la déclaration est courte : <!DOCTYPE html>.'],
+['P25','Où place-t-on l\'élément `link` vers une feuille de style ?',['Dans head','À la fin de body','Avant <!DOCTYPE html>'],0,'head contient les informations sur la page.']],
+bis:[
+['P22','Quel attribut de `script` donne le chemin du fichier JavaScript ?',['href','src','link'],1,'script utilise src, link utilise href.'],
+['E','Quel élément ne contient que ce que l\'utilisateur voit ?',['head','html','body'],2,'body est le corps de la page.'],
+['E','Que se passe-t-il si on oublie `title` ?',['La page ne s\'affiche pas','L\'onglet montre l\'adresse du fichier','Le premier h1 le remplace'],1,'La page marche, mais l\'onglet n\'a pas de vrai titre.'],
+['E','Comment écrit-on un commentaire en HTML ?',['// commentaire','/* commentaire */','<\!-- commentaire -->'],2,'Les deux autres formes existent en JavaScript.'],
+['E','Quel élément n\'a pas de balise fermante ?',['meta','title','script'],0,'meta est un élément vide, comme br, img et input.']]});
+
+porte({id:'zone',nom:'Zone',t:'Les zones de la page',r:'header, nav, section, aside et footer donnent un rôle à chaque partie. div regroupe des blocs sans donner de rôle. span regroupe un morceau de texte.',
+but:'Compare les blocs et les éléments en ligne.',ask:'Que va afficher le navigateur ?',qs:'P25 C25 C24',syn:`<header>introduction</header>
+<nav>liens de navigation</nav>
+<main>
+    <section>partie de la page</section>
+    <article>texte complet</article>
+    <aside>information à côté</aside>
+</main>
+<footer>pied de page</footer>
+<div>bloc</div> <span>morceau de texte</span>
+<details open>
+    <summary>titre</summary>
+    contenu
+</details>`,
+cas:[
+['Bloc ou en ligne',['<div>Accueil</div>\n<div>Contact</div>',['Sur la même ligne','L\'un sous l\'autre','Seul Accueil apparaît'],1,'`div` est un bloc : il prend toute la largeur.'],
+['<span>Accueil</span>\n<span>Contact</span>',['Sur la même ligne','L\'un sous l\'autre','Rien'],0,'`span` est en ligne : il prend seulement la place de son texte.']],
+['Details',['<details>\n    <summary>Règlement</summary>\n    <p>Arriver à l\'heure.</p>\n</details>',['Règlement et Arriver à l\'heure.','Seulement Arriver à l\'heure.','Seulement Règlement'],2,'`details` est fermé au départ. Un clic sur `summary` montre la suite.'],
+['<details open>\n    <summary>Règlement</summary>\n    <p>Arriver à l\'heure.</p>\n</details>',['Seulement Règlement','Règlement et Arriver à l\'heure.','Rien'],1,'L\'attribut `open` ouvre le bloc dès le chargement.']],
+['hidden',['<header>Société Dynamik</header>\n<section hidden>Résultats</section>\n<footer>Contact</footer>',['Société Dynamik, Contact','Société Dynamik, Résultats, Contact','Résultats'],0,'`hidden` cache l\'élément. JavaScript peut le montrer plus tard.'],
+['<header hidden>Société Dynamik</header>\n<footer>Contact</footer>',['Société Dynamik','Contact','Société Dynamik, Contact'],1,'L\'en-tête est caché, il reste le pied de page.']],
+['L\'ordre du code',['<footer>Contact</footer>\n<header>Bienvenue</header>',['Bienvenue, puis Contact','Contact, puis Bienvenue','Contact en bas de l\'écran'],1,'Le navigateur suit l\'ordre du code. `footer` ne se place pas tout seul en bas.'],
+['<aside>Horaires</aside>\n<section>Cours</section>',['Horaires à droite de Cours','Cours, puis Horaires','Horaires, puis Cours'],2,'`aside` donne un rôle, pas une position. La position vient du CSS.']]],
+Q:[
+['En-tête','Écris un en-tête de page qui contient un titre de niveau 1 « Dynamik Expo ».','<⟦header⟧>\n    <⟦h1⟧>Dynamik Expo</⟦h1⟧>\n</header>','L\'en-tête est `header`, le titre de niveau 1 est `h1`.'],
+['Section','Écris une section d\'identifiant stat, avec un titre de niveau 2 « Statistiques » et un paragraphe « Aucun incendie ».','<section ⟦id⟧="stat">\n    <⟦h2⟧>Statistiques</h2>\n    <⟦p⟧>Aucun incendie</p>\n</section>','L\'identifiant s\'écrit `id="stat"` dans la balise ouvrante de section.'],
+['Bloc à ouvrir','Écris un bloc fermé au départ : son titre est « Conditions » et il contient le paragraphe « Entrée gratuite ».','<⟦details⟧>\n    <⟦summary⟧>Conditions</summary>\n    <p>Entrée gratuite</p>\n</details>','`summary` se place dans `details`.'],
+['Pied de page','Écris un pied de page « Tunis, » suivi d\'un conteneur en ligne d\'identifiant annee qui contient 2026.','<⟦footer⟧>Tunis, <⟦span⟧ id="annee">2026</span></footer>','Le conteneur en ligne est `span`. `div` irait à la ligne.']],
+qcm:[
+['P25','Quel élément est un conteneur en ligne ?',['div','span','section'],1,'div et section sont des blocs.'],
+['C25','L\'élément `header` :',['remplace head','contient l\'introduction de la page','se place dans head'],1,'header est dans body. Il ne faut pas le confondre avec head.'],
+['C24','Quelle balise donne le titre d\'un bloc `details` ?',['title','legend','summary'],2,'summary reste visible quand details est fermé.'],
+['C24','L\'élément `section` définit :',['une partie de la page','le pied de la page','les liens de navigation'],0,'Le pied est footer, la navigation est nav.'],
+['P24','L\'attribut `hidden` :',['bloque la saisie','cache l\'élément','efface l\'élément du code'],1,'L\'élément existe toujours, mais il n\'est pas affiché.']],
+bis:[
+['E','Quel élément contient les liens du menu ?',['nav','aside','main'],0,'nav vient de navigation.'],
+['P26','Quel élément regroupe des éléments dans un bloc, sans rôle précis ?',['span','div','iframe'],1,'span est en ligne, iframe affiche une autre page.'],
+['E','Combien d\'éléments d\'une même page peuvent avoir `id="menu"` ?',['Un seul','Deux','Autant qu\'on veut'],0,'Un id est unique. Pour plusieurs éléments, on utilise class.'],
+['E','Où se place `footer` à l\'écran sans CSS ?',['Toujours en bas de la fenêtre','À sa place dans le code','À droite'],1,'Sans CSS, les blocs suivent l\'ordre du code.'],
+['E','Quel attribut ouvre `details` dès le chargement ?',['checked','selected','open'],2,'open n\'a pas besoin de valeur.']]});
+
+porte({id:'texte',nom:'Texte',t:'Mettre du sens dans le texte',r:'Un titre, un paragraphe, un mot important ou une citation ont chacun leur balise. Une balise donne un sens, puis le navigateur lui donne un aspect.',
+but:'Prévois l\'aspect du texte.',ask:'Comment le texte apparaît-il ?',qs:'P25',syn:`<h1>titre de niveau 1</h1> ... <h6>niveau 6</h6>
+<p>paragraphe</p>
+<strong>important</strong> <em>accentué</em>
+<u>souligné</u> <mark>surligné</mark> <cite>titre d'une œuvre</cite>
+<br>  retour à la ligne
+<hr>  ligne horizontale
+<address>adresse</address>`,
+cas:[
+['Les titres',['<h1>Bac</h1>\n<h6>Bac</h6>',['Le premier est plus grand','Le deuxième est plus grand','Même taille'],0,'`h1` est le titre principal, `h6` est le plus petit.'],
+['<h3>Bac</h3>\n<h2>Bac</h2>',['Le premier est plus grand','Le deuxième est plus grand','Même taille'],1,'Plus le numéro est petit, plus le titre est grand.']],
+['Les mots',['<p>Un <strong>mot</strong> choisi</p>',['mot est en italique','mot est en gras','mot est souligné'],1,'`strong` signale un texte important. Le navigateur le met en gras.'],
+['<p>Un <em>mot</em> choisi</p>',['mot est en italique','mot est en gras','mot est surligné'],0,'`em` met l\'accent sur un texte. Le navigateur le met en italique.']],
+['La ligne',['<p>Lundi</p>\n<hr>\n<p>Mardi</p>',['Un retour à la ligne vide','Une ligne horizontale entre les deux','Une ligne de tableau'],1,'`hr` trace une ligne horizontale.'],
+['<p>Lundi<br>Mardi</p>',['Une ligne horizontale','Un seul paragraphe sur deux lignes','Deux paragraphes'],1,'`br` va à la ligne sans quitter le paragraphe.']],
+['Balises mêlées',['<p><mark>Date <strong>limite</strong></mark></p>',['Seul limite est surligné','Date et limite sont surlignés, limite est en gras','Date est en gras'],1,'`mark` contient les deux mots, `strong` contient le deuxième.'],
+['<p><u>Date</u> <mark>limite</mark></p>',['Date est souligné, limite est surligné','Date est surligné, limite est souligné','Tout est souligné'],0,'`u` souligne et `mark` surligne.']]],
+Q:[
+['Titre et texte','Écris un titre de niveau 2 « Évaluation d\'une manifestation », puis un paragraphe « Donnez votre avis ».','<⟦h2⟧>Évaluation d\'une manifestation</⟦h2⟧>\n<⟦p⟧>Donnez votre avis</p>','Le niveau du titre est dans le nom de la balise : `h2`.'],
+['Texte important','Écris le paragraphe « Inscription avant le 10 juin » : la partie « 10 juin » est importante.','<p>Inscription avant le <⟦strong⟧>10 juin</strong></p>','Ferme `strong` avant de fermer `p`.'],
+['Deux lignes','Écris un seul paragraphe qui affiche « Salle 1 » puis, à la ligne, « Salle 2 ». Trace ensuite une ligne horizontale.','<p>Salle 1<⟦br⟧>Salle 2</p>\n<⟦hr⟧>','`br` va à la ligne, `hr` trace une ligne.'],
+['Citation','Écris le paragraphe « Lire Le Petit Prince vite » : « Le Petit Prince » est le titre d\'une œuvre et « vite » est accentué (balise em).','<p>Lire <⟦cite⟧>Le Petit Prince</cite> <⟦em⟧>vite</em></p>','`cite` pour le titre d\'une œuvre, `em` pour accentuer.']],
+qcm:[
+['P25','La balise `hr` insère :',['un retour à la ligne','une ligne horizontale','une ligne de tableau'],1,'Le retour à la ligne est br, la ligne de tableau est tr.'],
+['E','Quelle écriture est bien fermée ?',['<p><em>Oui</p></em>','<p><em>Oui</em></p>','<p><em>Oui</p>'],1,'On ferme dans l\'ordre inverse de l\'ouverture.'],
+['E','Combien de niveaux de titres existe-t-il ?',['3','5','6'],2,'De h1 à h6.'],
+['E','Quel élément surligne un texte ?',['mark','strong','u'],0,'strong met en gras, u souligne.'],
+['E','Que deviennent plusieurs espaces de suite dans un paragraphe ?',['Ils sont tous affichés','Un seul espace est affiché','Une erreur apparaît'],1,'Le navigateur regroupe les espaces.']],
+bis:[
+['E','Quel élément va à la ligne dans le même paragraphe ?',['hr','br','tr'],1,'br n\'a pas de balise fermante.'],
+['E','`<u>Bac</u>` affiche le mot :',['souligné','en gras','en majuscules'],0,'u vient de underline, souligné.'],
+['E','Quel titre est le plus petit ?',['h1','h4','h2'],1,'Le numéro le plus grand donne le titre le plus petit : ici h4.'],
+['E','Quel élément contient une adresse de contact ?',['cite','address','mark'],1,'cite est le titre d\'une œuvre.'],
+['E','Pour mettre l\'accent sur un mot, en italique, on utilise :',['em','strong','mark'],0,'em vient de emphasis, l\'accent mis sur un mot.']]});
+
+porte({id:'media',nom:'Média',t:'Liens, images, sons et vidéos',r:'Un lien va vers la page donnée par href. Une image, un son ou une vidéo viennent du fichier donné par src.',
+but:'Lis les attributs href, src, alt et target.',ask:'Que se passe-t-il ?',qs:'P24 P25 C25 C24',syn:`<a href="page.html" target="_blank">texte du lien</a>
+<a href="#stat">vers l'élément d'identifiant stat</a>
+<img src="dossier/image.png" alt="description">
+<figure>
+    <img src="image.png" alt="description">
+    <figcaption>légende</figcaption>
+</figure>
+<audio src="son.mp3" controls></audio>
+<video src="film.mp4" controls></video>
+<iframe src="page.html" name="cadre"></iframe>`,
+cas:[
+['Le lien',['<a href="ajout.html">Ajouter</a>',['On voit ajout.html','On voit Ajouter, et un clic ouvre ajout.html','La page ajout.html s\'ouvre toute seule'],1,'Le texte du lien est entre les balises. `href` donne la destination.'],
+['<a href="ajout.html" target="_blank">Ajouter</a>',['Un clic ouvre ajout.html dans un nouvel onglet','Un clic ouvre une page blanche','Un clic ferme l\'onglet'],0,'`target="_blank"` demande un nouvel onglet.']],
+['Dans la page ou non',['<a href="#stat">Statistiques</a>\n<h2 id="stat">Statistiques</h2>',['Un clic ouvre le fichier stat','Un clic va au titre de la même page','Un clic ne fait rien'],1,'`#stat` désigne l\'élément d\'identifiant stat dans la même page : c\'est un lien interne.'],
+['<a href="ajout.html#stat">Ajouter</a>',['Un clic reste dans la page','Un clic ouvre ajout.html à l\'élément stat','Une erreur'],1,'Le nom du fichier vient d\'abord : c\'est un lien externe, puis la page se place sur stat.']],
+['Image introuvable',['<img src="photo.zzz" alt="Carte de Tunisie">',['Rien','Le texte Carte de Tunisie','Le texte photo.zzz'],1,'`alt` est affiché quand l\'image manque. Il est aussi lu aux personnes aveugles.'],
+['<img src="photo.png" alt="Carte de Tunisie">',['L\'image seulement','L\'image et le texte Carte de Tunisie','Le texte seulement'],0,'Le fichier existe ici : `alt` n\'est pas affiché.']],
+['La légende',['<figure>\n    <img src="fusee.png" alt="Fusée">\n    <figcaption>Décollage</figcaption>\n</figure>',['Le mot Décollage sous l\'image','Le mot Décollage dans l\'image','Le mot Fusée sous l\'image'],0,'`figcaption` donne la légende de `figure`.'],
+['<figure>\n    <figcaption>Décollage</figcaption>\n    <img src="fusee.png" alt="Fusée">\n</figure>',['Le mot Décollage au-dessus de l\'image','Le mot Décollage sous l\'image','Pas de légende'],0,'La légende suit l\'ordre du code.']]],
+Q:[
+['Lien externe','Écris un lien de texte « Accueil » vers la page accueil.html, ouverte dans un nouvel onglet.','<a ⟦href⟧="accueil.html" target="⟦_blank⟧">Accueil</a>','La destination est dans `href`. Le nouvel onglet est `target="_blank"`.'],
+['Image','Affiche l\'image tunisie.bmp du dossier img. Si elle manque, on doit lire « Carte Tunisie ». Son identifiant est img.','<img id="img" ⟦src⟧="⟦img/tunisie.bmp⟧" ⟦alt⟧="Carte Tunisie">','Le chemin est le dossier, puis /, puis le fichier.'],
+['Figure','Présente l\'image satellite.png (texte de remplacement « Satellite ») avec la légende « Nilesat 101 ».','<⟦figure⟧>\n    <img src="satellite.png" alt="Satellite">\n    <⟦figcaption⟧>Nilesat 101</figcaption>\n</figure>','La légende se place dans `figure`, après l\'image.'],
+['Cadre','Affiche le film expo.mp4 avec les boutons de lecture. En dessous, place un cadre en ligne nommé zone qui affiche resultat.php.','<video src="expo.mp4" ⟦controls⟧></video>\n<⟦iframe⟧ src="resultat.php" ⟦name⟧="zone"></iframe>','`controls` affiche les boutons. Le cadre est `iframe` et son nom est `name`.']],
+qcm:[
+['P25','L\'attribut `alt` d\'une image sert à :',['donner une légende sous l\'image','décrire l\'image si elle ne s\'affiche pas','afficher un texte au survol'],1,'La légende est figcaption. Le texte au survol est title.'],
+['P24','Dans `src="img/tunisie.bmp"`, que représente img ?',['Un dossier','Une balise','Le type de l\'image'],0,'Le chemin contient le dossier, puis le fichier.'],
+['P24','Quel est le rôle de `target="_blank"` ?',['Vider la page','Ouvrir le résultat dans un nouvel onglet','Fermer la page'],1,'blank veut dire vide : une nouvelle page.'],
+['C24','`figcaption` ajoute une légende à :',['table','audio','figure'],2,'Le titre d\'un tableau est caption.'],
+['P26','L\'élément `iframe` permet :',['d\'afficher une autre ressource dans la page','de regrouper des blocs','de créer un formulaire'],0,'iframe est un cadre qui montre une autre page.']],
+bis:[
+['C25','Quel lien reste dans la même page ?',['<a href="stat.html">','<a href="#stat">','<a href="stat">'],1,'Le signe # désigne un identifiant de la page.'],
+['E','Quel attribut affiche les boutons de lecture d\'une vidéo ?',['play','controls','open'],1,'Sans controls, on ne peut pas lancer la vidéo.'],
+['E','Que faut-il pour que l\'image soit un lien ?',['Mettre img dans a','Mettre a dans img','Mettre href dans img'],0,'img n\'a pas de contenu et pas de href.'],
+['E','Une image du dossier photos s\'écrit :',['src="photos.logo.png"','src="photos/logo.png"','src="photos#logo.png"'],1,'Le signe / sépare le dossier et le fichier.'],
+['P26','Un formulaire a `target="zone"`. Le résultat s\'affiche dans :',['l\'élément d\'identifiant zone','l\'élément iframe nommé zone','un nouvel onglet'],1,'target utilise le name du cadre.']]});
+
+porte({id:'liste',nom:'Liste',t:'Les listes',r:'ul fait une liste à puces, ol une liste numérotée. Chaque ligne est un li. Une liste peut être dans le li d\'une autre liste.',
+but:'Compte les éléments et prévois les numéros.',ask:'Quel est le résultat ?',qs:'C23',syn:`<ul>
+    <li>élément à puce</li>
+</ul>
+<ol type="1" start="3" reversed>
+    <li>élément numéroté</li>
+</ol>
+type : 1, A, a, I ou i`,
+cas:[
+['Puces ou numéros',['<ul>\n    <li>HTML</li>\n    <li>CSS</li>\n</ul>',['1. HTML  2. CSS','Une puce devant HTML et CSS','A. HTML  B. CSS'],1,'`ul` veut dire unordered list, liste sans ordre.'],
+['<ol>\n    <li>HTML</li>\n    <li>CSS</li>\n</ol>',['1. HTML  2. CSS','Une puce devant HTML et CSS','0. HTML  1. CSS'],0,'`ol` numérote à partir de 1.']],
+['Le départ',['<ol start="4">\n    <li>Tunis</li>\n    <li>Sfax</li>\n</ol>',['1 et 2','4 et 5','4 et 4'],1,'`start` donne le premier numéro.'],
+['<ol type="A" start="3">\n    <li>Tunis</li>\n    <li>Sfax</li>\n</ol>',['A et B','C et D','3 et 4'],1,'Avec `type="A"`, le numéro 3 devient la lettre C.']],
+['À l\'envers',['<ol reversed>\n    <li>Or</li>\n    <li>Argent</li>\n    <li>Bronze</li>\n</ol>',['3, 2, 1','1, 2, 3','Bronze, Argent, Or'],0,'`reversed` inverse les numéros. L\'ordre des textes ne change pas.'],
+['<ol type="i">\n    <li>Or</li>\n    <li>Argent</li>\n    <li>Bronze</li>\n</ol>',['a, b, c','i, ii, iii','I, II, III'],1,'`i` minuscule donne des chiffres romains minuscules.']],
+['Liste dans une liste',['<ol>\n    <li>Web\n        <ul>\n            <li>HTML</li>\n            <li>CSS</li>\n        </ul>\n    </li>\n    <li>Base de données</li>\n</ol>',['Base de données porte le numéro 2','Base de données porte le numéro 4','Base de données n\'a pas de numéro'],0,'La liste intérieure est dans le premier `li` : elle ne change pas la numérotation.'],
+['<ol>\n    <li>Web</li>\n    <li>PHP\n        <ol>\n            <li>MySQL</li>\n        </ol>\n    </li>\n</ol>',['MySQL porte le numéro 3','MySQL porte le numéro 1','MySQL porte le numéro 2'],1,'Chaque liste `ol` a sa propre numérotation.']]],
+Q:[
+['Liste à puces','Écris une liste à puces : Accueil, Confort, Logistique.','<⟦ul⟧>\n    <⟦li⟧>Accueil</li>\n    <li>Confort</li>\n    <li>Logistique</li>\n</ul>','Un `li` par élément.'],
+['Liste numérotée','Écris une liste numérotée avec des lettres majuscules : Décollage, Orbite.','<ol ⟦type⟧="⟦A⟧">\n    <li>Décollage</li>\n    <li>Orbite</li>\n</ol>','`type="A"` donne A, B, C.'],
+['Départ','Écris une liste numérotée qui commence à 5 : Satellite, Navette.','<ol ⟦start⟧="5">\n    <li>Satellite</li>\n    <li>Navette</li>\n</ol>','L\'attribut est `start`.'],
+['Menu','Écris un menu : dans nav, une liste à puces avec les liens Accueil (accueil.html) et Contact (contact.html).','<nav>\n    <ul>\n        <li><a href="⟦accueil.html⟧">Accueil</a></li>\n        <li><⟦a href="contact.html"⟧>Contact</a></li>\n    </ul>\n</nav>','Le lien se place dans `li`, pas autour.']],
+qcm:[
+['C23','Quel élément crée une liste à puces ?',['ol','ul','li'],1,'ol numérote, li est une ligne de la liste.'],
+['E','`<ol type="I" start="2">` commence par :',['II','2','B'],0,'I majuscule donne des chiffres romains majuscules.'],
+['E','Où peut-on placer un `li` ?',['Dans ul ou ol','Dans p','Dans table'],0,'li est toujours dans une liste.'],
+['E','Pour mettre une liste dans une autre, on la place :',['après la liste','entre deux li','dans un li'],2,'La liste intérieure appartient à un élément de la première.'],
+['E','`reversed` s\'écrit dans la balise :',['li','ol','ul'],1,'Il inverse les numéros, donc il concerne ol.']],
+bis:[
+['E','Quel élément représente une ligne de la liste ?',['tr','li','ul'],1,'tr est une ligne de tableau.'],
+['E','Quel attribut change le premier numéro ?',['start','type','value'],0,'type change le style des numéros.'],
+['E','`<ol type="a">` avec trois éléments affiche :',['a, b, c','A, B, C','1, 2, 3'],0,'a minuscule donne des lettres minuscules.'],
+['E','Combien de `li` faut-il pour cinq éléments ?',['1','5','6'],1,'Un li par élément.'],
+['E','Quel attribut n\'existe pas pour `ol` ?',['start','reversed','colspan'],2,'colspan concerne les cellules d\'un tableau.']]});
+porte({id:'tableau',nom:'Tableau',t:'Les tableaux',r:'Un tableau est une suite de lignes tr. Chaque ligne contient des cellules th ou td. colspan fusionne des colonnes, rowspan fusionne des lignes.',
+but:'Compte les lignes, les colonnes et les cellules fusionnées.',ask:'Quel est le résultat ?',syn:`<table>
+    <caption>titre du tableau</caption>
+    <thead>
+        <tr><th>en-tête</th><th>en-tête</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>cellule</td><td rowspan="2">deux lignes</td></tr>
+        <tr><td colspan="2">deux colonnes</td></tr>
+    </tbody>
+    <tfoot>...</tfoot>
+</table>`,
+cas:[
+['Compter',['<table>\n    <tr><td>S01</td><td>24</td><td>L</td></tr>\n    <tr><td>S02</td><td>12</td><td>O</td></tr>\n</table>',['3 lignes et 2 colonnes','2 lignes et 3 colonnes','6 lignes'],1,'Deux `tr`, donc deux lignes. Trois `td` par ligne, donc trois colonnes.',{css:'td{border:1px solid #333;padding:4px}'}],
+['<table>\n    <tr><td>S01</td></tr>\n    <tr><td>S02</td></tr>\n    <tr><td>S03</td></tr>\n</table>',['3 lignes et 1 colonne','1 ligne et 3 colonnes','3 lignes et 3 colonnes'],0,'Chaque `tr` commence une nouvelle ligne.',{css:'td{border:1px solid #333;padding:4px}'}]],
+['En-tête',['<table>\n    <tr><th>Stand</th></tr>\n    <tr><td>S01</td></tr>\n</table>',['Stand est en gras et centré','S01 est en gras','Les deux sont pareils'],0,'`th` est une cellule d\'en-tête : le navigateur la met en gras et la centre.',{css:'th,td{border:1px solid #333;padding:4px;width:90px}'}],
+['<table>\n    <caption>Stands</caption>\n    <tr><td>S01</td></tr>\n</table>',['Stands est dans une cellule','Stands est au-dessus du tableau','Stands est dans l\'onglet'],1,'`caption` donne le titre du tableau.',{css:'td{border:1px solid #333;padding:4px;width:90px}'}]],
+['colspan',['<table>\n    <tr><td colspan="2">Stands</td></tr>\n    <tr><td>S01</td><td>24</td></tr>\n</table>',['Stands occupe deux lignes','Stands occupe deux colonnes','Stands est écrit deux fois'],1,'`colspan` compte des colonnes : la cellule s\'élargit.',{css:'td{border:1px solid #333;padding:4px}'}],
+['<table>\n    <tr><td>S01</td><td>24</td></tr>\n    <tr><td colspan="2">Total</td></tr>\n</table>',['Total occupe toute la dernière ligne','Total occupe la première colonne','Total occupe deux lignes'],0,'La ligne contient une seule cellule, large de deux colonnes.',{css:'td{border:1px solid #333;padding:4px}'}]],
+['rowspan',['<table>\n    <tr><td rowspan="2">Halle A</td><td>S01</td></tr>\n    <tr><td>S02</td></tr>\n</table>',['S02 est sous Halle A','S02 est sous S01','S02 est seul à gauche'],1,'Halle A occupe déjà la première colonne des deux lignes. S02 prend la place libre.',{css:'td{border:1px solid #333;padding:4px}'}],
+['<table>\n    <tr><td>S01</td><td rowspan="2">Halle A</td></tr>\n    <tr><td>S02</td></tr>\n</table>',['Halle A est à droite, sur deux lignes','Halle A est à gauche, sur deux lignes','Halle A est en bas'],0,'La cellule commence dans la première ligne, à droite de S01.',{css:'td{border:1px solid #333;padding:4px}'}]]],
+Q:[
+['Tableau simple','Écris un tableau de deux lignes. En-têtes : Code, Surface. Ligne suivante : S01, 24.','<table>\n    <⟦tr⟧><⟦th⟧>Code</th><th>Surface</th></tr>\n    <tr><⟦td⟧>S01</td><td>24</td></tr>\n</table>','La première ligne utilise `th`, la deuxième `td`.'],
+['Titre','Écris un tableau de titre « Halles » avec une seule ligne : H1, Halle A.','<table>\n    <⟦caption⟧>Halles</caption>\n    <tr><td>H1</td><td>Halle A</td></tr>\n</table>','Le titre est `caption`, juste après `<table>`.'],
+['Colonnes','Écris un tableau. Première ligne : une seule cellule d\'en-tête « Contact », large de deux colonnes. Deuxième ligne : Tunis, 71200300.','<table>\n    <tr><th ⟦colspan⟧="2">Contact</th></tr>\n    <tr><td>Tunis</td><td>71200300</td></tr>\n</table>','Deux colonnes se fusionnent avec `colspan="2"`.'],
+['Lignes','Écris un tableau de deux lignes : une cellule « Matin » à gauche sur les deux lignes, puis 8h en face de la première ligne et 10h en face de la deuxième.','<table>\n    <tr><td ⟦rowspan⟧="⟦2⟧">Matin</td><td>8h</td></tr>\n    <tr><td>10h</td></tr>\n</table>','La deuxième ligne contient une seule cellule : Matin occupe déjà la première colonne.']],
+qcm:[
+['E','Quel élément crée une ligne de tableau ?',['td','tr','th'],1,'tr vient de table row, ligne de tableau.'],
+['E','`<td colspan="3">` occupe :',['trois lignes','trois tableaux','trois colonnes'],2,'col vient de colonne.'],
+['E','Le titre d\'un tableau se place dans :',['title','caption','legend'],1,'legend est le titre d\'un fieldset, title celui de l\'onglet.'],
+['E','Un tableau a 4 `tr` de 2 `td`. Combien de cellules ?',['6','8','4'],1,'4 lignes de 2 cellules : 8.'],
+['E','Quelle partie contient la ligne des en-têtes ?',['thead','tfoot','caption'],0,'thead est l\'en-tête, tfoot le pied du tableau.']],
+bis:[
+['E','Une cellule d\'en-tête s\'écrit avec :',['td','th','tr'],1,'th vient de table header.'],
+['E','Pour qu\'une cellule descende sur deux lignes, on écrit :',['colspan="2"','rowspan="2"','row="2"'],1,'row veut dire ligne.'],
+['E','Un tableau a 3 colonnes. Une ligne contient une cellule `colspan="2"`. Combien d\'autres cellules faut-il ?',['1','2','3'],0,'2 + 1 = 3 colonnes.'],
+['E','Dans quel ordre écrit-on les balises ?',['table, td, tr','tr, table, td','table, tr, td'],2,'La cellule est dans la ligne, la ligne est dans le tableau.'],
+['E','Quelle partie contient la ligne du total, en bas ?',['tfoot','tbody','footer'],0,'footer est le pied de la page.']]});
+
+const SF=`<form action="page.php" method="post" target="cadre" onsubmit="return verif()">
+    <fieldset>
+        <legend>titre du groupe</legend>
+        <label for="nom">Nom : </label>
+        <input type="text" id="nom" name="nom" value="" placeholder="exemple"
+               required readonly disabled>
+    </fieldset>
+    <input type="submit" value="Envoyer">
+    <input type="reset" value="Annuler">
+</form>
+types : text, password, email, tel, number, range, date, time, datetime-local,
+        checkbox, radio, submit, reset, button
+number et range : min, max, step`;
+porte({id:'champ',nom:'Champ',t:'Le formulaire et ses champs',r:'form dit où vont les données (action) et comment (method). Chaque champ a un type, un id pour JavaScript et un name pour PHP.',
+but:'Prévois ce que le champ accepte, ou ce qui est envoyé.',ask:'Que se passe-t-il ?',qs:'P26 C26 P25 C25',syn:SF,
+cas:[
+['Le type',['Âge : <input type="number" min="15" max="25" value="18">',['On peut taper des lettres','Seulement un nombre, entre 15 et 25 à l\'envoi','Une liste de 15 à 25'],1,'`number` refuse les lettres. `min` et `max` sont vérifiés à l\'envoi.'],
+['Note : <input type="range" min="0" max="5" value="3">',['Une zone de texte','Un curseur entre 0 et 5','Cinq cases à cocher'],1,'`range` choisit une valeur dans une plage, avec un curseur.']],
+['Le contenu de départ',['<input type="text" value="Tunis">',['Tunis est déjà écrit dans le champ','Tunis disparaît dès qu\'on tape une lettre','Le champ est vide'],0,'`value` est la vraie valeur du champ. Elle est envoyée si on ne la change pas.'],
+['<input type="text" placeholder="Tunis">',['Le champ contient Tunis','Tunis est un exemple en gris, le champ est vide','Tunis est écrit à côté du champ'],1,'`placeholder` montre un exemple. La valeur du champ reste vide.']],
+['readonly, disabled, required',['<input type="text" name="code" value="A1" disabled>',['On peut le modifier, il est envoyé','Il est inactif et il n\'est pas envoyé','Il est bloqué, mais il est envoyé'],1,'`disabled` rend le champ inactif : PHP ne reçoit rien.'],
+['<input type="text" name="code" value="A1" readonly>',['Il est inactif et il n\'est pas envoyé','On peut le modifier','Il est bloqué, mais il est envoyé'],2,'`readonly` empêche la modification. La valeur est quand même envoyée.']],
+['name et id',['<form action="ajout.php" method="post">\n    <input type="text" id="ville">\n    <input type="submit" value="Envoyer">\n</form>',['PHP reçoit ville','PHP ne reçoit pas ce champ','PHP reçoit id'],1,'Sans `name`, le champ n\'est pas envoyé. `id` sert à JavaScript et au CSS.'],
+['<form action="ajout.php" method="post">\n    <input type="text" id="v1" name="ville">\n    <input type="submit" value="Envoyer">\n</form>',['PHP lit $_POST["v1"]','PHP lit $_POST["ville"]','PHP lit $_GET["ville"]'],1,'PHP utilise le `name`. Avec `method="post"`, les données sont dans $_POST.']]],
+Q:[
+['Formulaire','Écris un formulaire envoyé à intervention.php avec la méthode post. L\'envoi se fait seulement si la fonction verifier() retourne vrai. Il contient un bouton d\'envoi « Enregistrer ».','<form ⟦action⟧="intervention.php" ⟦method⟧="post" ⟦onsubmit⟧="return verifier()">\n    <input type="⟦submit⟧" value="Enregistrer">\n</form>','L\'événement est `onsubmit`, et il faut écrire `return` devant l\'appel.'],
+['Libellé','Écris le libellé « Mission » lié au champ texte obligatoire d\'identifiant idMis et de nom idMis.','<label ⟦for⟧="idMis">Mission</label>\n<input type="text" id="idMis" ⟦name⟧="idMis" ⟦required⟧>','`for` reprend l\'id du champ. Obligatoire : `required`.'],
+['Nombre','Écris un champ numérique d\'identifiant et de nom poids, entre 100 et 5000, de 50 en 50.','<input type="⟦number⟧" id="poids" name="poids" ⟦min⟧="100" ⟦max⟧="5000" ⟦step⟧="50">','De 50 en 50 : `step`.'],
+['Groupe','Écris un groupe de champs de titre « Compte ». Il contient un champ e-mail de nom mail et un champ mot de passe de nom mdp.','<⟦fieldset⟧>\n    <⟦legend⟧>Compte</legend>\n    <input type="⟦email⟧" name="mail">\n    <input type="⟦password⟧" name="mdp">\n</fieldset>','Le groupe est `fieldset`, son titre est `legend`.']],
+qcm:[
+['P25','L\'attribut `method` d\'un formulaire précise :',['l\'adresse du fichier PHP','la façon d\'envoyer les données','le cadre du résultat'],1,'L\'adresse est dans action, le cadre dans target.'],
+['C25','L\'attribut `required` :',['exige une valeur','bloque la saisie','donne une valeur de départ'],0,'Bloquer : readonly ou disabled. Valeur de départ : value.'],
+['P26','Quel élément donne un titre à un `fieldset` ?',['caption','title','legend'],2,'caption est pour un tableau.'],
+['P25','`<input type="range">` permet :',['de saisir un texte libre','de choisir une valeur dans une plage','de choisir une date'],1,'On déplace un curseur entre min et max.'],
+['C26','Pour contrôler le formulaire avant l\'envoi, on écrit dans `form` :',['onclick="verif"','onsubmit="return verif()"','action="verif()"'],1,'Si verif() retourne false, l\'envoi est annulé.']],
+bis:[
+['P25','Quel bouton envoie les données au serveur ?',['type="button"','type="reset"','type="submit"'],2,'reset remet les valeurs de départ, button ne fait rien sans JavaScript.'],
+['E','Pour cacher ce qu\'on tape, le type est :',['hidden','password','text'],1,'Les caractères sont remplacés par des points.'],
+['E','Dans `label`, `for` contient :',['le name du champ','l\'id du champ','le type du champ'],1,'Un clic sur le libellé place alors le curseur dans le champ.'],
+['C22','Avec quelle méthode les données apparaissent-elles dans l\'adresse ?',['get','post','action'],0,'post ne montre pas les données dans l\'adresse.'],
+['C22','Un bouton qui vide la saisie et remet les valeurs de départ :',['submit','reset','button'],1,'reset veut dire remettre à zéro.']]});
+
+porte({id:'choix',nom:'Choix',t:'Boutons radio, cases, listes',r:'Les boutons radio de même name forment un groupe : un seul est coché. Les cases sont libres. Une liste select envoie la value de l\'option choisie.',
+but:'Prévois l\'état de départ et la valeur envoyée.',ask:'Quel est le résultat ?',qs:'P26 P25 C26',syn:`<input type="radio" name="g" value="a" checked> A
+<input type="radio" name="g" value="b"> B
+<input type="checkbox" name="c1" value="oui"> C
+<select id="s" name="s" size="1">
+    <option value="">Choisir</option>
+    <option value="1" selected>Un</option>
+</select>
+<input type="text" list="villes">
+<datalist id="villes">
+    <option value="Tunis">
+</datalist>
+<textarea name="t" rows="4" cols="30" maxlength="200"></textarea>`.replace('<option value="Tunis">','<option value="Tunis"></option>'),
+cas:[
+['Radio',['<input type="radio" name="n" value="D"> Déploiement\n<input type="radio" name="n" value="M"> Maintenance',['On peut cocher les deux','On peut cocher un seul bouton','Les deux sont cochés au départ'],1,'Le même `name` forme un groupe : un choix chasse l\'autre.'],
+['<input type="radio" name="n1" value="D"> Déploiement\n<input type="radio" name="n2" value="M"> Maintenance',['On peut cocher les deux','On peut cocher un seul bouton','Aucun ne marche'],0,'Les `name` sont différents : ce sont deux groupes.']],
+['L\'option de départ',['<select>\n    <option value="1">Badr</option>\n    <option value="2">Nilesat</option>\n</select>',['La liste affiche Badr','La liste est vide','La liste affiche Nilesat'],0,'Sans `selected`, la première option est choisie.'],
+['<select>\n    <option value="1">Badr</option>\n    <option value="2" selected>Nilesat</option>\n</select>',['La liste affiche Badr','La liste affiche Nilesat','La liste affiche 2'],1,'`selected` choisit l\'option de départ. `value` n\'est pas affichée.']],
+['La valeur envoyée',['<select name="sat">\n    <option value="101">Nilesat 101</option>\n</select>',['PHP reçoit Nilesat 101','PHP reçoit 101','PHP reçoit sat'],1,'La valeur envoyée est `value`, pas le texte affiché.'],
+['<select name="sat">\n    <option>Nilesat 101</option>\n</select>',['PHP reçoit Nilesat 101','PHP ne reçoit rien','PHP reçoit 0'],0,'Sans `value`, le texte de l\'option est envoyé.']],
+['Liste et zone de texte',['<select size="3">\n    <option>HTML</option>\n    <option>CSS</option>\n    <option>PHP</option>\n</select>',['Une seule ligne visible','Trois lignes visibles','On doit choisir trois options'],1,'`size` donne le nombre de lignes visibles.'],
+['<textarea rows="3" cols="20">Bonjour</textarea>',['Une zone vide de 3 lignes','Une zone de 3 lignes qui contient Bonjour','Trois zones de texte'],1,'Le texte de départ se place entre les balises : `textarea` n\'a pas d\'attribut value.']]],
+Q:[
+['Radio','Écris deux boutons radio de nom nature : valeur D suivie du texte « Déploiement » (coché au départ), valeur M suivie du texte « Maintenance ». Place l\'ensemble dans un paragraphe.','<p>\n    <input type="radio" ⟦name⟧="nature" value="D" ⟦checked⟧> Déploiement\n    <input type="⟦radio⟧" name="⟦nature⟧" value="M"> Maintenance\n</p>','Le même `name` pour les deux boutons.'],
+['Cases','Écris trois cases à cocher de noms sante, transport et energie, chacune de valeur oui.','<input type="⟦checkbox⟧" name="sante" ⟦value⟧="oui">\n<input type="checkbox" name="transport" value="oui">\n<input type="checkbox" name="energie" value="oui">','Le type est `checkbox`.'],
+['Liste','Écris une liste déroulante d\'identifiant et de nom idDom : première option « Choisir » de valeur vide, puis « Santé » de valeur 1 et « Transport » de valeur 2.','<⟦select⟧ id="idDom" name="idDom">\n    <⟦option⟧ value="">Choisir</option>\n    <option value="1">Santé</option>\n    <option ⟦value⟧="2">Transport</option>\n</select>','La valeur vide s\'écrit `value=""`.'],
+['Description','Écris une zone de texte de nom desc, de 4 lignes, de 100 caractères au maximum, désactivée au départ.','<⟦textarea⟧ name="desc" ⟦rows⟧="4" ⟦maxlength⟧="100" ⟦disabled⟧></textarea>','`rows` donne les lignes, `maxlength` limite les caractères.']],
+qcm:[
+['P25','Quel élément crée une liste déroulante ?',['datalist','select','ul'],1,'datalist propose des valeurs à un champ texte.'],
+['P23','Pour cocher une case au départ, on écrit :',['checked','selected','value="1"'],0,'selected est pour une option.'],
+['P22','L\'utilisateur peut choisir plusieurs secteurs. On utilise :',['des boutons radio de même name','des cases à cocher','un champ texte'],1,'Un groupe de boutons radio donne une seule réponse.'],
+['E','Le texte de départ d\'un `textarea` se place :',['dans value','dans placeholder','entre les deux balises'],2,'textarea a une balise fermante et un contenu.'],
+['E','Un champ est lié à un `datalist` par :',['list, qui reprend l\'id','name, qui reprend l\'id','for, qui reprend l\'id'],0,'<input list="villes"> utilise <datalist id="villes">.']],
+bis:[
+['P26','Pour qu\'un seul bouton radio soit coché, il faut :',['le même id','la même value','le même name'],2,'Le name forme le groupe.'],
+['E','`<option value="7">Gabès</option>` : si on choisit Gabès, le formulaire envoie :',['7','Gabès','option'],0,'La valeur envoyée est value.'],
+['E','`<select size="5">` :',['envoie 5 valeurs','montre 5 lignes','crée 5 options'],1,'size règle seulement l\'affichage.'],
+['E','Une option choisie au départ porte :',['checked','open','selected'],2,'checked est pour radio et checkbox.'],
+['E','Combien de caractères au maximum avec `maxlength="100"` ?',['99','100','101'],1,'La saisie s\'arrête à 100 caractères.']]});
+
+porte({id:'bac',nom:'Bac',t:'Comme au bac',r:'Au bac, on te donne l\'aperçu de la page et sa description. Tu complètes les attributs, les événements et les balises qui manquent.',
+but:'Lis les événements et les attributs, comme dans le sujet.',ask:'Que se passe-t-il ?',qs:'P26 C26 P24 C24',
+intro:'Une société spatiale enregistre ses interventions. Le fichier des styles est mesStyles.css, celui des fonctions est mesControles.js.',
+syn:`onload        la page est chargée (dans body)
+onsubmit      le formulaire va être envoyé (dans form)
+onclick       clic
+onchange      la valeur a changé
+oninput       à chaque caractère saisi
+onfocus       le champ devient actif
+onblur        on quitte le champ
+onmouseover   la souris arrive sur l'élément
+onmouseout    la souris quitte l'élément
+onkeydown, onkeyup, onplay, onpause`,
+cas:[
+['Quand la fonction est-elle appelée ?',['<body onload="initialiser()">',['À chaque clic dans la page','Quand la page est chargée','À la fermeture de la page'],1,'`onload` se produit quand la page et ses fichiers sont chargés.',{page:'<p>La fonction initialiser() est appelée au chargement.</p>'}],
+['<body onclick="initialiser()">',['À chaque clic dans la page','Quand la page est chargée','Une seule fois'],0,'Au bac 2024, il fallait remplacer onclick par `onload` pour agir dès le chargement.',{page:'<p>La fonction initialiser() est appelée à chaque clic.</p>'}]],
+['Dans un champ',['<input type="text" id="libinv" onblur="convMaj()">',['À chaque lettre','Quand on quitte le champ','Quand on entre dans le champ'],1,'`onblur` : le champ n\'est plus actif.'],
+['<input type="text" id="libinv" onfocus="convMaj()">',['Quand on quitte le champ','Quand on entre dans le champ','À l\'envoi'],1,'`onfocus` : le champ devient actif.']],
+['À chaque changement',['<input type="number" id="revenu" oninput="total()">',['À chaque caractère saisi','Seulement quand on quitte le champ','Jamais'],0,'`oninput` réagit tout de suite.'],
+['<select id="sat" onchange="afficherLogo()">\n    <option>Nilesat 101</option>\n    <option>Badr 4</option>\n</select>',['Quand on choisit une autre option','Quand on passe la souris','Au chargement'],0,'`onchange` : la valeur choisie a changé.']],
+['L\'envoi',['<form action="ajout.php" onsubmit="return verif()">',['ajout.php est appelé dans tous les cas','ajout.php est appelé si verif() retourne vrai','verif() est appelée après ajout.php'],1,'`return` transmet la réponse de verif() : false annule l\'envoi.',{page:'<form action="ajout.php"><p><input type="text"> <input type="submit" value="Envoyer"></p></form>'}],
+['<form action="ajout.php" onsubmit="verif()">',['ajout.php est appelé même si verif() retourne false','Le formulaire n\'est jamais envoyé','verif() n\'est pas appelée'],0,'Sans `return`, la réponse de verif() est perdue : l\'envoi continue.',{page:'<form action="ajout.php"><p><input type="text"> <input type="submit" value="Envoyer"></p></form>'}]]],
+Q:[
+['En-tête','Écris le contenu de head : encodage utf-8, fichier mesControles.js, puis feuille de style mesStyles.css (type text/css).','<meta ⟦charset="utf-8"⟧>\n<script ⟦src⟧="mesControles.js"><\/script>\n<link ⟦href⟧="mesStyles.css" rel="⟦stylesheet⟧" type="text/css">','Respecte l\'ordre demandé.',{ou:['<meta charset="utf-8"><script src="mesControles.js"><\/script><link href="mesStyles.css" rel="stylesheet">']}],
+['Formulaire','Écris le formulaire envoyé à intervention.php par la méthode post, après contrôle par la fonction booléenne verifier(). Le résultat s\'affiche dans le cadre nommé cible. Il contient un groupe de titre « Nouvelle intervention » (vide pour le moment).','<form action="intervention.php" method="⟦post⟧" onsubmit="⟦return verifier()⟧" ⟦target⟧="cible">\n    <fieldset>\n        <⟦legend⟧>Nouvelle intervention</⟦legend⟧>\n    </fieldset>\n</form>','`target` reçoit le nom du cadre.'],
+['Champ contrôlé','Écris le libellé « Identifiant mission » lié à un champ texte d\'identifiant et de nom idMis. L\'exemple « A1234 » est affiché en gris. Quand on quitte le champ, validerMission() est appelée. Ajoute ensuite un paragraphe vide d\'identifiant erreur.','<label for="idMis">Identifiant mission</label>\n<input type="text" id="idMis" name="idMis" ⟦placeholder⟧="A1234" ⟦onblur⟧="validerMission()">\n<p id="⟦erreur⟧"></p>','Quitter le champ : `onblur`.'],
+['Satellite','Écris la liste d\'identifiant et de nom sat : options « Nilesat 101 » (valeur n101) et « Badr 4 » (valeur b4). Un changement appelle afficherLogo(). Ajoute l\'image d\'identifiant logo, de fichier n101.png, de texte de remplacement « Logo ».','<select id="sat" name="sat" ⟦onchange⟧="afficherLogo()">\n    <option value="n101">Nilesat 101</option>\n    <option ⟦value="b4"⟧>Badr 4</option>\n</select>\n<img id="logo" ⟦src⟧="n101.png" alt="Logo">','L\'événement se place dans `select`, pas dans `option`.'],
+['Cadre et envoi','Écris le bouton d\'envoi « Enregistrer », le bouton de remise à zéro « Annuler », puis le cadre en ligne nommé cible.','<input type="⟦submit⟧" value="Enregistrer">\n<input type="⟦reset⟧" value="Annuler">\n<⟦iframe⟧ name="cible"></iframe>','Le cadre s\'écrit avec une balise fermante.']],
+qcm:[
+['P24','Pour appeler une fonction dès le chargement de la page, on écrit dans `body` :',['onclick','onload','onfocus'],1,'onclick attend un clic.'],
+['C24','Quel événement se produit quand un champ devient actif ?',['onfocus','onblur','oninput'],0,'onblur se produit quand on le quitte.'],
+['P26','Dans `form`, `target="cible"` affiche le résultat :',['dans l\'élément d\'id cible','dans l\'iframe de name cible','dans le fichier cible'],1,'target utilise le name du cadre.'],
+['C26','La modification immédiate d\'un revenu recalcule le total. L\'événement est :',['onblur','oninput','onsubmit'],1,'onblur attend qu\'on quitte le champ.'],
+['P25','Quel élément donne des informations aux moteurs de recherche ?',['meta','link','iframe'],0,'<meta name="description" content="...">.']],
+bis:[
+['C26','Le libellé est converti en majuscules quand on quitte le champ. L\'événement est :',['onblur','onfocus','onkeydown'],0,'On quitte le champ : onblur.'],
+['P24','`onmouseover` se produit quand :',['on clique sur l\'élément','la souris arrive sur l\'élément','la souris quitte l\'élément'],1,'La souris quitte l\'élément : onmouseout.'],
+['E','Dans `onsubmit="return verif()"`, à quoi sert `return` ?',['À appeler verif() deux fois','À annuler l\'envoi si verif() donne false','À revenir à la page précédente'],1,'Sans return, le formulaire est toujours envoyé.'],
+['P24','Un champ texte a l\'attribut `hidden`. Est-il envoyé à PHP ?',['Oui, s\'il a un name','Non, jamais','Seulement avec get'],0,'Il est caché, mais il existe et il est envoyé.'],
+['P26','Quel élément affiche la réponse du serveur sans quitter la page ?',['div','iframe','span'],1,'iframe est un cadre qui affiche une autre ressource.']]});
+// Calculs communs au site de l'élève et au tableau de bord du professeur
+const VIDE=()=>({ver:2,code:{},lv:{},b1:{},b2:{},vu:{},z:{},done:{},voeux:[],ess:{},suite:{},rate:{},tp:{},m:0});
+const question=(id,i,z)=>z&&z.v?BIS[id][i]:QCM[id][i];
+const reussi=(S,id,i)=>{const z=S.z[id]?.[i];return!!z&&z.a===question(id,i,z)[3]};
+// Progression : prévisions 20, code 30 ou 50 selon le niveau, QCM 30
+const parts=(S,l)=>[Math.floor(20*l.yn.filter((x,i)=>S.vu[l.id]?.[i]).length/l.yn.length),Math.floor(Math.max(30*(S.b1[l.id]||0),50*(S.b2[l.id]||0))),6*QCM[l.id].filter((q,i)=>reussi(S,l.id,i)).length];
+const pctDe=(S,l)=>S.done[l.id]?100:parts(S,l).reduce((a,b)=>a+b);
+const total=S=>L.reduce((a,l)=>a+pctDe(S,l),0)/L.length;
+let ELEVES=[],MODE='',LIEN='',CLS=[],FICH=[],SESSION='',classe='',tri='aider',cherche='';
+const JOUR=864e5,lst=(k,s)=>{try{return s.getItem(k)}catch(e){return null}},ecr=(k,v,s)=>{try{v===null?s.removeItem(k):s.setItem(k,v)}catch(e){}};
+const num=(v,a=0,b=1e9)=>Math.max(a,Math.min(b,Number(v)||0)),obj=o=>o&&typeof o=='object'?o:{},txt1=(v,n=200)=>String(v??'').slice(0,n);
+// Les données viennent des navigateurs des élèves : on ne garde que les valeurs attendues
+function propre(o){o=obj(o);const S=VIDE();S.m=num(o.m,0,9e15);for(const l of L){const i=l.id,g=k=>obj(o[k])[i];
+ S.b1[i]=num(g('b1'),0,1);S.b2[i]=num(g('b2'),0,1);S.ess[i]=num(g('ess'));S.suite[i]=num(g('suite'));S.tp[i]=num(g('tp'));S.lv[i]=g('lv')==2?2:1;if(g('done'))S.done[i]=1;
+ S.rate[i]=Array.isArray(g('rate'))?g('rate').slice(0,20).map(x=>txt1(x)):[];S.vu[i]={};l.yn.forEach((x,k)=>{if(obj(g('vu'))[k])S.vu[i][k]=1});
+ S.z[i]={};QCM[i].forEach((q,k)=>{const z=obj(g('z'))[k];if(z)S.z[i][k]={v:z.v?1:0,n:num(z.n,0,999),...(Number.isInteger(z.a)&&{a:z.a})}});
+ for(const c of[i,i+'2'])if(typeof obj(o.code)[c]=='string')S.code[c]=o.code[c].slice(0,20000)}return S}
+const ouvre=e=>{if(!e)return null;if(typeof e=='string')try{e=JSON.parse(e)}catch(x){return null}return propre(e)};
+const fiche=e=>{const S=ouvre(e.etat);return{id:txt1(e.id||e.nom+'|'+e.classe),compte:!!e.id,nom:txt1(e.nom,80)||'Sans nom',classe:txt1(e.classe,30)||'Sans classe',vu:S?num(e.vu,0,9e15)||S.m:0,S}};
+const errQ=(S,id)=>QCM[id].reduce((a,q,i)=>{const z=S.z[id][i];return a+(z?z.n+(z.a!==undefined&&!reussi(S,id,i)?1:0):0)},0);
+const porteT=S=>L.find(l=>pctDe(S,l)<100);
+const duree=s=>{const m=Math.round(s/60);return m<1?(s?'moins de 1 min':'0 min'):m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const temps=S=>L.reduce((a,l)=>a+S.tp[l.id],0),pl=(n,m)=>n+' '+m+(n>1?'s':'');
+const quand=t=>{if(!t)return'jamais';const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/JOUR);return d<=0?'aujourd\'hui':d==1?'hier':d<31?`il y a ${d} jours`:new Date(t).toLocaleDateString('fr-FR')};
+// Qui aider : [urgence, raison]
+function besoin(e){const S=e.S;if(!S)return[1,'n\'a pas encore commencé'];const l=porteT(S);if(!l)return null;const n=S.suite[l.id];
+ if(n>=5)return[3+n/1e3,`${n} essais ratés de suite dans la porte ${l.nom}`];
+ const q=errQ(S,l.id);if(q>=4)return[2.5,`${q} erreurs au QCM de la porte ${l.nom}`];
+ const j=Math.floor((Date.now()-e.vu)/JOUR);if(j>=7)return[2+Math.min(j,90)/1e3,`aucun travail depuis ${j} jours`];return null}
+const moy=S=>S?Math.round(total(S)):0;
+const liste=()=>{const n=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return ELEVES.filter(e=>(!classe||e.classe==classe)&&n(e.nom).includes(n(cherche)))};
+const range=a=>{const nom=(x,y)=>x.nom.localeCompare(y.nom,'fr');return[...a].sort({nom,aider:(x,y)=>(besoin(y)?.[0]||0)-(besoin(x)?.[0]||0)||moy(x.S)-moy(y.S)||nom(x,y),haut:(x,y)=>moy(y.S)-moy(x.S)||nom(x,y),vu:(x,y)=>y.vu-x.vu||nom(x,y)}[tri])};
+const cell=p=>`<td class="p ${p==100?'f':''}"><span>${p==100?'✓ ':''}${p} %</span><i class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></i></td>`;
+const mur=(t,rows,vide)=>`<div><h3>${t}</h3>${rows.length?`<ul class="bl">${rows.map(r=>`<li><p>${r[0]}</p><small>${r[1]}</small><div class="ligne"><i class="tr"><b style="width:${100*r[2]/r[3]}%"></b></i><span>${r[2]} sur ${r[3]}</span></div></li>`).join('')}</ul>`:`<p>${vide}</p>`}</div>`;
+
+function classeV(){const cl=[...new Set(ELEVES.map(e=>e.classe))].sort((a,b)=>a.localeCompare(b,'fr'));if(!cl.includes(classe))classe='';
+ $('#vue').innerHTML=`<div class="wrap"><div class="outils"><label>Classe <select id="cl"><option value="">Toutes</option>${cl.map(c=>`<option ${c==classe?'selected':''}>${E(c)}</option>`).join('')}</select></label>
+ <label>Chercher <input id="ch" type="search" placeholder="Nom" value="${E(cherche)}"></label>
+ <label>Trier par <select id="tr">${[['aider','À aider en premier'],['nom','Nom'],['haut','Progression'],['vu','Dernier travail']].map(([a,b])=>`<option value="${a}" ${a==tri?'selected':''}>${b}</option>`).join('')}</select></label></div><div id="res"></div></div>`;
+ $('#cl').onchange=e=>{classe=e.target.value;tab()};$('#ch').oninput=e=>{cherche=e.target.value;tab()};$('#tr').onchange=e=>{tri=e.target.value;tab()};tab()}
+function tab(){const a=liste(),act=a.filter(e=>e.S),aide=a.map(e=>[e,besoin(e)]).filter(x=>x[1]).sort((x,y)=>y[1][0]-x[1][0]),fini=act.filter(e=>!porteT(e.S)).length;
+ if(!a.length){$('#res').innerHTML='<p class="vide">Aucun élève ne correspond.</p>';return}
+ const R=[],Q=[];for(const l of L){const n=act.filter(e=>e.S.ess[l.id]&&pctDe(e.S,l)<100),m={};n.forEach(e=>e.S.rate[l.id].forEach(x=>m[x]=(m[x]||0)+1));for(const x in m)R.push([E(x),'Porte '+l.nom,m[x],n.length]);
+  QCM[l.id].forEach((q,i)=>{const r=act.filter(e=>{const z=e.S.z[l.id][i];return z&&(z.n||z.a!==undefined)}),f=r.filter(e=>{const z=e.S.z[l.id][i];return z.n||!reussi(e.S,l.id,i)});if(f.length)Q.push([q[1],'Porte '+l.nom,f.length,r.length])})}
+ const top=x=>x.sort((p,q)=>q[2]-p[2]||q[2]/q[3]-p[2]/p[3]).slice(0,5);
+ $('#res').innerHTML=`<p class="bilan"><b>${act.length} sur ${a.length}</b> ont commencé. Progression moyenne : <b>${Math.round(a.reduce((s,e)=>s+(e.S?total(e.S):0),0)/a.length)} %</b>. <b>${fini}</b> ${fini>1?'ont':'a'} terminé les ${MOD.nb} portes.</p>
+ <section><h2>À aider en premier</h2>${aide.length?`<ul class="aid">${aide.slice(0,6).map(([e,b])=>`<li><a href="#e=${encodeURIComponent(e.id)}">${E(e.nom)}</a> <span>${E(b[1])}</span></li>`).join('')}</ul>${aide.length>6?`<p>Et ${pl(aide.length-6,'autre')}, en haut du tableau avec le tri « À aider en premier ».</p>`:''}`:'<p>Personne n\'est bloqué pour le moment.</p>'}
+ <p class="nt">Un élève apparaît ici après 5 essais ratés de suite, 4 erreurs au QCM de sa porte, 7 jours sans travail, ou s'il n'a pas commencé.</p></section>
+ <section><h2>Chaque élève</h2><div class="scroll" tabindex="0" role="region" aria-label="Progression de chaque élève"><table class="gr"><thead><tr><th>Élève</th><th>Total</th>${L.map(l=>`<th>${l.nom}</th>`).join('')}<th>Temps</th><th>Dernier travail</th></tr></thead><tbody>${range(a).map(e=>`<tr><th scope="row"><a href="#e=${encodeURIComponent(e.id)}">${E(e.nom)}</a><small>${E(e.classe)}</small></th>${e.S?`<td class="t">${moy(e.S)} %</td>${L.map(l=>cell(pctDe(e.S,l))).join('')}<td>${duree(temps(e.S))}</td><td>${quand(e.vu)}</td>`:`<td class="t">0 %</td><td colspan="${L.length+2}" class="nt">Pas encore commencé</td>`}</tr>`).join('')}</tbody>
+ <tfoot><tr><th scope="row">Moyenne</th><td class="t">${Math.round(a.reduce((s,e)=>s+(e.S?total(e.S):0),0)/a.length)} %</td>${L.map(l=>cell(Math.min(act.length==a.length&&act.every(e=>pctDe(e.S,l)==100)?100:99,Math.round(a.reduce((s,e)=>s+(e.S?pctDe(e.S,l):0),0)/a.length)))).join('')}<td></td><td></td></tr></tfoot></table></div></section>
+ <section><h2>Où la classe bloque</h2><div class="deuxc">${mur('Tests ratés dans le code',top(R),'Aucun test raté pour le moment.')}${mur('Questions de QCM manquées',top(Q),'Aucune erreur au QCM pour le moment.')}</div><p class="nt">Tests : élèves qui ratent encore ce test, parmi ceux qui travaillent sur la porte. QCM : élèves qui se sont trompés au moins une fois, parmi ceux qui ont répondu.</p></section>`}
+
+function eleveV(e){const S=e.S,b=besoin(e);$('#vue').innerHTML=`<div class="wrap fic"><p><a href="#" class="ret">Retour à la classe</a></p><h2 id="ti" tabindex="-1">${E(e.nom)}</h2><p>${E(e.classe)}${SESSION&&e.compte?`, identifiant <code>${E(e.id)}</code>`:''}. ${S?`Progression : <b>${moy(S)} %</b>. Temps de travail : <b>${duree(temps(S))}</b>. Dernier travail : <b>${quand(e.vu)}</b>.`:'Pas encore commencé.'}</p>${b&&S?`<p class="al">À aider : ${E(b[1])}.</p>`:''}
+ ${S?L.map(l=>{const p=pctDe(S,l),[x,y,z]=parts(S,l),i=l.id,q=errQ(S,i),r=S.rate[i],fq=QCM[i].map((_,k)=>k).filter(k=>{const w=S.z[i][k];return w&&(w.n||w.a!==undefined&&!reussi(S,i,k))}),c=[[l.lv?l.lv[0]:'Code à compléter',S.code[i],i=='relation'||i=='erreur'],[l.lv?l.lv[1]:'Tout écrire',S.code[i+'2'],i=='relation']].filter(w=>w[1]);
+  if(!p&&!S.ess[i]&&!c.length&&!fq.length)return`<section class="po"><h3>${l.nom}<span>0 %</span></h3><p class="nt">Pas encore commencée.</p></section>`;
+  return`<section class="po"><h3>${l.nom}<span>${p==100?'✓ ':''}${p} %</span></h3><i class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></i><p>Prévisions ${x} / 20, code ${y} / 50, QCM ${z} / 30. ${pl(S.ess[i],'essai')} du code, ${pl(q,'erreur')} au QCM, ${duree(S.tp[i])} de travail.</p>
+  ${r.length?`<p><b>Raté au dernier essai :</b> ${r.map(E).join(' ; ')}</p>`:''}${fq.length?`<p><b>Questions manquées :</b></p><ul>${fq.map(k=>`<li>${QCM[i][k][1]}</li>`).join('')}</ul>`:''}
+  ${c.map(([t,v,tx])=>`<details><summary>Son code : ${t}</summary><pre>${tx?colTxt(v):color(v)}</pre></details>`).join('')}</section>`}).join(''):''}${SESSION&&e.compte?`<section class="po"><h3>Compte de l'élève</h3><p>S'il a oublié son mot de passe, donnez-lui un mot de passe provisoire : il en choisira un nouveau à la connexion.</p><div class="act"><button id="prov">Mot de passe provisoire</button><button id="supp" class="dg">Supprimer cet élève</button></div></section>`:''}</div>`;if($('#prov')){$('#prov').onclick=()=>dial('Donner un mot de passe provisoire ?',`L'ancien mot de passe de ${E(e.nom)} ne marchera plus. Son travail est conservé.`,'Créer',async()=>{const r=await prof({a:'provisoire',id:e.id});return`<p>Donnez ce mot de passe à ${E(e.nom)} :</p><p class="idt">${E(r.mdp)}</p><p>Identifiant : <code>${E(e.id)}</code></p>`});$('#supp').onclick=()=>dial('Supprimer cet élève ?',`Le compte et tout le travail de ${E(e.nom)} seront effacés. On ne peut pas revenir en arrière.`,'Supprimer',async()=>{await prof({a:'supprimer',id:e.id});location.hash='';await charger();return''},1)}$('#ti').focus({preventScroll:true});scrollTo(0,0)}
+
+// Classes et inscriptions
+function classesV(){const u=LIEN;$('#vue').innerHTML=`<div class="wrap"><h2>Classes et inscriptions</h2><p>Donnez aux élèves l'adresse du site et le code de leur classe. Chacun crée son compte lui-même.</p>
+ <p class="lien"><a href="${E(u)}">${E(u)}</a><button id="cop">Copier l'adresse</button></p>
+ <form id="fc"><label>Nouvelle classe <input name="n" required maxlength="30" placeholder="4SI1"></label><button class="go">Ajouter</button><p class="er" id="ec" role="alert"></p></form>
+ ${CLS.length?`<div class="scroll"><table class="cla"><tr><th>Classe</th><th>Code de classe</th><th>Inscrits</th><th></th></tr>${CLS.map(([a,b],i)=>`<tr><td><b>${E(a)}</b></td><td>${b?`<code>${E(b)}</code>`:'Inscriptions fermées'}</td><td>${ELEVES.filter(e=>e.classe==a).length}</td><td><button data-n="${i}">${b?'Changer le code':'Rouvrir'}</button>${b?`<button data-f="${i}">Fermer les inscriptions</button>`:''}</td></tr>`).join('')}</table></div>`:'<p class="vide">Ajoutez votre première classe : son code apparaîtra ici.</p>'}</div>`;
+ $('#cop').onclick=async e=>{try{await navigator.clipboard.writeText(u);e.target.textContent='Adresse copiée'}catch(x){e.target.textContent='Copie impossible'}};
+ const fait=async(b,o)=>{b.disabled=true;try{await prof(o);await charger()}catch(x){b.disabled=false;const m=$('#ec');if(m)m.textContent=faute(x)}};
+ $('#fc').onsubmit=e=>{e.preventDefault();const n=e.target.n.value.trim();if(CLS.some(c=>c[0].toLowerCase()==n.toLowerCase())){$('#ec').textContent='Cette classe existe déjà.';return}fait(e.target.querySelector('button'),{a:'classe',nom:n})};
+ $('#vue').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>fait(b,{a:'classe',nom:CLS[b.dataset.n][0]}));$('#vue').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>fait(b,{a:'fermer',nom:CLS[b.dataset.f][0]}))}
+// Fenêtre de confirmation
+function dial(t,p,ok,fn,dg){const d=$('#dlg');d.innerHTML=`<h2>${t}</h2><div id="dc"><p>${p}</p></div><p class="er" role="alert"></p><div class="act"><button id="dn">Annuler</button><button id="do" class="${dg?'dg':'go'}">${ok}</button></div>`;d.showModal();$('#dn').onclick=()=>d.close();
+ $('#do').onclick=async e=>{e.target.disabled=true;try{const h=await fn();if(h){$('#dc').innerHTML=h;e.target.remove();$('#dn').textContent='Fermer'}else d.close()}catch(x){d.querySelector('.er').textContent=faute(x);e.target.disabled=false}}}
+
+function rendre(){const h=location.hash,e=h.startsWith('#e=')&&ELEVES.find(x=>'#e='+encodeURIComponent(x.id)==h),dans=!!MODE,cl=SESSION&&h=='#classes';
+ $('#etat').textContent=MODE;$('#menu').hidden=!dans;$('#acc').hidden=dans;for(const x of['#act2','#ncl','#nel'])$(x).hidden=!SESSION;$('#csv').hidden=!ELEVES.length||!!window.claude;$('#quit').textContent=SESSION?'Se déconnecter':'Fermer';
+ $('#ncl').toggleAttribute('aria-current',!!cl);$('#nel').toggleAttribute('aria-current',!cl);$('#log').hidden=!SID;$('#pose').hidden=$('#inst').hidden=!!SID;
+ if(!dans){$('#vue').innerHTML='';return}if(cl){classesV();return}
+ if(!ELEVES.length){$('#vue').innerHTML=`<div class="wrap"><h2>Aucun élève inscrit pour le moment</h2><p>${CLS.length?'Donnez aux élèves l\'adresse du site et le code de leur classe.':'Commencez par ajouter une classe.'}</p><p><a class="btn" href="#classes">${CLS.length?'Voir les codes de classe':'Ajouter une classe'}</a></p></div>`;return}e?eleveV(e):classeV()}
+addEventListener('hashchange',rendre);
+
+// Connexion du professeur : session de six heures, gardée dans l'onglet
+const SID=(q=>/^[\w-]{20,150}$/.test(q)?q:'')(new URLSearchParams(location.search).get('suivi')||$('meta[name=suivi]').content);
+const appel=async o=>{let r;try{r=await fetch(`https://script.google.com/macros/s/${SID}/exec`,{method:'POST',body:JSON.stringify(o),signal:AbortSignal.timeout(30000)}).then(r=>r.json())}catch(x){throw new Error('net')}if(!r.ok)throw new Error(r.e);return r};
+const FAUTES={vieux:'Le script de votre feuille Google ne connaît pas encore ce site. Mettez-le à jour : le travail des élèves est gardé sur leurs appareils en attendant.',net:'Connexion impossible. Vérifiez Internet, puis réessayez.',acces:'Mot de passe incorrect.',essais:'Trop d\'essais. Attendez 15 minutes.',installation:'Choisissez d\'abord votre mot de passe : dans votre feuille Google, menu Suivi LDD > Choisir mon mot de passe professeur.',session:'Votre session est terminée. Connectez-vous de nouveau.',nomclasse:'Écrivez un nom court, avec des lettres et des chiffres.',plein:'La liste des classes est pleine.',jeton:'Cet élève n\'existe plus.'};
+const faute=e=>FAUTES[e.message]||'Le service ne répond pas. Réessayez dans une minute.';
+const prof=async o=>{try{return await appel({...o,session:SESSION})}catch(e){if(e.message=='session'){dehors();$('#em').textContent=FAUTES.session}throw e}};
+async function charger(){const r=await prof({a:'lire',m:MOD.id});if(MOD.id!='ldd'&&!(r.mods?r.mods.includes(MOD.id):MOD.id=='lmd'&&r.v>=2))throw new Error('vieux');ELEVES=r.eleves.map(fiche);CLS=(r.classes||[]).map(c=>[txt1(c.classe,30),txt1(c.code,10)]);const u=location.protocol=='file:'?'https://…/':new URL('.',location.href.split(/[?#]/)[0]).href;LIEN=u+(new URLSearchParams(location.search).get('suivi')?'index.html?suivi='+SID:'');MODE=`Mis à jour à ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`;rendre()}
+function dehors(){$('#dlg').close();ELEVES=[];FICH=[];CLS=[];SESSION=MODE=LIEN='';ecr('ldd-prof',null,sessionStorage);ecr(MOD.id+'-fichiers',null,localStorage);history.replaceState(null,'',location.pathname+location.search);rendre();scrollTo(0,0)}
+$('#log').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.go'),m=$('#em');if(b.disabled)return;b.disabled=true;m.textContent='';b.textContent='Un instant…';try{SESSION=(await appel({a:'prof',mdp:f.p.value})).session;ecr('ldd-prof',SESSION,sessionStorage);await charger();f.reset()}catch(x){SESSION='';m.textContent=faute(x)}b.disabled=false;b.textContent='Se connecter'};
+$('#oeil').onclick=e=>{const i=$('#log').p,v=i.type=='password';i.type=v?'text':'password';e.currentTarget.setAttribute('aria-pressed',v)};
+$('#aut').onchange=e=>{location.href=e.target.value+location.search};
+$('#act2').onclick=async e=>{const b=e.target;b.disabled=true;try{await charger()}catch(x){$('#etat').textContent=faute(x)}b.disabled=false};
+$('#quit').onclick=()=>{if(SESSION)appel({a:'sortir',session:SESSION}).catch(()=>{});dehors()};
+$('#pf').onsubmit=e=>{e.preventDefault();const m=e.target.u.value.match(/\/s\/([\w-]{20,150})\/exec/);if(m)location.search='?suivi='+m[1];else $('#pm').textContent='L\'adresse doit finir par /exec.'};
+// Fichiers remis par les élèves : le plus récent de chaque élève est gardé
+function fichiers(a){for(const d of a){const k=(d.nom+'|'+d.classe).toLowerCase(),i=FICH.findIndex(x=>(x.nom+'|'+x.classe).toLowerCase()==k);if(i<0)FICH.push(d);else if(num(d.date,0,9e15)>=num(FICH[i].date,0,9e15))FICH[i]=d}ELEVES=FICH.map(d=>fiche({...d,vu:d.date}));SESSION=LIEN='';MODE=`${pl(FICH.length,'fichier')} d'élèves.`;ecr(MOD.id+'-fichiers',JSON.stringify(FICH),localStorage);rendre()}
+const imp=async e=>{const ok=[];let ko=0;for(const f of e.target.files)try{const d=JSON.parse(await f.text());if(d.suivi!=MOD.id||!d.nom||!d.etat)throw 0;ok.push({nom:txt1(d.nom,80),classe:txt1(d.classe,30),date:d.date,etat:d.etat})}catch(x){ko++}e.target.value='';if(ok.length)fichiers(ok);$(ok.length?'#etat':'#fm').textContent=(ok.length?MODE:'')+(ko?` ${pl(ko,'fichier')} illisible${ko>1?'s':''}.`:'')};
+$('#fi').onchange=imp;
+// Export pour Excel : point-virgule, accents, et pas de formule cachée dans un nom
+$('#csv').onclick=()=>{const q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},T=[['Classe','Nom et prénom','Total %',...L.map(l=>l.nom+' %'),'Essais','Erreurs QCM','Temps (min)','Dernier travail','À aider'],...range(liste()).map(e=>[e.classe,e.nom,moy(e.S),...L.map(l=>e.S?pctDe(e.S,l):0),e.S?L.reduce((a,l)=>a+e.S.ess[l.id],0):0,e.S?L.reduce((a,l)=>a+errQ(e.S,l.id),0):0,e.S?Math.round(temps(e.S)/60):0,e.vu?new Date(e.vu).toLocaleDateString('fr-FR'):'',besoin(e)?.[1]||''])],a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+T.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download='suivi_'+MOD.court+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9999)};
+$('#cg').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(GS);b.textContent='Script copié'}catch(x){const r=document.createRange();r.selectNodeContents($('#gs'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Sélectionné : faites Ctrl + C'}};
+$('#gs').textContent=GS;
+
+// Classe d'exemple : élèves inventés
+async function exemple(){const now=Date.now(),D=[['Amine Exemple',7,0,0],['Bochra Exemple',3,7,0],['Dorra Exemple',5,2,1],['Fares Exemple',2,6,2],['Hiba Exemple',4,0,0],['Ines Exemple',7,0,3],['Karim Exemple',1,3,12],['Lina Exemple',4,1,1],['Marwen Exemple',2,0,0],['Nour Exemple',5,5,0],['Omar Exemple',-1],['Rim Exemple',3,2,9]];
+ ELEVES=await Promise.all(D.map(async([nom,n0,s,j],k)=>{const n=Math.round(n0*L.length/7);if(n<0)return fiche({nom,classe:'Exemple 2'});const S=VIDE();for(const[i,l]of L.entries()){const d=l.id,t=(a,m)=>(k*7+i*5+a*3)%m;if(i>n)continue;const ok=i<n;S.vu[d]={};l.yn.forEach((x,a)=>{if(ok||!a)S.vu[d][a]=1});S.z[d]={};
+   QCM[d].forEach((q,a)=>{if(ok){const e=t(a,4)==0?1:0;S.z[d][a]={v:e,n:e,a:(e?BIS:QCM)[d][a][3]}}else if(a<t(0,4))S.z[d][a]={v:0,n:0,a:t(a,2)?q[3]:(q[3]+1)%q[2].length}});
+   S.b1[d]=1;S.b2[d]=ok?1:0;S.done[d]=ok?1:0;S.ess[d]=2+t(1,5)+(ok?0:s);S.suite[d]=ok?0:s;S.tp[d]=600+t(2,9)*170;S.lv[d]=2;S.code[d]=d=='erreur'?l.sol1:l.sol;
+   if(ok)S.code[d+'2']=l.sol;else if(s){const w=l.sol.split('\n');w.splice(w.length>5?3+k%2:1,1);S.code[d+'2']=w.join('\n');cur=l;const r=await verifier(l,S.code[d+'2'],2);S.rate[d]=r.err?['Commande refusée : '+r.err.message.slice(0,90)]:r.T.filter((x,i)=>!r.R[i].ok).map(x=>x.n);S.b2[d]=r.R&&!r.err?Math.min(.9,r.good/r.T.length):0}else{S.b1[d]=0}}
+  if(n==L.length)S.done.bac=1;return fiche({nom,classe:k<8?'Exemple 1':'Exemple 2',vu:now-j*JOUR-36e5*(k%3)*(j?1:0),etat:S})}));MODE='Classe d\'exemple, élèves inventés';SESSION=LIEN='';rendre()}
+let cur;$('#exe').onclick=exemple;
+(async()=>{rendre();SESSION=SID&&lst('ldd-prof',sessionStorage)||'';if(SESSION)try{await charger();return}catch(e){SESSION='';if(!$('#em').textContent)$('#em').textContent=faute(e)}
+ const f=lst(MOD.id+'-fichiers',localStorage);if(f)try{fichiers(JSON.parse(f))}catch(e){}})();
+}
+</script></body></html>

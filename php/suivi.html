@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Espace professeur : Neuf portes PHP</title>
+<meta name="suivi" content="AKfycbzN2jZFHbkOrDOMoNHXFb7uQ96QuaqRokpU9URf8vOZ2r7lr06dGqyCrfGpNSzIF55F-g">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Tableau de bord du professeur pour suivre chaque élève sur le site Neuf portes PHP : le PHP. Progression par porte, élèves à aider, essais, temps de travail, code écrit, erreurs de la classe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Great+Vibes&family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--b:#0b4f9c;--b2:#083a75;--pale:#e8f2fc;--rose:#b3165f;--ink:#14263d;--mut:#4a5d74;--ok:#1b7f3b;--no:#b3261e;--line:#b9cbe0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,sans-serif}
+h1,h2,h3{font-family:"El Messiri",Georgia,serif;line-height:1.15;margin:0;color:var(--b)}h2{font-size:28px;margin-bottom:12px;outline:0}h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:75ch}code,pre{font-family:"Source Code Pro",Consolas,monospace}code{background:var(--pale);padding:1px 5px;border-radius:4px;font-size:.9em}a{color:var(--b);font-weight:600}
+.wrap{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}.scroll{overflow-x:auto}
+button,select,input{font:inherit}button,.btn{display:inline-flex;align-items:center;cursor:pointer;min-height:44px;border-radius:8px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:600;padding:6px 16px}button.go{background:var(--b);color:#fff}button:disabled{opacity:.6;cursor:default}
+input:not([type=checkbox]):not([type=file]),select{min-height:44px;border:1px solid #6b7d92;border-radius:8px;padding:4px 10px;background:#fff;color:var(--ink);max-width:100%}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.aut{color:var(--b);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+#barre{border-bottom:1px solid var(--line);background:#fff}#barre .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:66px;padding-top:8px;padding-bottom:8px}#barre b.mq{font:700 22px "El Messiri",Georgia,serif;color:var(--b)}#barre b.mq small{display:block;font:600 14px "Source Sans 3",Arial,sans-serif;color:var(--mut)}
+#menu{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1 1 0}#menu a{padding:10px 14px;border-radius:8px;text-decoration:none}#menu a[aria-current]{background:var(--pale);color:var(--b2)}#etat{margin:0 0 0 auto;font-size:15px;color:var(--mut)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.dg{border-color:var(--no);color:var(--no)}.er{color:var(--no);font-weight:600;margin:8px 0;min-height:26px}
+.porte{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);max-width:820px;margin:20px auto 34px;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(20,38,61,.14)}.fg{background:linear-gradient(#5fb0e6,#d8eefb 78%,#fff 78.2%);display:grid;place-items:end center;padding:36px 20px 40px}.pt{display:block;width:150px;height:235px;border-radius:999px 999px 0 0;border:9px solid #d9c7a3;border-bottom:0;background:radial-gradient(circle,#06254b 0 2px,transparent 2.6px) 0 0/14px 16px,linear-gradient(90deg,#1565bd 49%,#06254b 49% 51%,#0b4f9c 51%)}
+.fd{padding:38px clamp(20px,5vw,48px)}.fd h1{font-size:32px;margin-bottom:10px}.fd label{font-weight:600;display:block;margin-bottom:4px}.fd input{width:100%;min-height:50px!important}.fd .go{width:100%;min-height:50px;justify-content:center}.oe{position:relative;display:block}.oe input{padding-right:54px!important}.oe button{position:absolute;right:2px;top:3px;width:44px;padding:10px;border:0;background:none;color:var(--mut)}.oe [aria-pressed=true]{color:var(--b)}.oe svg{width:24px}@media(max-width:700px){.porte{grid-template-columns:minmax(0,1fr)}.fg{display:none}}
+#dlg{border:0;border-radius:16px;padding:28px;width:min(520px,calc(100vw - 24px));color:var(--ink);box-shadow:0 30px 80px rgba(6,37,75,.45)}#dlg::backdrop{background:rgba(6,37,75,.62)}.idt{font:600 25px "Source Code Pro",monospace;background:var(--pale);border-radius:10px;padding:14px;text-align:center}
+#fc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px}#fc label{font-weight:600}#fc .er{width:100%;margin:0}.lien{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;max-width:none;overflow-wrap:anywhere}.cla{border-collapse:collapse;min-width:640px}.cla th,.cla td{text-align:left;padding:10px 26px 10px 0;border-bottom:1px solid var(--line)}.cla code{font-size:21px;letter-spacing:.08em}.cla button{margin-right:8px}
+main{padding:28px 0 56px}main section{margin-top:36px}
+.outils{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:18px}.outils label{display:flex;align-items:center;gap:8px;font-weight:600}
+.bilan{font-size:20px}.nt{color:var(--mut);font-size:15px}.vide{font-size:19px}
+.aid{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 32px}.aid li{padding:9px 0;border-bottom:1px solid var(--line)}.aid span{display:block}@media(max-width:400px){.aid{grid-template-columns:1fr}}
+.tr{display:block;height:7px;border-radius:9px;background:#d5e1ee;overflow:hidden}.tr b{display:block;height:100%;background:var(--b);border-radius:9px}.tr.full b{background:var(--ok)}
+.gr{border-collapse:separate;border-spacing:0;width:100%;min-width:1060px;font-size:16px}.gr th,.gr td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.gr thead th{background:var(--pale);color:var(--b2);font-size:15px;white-space:nowrap}
+.gr tr>th:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:150px;font-weight:600}.gr thead tr>th:first-child{background:var(--pale)}.gr th small{display:block;font-weight:400;color:var(--mut)}
+.gr td.p{min-width:84px}.gr td.p span{display:block;font-variant-numeric:tabular-nums;margin-bottom:3px;white-space:nowrap}.gr td.f span{font-weight:700}.gr .t{font-weight:700;white-space:nowrap}.gr tfoot th,.gr tfoot td{border-top:2px solid var(--b);font-weight:700}
+.deuxc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px;margin-bottom:14px}@media(max-width:760px){.deuxc{grid-template-columns:minmax(0,1fr)}}
+.bl{list-style:none;margin:0;padding:0}.bl li{padding:10px 0;border-bottom:1px solid var(--line)}.bl p{margin:0;overflow-wrap:anywhere}.bl small{color:var(--mut);font-size:15px}.ligne{display:flex;align-items:center;gap:12px}.ligne .tr{flex:1;height:10px}.ligne span{min-width:74px;text-align:right;font-weight:600}
+.po{border-top:1px solid var(--line);padding-top:18px;margin-top:22px!important}.po h3{display:flex;justify-content:space-between;gap:12px}.po .tr{margin-bottom:10px}.al{background:#fde4e2;color:#7d1510;font-weight:600;border-radius:8px;padding:10px 14px}
+details{margin-top:6px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;color:var(--b)}pre{margin:0 0 10px;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;line-height:1.5;overflow:auto;max-height:420px}
+.c1{color:#008000}.c2{color:#a31515}.c3{color:#0000ff}.c4{color:#098658}.c5{color:#7a3e9d}.key{text-decoration:underline;color:#0b4f9c}.br{color:#6b7885}
+#fm,#pm{color:var(--no);font-weight:600;margin:8px 0}#pf{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}#pf label{flex:1;min-width:240px;font-weight:600}#pf input{width:100%}
+ol{padding-left:24px;max-width:75ch}ol li{margin-bottom:8px}
+@media(max-width:700px){#menu{flex-basis:100%}}
+</style></head><body>
+<div id="barre"><div class="wrap"><b class="mq">Neuf portes PHP<small>Espace professeur, PHP</small></b><label class="aut">Site <select id="aut"><option value="../html/suivi.html">HTML</option><option value="../css/suivi.html">CSS</option><option value="../js/suivi.html">JavaScript</option><option value="../sql-ldd/suivi.html">SQL, le LDD</option><option value="../sql-lmd/suivi.html">SQL, le LMD</option><option value="../php/suivi.html" selected>PHP</option></select></label><nav id="menu" aria-label="Espace professeur" hidden><a href="#" id="nel">Élèves</a><a href="#classes" id="ncl">Classes</a><p id="etat" role="status"></p><button id="act2">Actualiser</button><button id="csv">Exporter pour Excel</button><button id="quit">Se déconnecter</button></nav></div></div>
+<main><div id="acc" class="wrap">
+<div class="porte"><div class="fg" aria-hidden="true"><i class="pt"></i></div><div class="fd"><h1>Espace professeur</h1>
+<form id="log"><p>Suivez vos élèves, aidez ceux qui bloquent et gérez vos classes.</p><label for="mp">Mot de passe</label><span class="oe"><input id="mp" name="p" type="password" required autocomplete="current-password"><button type="button" id="oeil" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button></span><p id="em" class="er" role="alert"></p><button class="go">Se connecter</button><p class="nt" style="margin-top:14px">Mot de passe oublié ? Dans votre feuille Google : Suivi LDD > Choisir mon mot de passe professeur.</p></form>
+<p id="pose">Ce site n'est pas encore relié à votre feuille Google. Suivez l'installation ci-dessous, ou découvrez l'espace avec des élèves inventés.</p>
+<p style="margin-top:18px"><button id="exe">Voir une classe d'exemple</button></p><p><a href="index.html">Aller au site des élèves</a></p></div></div>
+<details><summary>Ouvrir les fichiers remis par des élèves</summary><p>Si le site est utilisé sans compte, l'élève clique en bas de page sur « Remettre mon suivi au professeur » et vous donne son fichier. Vous pouvez en choisir plusieurs.</p><p><input type="file" id="fi" accept=".json,application/json" multiple aria-label="Fichiers de suivi des élèves"></p><p id="fm" role="alert"></p></details>
+<details id="inst"><summary>Installation avec Google Sheets</summary><ol>
+<li>Créez une feuille Google Sheets, puis ouvrez <b>Extensions > Apps Script</b>. Effacez le contenu, collez le script ci-dessous et enregistrez.</li>
+<li>Rechargez la feuille. Dans le menu <b>Suivi LDD</b>, choisissez <b>Choisir mon mot de passe professeur</b> et acceptez l'autorisation demandée par Google.</li>
+<li>Dans Apps Script : <b>Déployer > Nouveau déploiement > Application Web</b>. Exécuter en tant que : <b>Moi</b>. Accès : <b>Tout le monde</b>. Copiez l'adresse qui finit par /exec et collez-la ici.</li></ol>
+<form id="pf"><label>Adresse de l'application Web<input name="u" required autocomplete="off"></label><button class="go">Relier</button></form><p id="pm" role="alert"></p><p><button id="cg">Copier le script</button></p><pre id="gs"></pre></details>
+</div><div id="vue"></div></main><dialog id="dlg"></dialog>
+<script>
+{
+const GS="/** @OnlyCurrentDoc */\n// Comptes et suivi des élèves : sites HTML, CSS, JavaScript, SQL et PHP. À coller dans Extensions > Apps Script d'une feuille Google Sheets.\n// Un site : le nom de sa feuille de suivi, puis ses portes\nvar MODULES = {\n  ldd: ['Suivi', 'relation', 'creation', 'contrainte', 'etrangere', 'erreur', 'modification', 'bac'],\n  lmd: ['Suivi LMD', 'maj', 'selection', 'condition', 'date', 'jointure', 'agregat', 'groupe', 'imbriquee', 'passage', 'bac'],\n  html: ['Suivi HTML', 'page', 'zone', 'texte', 'media', 'liste', 'tableau', 'champ', 'choix', 'bac'],\n  css: ['Suivi CSS', 'selecteur', 'texte', 'fond', 'boite', 'place', 'liste', 'etat', 'animation', 'bac'],\n  js: ['Suivi JavaScript', 'variable', 'portee', 'condition', 'boucle', 'chaine', 'date', 'attribut', 'style', 'select', 'chiffres', 'liste', 'radio', 'checkbox', 'complet', 'bac'],\n  php: ['Suivi PHP', 'variable', 'chaine', 'boucle', 'date', 'formulaire', 'connexion', 'insertion', 'affichage', 'bac']\n};\nvar MODS = Object.keys(MODULES);\nvar LETTRES = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';\n\nfunction onOpen() {\n  SpreadsheetApp.getUi().createMenu('Suivi LDD')\n    .addItem('Choisir mon mot de passe professeur', 'motDePasseProf')\n    .addToUi();\n}\n\n// ---------- Feuilles ----------\nfunction classeur() { return SpreadsheetApp.getActiveSpreadsheet(); }\nfunction feuilleClasses() { return feuille('Classes', ['Classe', 'Code de classe']); }\nfunction feuilleEleves() { return feuille('Eleves', ['Classe', 'Nom', 'Prénom', 'Identifiant', 'Inscrit le', 'Sel', 'Empreinte', 'Jeton']); }\n// m : le site. Un site inconnu est traité comme le LDD, le premier site\nfunction site(m) { return MODULES[MODS.indexOf(m) < 0 ? 'ldd' : m]; }\nfunction portes(m) { return site(m).slice(1); }\nfunction nomSuivi(m) { return site(m)[0]; }\nfunction feuilleSuivi(m) { return feuille(nomSuivi(m), ['Jeton', 'Dernier envoi'].concat(portes(m), ['Etat'])); }\n// Lecture seule : ne crée pas la feuille\nfunction suivis(m, large) { var f = classeur().getSheetByName(nomSuivi(m)); return f ? lignes(f, large) : []; }\nfunction preparer() { feuilleClasses(); feuilleEleves(); MODS.forEach(feuilleSuivi); secret('poivre'); }\n\nfunction feuille(nom, titres) {\n  var f = classeur().getSheetByName(nom) || classeur().insertSheet(nom);\n  if (f.getLastRow() < 2 && f.getRange(1, 1, 1, titres.length).getValues()[0].join() !== titres.join()) {\n    f.getRange(1, 1, 1, titres.length).setValues([titres]).setFontWeight('bold');\n    f.setFrozenRows(1);\n  }\n  return f;\n}\nfunction lignes(f, large) {\n  var n = f.getLastRow() - 1;\n  return n < 1 ? [] : f.getRange(2, 1, n, large).getValues();\n}\n// Tout est écrit comme du texte : « 4E1 » ne devient pas un nombre\nfunction ecrire(f, r, l) { f.getRange(r, 1, 1, l.length).setNumberFormat('@').setValues([l]); }\n\nfunction classes() {\n  return lignes(feuilleClasses(), 2).map(function (l, i) { return { ligne: i + 2, classe: String(l[0]).trim(), code: String(l[1]).trim() }; })\n    .filter(function (c) { return c.classe; });\n}\nfunction eleves() {\n  return lignes(feuilleEleves(), 8).map(function (l, i) {\n    return { ligne: i + 2, classe: String(l[0]), nom: String(l[1]), prenom: String(l[2]), id: String(l[3]), le: String(l[4]), sel: String(l[5]), emp: String(l[6]), jeton: String(l[7]) };\n  }).filter(function (x) { return x.id; });\n}\nfunction garder(x) { ecrire(feuilleEleves(), x.ligne, [x.classe, x.nom, x.prenom, x.id, x.le, x.sel, x.emp, x.jeton]); }\nfunction trouver(champ, v) { return v ? eleves().filter(function (x) { return x[champ] === v; })[0] : null; }\n\n// ---------- Mots de passe : la feuille contient une empreinte, jamais le mot de passe ----------\nfunction secret(nom) {\n  var p = PropertiesService.getScriptProperties(), c = p.getProperty(nom);\n  if (!c) { c = alea(); p.setProperty(nom, c); }\n  return c;\n}\nfunction alea() { return Utilities.getUuid().replace(/-/g, ''); }\nfunction code(n) {\n  var h = alea() + alea(), c = '';\n  for (var i = 0; i < n; i++) c += LETTRES[parseInt(h.substr(i * 2, 2), 16) % LETTRES.length];\n  return c;\n}\nfunction b64(t) { return Utilities.base64Encode(t, Utilities.Charset.UTF_8); }\nfunction empreinte(sel, mdp) { return Utilities.base64Encode(Utilities.computeHmacSha256Signature(sel + ':' + mdp, secret('poivre'), Utilities.Charset.UTF_8)); }\nfunction mdpBon(m) { return typeof m === 'string' && m.length >= 6 && m.length <= 60; }\n// H : mot de passe choisi par l'élève ; P : mot de passe provisoire donné par le professeur\nfunction poserMdp(x, mdp, type) { x.sel = 'S' + alea(); x.emp = type + empreinte(x.sel, mdp); }\nfunction mdpJuste(x, mdp) { return x.emp.length > 1 && x.emp.slice(1) === empreinte(x.sel, String(mdp || '')); }\n// Au plus max essais en 15 minutes\nfunction limite(k, max, fn) {\n  var c = CacheService.getScriptCache(), n = Number(c.get(k)) || 0;\n  if (n >= max) return { ok: false, e: 'essais' };\n  var r = fn();\n  if (r.ok) c.remove(k); else c.put(k, String(n + 1), 900);\n  return r;\n}\n\nfunction motDePasseProf() {\n  var ui = SpreadsheetApp.getUi(), r = ui.prompt('Mot de passe professeur', 'Choisissez un mot de passe d\\'au moins 8 caractères. Il ouvre votre espace professeur sur le site.', ui.ButtonSet.OK_CANCEL);\n  if (r.getSelectedButton() !== ui.Button.OK) return;\n  var m = r.getResponseText().trim();\n  if (m.length < 8) { ui.alert('Ce mot de passe est trop court. Rien n\\'a changé.'); return; }\n  preparer();\n  var sel = alea();\n  PropertiesService.getScriptProperties().setProperty('prof', sel + ' ' + empreinte(sel, m));\n  secret('poivre');\n  ui.alert('Mot de passe enregistré. Vous pouvez ouvrir votre espace professeur.');\n}\n\n// ---------- Élèves ----------\nfunction simple(t) { return String(t).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^\\p{L}]+/gu, ' ').trim(); }\nfunction identite(x) { return simple(x.nom) + '|' + simple(x.prenom) + '|' + x.classe; }\n// Un nom commence par une lettre : il ne peut pas devenir une formule dans la feuille\nfunction nomPropre(t) {\n  t = String(t || '').replace(/\\u2019/g, \"'\").replace(/\\s+/g, ' ').trim();\n  return /^\\p{L}[\\p{L}\\p{M}' .-]{0,39}$/u.test(t) ? t : '';\n}\nfunction nouvelId(prenom, nom, tous) {\n  var l = function (t) { return simple(t).replace(/[^a-z]/g, ''); }, b = (l(prenom) + '.' + l(nom)).replace(/^\\.|\\.$/g, '').slice(0, 40) || 'eleve', id = b, n = 1;\n  while (tous.some(function (x) { return x.id === id; })) id = b + (++n);\n  return id;\n}\n// mods annonce les sites que le script connaît ; v sert aux pages plus anciennes\nfunction session(x) { return { ok: true, v: 3, mods: MODS, jeton: x.jeton, id: x.id, nom: x.prenom + ' ' + x.nom, classe: x.classe, provisoire: x.emp[0] === 'P' }; }\n\nfunction inscrire(d) {\n  var x = { nom: nomPropre(d.nom), prenom: nomPropre(d.prenom), le: new Date().toISOString(), jeton: 'J' + alea() };\n  if (!x.nom || !x.prenom) return { ok: false, e: 'nom' };\n  if (!mdpBon(d.mdp)) return { ok: false, e: 'mdp' };\n  var c = classes().filter(function (y) { return y.classe === String(d.classe) && y.code; })[0];\n  if (!c || c.code !== String(d.code || '').trim().toUpperCase()) return { ok: false, e: 'classe' };\n  x.classe = c.classe;\n  var tous = eleves();\n  if (tous.some(function (y) { return identite(y) === identite(x); })) return { ok: false, e: 'existe' };\n  if (tous.length >= 400) return { ok: false, e: 'plein' };\n  x.id = nouvelId(x.prenom, x.nom, tous);\n  poserMdp(x, d.mdp, 'H');\n  x.ligne = feuilleEleves().getLastRow() + 1;\n  garder(x);\n  SpreadsheetApp.flush();\n  return session(x);\n}\nfunction connecter(d) {\n  var id = String(d.id || '').trim().toLowerCase().slice(0, 60);\n  return limite('eleve:' + b64(id), 10, function () {\n    var x = trouver('id', id);\n    return x && mdpJuste(x, d.mdp) ? session(x) : { ok: false, e: 'acces' };\n  });\n}\n// Un nouveau jeton ferme les autres connexions de l'élève ; son travail suit\nfunction changerJeton(x) {\n  var a = x.jeton;\n  x.jeton = 'J' + alea();\n  MODS.forEach(function (m) {\n    suivis(m, 1).forEach(function (l, i) { if (l[0] === a) feuilleSuivi(m).getRange(i + 2, 1, 1, 1).setValues([[x.jeton]]); });\n  });\n}\nfunction changer(d) {\n  var x = trouver('jeton', String(d.jeton || ''));\n  if (!x) return { ok: false, e: 'jeton' };\n  if (!mdpBon(d.mdp)) return { ok: false, e: 'mdp' };\n  return limite('eleve:' + b64(x.id), 10, function () {\n    if (!mdpJuste(x, d.ancien)) return { ok: false, e: 'ancien' };\n    if (d.mdp === d.ancien) return { ok: false, e: 'meme' };\n    poserMdp(x, d.mdp, 'H'); changerJeton(x); garder(x); SpreadsheetApp.flush();\n    return session(x);\n  });\n}\n\n// ---------- Professeur ----------\nfunction entrerProf(d) {\n  var p = PropertiesService.getScriptProperties().getProperty('prof');\n  if (!p) return { ok: false, e: 'installation' };\n  return limite('prof', 20, function () {\n    p = p.split(' ');\n    if (empreinte(p[0], String(d.mdp || '').trim()) !== p[1]) return { ok: false, e: 'acces' };\n    var s = 'P' + alea();\n    CacheService.getScriptCache().put('session:' + s, p[0], 21600);\n    return { ok: true, session: s };\n  });\n}\n// La session dure 6 heures et s'arrête si le mot de passe professeur change\nfunction estProf(s) {\n  var p = PropertiesService.getScriptProperties().getProperty('prof');\n  return !!p && /^P\\w{32}$/.test(String(s)) && CacheService.getScriptCache().get('session:' + s) === p.split(' ')[0];\n}\nvar PROF = {\n  sortir: function (d) { CacheService.getScriptCache().remove('session:' + d.session); return { ok: true }; },\n  lire: function (d) {\n    var par = {}, S = portes(d.m).length + 2;\n    suivis(d.m, S + 1).forEach(function (l) { par[l[0]] = l; });\n    return { ok: true, v: 3, mods: MODS, classes: classes().map(function (c) { return { classe: c.classe, code: c.code }; }), eleves: eleves().map(function (x) {\n      var l = par[x.jeton];\n      return { id: x.id, classe: x.classe, nom: x.nom + ' ' + x.prenom, vu: l ? new Date(l[1]).getTime() : 0, etat: l ? l[S] : '' };\n    }) };\n  },\n  // Ajoute une classe, ou change son code si elle existe\n  classe: function (d) {\n    var n = String(d.nom || '').replace(/\\s+/g, ' ').trim(), f = feuilleClasses(), tous = classes();\n    if (!/^[\\p{L}\\p{N}][\\p{L}\\p{N} ._-]{0,29}$/u.test(n)) return { ok: false, e: 'nomclasse' };\n    var c = tous.filter(function (y) { return y.classe.toLowerCase() === n.toLowerCase(); })[0];\n    if (!c && tous.length >= 40) return { ok: false, e: 'plein' };\n    ecrire(f, c ? c.ligne : f.getLastRow() + 1, [c ? c.classe : n, 'C' + code(5)]);\n    return { ok: true };\n  },\n  // Ferme les inscriptions : les élèves déjà inscrits gardent leur compte\n  fermer: function (d) {\n    var c = classes().filter(function (y) { return y.classe === String(d.nom); })[0];\n    if (!c) return { ok: false, e: 'format' };\n    ecrire(feuilleClasses(), c.ligne, [c.classe, '']);\n    return { ok: true };\n  },\n  provisoire: function (d) {\n    var x = trouver('id', String(d.id || '')), m = code(8).toLowerCase();\n    if (!x) return { ok: false, e: 'jeton' };\n    poserMdp(x, m, 'P'); changerJeton(x); garder(x);\n    CacheService.getScriptCache().remove('eleve:' + b64(x.id));\n    return { ok: true, mdp: m };\n  },\n  supprimer: function (d) {\n    var x = trouver('id', String(d.id || ''));\n    if (!x) return { ok: false, e: 'jeton' };\n    MODS.forEach(function (m) {\n      var i = suivis(m, 1).map(function (l) { return l[0]; }).indexOf(x.jeton);\n      if (i >= 0) feuilleSuivi(m).deleteRow(i + 2);\n    });\n    feuilleEleves().deleteRow(x.ligne);\n    return { ok: true };\n  }\n};\n\n// ---------- Réception ----------\nfunction avecVerrou(fn) {\n  var v = LockService.getScriptLock();\n  try { v.waitLock(20000); } catch (x) { return { ok: false, e: 'occupe' }; }\n  try { var r = fn(); SpreadsheetApp.flush(); return r; } finally { v.releaseLock(); }\n}\nfunction doGet() { return ContentService.createTextOutput('Le suivi fonctionne.'); }\nfunction doPost(e) {\n  var d, r;\n  try { d = JSON.parse(e.postData.contents); } catch (x) { }\n  r = d && typeof d.a === 'string' ? traiter(d) : { ok: false, e: 'format' };\n  return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);\n}\nfunction traiter(d) {\n  if (d.a === 'classes') return { ok: true, classes: classes().filter(function (c) { return c.code; }).map(function (c) { return c.classe; }) };\n  if (d.a === 'inscrire') return avecVerrou(function () { return inscrire(d); });\n  if (d.a === 'connecter') return connecter(d);\n  if (d.a === 'changer') return avecVerrou(function () { return changer(d); });\n  if (d.a === 'prof') return entrerProf(d);\n  if (d.session !== undefined) {\n    if (!estProf(d.session)) return { ok: false, e: 'session' };\n    if (!Object.prototype.hasOwnProperty.call(PROF, d.a)) return { ok: false, e: 'format' };\n    return d.a === 'lire' ? PROF.lire(d) : avecVerrou(function () { return PROF[d.a](d); });\n  }\n  if (d.a !== 'entrer' && d.a !== 'envoyer') return { ok: false, e: 'format' };\n\n  // Un élève ne lit et n'écrit que son propre travail\n  var moi = trouver('jeton', String(d.jeton || '')), S = portes(d.m).length + 2;\n  if (!moi) return { ok: false, e: 'jeton' };\n  if (d.a === 'entrer') {\n    var t = suivis(d.m, S + 1).filter(function (l) { return l[0] === moi.jeton; })[0], s = session(moi);\n    s.etat = t ? String(t[S]) : '';\n    return s;\n  }\n  var etat = String(d.etat || '');\n  try { if (etat.length > 45000 || etat[0] !== '{') throw 0; JSON.parse(etat); } catch (x) { return { ok: false, e: 'format' }; }\n  var ligne = [moi.jeton, new Date()].concat(portes(d.m).map(function (p) {\n    return Math.max(0, Math.min(100, Math.round(Number(d.pct && d.pct[p]) || 0)));\n  }), [etat]);\n  return avecVerrou(function () {\n    if (!trouver('jeton', moi.jeton)) return { ok: false, e: 'jeton' };\n    var f = feuilleSuivi(d.m), i = lignes(f, 1).map(function (l) { return l[0]; }).indexOf(moi.jeton);\n    f.getRange(i < 0 ? f.getLastRow() + 1 : i + 2, 1, 1, ligne.length).setValues([ligne]);\n    return { ok: true };\n  });\n}\n";
+// Ce qui distingue le site du PHP
+const MOD={id:'php',cle:'portes-php-v1',nom:'Neuf portes PHP',court:'PHP',nb:'neuf',sous:'Le PHP, comme au bac',ext:'php',com:['//',''],
+K:['    ','$','{','}','(',')','[',']','"',"'",'.','=','!','&&','||','<','>','_',';'],h2:'Ce que produit le serveur',h3:'Écris le code PHP',
+accT:'Apprends à programmer le serveur',accP:'Tu prévois ce que produit le script, tu vérifies, puis tu écris ton code. La base de données est simulée dans la page. Chaque erreur est expliquée.',acc:'De echo à la recherche dans la base de données, comme au bac.',
+bilan:'Tu sais lire un formulaire, contrôler les données, te connecter à la base, ajouter, modifier, chercher et afficher des lignes.',fin:'Un message de PHP donne la ligne et la cause. Maintenant, tu sais le lire.',
+autre:{t:'SQL',u:'../sql-lmd/',m:'Besoin de revoir les requêtes ?',b:'Ouvrir les dix portes du LMD'},
+suite:[['Projet','Créer un site complet avec sa base'],['Sujet complet','S\'entraîner sur un sujet entier du bac']]};
+// ---------------------------------------------------------------
+// Mini SGBD : il comprend le LDD de l'annexe (CREATE, ALTER, DROP)
+// et INSERT, UPDATE, DELETE pour vérifier les contraintes.
+// Les numéros d'erreur sont ceux que phpMyAdmin affiche.
+// ---------------------------------------------------------------
+const Sgbd=(()=>{
+class Err extends Error{constructor(no,msg,o={}){super(msg);this.no=no;Object.assign(this,o)}}
+const low=s=>String(s).toLowerCase();
+const plat=s=>low(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const STR=['CHAR','VARCHAR','TEXT'];
+const TYPES=['INT','DECIMAL','CHAR','VARCHAR','TEXT','DATE','TIME','DATETIME'];
+const RES='CREATE TABLE DATABASE ALTER DROP ADD PRIMARY KEY FOREIGN REFERENCES CHECK UNIQUE NOT NULL DEFAULT CONSTRAINT INSERT INTO VALUES UPDATE DELETE FROM WHERE SELECT AND OR IN BETWEEN LIKE IS CASCADE ON SET CHANGE GROUP ORDER BY HAVING LIMIT DISTINCT AS ASC DESC'.split(' ');
+const PROCHE={NOTNULL:'NOT NULL (en deux mots)',NOTNUL:'NOT NULL',REFERENCE:'REFERENCES (avec un S)',REFERANCES:'REFERENCES',REFERENCE_:'REFERENCES',PRIMARYKEY:'PRIMARY KEY (en deux mots)',PRIMARI:'PRIMARY',PRYMARY:'PRIMARY',FORIEGN:'FOREIGN',FOREING:'FOREIGN',AUTOINCREMENT:'AUTO_INCREMENT (avec _)',AUTO:'AUTO_INCREMENT (avec _)',INCREMENT:'AUTO_INCREMENT',CONTRAINT:'CONSTRAINT',CONTRAINTE:'CONSTRAINT',CONSTRAINTE:'CONSTRAINT',DEFAUT:'DEFAULT',UNIQ:'UNIQUE',CHEK:'CHECK',CASCAD:'CASCADE',MODIFIY:'MODIFY',SELCT:'SELECT',SELET:'SELECT',SELECTE:'SELECT',FORM:'FROM',WERE:'WHERE',WHER:'WHERE',DISTINT:'DISTINCT',DISTINC:'DISTINCT',HAVIN:'HAVING',ORDRE:'ORDER',GROUPE:'GROUP',INSER:'INSERT',UPDAT:'UPDATE',DELET:'DELETE',VALUE:'VALUES (avec un S)',BETWEN:'BETWEEN',BETWWEN:'BETWEEN',LIK:'LIKE'};
+
+function lex(src){const T=[];let i=0,ln=1;const R=/(\s+)|(--[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^'\\]|\\.|'')*'|"(?:[^"\\]|\\.|"")*")|(\d+(?:\.\d+)?)|(`[^`]*`|[\p{L}_][\p{L}\p{N}_]*)|(<=|>=|<>|!=|==|&&|\|\||[=<>(),;*+\-\/.%])/uy;
+ while(i<src.length){R.lastIndex=i;const m=R.exec(src);
+  if(!m)throw new Err(1064,/['"]/.test(src[i])?'Guillemet ouvert et jamais fermé.':`Caractère inattendu : ${src[i]}`,{ln,tip:/['"]/.test(src[i])?'Une chaîne commence et finit par une apostrophe.':''});
+  const [t,sp,co,st,nu,id,op]=m;
+  if(st!==undefined)T.push({k:'s',v:t.slice(1,-1).replace(/''|""|\\(.)/g,(x,y)=>y||x[0]),ln});
+  else if(nu!==undefined)T.push({k:'n',v:+nu,ln,raw:nu});
+  else if(id!==undefined)T.push(t[0]=='`'?{k:'i',v:t.slice(1,-1),q:1,ln}:{k:'i',v:t,u:t.toUpperCase(),ln});
+  else if(op!==undefined)T.push({k:'o',v:t,ln});
+  ln+=t.split('\n').length-1;i=R.lastIndex}
+ return T}
+
+// sel : SELECT permis (site du LMD) ; jour : date fixe renvoyée par NOW()
+const OPT={sel:false,jour:null};
+const AG=['COUNT','SUM','AVG','MIN','MAX'],FN={YEAR:1,MONTH:1,DAY:1,DATE:1,LENGTH:1,DATEDIFF:2,ADDDATE:2};
+const HORS={CURDATE:'Écris DATE(NOW()).',CURRENT_DATE:'Écris DATE(NOW()).',DATE_ADD:'Écris ADDDATE(date, nombre de jours).',DATE_SUB:'Écris ADDDATE(date, -nombre de jours).',MOY:'La moyenne s\'écrit AVG.',MOYENNE:'La moyenne s\'écrit AVG.',AVERAGE:'La moyenne s\'écrit AVG.',SOMME:'La somme s\'écrit SUM.',NB:'Le nombre s\'écrit COUNT.'};
+// Texte d'une expression, pour l'en-tête de la colonne
+const enTexte=T=>T.map((t,i)=>{const p=T[i-1],v=t.k=='s'?`'${t.v}'`:t.raw??t.v;return(p&&!(['(','.'].includes(p.v)&&p.k=='o')&&!(t.k=='o'&&['(',')','.',','].includes(t.v)&&!(t.v=='('&&(p.k=='o'||RES.includes(p.u))))?' ':'')+v}).join('');
+class P{constructor(t){this.t=t;this.i=0}
+ get c(){return this.t[this.i]||{k:'e',v:'la fin de la commande',ln:this.t.length?this.t[this.t.length-1].ln:1}}
+ fail(att,tip){const c=this.c,near=c.u&&PROCHE[c.u];throw new Err(1064,`Erreur de syntaxe près de « ${c.v} »${att?' : '+att:''}.`,{ln:c.ln,tip:near?`Écris ${near}.`:tip||''})}
+ is(...w){return w.every((x,j)=>{const t=this.t[this.i+j];return t&&(t.u===x||(t.k=='o'&&t.v===x))})}
+ eat(...w){if(this.is(...w)){this.i+=w.length;return true}return false}
+ need(w,tip){if(!this.eat(...w.split(' ')))this.fail(`on attend ${w}`,tip)}
+ name(q){const c=this.c;if(c.k!='i'||(!c.q&&RES.includes(c.u)))this.fail(`on attend ${q}`);this.i++;return c.v}
+ list(f){this.need('(','Il manque une parenthèse ouvrante.');const r=[f()];while(this.eat(','))r.push(f());this.need(')','Vérifie les virgules et la parenthèse fermante.');return r}
+ lit(){const c=this.c;if(c.k=='s'||c.k=='n'){this.i++;return{e:'v',v:c.v}}if(this.eat('-')){const n=this.c;if(n.k!='n')this.fail('on attend un nombre');this.i++;return{e:'v',v:-n.v}}if(this.eat('NULL'))return{e:'v',v:null};if(this.is('NOW','(')){this.i+=2;this.need(')');return{e:'now'}}
+  if(c.k=='i')this.fail('on attend une valeur',`Un texte s'écrit entre apostrophes : '${c.v}'.`);this.fail('on attend une valeur')}
+ // expressions des CHECK et des WHERE
+ or(){let a=this.and();while(this.eat('OR')||this.eat('||'))a={e:'or',a,b:this.and()};return a}
+ and(){let a=this.not();while(this.eat('AND')||this.eat('&&'))a={e:'and',a,b:this.not()};return a}
+ not(){return this.eat('NOT')?{e:'not',a:this.not()}:this.cmp()}
+ cmp(){const a=this.sum(),c=this.c;
+  if(c.v==='==')this.fail('== n\'existe pas en SQL','L\'égalité s\'écrit avec un seul =.');
+  if(c.k=='o'&&['=','<>','!=','<','>','<=','>='].includes(c.v)){this.i++;if(this.is('ALL'))this.fail('ALL n\'est pas dans l\'annexe','Compare avec (SELECT MAX(...)) ou (SELECT MIN(...)).');if(this.is('ANY')&&this.t[this.i+1]?.v==='('){this.i++;return{e:'any',o:c.v,a,s:this.sous()}}return{e:'cmp',o:c.v,a,b:this.sum()}}
+  if(this.eat('IS')){const n=this.eat('NOT');this.need('NULL');return{e:'null',a,n}}
+  const n=this.eat('NOT');
+  if(this.eat('IN')){if(!this.is('('))this.fail('on attend une parenthèse','Écris IN (valeur1, valeur2).');if(this.t[this.i+1]?.u=='SELECT')return{e:'in',a,n,s:this.sous()};return{e:'in',a,n,l:this.list(()=>this.sum())}}
+  if(this.eat('BETWEEN')){if(this.is('('))this.fail('BETWEEN s\'écrit sans parenthèses','Écris champ BETWEEN 30 AND 100.');const b=this.sum();this.need('AND','BETWEEN s\'écrit avec AND entre les deux bornes.');return{e:'btw',a,n,b,c:this.sum()}}
+  if(this.eat('LIKE'))return{e:'like',a,n,b:this.sum()};
+  if(n)this.fail('on attend IN, BETWEEN ou LIKE');return a}
+ sum(){let a=this.mul();while(this.is('+')||this.is('-')){const o=this.c.v;this.i++;a={e:'ar',o,a,b:this.mul()}}return a}
+ mul(){let a=this.pri();while(this.is('*')||this.is('/')){const o=this.c.v;this.i++;a={e:'ar',o,a,b:this.pri()}}return a}
+ // ( SELECT ... )
+ sous(){this.need('(');const q=this.select();this.need(')','La requête imbriquée se ferme avec une parenthèse.');return q}
+ alias(o){if(this.eat('AS')){const c=this.c;if(c.k=='s'){this.i++;return c.v}return this.name('un alias')}const c=this.c;if(c.k=='i'&&(c.q||!RES.includes(c.u))||o&&c.k=='s'){this.i++;return c.v}return null}
+ select(){const ln=this.c.ln;this.need('SELECT');const q={ln,dis:this.eat('DISTINCT'),it:[],from:[],w:null,g:[],h:null,o:[],l:null};
+  do{if(this.is('FROM'))this.fail('il y a une virgule en trop','Pas de virgule avant FROM.');const s=this.i;if(this.eat('*')){q.it.push({tout:1});continue}if(this.c.k=='i'&&this.t[this.i+1]?.v==='.'&&this.t[this.i+2]?.v==='*'){q.it.push({tout:1,a:this.c.v});this.i+=3;continue}
+   const x=this.or(),n=enTexte(this.t.slice(s,this.i)),imp=!this.is('AS'),a=this.alias(1);q.it.push({x,n:a??(x.e=='c'?x.c:n),al:a,imp:a!==null&&imp})}while(this.eat(','));
+  if(!this.eat('FROM')){if(this.c.k=='e'||this.is(')')||this.is(';'))return q;this.fail('on attend FROM ou une virgule','Sépare les champs par des virgules, puis écris FROM et le nom de la table.')}
+  do{if(this.is('('))this.fail('on attend une table','Dans ce cours, la requête imbriquée se place après WHERE ou HAVING.');const l=this.c.ln,n=this.name('le nom d\'une table');q.from.push({n,ln:l,a:this.alias()??n})}while(this.eat(','));
+  if(['JOIN','INNER','LEFT','RIGHT','NATURAL'].includes(this.c.u)||(['JOIN'].includes(this.t[this.i-1]?.u)))this.fail('JOIN n\'est pas dans l\'annexe','Écris les tables après FROM, séparées par une virgule, et la condition de jointure après WHERE.');
+  if(this.is('ON'))this.fail('ON s\'écrit avec JOIN, qui n\'est pas dans l\'annexe','Écris la condition de jointure après WHERE.');
+  if(this.eat('WHERE'))q.w=this.or();if(this.eat('GROUP')){this.need('BY');do q.g.push(this.sum());while(this.eat(','))}
+  if(this.is('WHERE'))this.fail(q.w?'il y a deux WHERE':'WHERE est mal placé',q.w?'Un seul WHERE : relie les conditions avec AND.':'WHERE s\'écrit avant GROUP BY.');
+  if(this.eat('HAVING'))q.h=this.or();if(this.eat('ORDER')){this.need('BY');do{const x=this.sum(),d=this.eat('DESC');if(!d)this.eat('ASC');q.o.push({x,d})}while(this.eat(','))}
+  for(const w of['WHERE','GROUP','HAVING'])if(this.is(w))this.fail(`${w} est mal placé`,'Ordre des clauses : SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.');
+  if(this.eat('LIMIT')){const f=()=>{const c=this.c;if(c.k!='n')this.fail('on attend un nombre');this.i++;return c.v},a=f();q.l=this.eat(',')?[a,f()]:[0,a]}
+  if(this.is('ORDER')||this.is('WHERE'))this.fail(`${this.c.u} est mal placé`,'LIMIT s\'écrit en dernier.');return q}
+ // Valeur d'un INSERT : un texte sans apostrophes est signalé
+ val(){return this.c.k=='i'&&this.t[this.i+1]?.v!=='('?this.lit():this.sum()}
+ pri(){const c=this.c,f=this.t[this.i+1]?.v==='(';if(this.is('(')&&this.t[this.i+1]?.u=='SELECT')return{e:'sub',s:this.sous()};if(this.eat('(')){const e=this.or();this.need(')');return e}
+  if(c.k=='i'&&!c.q&&f&&AG.includes(c.u)){this.i+=2;let d=false,a=null;if(this.is('*')){if(c.u!='COUNT')this.fail(`${c.u}(*) n'existe pas`,`Écris ${c.u}(champ). Seul COUNT accepte *.`);this.i++}else{d=this.eat('DISTINCT');a=this.sum()}this.need(')');return{e:'agg',f:c.u,d,a,ln:c.ln}}
+  if(c.k=='i'&&!c.q&&f&&FN[c.u]){this.i+=2;const a=this.sum();let b=null,u='DAY';if(FN[c.u]>1){this.need(',',c.u=='DATEDIFF'?'Écris DATEDIFF(date de fin, date de début).':'Écris ADDDATE(date, nombre de jours).');if(c.u=='ADDDATE'&&this.eat('INTERVAL')){b=this.sum();u=this.c.u;if(!['DAY','MONTH','YEAR'].includes(u))this.fail('on attend DAY, MONTH ou YEAR');this.i++}else b=this.sum()}this.need(')');return{e:'fn',f:c.u,a,b,u}}
+  if(c.k=='i'&&!c.q&&f&&c.u!='NOW'&&!RES.includes(c.u))throw new Err(1305,`La fonction ${c.v} n'est pas dans l'annexe.`,{ln:c.ln,tip:HORS[c.u]||'Fonctions de l\'annexe : COUNT, SUM, AVG, MIN, MAX, YEAR, MONTH, DAY, DATE, NOW, ADDDATE, DATEDIFF.'});
+  if(c.k=='i'&&!RES.includes(c.u)&&!(c.u=='NOW'&&f)){this.i++;if(this.is('.')){this.i++;const n=this.name('un champ');return{e:'c',t:c.v,c:n,ln:c.ln}}return{e:'c',c:c.v,ln:c.ln}}return this.lit()}
+ type(){const c=this.c;if(c.k!='i')this.fail('on attend un type','Chaque champ a un type : INT, VARCHAR(50), DATE...');let t=c.u=='INTEGER'?'INT':c.u=='NUMERIC'?'DECIMAL':c.u;
+  if(!TYPES.includes(t))this.fail('ce type n\'est pas dans l\'annexe',`Types de l'annexe : ${TYPES.join(', ')}.`);this.i++;let n=null,d=0;
+  if(this.is('(')){if(['DATE','TEXT','TIME','DATETIME'].includes(t))this.fail(`${t} s'écrit sans taille`);const a=this.list(()=>{const x=this.c;if(x.k!='n')this.fail('on attend une taille');this.i++;return x.v});n=a[0];d=a[1]||0;if(a.length>1&&t!='DECIMAL')this.fail('une seule taille est attendue')}
+  if(t=='VARCHAR'&&n===null)this.fail('VARCHAR demande une taille','Écris par exemple VARCHAR(50).');
+  if(t=='CHAR'&&n===null)n=1;if(t=='DECIMAL'&&n===null)n=10;if(t=='INT')n=null;if(t=='DECIMAL'&&d>n)this.fail('la partie décimale dépasse la taille totale','DECIMAL(7,3) : 7 chiffres en tout, dont 3 après la virgule.');return{t,n,d}}
+ ref(){this.need('REFERENCES');const r={ref:this.name('le nom de la table mère'),rcols:null,del:null,upd:null};if(this.is('('))r.rcols=this.list(()=>this.name('un champ'));else this.fail('on attend le champ de la table mère','Écris REFERENCES table_mere(champ).');
+  while(this.eat('ON')){const w=this.eat('DELETE')?'del':this.eat('UPDATE')?'upd':this.fail('on attend DELETE ou UPDATE');if(this.eat('CASCADE'))r[w]='CASCADE';else if(this.eat('SET','NULL'))r[w]='SET NULL';else if(this.eat('RESTRICT')||this.eat('NO','ACTION'))r[w]=null;else this.fail('on attend CASCADE')}return r}
+ check(){if(!this.is('('))this.fail('la condition se met entre parenthèses','Écris CHECK (condition).');this.i++;const s=this.i,x=this.or(),src=this.t.slice(s,this.i);this.need(')','Vérifie les parenthèses de la condition.');return{x,src}}
+ col(){const l=this.c.ln,n=this.name('le nom d\'un champ'),c={name:n,...this.type(),nn:false,def:undefined,ai:false,cons:[],ln:l};
+  for(;;){let cn=null;if(this.eat('CONSTRAINT')&&!this.is('CHECK')&&!this.is('PRIMARY')&&!this.is('UNIQUE')&&!this.is('REFERENCES'))cn=this.name('le nom de la contrainte');
+   if(this.eat('NOT')){this.need('NULL');c.nn=true}else if(this.eat('NULL')){}else if(this.eat('DEFAULT'))c.def=this.lit();else if(this.eat('AUTO_INCREMENT'))c.ai=true;
+   else if(this.eat('PRIMARY')){this.need('KEY');c.cons.push({kind:'pk',cols:[n],name:cn})}else if(this.eat('UNIQUE')){this.eat('KEY');c.cons.push({kind:'uq',cols:[n],name:cn})}
+   else if(this.eat('CHECK'))c.cons.push({kind:'ck',name:cn,col:n,...this.check()});else if(this.is('REFERENCES'))c.cons.push({kind:'fk',cols:[n],name:cn,...this.ref()});else break}
+  return c}
+ isCons(){return this.is('CONSTRAINT')||this.is('PRIMARY')||this.is('UNIQUE')||this.is('CHECK')||this.is('FOREIGN')}
+ cons(){let name=null;const ln=this.c.ln;if(this.eat('CONSTRAINT')&&!this.is('PRIMARY')&&!this.is('UNIQUE')&&!this.is('CHECK')&&!this.is('FOREIGN'))name=this.name('le nom de la contrainte');const f=()=>this.name('un champ');
+  if(this.eat('PRIMARY')){this.need('KEY');return{kind:'pk',name,ln,cols:this.list(f)}}if(this.eat('UNIQUE')){this.eat('KEY');return{kind:'uq',name,ln,cols:this.list(f)}}
+  if(this.eat('CHECK'))return{kind:'ck',name,ln,...this.check()};if(this.eat('FOREIGN')){this.need('KEY');return{kind:'fk',name,ln,cols:this.list(f),...this.ref()}}
+  this.fail('on attend PRIMARY KEY, UNIQUE, CHECK ou FOREIGN KEY')}
+ end(){if(this.i<this.t.length)this.fail('',"Il manque peut-être un point-virgule entre deux commandes, ou il y a un mot en trop.")}
+}
+
+// Conversion d'une valeur selon le type du champ (mode strict)
+function cast(v,c){if(v===null)return null;const bad=(no,m)=>{throw new Err(no,m,{kind:'ty',col:c.name})},ch=c.name?` pour le champ ${c.name}`:'';
+ if(c.t=='INT'||c.t=='DECIMAL'){const s=String(v).trim();if(!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s))bad(1366,`« ${v} » n'est pas un nombre${ch}`);let x=+s;
+  if(c.t=='INT'){x=Math.sign(x)*Math.round(Math.abs(x));if(Math.abs(x)>2147483647)bad(1264,`Nombre trop grand${ch}`);return x}
+  const f=(x+Math.sign(x)*1e-9).toFixed(c.d);if(f.replace('-','').split('.')[0].replace(/^0+/,'').length>c.n-c.d)bad(1264,`Nombre trop grand${ch} : ${c.n-c.d} chiffre(s) au plus avant la virgule`);return f}
+ const s=String(v);if(c.t=='TEXT')return s;
+ if(c.t=='CHAR'||c.t=='VARCHAR'){if([...s].length>c.n)bad(1406,`Texte trop long${ch} : ${c.n} caractère(s) au plus`);return s}
+ const D=/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/,H=/^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?$/,z=x=>String(x||0).padStart(2,'0');
+ if(c.t=='TIME'){const m=H.exec(s);if(!m||m[2]>59||(m[3]||0)>59)bad(1292,`« ${v} » n'est pas une heure valide${ch}`);return`${z(m[1])}:${z(m[2])}:${z(m[3])}`}
+ const m=D.exec(s),j=m&&new Date(Date.UTC(m[1],m[2]-1,m[3]));if(!m||j.getUTCMonth()!=m[2]-1||j.getUTCDate()!=m[3]||(m[4]||0)>23||(m[5]||0)>59||(m[6]||0)>59)bad(1292,`« ${v} » n'est pas une date valide${ch} (AAAA-MM-JJ)`);
+ const d=`${m[1]}-${z(m[2])}-${z(m[3])}`;return c.t=='DATE'?d:`${d} ${z(m[4])}:${z(m[5])}:${z(m[6])}`}
+// Pendant ALTER TABLE, une valeur trop longue donne l'erreur 1265
+const tronc=(v,k)=>{try{return cast(v,k)}catch(e){if(e.no==1406)e.no=1265;throw e}};
+const now=()=>{if(OPT.jour)return OPT.jour;const d=new Date(),z=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`};
+const OPS={'=':c=>c==0,'<>':c=>c!=0,'!=':c=>c!=0,'<':c=>c<0,'>':c=>c>0,'<=':c=>c<=0,'>=':c=>c>=0};
+const jours=s=>{const m=/^(\d{4})-(\d{1,2})-(\d{1,2})(.*)$/.exec(s);if(!m)return null;const d=new Date(Date.UTC(m[1],m[2]-1,m[3]));return d.getUTCMonth()==m[2]-1?[d,m[4]]:null};
+// Évaluation à trois valeurs : vrai, faux, null (inconnu)
+function ev(e,r){const cp=(a,b)=>{if(a===null||b===null)return null;if(typeof a=='number'||typeof b=='number'){const x=parseFloat(a)||0,y=parseFloat(b)||0;return x<y?-1:x>y?1:0}if(/^-?\d+(\.\d+)?$/.test(a)&&/^-?\d+(\.\d+)?$/.test(b)&&/\./.test(a+b))return Math.sign(a-b);const J=/^(\d{4})-(\d{1,2})-(\d{1,2})( .*)?$/,g=s=>{const m=J.exec(s);return m&&`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}${m[4]||''}`};let p=g(a),q=g(b);if(p&&q){if(p.length==10&&q.length>10)p+=' 00:00:00';if(q.length==10&&p.length>10)q+=' 00:00:00';return p<q?-1:p>q?1:0}const x=plat(a),y=plat(b);return x<y?-1:x>y?1:0};
+ const neg=(v,n)=>v===null?null:n?!v:v;
+ switch(e.e){case'v':return e.v;case'now':return now();case'c':{if(r instanceof Env)return r.val(e);const k=Object.keys(r).find(k=>low(k)==low(e.c));return k===undefined?null:r[k]}
+ case'and':{const a=ev(e.a,r),b=ev(e.b,r);return a===false||b===false?false:a===null||b===null?null:!!a&&!!b}case'or':{const a=ev(e.a,r),b=ev(e.b,r);return a||b?true:a===null||b===null?null:false}
+ case'not':{const a=ev(e.a,r);return a===null?null:!a}
+ case'cmp':{const c=cp(ev(e.a,r),ev(e.b,r));return c===null?null:OPS[e.o](c)}
+ case'null':return(ev(e.a,r)===null)!=!!e.n;case'in':{const a=ev(e.a,r);if(a===null)return null;const l=e.s?r.lire(e.s).rows.map(x=>x[0]):e.l.map(x=>ev(x,r));return l.some(x=>cp(a,x)===0)?!e.n:l.includes(null)?null:!!e.n}
+ case'any':{const a=ev(e.a,r),l=r.lire(e.s).rows.map(x=>x[0]);let u=false;for(const x of l){const c=cp(a,x);if(c===null)u=null;else if(OPS[e.o](c))return true}return u}case'sub':{const l=r.lire(e.s).rows;if(l.length>1)throw new Err(1242,'La requête imbriquée donne plusieurs lignes : = attend une seule valeur.',{ln:e.s.ln,tip:'Utilise IN à la place de =.'});return l.length?l[0][0]:null}case'agg':return r.agg(e)
+ case'btw':{const a=ev(e.a,r),x=cp(a,ev(e.b,r)),y=cp(a,ev(e.c,r));return x===null||y===null?null:neg(x>=0&&y<=0,e.n)}
+ case'like':{const a=ev(e.a,r),b=ev(e.b,r);if(a===null||b===null)return null;return neg(new RegExp('^'+plat(b).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'[\\s\\S]*').replace(/_/g,'[\\s\\S]')+'$').test(plat(a)),e.n)}
+ case'ar':{const a=ev(e.a,r),b=ev(e.b,r);return a===null||b===null?null:e.o=='+'?+a+ +b:e.o=='-'?a-b:e.o=='*'?a*b:+b?a/b:null}
+ case'fn':{const a=ev(e.a,r);if(a===null)return null;const s=String(a);if(e.f=='LENGTH')return s.length;const J=jours(s);if(!J)return null;const[d]=J;if(e.f=='DATE')return d.toISOString().slice(0,10);
+  if(e.f=='DATEDIFF'){const b=ev(e.b,r),K=b===null?null:jours(String(b));return K?Math.round((d-K[0])/864e5):null}
+  if(e.f=='ADDDATE'){const n=ev(e.b,r);if(n===null)return null;if(e.u=='DAY')d.setUTCDate(d.getUTCDate()+ +n);else{const j=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+n*(e.u=='YEAR'?12:1));d.setUTCDate(Math.min(j,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()))}return d.toISOString().slice(0,10)+J[1]}
+  return e.f=='YEAR'?d.getUTCFullYear():e.f=='MONTH'?d.getUTCMonth()+1:d.getUTCDate()}}}
+// Parcourt une expression sans entrer dans les requêtes imbriquées ; ag : on est dans une fonction d'agrégat
+const voir=(e,f,ag=0)=>{if(!e||typeof e!='object')return;f(e,ag);for(const k of['a','b','c'])if(e[k]&&typeof e[k]=='object')voir(e[k],f,ag||e.e=='agg');if(e.l)e.l.forEach(x=>voir(x,f,ag))};
+const nb=x=>typeof x=='number'?Math.round(x*1e6)/1e6:x===true?1:x===false?0:x;
+// Tables ouvertes par une requête : trouve la valeur d'un champ, calcule les agrégats
+class Env{constructor(b,tabs,up){this.b=b;this.tabs=tabs;this.up=up;this.row=[];this.grp=null;this.al=null;this.m=new Map}
+ trouve(e){let r=this.m.get(e);if(r)return r;const H=[];
+  if(!e.t&&this.al){const i=this.al.find(i=>i.al!=null&&low(i.al)==low(e.c));if(i){r={x:i.x};this.m.set(e,r);return r}}
+  this.tabs.forEach((T,i)=>{if(e.t&&low(e.t)!=low(T.a))return;const c=this.b.col(T.t,e.c);if(c)H.push({i,c})});
+  if(H.length>1)throw new Err(1052,`Le champ ${e.c} est ambigu : il existe dans plusieurs tables.`,{ln:e.ln,tip:`Écris le nom de la table avant le champ : ${this.tabs[H[0].i].a}.${e.c}.`});
+  if(H.length)r=H[0];else if(this.up){r=this.up.trouve(e);r={u:r.u||this.up,...r};this.ext=1}
+  else{const T=e.t&&!this.tabs.some(T=>low(T.a)==low(e.t)),d=T&&this.tabs.find(x=>low(x.t.name)==low(e.t));throw new Err(1054,`Le champ ${e.t?e.t+'.':''}${e.c} n'existe pas ici.`,{ln:e.ln,tip:d?`La table ${d.t.name} a l'alias ${d.a} : écris ${d.a}.${e.c}.`:T?`Ajoute la table ${e.t} après FROM, ou corrige son alias.`:this.tip?.(e)||'Vérifie l\'orthographe du champ et les tables écrites après FROM. Un texte s\'écrit entre apostrophes.'})}
+  this.m.set(e,r);return r}
+ val(e){const r=this.trouve(e);if(r.x)return ev(r.x,this);const E=r.u||this,o=E.row[r.i];if(!o)return null;const v=o[r.c.name];return v!==null&&r.c.t=='DECIMAL'?+v:v}
+ lire(q){if(q.res&&!q.env.ext)return q.res;return q.res=this.b.faire(q)}
+ agg(e){if(!this.grp)throw new Err(1111,`${e.f} est mal placé : une fonction d'agrégat ne va pas dans WHERE.`,{ln:e.ln,tip:'Une condition sur un agrégat s\'écrit après HAVING.'});if(!e.a)return this.grp.length;
+  const s=this.row,g=this.grp;this.grp=null;let L=g.map(t=>{this.row=t;return ev(e.a,this)}).filter(x=>x!==null);this.row=s;this.grp=g;if(e.d){const v=new Set;L=L.filter(x=>{const k=plat(x);return!v.has(k)&&v.add(k)})}
+  if(e.f=='COUNT')return L.length;if(!L.length)return null;if(e.f=='SUM'||e.f=='AVG'){const S=L.reduce((a,x)=>a+(parseFloat(x)||0),0);return nb(e.f=='SUM'?S:S/L.length)}
+  return L.reduce((a,x)=>(ev({e:'cmp',o:e.f=='MIN'?'<':'>',a:{e:'v',v:x},b:{e:'v',v:a}})?x:a))}}
+const cols=(e,o=[])=>{if(e&&typeof e=='object'){if(e.e=='c')o.push(e);else for(const k in e)if(k!='ln')Array.isArray(e[k])?e[k].forEach(x=>cols(x,o)):cols(e[k],o)}return o};
+
+class Base{constructor(){this.t={};this.dbs=[];this.cur=null}
+ // Prépare une requête : tables, champs, requêtes imbriquées. Les erreurs de nom apparaissent ici, avant l'exécution
+ prep(q,up){const T=q.from.map(f=>({a:f.a,t:this.tab(f.n,f.ln)}));T.forEach((x,i)=>{if(T.some((y,j)=>j<i&&low(y.a)==low(x.a)))throw new Err(1066,`La table ${x.a} est écrite deux fois après FROM.`,{ln:q.ln,tip:'Une table s\'écrit une seule fois, ou avec deux alias différents.'})});
+  const E=q.env=new Env(this,T,up),H=new Env(this,T,up);q.envH=H;
+  q.col=q.it.flatMap(i=>{if(!i.tout)return[i];if(!T.length)throw new Err(1096,'Aucune table : écris FROM.',{ln:q.ln});const L=T.filter(x=>!i.a||low(x.a)==low(i.a));if(!L.length)throw new Err(1051,`Table ${i.a} inconnue.`,{ln:q.ln});return L.flatMap(x=>x.t.cols.map(c=>({x:{e:'c',t:x.a,c:c.name},n:c.name,al:null})))});
+  H.al=q.col;E.tip=e=>q.col.some(i=>i.al!=null&&low(i.al)==low(e.c))?'Un alias du SELECT ne peut pas s\'écrire dans WHERE. Récris l\'expression.':'';
+  const P=(e,env,no)=>voir(e,(x,ag)=>{if(x.e=='c')env.trouve(x);if(x.e=='agg'&&(no||ag))throw new Err(1111,no?`${x.f} est mal placé : une fonction d'agrégat ne va pas dans ${no}.`:'Un agrégat ne contient pas un autre agrégat.',{ln:x.ln,tip:no=='WHERE'?'Une condition sur un agrégat s\'écrit après HAVING, ou dans une requête imbriquée.':''});if(x.s){this.prep(x.s,env);if(x.s.col.length!=1)throw new Err(1241,'La requête imbriquée doit donner une seule colonne.',{ln:x.s.ln,tip:'Affiche un seul champ dans la requête entre parenthèses.'})}});
+  q.col.forEach(i=>P(i.x,E));P(q.w,E,'WHERE');const pos=(x,quoi)=>{if(x.e!='v'||typeof x.v!='number')return x;const i=q.col[x.v-1];if(!i)throw new Err(1054,`${quoi} ${x.v} : il n'y a pas de colonne numéro ${x.v}.`,{ln:q.ln});return i.x};
+  q.g=q.g.map(x=>pos(x,'GROUP BY'));q.g.forEach(x=>P(x,H,'GROUP BY'));P(q.h,H);q.o.forEach(o=>{o.x=pos(o.x,'ORDER BY');P(o.x,H)});
+  q.agr=q.g.length>0;[...q.col.map(i=>i.x),q.h,...q.o.map(o=>o.x)].forEach(e=>voir(e,x=>{if(x.e=='agg')q.agr=true}));
+  const memo=(a,b)=>{const p=E.trouve(a),r=(b.e=='c'?H.trouve(b):0);return r&&(r.x===a||!r.x&&!p.x&&r.i===p.i&&r.c===p.c)};
+  if(q.h)voir(q.h,(x,ag)=>{if(x.e!='c'||ag||H.trouve(x).x||H.trouve(x).u)return;if(![...q.col.map(i=>i.x),...q.g].some(y=>y.e=='c'&&memo(y,x)))throw new Err(1054,`Le champ ${x.c} ne peut pas s'écrire dans HAVING.`,{ln:x.ln,tip:'HAVING filtre les groupes. Une condition sur les lignes s\'écrit dans WHERE.'})});return q}
+ // Exécute une requête préparée ; tr garde les étapes pour les montrer à l'élève
+ faire(q){const E=q.env,H=q.envH,T=E.tabs,K=[],C=[];const et=e=>e&&e.e=='and'?(et(e.a),et(e.b)):e&&C.push(e);et(q.w);
+  const niv=C.map(e=>{let m=-1;voir(e,x=>{if(x.e=='c'){const r=E.trouve(x);if(!r.u)m=Math.max(m,r.i)}if(x.s)m=T.length-1});return m}),tr={tabs:T.map(x=>[x.a,x.t.name,x.t.rows.length]),prod:T.reduce((a,x)=>a*x.t.rows.length,1)};
+  E.grp=null;const go=i=>{if(!C.every((e,k)=>niv[k]!=i-1||!!ev(e,E)))return;if(i==T.length){K.push([...E.row]);if(K.length>60000)throw new Err(0,'Le résultat a trop de lignes.',{ln:q.ln,tip:'Il manque une condition de jointure.'});return}for(const r of T[i].t.rows){E.row[i]=r;go(i+1)}E.row.length=i};E.row=[];go(0);tr.garde=K;
+  let L;const cle=(L,env)=>JSON.stringify(L.map(x=>{const v=nb(ev(x,env));return typeof v=='string'?plat(v):v})),avis=new Set;
+  if(q.agr){const G=new Map;if(!q.g.length)G.set('',K);else for(const t of K){H.row=t;H.grp=null;const k=cle(q.g,H);G.has(k)?G.get(k).push(t):G.set(k,[t])}L=[...G.values()].map(g=>({t:g[0]||[],g}));
+   // Champ affiché sans agrégat et absent du GROUP BY : le SGBD prend une valeur au hasard
+   for(const i of q.col)voir(i.x,(x,ag)=>{if(x.e!='c'||ag)return;const r=E.trouve(x);if(r.u)return;if(L.some(({g})=>g.some(t=>t[r.i][r.c.name]!==g[0][r.i][r.c.name])))avis.add(`${x.c} change dans un même groupe : le SGBD en affiche une valeur au hasard. Écris ce champ dans GROUP BY.`)})}
+  else L=K.map(t=>({t,g:null}));
+  const pose=(env,l)=>{env.row=l.t;env.grp=l.g};tr.groupes=q.agr?L.map(l=>{pose(H,l);return{n:l.g.length,g:l.g,ok:q.h?!!ev(q.h,H):true,cle:q.g.map(x=>ev(x,H))}}):null;
+  if(q.h)L=L.filter((l,i)=>{if(tr.groupes)return tr.groupes[i].ok;pose(H,l);return!!ev(q.h,H)});
+  const plain=i=>i.x.e=='c'&&!E.trouve(i.x).u?E.trouve(i.x):null;
+  L.forEach(l=>{pose(E,l);l.r=q.col.map(i=>{const p=plain(i);if(p&&l.t[p.i])return l.t[p.i][p.c.name];return nb(ev(i.x,E))});pose(H,l);l.o=q.o.map(o=>nb(ev(o.x,H)))});
+  if(q.dis){const v=new Set;L=L.filter(l=>{const k=JSON.stringify(l.r.map(x=>typeof x=='string'?plat(x):x));return!v.has(k)&&v.add(k)})}
+  const cp=(a,b)=>a===null?b===null?0:-1:b===null?1:ev({e:'cmp',o:'<',a:{e:'v',v:a},b:{e:'v',v:b}})?-1:ev({e:'cmp',o:'>',a:{e:'v',v:a},b:{e:'v',v:b}})?1:0;
+  if(q.o.length)L.sort((a,b)=>{for(let i=0;i<q.o.length;i++){const c=cp(a.o[i],b.o[i]);if(c)return q.o[i].d?-c:c}return 0});
+  tr.avant=L.length;if(q.l)L=L.slice(q.l[0],q.l[0]+q.l[1]);E.grp=null;
+  for(const i of q.col)if(i.imp&&T.some(x=>this.col(x.t,i.al)))avis.add(`${i.al} est devenu le nom de la colonne ${i.x.c||''} : il manque une virgule entre les deux champs.`);
+  return{do:'select',q,cols:q.col.map(i=>({n:i.n,src:i.x.e=='c'?low(E.trouve(i.x).c?.name||''):'' })),rows:L.map(l=>l.r),cles:L.map(l=>l.o),tr,avis:[...avis]}}
+ env(t){return new Env(this,[{a:t.name,t}],null)}
+ pose(e,E){voir(e,x=>{if(x.e=='c')E.trouve(x);if(x.e=='agg')throw new Err(1111,`${x.f} ne va pas ici.`,{ln:x.ln,tip:'Utilise une requête imbriquée : (SELECT ...).'});if(x.s){this.prep(x.s,E);if(x.s.col.length!=1)throw new Err(1241,'La requête imbriquée doit donner une seule colonne.',{ln:x.s.ln})}})}
+ clone(){const b=new Base();b.t=JSON.parse(JSON.stringify(this.t,(k,v)=>v===undefined?null:v));b.dbs=[...this.dbs];b.cur=this.cur;return b}
+ has(n){return this.t[low(n)]}
+ tab(n,ln){const t=this.t[low(n)];if(!t)throw new Err(1146,`La table ${n} n'existe pas.`,{ln,tip:'Vérifie le nom de la table. Une table mère doit être créée avant sa table fille.'});return t}
+ col(t,n){return t.cols.find(c=>low(c.name)==low(n))}
+ mustCol(t,n,ln){const c=this.col(t,n);if(!c)throw new Err(1054,`Le champ ${n} n'existe pas dans ${t.name}.`,{ln,tip:'Vérifie l\'orthographe du champ.'});return c}
+ pk(t){return t.cons.find(c=>c.kind=='pk')}
+ children(t){const r=[];for(const x of Object.values(this.t))for(const c of x.cons)if(c.kind=='fk'&&low(c.ref)==low(t.name))r.push([x,c]);return r}
+ addCol(t,c,at){if(this.col(t,c.name))throw new Err(1060,`Le champ ${c.name} existe déjà.`,{ln:c.ln});if(c.ai&&c.t!='INT')throw new Err(1063,`AUTO_INCREMENT demande un champ INT : ${c.name}.`,{ln:c.ln});const {cons,ln,...k}=c;if(k.def&&k.def.v!=null)cast(k.def.v,k);t.cols.splice(at??t.cols.length,0,k)}
+ // Ajoute une contrainte et contrôle les lignes déjà présentes
+ addCon(t,c,ln){ln=c.ln||ln;c={...c};delete c.ln;
+  if(c.name&&t.cons.some(x=>x.name&&low(x.name)==low(c.name)))throw new Err(1826,`La contrainte ${c.name} existe déjà.`,{ln});
+  if(c.kind=='pk'){if(this.pk(t))throw new Err(1068,`La table ${t.name} a déjà une clé primaire.`,{ln,tip:'Une seule clé primaire par table. Si elle a plusieurs champs : PRIMARY KEY (champ1, champ2).'});c.cols.forEach(n=>{const k=this.mustCol(t,n,ln);k.nn=true})}
+  if(c.kind=='uq')c.cols.forEach(n=>this.mustCol(t,n,ln));
+  if(c.kind=='ck')cols(c.x).forEach(n=>this.mustCol(t,n.c,n.ln));
+  if(c.kind=='fk'){const kc=c.cols.map(n=>this.mustCol(t,n,ln)),m=low(c.ref)==low(t.name)?t:this.has(c.ref);
+   if(!m)throw new Err(1005,`La table mère ${c.ref} n'existe pas.`,{ln,tip:'Crée la table mère avant la table fille, ou vérifie son nom.'});
+   if(c.rcols.length!=c.cols.length)throw new Err(1239,'Le nombre de champs n\'est pas le même des deux côtés de REFERENCES.',{ln});
+   c.rcols.forEach((n,i)=>{const k=this.mustCol(m,n,ln);const g=x=>STR.includes(x.t)?'S':x.t;if(g(k)!=g(kc[i])||(k.t=='DECIMAL'&&(k.n!=kc[i].n||k.d!=kc[i].d)))throw new Err(1005,`${c.cols[i]} et ${m.name}.${n} n'ont pas le même type.`,{ln,tip:'La clé étrangère a le même type que la clé primaire de la table mère.'})});
+   if(!m.cons.some(x=>(x.kind=='pk'||x.kind=='uq')&&c.rcols.every((n,i)=>x.cols[i]&&low(x.cols[i])==low(n))))throw new Err(1005,`${m.name}(${c.rcols.join(', ')}) n'est pas une clé.`,{ln,tip:'Une clé étrangère fait référence à la clé primaire de la table mère.'});}
+  t.cons.push(c);try{this.all(t)}catch(e){t.cons.pop();e.ln??=ln;e.tip||='Des lignes déjà enregistrées ne respectent pas cette contrainte.';throw e}}
+ all(t){t.rows.forEach((r,i)=>this.verif(t,r,t.rows.slice(0,i)))}
+ verif(t,r,others){
+  for(const c of t.cols)if(c.nn&&r[c.name]===null)throw new Err(1048,`Le champ ${c.name} ne peut pas être vide (NOT NULL).`,{kind:'nn',col:c.name});
+  for(const c of t.cons)if(c.kind=='ck'&&[false,0].includes(ev(c.x,r)))throw new Err(4025,`La condition CHECK sur ${[...new Set(cols(c.x).map(x=>x.c))].join(', ')} n'est pas respectée.`,{kind:'ck',col:cols(c.x)[0]?.c});
+  for(const c of t.cons)if(c.kind=='pk'||c.kind=='uq'){const v=c.cols.map(n=>r[this.col(t,n).name]);if(v.includes(null))continue;if(others.some(o=>c.cols.every((n,i)=>plat(o[this.col(t,n).name])===plat(v[i]))))throw new Err(1062,`Valeur en double « ${v.join('-')} » pour ${c.kind=='pk'?'la clé primaire':'le champ unique '+c.cols.join(', ')}.`,{kind:c.kind,col:c.cols[0]})}
+  for(const c of t.cons)if(c.kind=='fk'){const v=c.cols.map(n=>r[this.col(t,n).name]);if(v.includes(null))continue;const m=this.tab(c.ref);if(!m.rows.some(o=>c.rcols.every((n,i)=>plat(o[this.col(m,n).name])===plat(v[i]))))throw new Err(1452,`${c.cols.join(', ')} = « ${v.join('-')} » n'existe pas dans la table ${m.name}.`,{kind:'fk',col:c.cols[0]})}}
+ insert(t,names,vals,ln){if(names.length!=vals.length)throw new Err(1136,`${names.length} champ(s) mais ${vals.length} valeur(s).`,{ln});const r={},g={};names.forEach((n,i)=>g[this.mustCol(t,n,ln).name]=ev(vals[i],new Env(this,[],null)));
+  for(const c of t.cols){let v;if(c.name in g)v=g[c.name];else if(c.def)v=ev(c.def,{});else if(c.ai)v=null;else if(c.nn)throw new Err(1364,`Le champ ${c.name} est obligatoire : aucune valeur n'est donnée.`,{kind:'nn',col:c.name,ln});else v=null;
+   if(c.ai&&(v===null||v===0))v=t.rows.reduce((m,x)=>Math.max(m,x[c.name]),0)+1;r[c.name]=cast(v,c)}
+  this.verif(t,r,t.rows);t.rows.push(r)}
+ del(t,f){const out=t.rows.filter(f);if(!out.length)return 0;for(const[x,c]of this.children(t)){const hit=r=>out.some(o=>c.cols.every((n,i)=>r[this.col(x,n).name]!==null&&plat(r[this.col(x,n).name])===plat(o[this.col(t,c.rcols[i]).name])));if(!x.rows.some(hit))continue;
+   if(c.del=='CASCADE')this.del(x,hit);else if(c.del=='SET NULL')x.rows.filter(hit).forEach(r=>c.cols.forEach(n=>r[this.col(x,n).name]=null));else throw new Err(1451,`Suppression refusée : des lignes de ${x.name} dépendent de cette ligne.`,{kind:'fk',tip:'Sans ON DELETE CASCADE, le SGBD protège les lignes filles.'})}
+  t.rows=t.rows.filter(r=>!out.includes(r));return out.length}
+ // La clé d'une ligne mère a changé : les lignes filles suivent (ON UPDATE CASCADE) ou la commande est refusée
+ suivre(t,old,r){for(const[x,c]of this.children(t)){const m=c.rcols.map(n=>this.col(t,n).name),f=c.cols.map(n=>this.col(x,n).name);if(m.every(n=>old[n]===r[n]))continue;const L=x.rows.filter(q=>f.every((n,i)=>q[n]!==null&&plat(q[n])===plat(old[m[i]])));if(!L.length)continue;
+   if(c.upd=='CASCADE')L.forEach(q=>f.forEach((n,i)=>q[n]=r[m[i]]));else if(c.upd=='SET NULL')L.forEach(q=>f.forEach(n=>q[n]=null));else throw new Err(1451,`Modification refusée : des lignes de ${x.name} dépendent de cette clé.`,{kind:'fk',tip:'Avec ON UPDATE CASCADE, les lignes filles suivent la clé de la ligne mère.'})}}
+ // Exécute une seule commande ; en cas d'erreur la base ne change pas
+ one(T){const sv=JSON.stringify(this.t,(k,v)=>v===undefined?null:v),ln=T[0].ln;try{return this.exec(new P(T))}catch(e){this.t=JSON.parse(sv);if(!(e instanceof Err))throw e;e.ln??=ln;throw e}}
+ run(src){const T=lex(src);let c=[];const out=[];for(const t of T){if(t.k=='o'&&t.v==';'){if(c.length)out.push(this.one(c));c=[]}else c.push(t)}if(c.length)out.push(this.one(c));return out}
+ exec(p){const ln=p.c.ln;
+  if(p.eat('CREATE','DATABASE')){p.eat('IF','NOT','EXISTS');const n=p.name('le nom de la base');p.end();if(this.dbs.some(d=>low(d)==low(n)))throw new Err(1007,`La base ${n} existe déjà.`,{ln});this.dbs.push(n);this.cur=low(n);return{do:'db',n}}
+  if(p.eat('DROP','DATABASE')){const n=p.name('le nom de la base');p.end();if(!this.dbs.some(d=>low(d)==low(n)))throw new Err(1008,`La base ${n} n'existe pas.`,{ln});this.dbs=this.dbs.filter(d=>low(d)!=low(n));if(this.cur==low(n)){this.t={};this.cur=null}return{do:'dropdb'}}
+  if(p.eat('USE')){p.name('le nom de la base');p.end();return{}}
+  if(p.eat('CREATE')){p.need('TABLE','Écris CREATE TABLE ou CREATE DATABASE.');p.eat('IF','NOT','EXISTS');const n=p.name('le nom de la table');if(this.has(n))throw new Err(1050,`La table ${n} existe déjà.`,{ln});
+   const t={name:n,cols:[],cons:[],rows:[]},K=[];p.need('(','Après le nom de la table, ouvre une parenthèse.');
+   for(;;){if(p.is(')'))p.fail('il y a une virgule en trop','Pas de virgule après la dernière ligne.');
+    if(p.isCons())K.push(p.cons());else{const c=p.col();this.addCol(t,c);c.cons.forEach(k=>K.push({...k,ln:c.ln}))}
+    if(p.eat(','))continue;if(p.eat(')'))break;p.fail('on attend une virgule ou )','Il manque une virgule à la fin de la ligne précédente, ou un mot est mal écrit.')}
+   p.end();this.t[low(n)]=t;K.sort((a,b)=>(a.kind=='fk')-(b.kind=='fk')).forEach(k=>this.addCon(t,k,ln));this.auto(t,ln);return{do:'create',n}}
+  if(p.eat('DROP','TABLE')){p.eat('IF','EXISTS');const n=p.name('le nom de la table'),t=this.has(n);p.end();if(!t)throw new Err(1051,`La table ${n} n'existe pas.`,{ln,tip:'Vérifie le nom de la table.'});const f=this.children(t).find(([x])=>x!==t);if(f)throw new Err(1451,`Impossible de supprimer ${t.name} : la table ${f[0].name} y fait référence.`,{ln,kind:'fk',tip:'Supprime d\'abord la table fille, ou sa clé étrangère.'});delete this.t[low(n)];return{do:'drop',n}}
+  if(p.eat('ALTER')){p.need('TABLE','Une modification commence par ALTER TABLE.');const t=this.tab(p.name('le nom de la table'),ln);do this.alter(t,p);while(p.eat(','));p.end();this.auto(t,ln);return{do:'alter',n:t.name}}
+  if(p.eat('INSERT')){p.need('INTO');const t=this.tab(p.name('le nom de la table'),ln);let n=t.cols.map(c=>c.name);if(p.is('('))n=p.list(()=>p.name('un champ'));p.need('VALUES');if(p.is('SELECT'))p.fail('on attend VALUES');const L=[p.list(()=>p.val())];while(p.eat(','))L.push(p.list(()=>p.val()));p.end();L.flat().forEach(x=>this.pose(x,new Env(this,[],null)));L.forEach(v=>this.insert(t,n,v,ln));return{do:'insert',n:t.name,k:L.length}}
+  if(p.eat('DELETE')){p.need('FROM','DELETE efface des lignes entières : écris DELETE FROM table, sans nom de champ et sans *.');const t=this.tab(p.name('le nom de la table'),ln);let w=null;if(p.eat('WHERE'))w=p.or();p.end();const E=this.env(t);this.pose(w,E);const av=[...t.rows],k=this.del(t,r=>{E.row=[r];return!w||!!ev(w,E)});return{do:'delete',n:t.name,k}}
+  if(p.eat('UPDATE')){const t=this.tab(p.name('le nom de la table'),ln);p.need('SET','UPDATE modifie les données. Pour la structure, utilise ALTER TABLE.');const S=[];do{let n=p.name('un champ');if(p.eat('.'))n=p.name('un champ');p.need('=','Écris SET champ = valeur.');const x=p.sum();if(p.is('AND'))p.fail('AND est mal placé','Pour modifier plusieurs champs, sépare-les par une virgule.');S.push([this.mustCol(t,n,ln),x])}while(p.eat(','));let w=null;if(p.eat('WHERE'))w=p.or();if(p.is('HAVING'))p.fail('HAVING est mal placé','Avec UPDATE et DELETE, la condition s\'écrit après WHERE.');p.end();const E=this.env(t);this.pose(w,E);S.forEach(x=>this.pose(x[1],E));let k=0;const V=t.rows.map(r=>{E.row=[r];return!w||!!ev(w,E)});t.rows.forEach((r,i)=>{if(!V[i])return;const old={...r};E.row=[r];S.forEach(([c,e])=>r[c.name]=cast(ev(e,E),c));this.verif(t,r,t.rows.filter(x=>x!==r));this.suivre(t,old,r);k++});return{do:'update',n:t.name,k}}
+  if(p.is('SELECT')&&OPT.sel){const q=p.select();p.end();return this.faire(this.prep(q,null))}
+  if(p.is('SELECT'))throw new Err(0,'Ici on travaille sur la structure : pas de SELECT.',{ln});
+  p.fail(OPT.sel?'on attend SELECT, INSERT, UPDATE ou DELETE':'on attend CREATE, ALTER ou DROP')}
+ auto(t,ln){const a=t.cols.filter(c=>c.ai);if(!a.length)return;if(a.length>1||!t.cons.some(k=>(k.kind=='pk'||k.kind=='uq')&&low(k.cols[0])==low(a[0].name)))throw new Err(1075,'Un seul champ AUTO_INCREMENT par table, et il doit être une clé.',{ln,tip:`Déclare ${a[0].name} comme clé primaire.`})}
+ used(t,n,ln){const f=t.cons.find(c=>c.kind=='fk'&&c.cols.some(x=>low(x)==low(n)));if(f)throw new Err(1553,`${n} est une clé étrangère : supprime d'abord la contrainte.`,{ln});
+  if(this.children(t).some(([,c])=>c.rcols.some(x=>low(x)==low(n))))throw new Err(1829,`Une autre table fait référence à ${n}.`,{ln});if(t.cons.some(c=>c.kind=='ck'&&c.col==null&&cols(c.x).some(x=>low(x.c)==low(n))))throw new Err(1054,`${n} est utilisé dans une contrainte CHECK.`,{ln,tip:'Supprime d\'abord cette contrainte.'})}
+ redef(t,old,c,ln){const o=this.mustCol(t,old,ln),i=t.cols.indexOf(o);if(low(c.name)!=low(old)&&this.col(t,c.name))throw new Err(1060,`Le champ ${c.name} existe déjà.`,{ln});
+  const {cons,ln:_,...k}=c;t.cons=t.cons.filter(x=>!(x.kind=='ck'&&x.col&&low(x.col)==low(old)));if(this.pk(t)?.cols.some(x=>low(x)==low(old)))k.nn=true;if(k.def&&k.def.v!=null)cast(k.def.v,k);
+  t.cols[i]=k;t.rows=t.rows.map(r=>{const q={};for(const z of t.cols)q[z.name]=z===k?tronc(r[o.name],k):r[z.name];return q});this.ren(t,o.name,k.name);cons.forEach(x=>this.addCon(t,x,ln));try{this.all(t)}catch(e){e.ln??=ln;throw e}}
+ ren(t,a,b){if(a===b)return;const f=x=>low(x)==low(a)?b:x;t.cons.forEach(c=>{if(c.cols)c.cols=c.cols.map(f);if(c.x)cols(c.x).forEach(e=>e.c=f(e.c));if(c.col)c.col=f(c.col)});this.children(t).forEach(([,c])=>c.rcols=c.rcols.map(f))}
+ alter(t,p){const ln=p.c.ln;
+  if(p.eat('ADD')){if(p.isCons())return this.addCon(t,p.cons(),ln);p.eat('COLUMN');const c=p.col();let at;if(p.eat('FIRST'))at=0;else if(p.eat('AFTER'))at=t.cols.indexOf(this.mustCol(t,p.name('un champ'),ln))+1;this.addCol(t,c,at);const v=c.def?ev(c.def,{}):c.nn?(c.t=='INT'||c.t=='DECIMAL'?0:c.t=='DATE'?'0000-00-00':''):null;
+   t.rows=t.rows.map((r,i)=>{const q={};for(const k of t.cols)q[k.name]=low(k.name)==low(c.name)?(c.ai?i+1:v===null||c.t=='DATE'&&c.nn&&!c.def?v:cast(v,c)):r[k.name];return q});return c.cons.forEach(k=>this.addCon(t,k,ln))}
+  if(p.eat('DROP')){if(p.eat('PRIMARY')){p.need('KEY');if(!this.pk(t))throw new Err(1091,'Cette table n\'a pas de clé primaire.',{ln});t.cons=t.cons.filter(c=>c.kind!='pk');return}
+   if(p.eat('CONSTRAINT')||p.eat('FOREIGN','KEY')||p.eat('CHECK')){const n=p.name('le nom de la contrainte'),c=t.cons.find(c=>c.name&&low(c.name)==low(n));if(!c)throw new Err(1091,`La contrainte ${n} n'existe pas.`,{ln,tip:'Pour supprimer un champ, écris DROP champ. Pour une contrainte, donne son nom exact.'});t.cons=t.cons.filter(x=>x!==c);return}
+   p.eat('COLUMN');const n=p.name('le nom d\'un champ'),c=this.col(t,n);if(!c)throw new Err(1091,`Impossible de supprimer ${n} : ce champ n'existe pas.`,{ln,tip:t.cons.some(x=>x.name&&low(x.name)==low(n))?'C\'est une contrainte : écris DROP CONSTRAINT.':'Vérifie son orthographe.'});this.used(t,n,ln);
+   t.cols=t.cols.filter(x=>x!==c);if(!t.cols.length)throw new Err(1090,'On ne peut pas supprimer tous les champs. Utilise DROP TABLE.',{ln});t.cons=t.cons.filter(k=>{if(k.col&&low(k.col)==low(n))return false;if(k.cols){k.cols=k.cols.filter(x=>low(x)!=low(n));return k.cols.length}return true});t.rows.forEach(r=>delete r[c.name]);return this.all(t)}
+  if(p.eat('MODIFY')||p.eat('ALTER')){p.eat('COLUMN');const s=p.i,n=p.name('le nom d\'un champ');if(p.eat('SET')){p.need('DEFAULT');this.mustCol(t,n,ln).def=p.lit();return}this.mustCol(t,n,ln);p.i=s;const c=p.col();return this.redef(t,n,c,ln)}
+  if(p.eat('CHANGE')){p.eat('COLUMN');const a=p.name('l\'ancien nom');this.mustCol(t,a,ln);if(p.is('TO'))p.fail('CHANGE s\'écrit sans TO','Écris CHANGE ancien nouveau type.');const nx=p.c;if(nx.k=='i'&&TYPES.includes(nx.u))p.fail('il manque le nouveau nom','CHANGE demande l\'ancien nom, le nouveau nom, puis le type. Sans changer le nom, utilise MODIFY.');return this.redef(t,a,p.col(),ln)}
+  if(p.eat('RENAME')){if(p.eat('TO')){const n=p.name('le nouveau nom');if(this.has(n))throw new Err(1050,`La table ${n} existe déjà.`,{ln});this.children(t).forEach(([,c])=>c.ref=n);delete this.t[low(t.name)];t.name=n;this.t[low(n)]=t;return}p.eat('COLUMN');const a=p.name('l\'ancien nom'),o=this.mustCol(t,a,ln);p.need('TO','Écris RENAME COLUMN ancien TO nouveau.');const b=p.name('le nouveau nom');if(low(a)!=low(b)&&this.col(t,b))throw new Err(1060,`Le champ ${b} existe déjà.`,{ln});const z=o.name;o.name=b;t.rows=t.rows.map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k===z?b:k,v])));return this.ren(t,z,b)}
+  if(p.is('DELETE'))p.fail('DELETE efface des lignes','Pour supprimer un champ, écris DROP.');if(p.is('UPDATE'))p.fail('UPDATE modifie les données','Pour un champ, utilise MODIFY ou CHANGE.');
+  p.fail('on attend ADD, DROP, MODIFY, CHANGE ou RENAME')}
+}
+return{Base,cast,lex,TYPES,OPT,voir}})();
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tf=v=>`<span class="${v?'T':'F'}">${v?'oui':'non'}</span>`;
+const $=s=>document.querySelector(s);
+const rows=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${E(x)}</th>`).join('')}</tr>${r.map(x=>`<tr class="${x.hit?'hit':''}">${x.c.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+// Coloration : commentaires, chaînes, mots du SQL, nombres, types
+// Première porte : ce qui est entre crochets est souligné
+const colTxt=s=>s.split('\n').map(l=>/^\s*--/.test(l)?`<span class="c1">${E(l)}</span>`:E(l).replace(/\[([^\]]*)\]/g,'<span class="br">[</span><span class="key">$1</span><span class="br">]</span>').replace(/#/g,'<span class="c2">#</span>')).join('\n');
+// ---------------------------------------------------------------
+// Outils communs aux sites HTML, CSS, JavaScript et PHP
+// ---------------------------------------------------------------
+const QCM={},BIS={},L=[],VAR={};
+const SRC={P26:'2026, principale',C26:'2026, contrôle',P25:'2025, principale',C25:'2025, contrôle',P24:'2024, principale',C24:'2024, contrôle',P23:'2023, principale',C23:'2023, contrôle',P22:'2022, principale',C22:'2022, contrôle'};
+const source=c=>SRC[c]?'D\'après : Bac théorique '+SRC[c]:'Entraînement';
+const plu=(n,s,p)=>n+' '+(n>1?p||s+'s':s);
+// `code` dans un texte devient <code>code</code>
+const md=s=>E(s).replace(/`([^`]*)`/g,'<code>$1</code>');
+const cmd=s=>`<pre class="cmd">${color(s)}</pre>`;
+const simp=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+// Une image de remplacement par nom de fichier : les pages d'essai n'ont pas de vraies images
+const dessin=n=>{const c=['#0b4f9c','#c2185b','#1f7a4d','#8a5a00'][[...n].reduce((a,x)=>a+x.charCodeAt(0),0)%4];return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70"><rect width="120" height="70" fill="${c}"/><circle cx="60" cy="27" r="13" fill="#fff" opacity=".85"/><text x="60" y="58" font-size="12" font-family="Arial" fill="#fff" text-anchor="middle">${n.replace(/[^\w.-]/g,'')}</text></svg>`)};
+const images=s=>s.replace(/[\w./-]*?([\w-]+\.(?:png|jpg|jpeg|gif|bmp))\b/gi,(_,n)=>dessin(n));
+const cadreP=(doc,js)=>`<iframe class="ap" title="Aperçu de la page" sandbox="${js?'allow-scripts':'allow-same-origin'}" srcdoc="${E(doc)}"></iframe>`;
+const page=(h,css='')=>pageH(h.replace(/ on\w+="[^"]*"/g,'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,''),css);
+const pageH=(h,css)=>/<html/i.test(h)?images(h):`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>body{font:16px Arial,sans-serif;margin:12px}</style>${css?`<style>${images(css)}</style>`:''}</head><body>${images(h)}</body></html>`;
+// La hauteur de l'aperçu suit son contenu
+if(typeof document!='undefined')document.addEventListener('load',e=>{const f=e.target;if(f.classList?.contains('ap'))try{const b=f.contentDocument;if(b)f.style.height=Math.max(60,Math.min(460,Math.max(b.body.scrollHeight,b.documentElement.offsetHeight)+22))+'px'}catch(x){}},true);
+
+// Découpe le code : la ligne « 1) ... » en commentaire annonce la réponse à la question 1
+const CO=MOD.com;
+const marque=(i,t)=>CO[0]+` ${i}) ${t}`+CO[1];
+function decoupe(code,n){const o={},R=/^\s*(?:<\!--|\/\*|\/\/|#)\s*(\d+)\s*\)/;let k=0,vu=0;code.split('\n').forEach((l,i)=>{const m=R.exec(l);if(m&&+m[1]>=1&&+m[1]<=n){k=+m[1];vu=1;o[k]??={s:'',d:i+1};return}if(k)o[k].s+=l+'\n'});if(!vu&&code.trim())o[1]={s:code,d:0};return o}
+// Vérifie chaque réponse : MOT.juge renvoie {err, rows:[{n,ok,g,w,tip}], vue}
+async function verifier(l,code){const B=decoupe(code,l.Q.length),T=[],R=[],det=[];
+ const J=await Promise.all(l.Q.map((q,i)=>MOT.juge(l,q,B[i+1]?B[i+1].s.trimEnd():'',B[i+1]?.d||0)));
+ l.Q.forEach((q,i)=>{const b=B[i+1],vide=!b||!sansCom(b.s).trim(),r=J[i];det.push({no:i+1,q,vide,...r});r.rows.forEach(x=>{T.push({n:`${i+1}. ${q.t} : ${x.n}`,w:x.w||'conforme',tip:x.tip||q.tip});R.push({ok:!!x.ok&&!vide&&!r.err,g:vide?'aucune réponse':r.err?'erreur : '+r.err.message:x.ok?x.g||'conforme':x.g||'à corriger'})})});
+ return{err:null,T,R,det,good:R.filter(x=>x.ok).length}}
+const sansCom=s=>s.replace(/<\!--[\s\S]*?-->/g,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'').replace(/^\s*#(?!\w).*$/gm,'');
+function apresTest(l,V){return V.det.filter(d=>!d.vide).map(d=>{const ok=!d.err&&d.rows.every(x=>x.ok);
+ return`<details class="rep" ${ok?'':'open'}><summary class="${ok?'T':'F'}">${ok?'✓':'✗'} Question ${d.no} : ${E(d.q.t)}</summary>${d.err?`<p class="er"><b>Erreur${d.err.ln?', ligne '+d.err.ln:''} : </b>${E(d.err.message)}</p>${d.err.tip?`<p>${md(d.err.tip)}</p>`:''}`:''}${(d.avis||[]).map(a=>`<p class="er">${md(a)}</p>`).join('')}${d.vue||''}</details>`}).join('')}
+
+// Une porte. Q : [titre, énoncé, corrigé avec ⟦trous⟧, conseil, options]. cas : [nom, essai A, essai B] ; essai : [code, réponses, bonne réponse, explication, options]
+function porte(l){if(l.cas)l.yn=l.cas.map(c=>c[0]);l.src||='Choisis un cas, puis prévois';l.h2||=MOD.h2;l.h3||=MOD.h3;l.qs=l.qs?l.qs.split(' ').map(source).map((x,i)=>i?x.replace('D\'après : Bac théorique ',''):x).join(' ; '):'Entraînement';
+ if(l.cas)l.form=`<label for="f-cas">Cas :</label><select id="f-cas">${l.cas.map((c,i)=>`<option value="${i}">${E(c[0])}</option>`).join('')}</select><div id="rq"></div>`;
+ if(l.cas)l.see=()=>{const i=+$('#f-cas').value,v=VAR[l.id+i]||0,c=l.cas[i][1+v],o=c[4]||{};$('#rq').innerHTML=MOT.avant?MOT.avant(l,c,o):cmd(c[0]);return[c[2],`<p class="ex2">${md(c[3])}</p>`+MOT.montre(l,c,o),MOT.contexte?MOT.contexte(l,c,o):'',c[1].map(String),i,o.ask||l.ask]};
+ l.Q=l.Q.map(([t,e,s,tip,o])=>({t,e,tip,sol:s.replace(/[⟦⟧]/g,''),k:s.replace(/⟦[^⟧]*⟧/g,'____'),...o}));
+ l.q=`${l.intro?`<p>${md(l.intro)}</p>`:''}${l.donne||''}<p>Écris la réponse de chaque question sous son numéro. Garde les lignes numérotées : elles séparent tes réponses.</p><ol>${l.Q.map(q=>`<li>${md(q.e)}${q.donne?`<pre>${color(q.donne)}</pre>`:''}</li>`).join('')}</ol>`;
+ const T=f=>l.Q.map((q,i)=>marque(i+1,q.t)+'\n'+f(q)).join('\n');l.k=T(q=>q.k+'\n').trimEnd();l.v=T(()=>'\n');l.sol=T(q=>q.sol+'\n').trimEnd();
+ // La bonne réponse change de place d'une question à l'autre
+ const z=(a,n)=>a.map(([s,q,o,r,j],i)=>{const m=o.length,k=(i*2+n+l.id.length+L.length)%m;return[source(s),md(q),o.map((_,x)=>o[(x+k)%m]),(r-k+m)%m,j]});QCM[l.id]=z(l.qcm,0);BIS[l.id]=z(l.bis,1);l.base='';L.push(l)}
+// ---------------------------------------------------------------
+// Mini PHP : lit et exécute les scripts de l'annexe dans la page, avec la base de données simulée (engine.js)
+// ---------------------------------------------------------------
+function color(s){let o='',p=0;const R=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/|<\!--[\s\S]*?-->)|("(?:\\.|[^"\\])*"?|'(?:\\.|[^'\\])*'?)|\b(if|else|elseif|while|do|for|foreach|as|switch|case|break|default|function|return|echo|true|false|null|require|die|isset|array|global)\b|\b(\d+(?:\.\d+)?)\b|(\$\w+)|(<\?php|\?>)/g;for(const m of s.matchAll(R)){o+=E(s.slice(p,m.index));const k=[1,2,3,4,5,3][m.slice(1).findIndex(x=>x!==undefined)];o+=`<span class="c${k}">${E(m[0])}</span>`;p=m.index+m[0].length}return o+E(s.slice(p))}
+const PHP=(()=>{
+const NOW=Date.UTC(2026,5,10,9,0,0)/1000;
+class Faute{constructor(m,ln,tip){this.message=m;this.ln=ln;this.tip=tip}}
+class Fin{}class Saut{constructor(t){this.t=t}}class Ret{constructor(v){this.v=v}}
+class Arr{constructor(){this.m=new Map();this.n=0}set(k,v){k=cle(k);this.m.set(k,v);if(typeof k=='number'&&k>=this.n)this.n=k+1;return v}add(v){return this.set(this.n,v)}get(k){return this.m.get(cle(k))}has(k){return this.m.has(cle(k))}copie(){const a=new Arr();a.m=new Map([...this.m].map(([k,v])=>[k,cp(v)]));a.n=this.n;return a}static de(l){const a=new Arr();l.forEach(x=>a.add(x));return a}static map(o){const a=new Arr();for(const k in o)a.set(k,o[k]);return a}}
+class Res{constructor(t,x){this.t=t;Object.assign(this,x)}}
+const cp=v=>v instanceof Arr?v.copie():v;
+const cle=k=>typeof k=='string'&&/^(0|-?[1-9]\d*)$/.test(k)?+k:k===null?'':typeof k=='boolean'?+k:typeof k=='number'?Math.trunc(k):k;
+const NUMR=/^\s*[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?\s*$/,numS=s=>NUMR.test(s);
+const sNum=n=>{if(Number.isInteger(n)&&Math.abs(n)<1e15)return String(n);if(Number.isNaN(n))return'NAN';if(!isFinite(n))return n>0?'INF':'-INF';return String(parseFloat(n.toPrecision(14)))};
+// ---- Lecture : du texte aux éléments ----
+const MC=['if','else','elseif','while','do','for','foreach','as','switch','case','break','continue','default','function','return','echo','global','true','false','null','and','or','array','isset','die','exit','require','include','new'];
+function lex(src,d){const T=[];let i=0,ln=d+1;const add=(t,v,x)=>T.push({t,v,ln,...x}),faute=(m,tip,l=ln)=>{throw new Faute(m,l,tip)};
+ while(i<src.length){const c=src[i];if(c=='\n'){ln++;i++;continue}if(/\s/.test(c)){i++;continue}
+  if(src.startsWith('?>',i)){let f=src.indexOf('<?php',i),fin=f<0?src.length:f;let h=src.slice(i+2,fin);if(h[0]=='\n'){h=h.slice(1);ln++}add('html',h);ln+=(h.match(/\n/g)||[]).length;i=f<0?src.length:f+5;continue}
+  if(src.startsWith('<?php',i)){i+=5;continue}
+  if(src.startsWith('//',i)||c=='#'){while(i<src.length&&src[i]!='\n'&&!src.startsWith('?>',i))i++;continue}if(src.startsWith('/*',i)){const f=src.indexOf('*/',i);if(f<0)faute('le commentaire n\'est pas fermé par */.');ln+=(src.slice(i,f).match(/\n/g)||[]).length;i=f+2;continue}
+  if(c=='$'){const m=/^\$([A-Za-z_]\w*)/.exec(src.slice(i));if(!m)faute('après $, il faut le nom de la variable.');add('var',m[1]);i+=m[0].length;continue}
+  if(/[0-9]/.test(c)||c=='.'&&/\d/.test(src[i+1]||'')){const m=/^(\d+(\.\d+)?|\.\d+)([eE][+-]?\d+)?/.exec(src.slice(i));add('num',+m[0]);i+=m[0].length;if(/[A-Za-z_]/.test(src[i]||''))faute(`« ${m[0]+src[i]} » : un nom ne peut pas commencer par un chiffre.`);continue}
+  if(c=="'"||c=='"'){let j=i+1,s='',l0=ln;const parts=[];for(;;){if(j>=src.length)faute(`il manque un ${c=='"'?'guillemet':'apostrophe'} pour fermer le texte.`,'Un texte commence et finit par le même signe. Vérifie aussi les guillemets à l\'intérieur.',l0);const x=src[j];if(x==c)break;if(x=='\n')ln++;
+     if(x=='\\'){const y=src[j+1];if(c=="'"){s+=y=="'"||y=='\\'?y:'\\'+y}else s+=({n:'\n',t:'\t',r:'\r','"':'"','$':'$','\\':'\\'})[y]??'\\'+y;j+=2;continue}
+     if(c=='"'&&(x=='$'||x=='{'&&src[j+1]=='$')){const r=src.slice(j);let m;if(x=='{'){let n=0,k=0,q='';for(;k<r.length;k++){if(q){if(r[k]==q)q='';continue}if(r[k]=="'"||r[k]=='"'){q=r[k];continue}if(r[k]=='{')n++;if(r[k]=='}'&&!--n)break}if(k>=r.length)faute('il manque } dans le texte.');if(s)parts.push(s);s='';parts.push({e:r.slice(1,k)});j+=k+1;continue}
+      if(m=/^\$([A-Za-z_]\w*)(?:\[(\$?\w+|-?\d+)\])?/.exec(r)){if(/^\$\w+\[["']/.test(r)&&!m[2])faute('dans un texte entre guillemets, on n\'écrit pas de guillemets entre les crochets.','Ferme le texte et utilise le point : `"..." . $t["cle"] . "..."`.');if(s)parts.push(s);s='';parts.push({e:'$'+m[1]+(m[2]?/^\$|^-?\d/.test(m[2])?`[${m[2]}]`:`['${m[2]}']`:'')});j+=m[0].length;continue}}
+     s+=x;j++}
+   if(parts.length){if(s)parts.push(s);T.push({t:'interp',v:parts,ln:l0})}else T.push({t:'str',v:s,ln:l0});i=j+1;continue}
+  const w=/^[A-Za-z_]\w*/.exec(src.slice(i));if(w){const k=w[0].toLowerCase();add(MC.includes(k)?k:'id',w[0]);i+=w[0].length;continue}
+  const o=/^(===|!==|<=>|\*\*|<=|>=|==|!=|<>|&&|\|\||\+\+|--|\+=|-=|\*=|\/=|\.=|%=|=>|->|[-+*\/%.=<>!(){}\[\];,?:&@])/.exec(src.slice(i));if(!o)faute(`le signe « ${c} » n'a pas de sens ici.`,/[“”]/.test(c)?'Utilise des guillemets droits.':'');add(o[0],o[0]);i+=o[0].length}
+ add('fin','');return T}
+// ---- Grammaire ----
+function parse(src,d=0){const T=lex(src,d);let p=0;const v=()=>T[p],est=t=>T[p].t==t,nom=k=>k.t=='fin'?'la fin du code':k.t=='var'?'$'+k.v:k.t=='str'?`"${k.v}"`:k.t=='html'?'?>':`${k.v}`;
+ const faute=(m,k=T[p],tip)=>{throw new Faute(m,k.ln,tip)};
+ const veut=(t,q)=>{if(est(t))return T[p++];const k=T[p],a=T[p-1]||k;if(t==';')faute(k.t=='}'&&!q?'il manque un point-virgule ; à la fin de l\'instruction.':`il manque un point-virgule ; avant ${nom(k)}.`,a,k.t=='var'||k.t=='str'?'S\'il s\'agit de coller deux textes, il manque un point.':'');faute(`il manque ${t}${q?' '+q:''} avant ${nom(k)}.`,k.t=='fin'||k.ln!=a.ln?a:k)};
+ const prog=()=>{const o=[];while(!est('fin')){if(est('}'))faute('il y a une accolade } en trop.');o.push(inst())}return o};
+ const bloc=()=>{if(est('{')){const a=T[p++],o=[];while(!est('}')){if(est('fin'))faute('il manque une accolade } pour fermer ce bloc.',a);o.push(inst())}p++;return o}if(est(':'))faute('utilise des accolades { }.');return[inst()]};
+ const fin=()=>{if(est('html')||est('fin')&&T[p-1].t!='}'&&0)return;veut(';')};
+ const inst=()=>{const k=v(),ln=k.ln,N=(t,x)=>({t,ln,...x});
+  if(k.t=='html'){p++;return N('html',{h:k.v})}if(k.t==';'){p++;return N('vide')}if(k.t=='{')return N('bloc',{b:bloc()});
+  if(k.t=='echo'){p++;const a=[];do a.push(ex());while(est(',')&&p++);fin();return N('echo',{a})}
+  if(k.t=='if'){p++;veut('(','après if');const c=ex();veut(')');const a=bloc();let b=null;if(est('elseif')){b=[inst2()]}else if(est('else')){p++;b=est('if')?[inst()]:bloc()}return N('if',{c,a,b})}
+  if(k.t=='else'||k.t=='elseif')faute('else sans if.',k,'Vérifie les accolades du `if`, et qu\'il n\'y a pas de ; après la parenthèse.');
+  if(k.t=='while'){p++;veut('(','après while');const c=ex();veut(')');return N('while',{c,b:bloc()})}
+  if(k.t=='do'){p++;const b=bloc();veut('while');veut('(');const c=ex();veut(')');fin();return N('do',{c,b})}
+  if(k.t=='for'){p++;veut('(','après for');const L=f=>{const o=[];while(!est(f)){o.push(ex());if(est(','))p++;else break}return o};const a=L(';');veut(';','dans for');const c=L(';');veut(';','dans for');const s=L(')');veut(')');return N('for',{a,c,s,b:bloc()})}
+  if(k.t=='foreach'){p++;veut('(');const c=ex();veut('as');let a=ex(),kk=null;if(est('=>')){p++;kk=a;a=ex()}veut(')');return N('foreach',{c,k:kk,v:a,b:bloc()})}
+  if(k.t=='switch'){p++;veut('(');const c=ex();veut(')');veut('{');const cs=[];while(!est('}')){let x=null;if(est('case')){p++;x=ex()}else veut('default');if(est(';'))p++;else veut(':');const b=[];while(!est('case')&&!est('default')&&!est('}')){if(est('fin'))faute('il manque } à la fin du switch.',k);b.push(inst())}cs.push({x,b})}p++;return N('switch',{c,cs})}
+  if(k.t=='break'||k.t=='continue'){p++;fin();return N(k.t)}if(k.t=='return'){p++;const e=est(';')?null:ex();fin();return N('return',{e})}
+  if(k.t=='global'){p++;const l=[];do l.push(veut('var').v);while(est(',')&&p++);fin();return N('global',{l})}
+  if(k.t=='function'){p++;const n=veut('id').v;veut('(');const a=[];while(!est(')')){const x=veut('var').v;let df=null;if(est('=')){p++;df=ex()}a.push([x,df]);if(est(','))p++;else break}veut(')');return N('fonction',{n,a,b:bloc()})}
+  const e=ex();fin();return N('ex',{e})};
+ const inst2=()=>{T[p]={...T[p],t:'if'};return inst()};
+ const PR={'or':1,'and':2,'=':3,'?':5,'||':6,'&&':7,'==':9,'!=':9,'<>':9,'===':9,'!==':9,'<':10,'>':10,'<=':10,'>=':10,'.':11,'+':12,'-':12,'*':13,'/':13,'%':13};
+ const ex=(m=0)=>{let g=una();for(;;){const k=v(),ln=k.ln;let o=k.t;if(/^(\+|-|\*|\/|\.|%)=$/.test(o)){if(m>3)break;lv(g,k);p++;g={t:'aff',g,op:o[0],d:ex(3),ln};continue}if(!(o in PR)||PR[o]<=m&&!(o=='='&&lvok(g)))break;
+   if(o=='='){if(!lvok(g))faute('à gauche de =, il faut une variable.',k);p++;g={t:'aff',g,d:ex(2),ln};continue}if(o=='?'){p++;const a=ex();veut(':');g={t:'tern',c:g,a,b:ex(5),ln};continue}p++;g={t:'bin',o,g,d:ex(PR[o]),ln}}return g};
+ const lvok=g=>g.t=='var'||g.t=='idx',lv=(g,k)=>{if(!lvok(g))faute('à gauche de =, il faut une variable.',k)};
+ const una=()=>{const k=v(),ln=k.ln;if(k.t=='!'){p++;return{t:'non',e:una(),ln}}if(k.t=='-'||k.t=='+'){p++;return{t:'neg',s:k.t,e:una(),ln}}if(k.t=='@'){p++;return una()}if(k.t=='++'||k.t=='--'){p++;const g=una();lv(g,k);return{t:'inc',g,o:k.t,av:1,ln}}
+  if(k.t=='('&&(T[p+1].t=='id'||T[p+1].t=='array')&&T[p+2].t==')'&&/^(int|integer|float|double|string|bool|boolean|array)$/i.test(T[p+1].v)){const c=T[p+1].v.toLowerCase();p+=3;return{t:'cast',c,e:una(),ln}}return post(prim())};
+ const post=g=>{for(;;){const k=v();if(k.t=='['){p++;if(est(']')){p++;g={t:'idx',g,i:null,ln:k.ln};continue}const i=ex();veut(']');g={t:'idx',g,i,ln:k.ln}}else if(k.t=='++'||k.t=='--'){lv(g,k);p++;return{t:'inc',g,o:k.t,ln:k.ln}}else if(k.t=='->')faute('la flèche -> n\'est pas dans l\'annexe du bac.',k,'Utilise les fonctions `mysqli_...`.');else return g}};
+ const args=()=>{veut('(');const a=[];while(!est(')')){a.push(ex());if(est(','))p++;else break}veut(')');return a};
+ const prim=()=>{const k=T[p],ln=k.ln;p++;switch(k.t){case'num':case'str':return{t:'lit',v:k.v,ln};case'interp':return{t:'interp',l:k.v.map(x=>typeof x=='string'?x:parse(x.e+';',ln-1)[0].e),ln};case'var':return{t:'var',n:k.v,ln};case'true':return{t:'lit',v:true,ln};case'false':return{t:'lit',v:false,ln};case'null':return{t:'lit',v:null,ln};
+   case'(':{const e=ex();veut(')');return e}case'[':case'array':{const f=k.t=='['?']':')';if(k.t=='array')veut('(');const l=[];while(!est(f)){let a=ex(),c=null;if(est('=>')){p++;c=a;a=ex()}l.push([c,a]);if(est(','))p++;else break}veut(f);return{t:'arr',l,ln}}
+   case'isset':return{t:'isset',a:args(),ln};case'die':case'exit':return{t:'die',a:est('(')?args():[],ln};case'require':case'include':return{t:'req',e:ex(4),w:k.t,ln};case'new':faute('new n\'est pas dans l\'annexe du bac en PHP.',k,'Utilise `mysqli_connect(...)`.');
+   case'id':if(/^(require_once|include_once)$/i.test(k.v))return{t:'req',e:ex(4),w:'require',ln};if(est('('))return{t:'app',n:k.v,a:args(),ln};if(/^(MYSQLI_\w+|PHP_EOL)$/.test(k.v))return{t:'lit',v:k.v=='PHP_EOL'?'\n':k.v,ln};faute(`« ${k.v} » : il manque peut-être le signe $ ou des guillemets.`,k)}
+  p--;const a=T[p-1]||k;faute(k.t=='fin'?'le code s\'arrête trop tôt.':`${nom(k)} n'est pas attendu ici.`,k.t=='fin'?a:k,/^[)\];]$/.test(k.t)?'Il manque une valeur juste avant.':'')};
+ return prog()}
+// ---- Exécution ----
+function run(src,o={}){const G=Object.create(null),F={},W=[],XF=o.fichiers||{};let out='',n=0,niveau=0;const base=o.base,avis=new Set();let derr='',daff=0;
+ G._POST=Arr.map(o.post||{});G._GET=Arr.map(o.get||{});for(const k in o.vars||{})G[k]=o.vars[k];
+ const warn=(m,ln)=>{W.push({m,ln});out+=''},faute=(m,ln,tip)=>{throw new Faute(m,ln,tip)};
+ const str=(v,ln)=>v===null||v===undefined||v===false?'':v===true?'1':typeof v=='number'?sNum(v):v instanceof Arr?(warn('Array to string conversion',ln),'Array'):v instanceof Res?faute('ce résultat de requête ne peut pas être affiché avec echo.',ln,'Lis d\'abord une ligne avec `mysqli_fetch_array`.'):v;
+ const bool=v=>!(v===null||v===undefined||v===false||v===0||v===''||v==='0'||v instanceof Arr&&!v.m.size);
+ const num=(v,ln,op)=>{if(typeof v=='number')return v;if(v===null||v===undefined||v===false)return 0;if(v===true)return 1;if(typeof v=='string'){if(numS(v))return parseFloat(v);const m=/^\s*[+-]?(\d+(\.\d*)?|\.\d+)/.exec(v);if(m){warn('A non-numeric value encountered',ln);return parseFloat(m[0])}if(op)faute(`Unsupported operand types: string ${op} : « ${v.slice(0,20)} » n'est pas un nombre.`,ln,op=='+'?'En PHP, on colle deux textes avec un point, pas avec `+`.':'');return 0}faute('ce calcul est impossible avec un tableau ou un résultat de requête.',ln)};
+ const egal=(a,b)=>{if(a===undefined)a=null;if(b===undefined)b=null;if(typeof a=='boolean'||typeof b=='boolean'||a===null&&typeof b!='string'||b===null&&typeof a!='string')return bool(a)==bool(b);if(a===null)return b==='';if(b===null)return a==='';if(a instanceof Arr||b instanceof Arr)return a instanceof Arr&&b instanceof Arr&&a.m.size==b.m.size&&[...a.m].every(([k,v])=>b.m.has(k)&&egal(v,b.m.get(k)));return cmp(a,b)==0};
+ const cmp=(a,b)=>{const s=x=>x<0?-1:x>0?1:0;if(typeof a=='boolean'||typeof b=='boolean'||a==null&&typeof b!='string'||b==null&&typeof a!='string')return s(bool(a)-bool(b));a??='';b??='';if(typeof a=='string'&&typeof b=='string')return numS(a)&&numS(b)?s(parseFloat(a)-parseFloat(b)):a<b?-1:a>b?1:0;if(typeof a=='number'&&typeof b=='number')return s(a-b);const x=typeof a=='string'?a:b;if(numS(x))return s(parseFloat(a)-parseFloat(b));a=str(a);b=str(b);return a<b?-1:a>b?1:0};
+ const lire=(e,V,muet)=>{if(e.t=='var'){const v=/^_(POST|GET)$/.test(e.n)?G[e.n]:V[e.n];if(v===undefined&&!muet)warn(`Undefined variable $${e.n}`,e.ln);return v===undefined?muet?undefined:null:v}
+  const g=lire1(e.g,V,muet);if(!e.i)faute('les crochets vides [] servent seulement à ajouter une valeur.',e.ln);const i=ev(e.i,V);if(g instanceof Arr){const v=g.get(i);if(v===undefined){if(muet)return undefined;warn(`Undefined array key ${typeof cle(i)=='number'?cle(i):`"${str(i)}"`}`,e.ln);return null}return v}
+  if(typeof g=='string'){if(typeof cle(i)!='number')faute(`Cannot access offset of type string on string : « ${str(i)} » n'est pas une position.`,e.ln);let k=cle(i);if(k<0)k+=[...g].length;const c=g[k];if(c===undefined){if(muet)return undefined;warn(`Uninitialized string offset ${k}`,e.ln);return''}return c}
+  if(muet)return undefined;if(g===null||g===undefined||typeof g=='boolean'){warn(`Trying to access array offset on ${g===null||g===undefined?'null':g}`,e.ln);return null}if(g instanceof Res)faute('un résultat de requête n\'est pas un tableau.',e.ln,'Lis d\'abord une ligne : `$ligne = mysqli_fetch_array($res)`.');return null};
+ const lire1=(e,V,muet)=>e.t=='var'||e.t=='idx'?lire(e,V,muet):ev(e,V);
+ const ecrire=(e,v,V)=>{if(e.t=='var'){if(/^_(POST|GET)$/.test(e.n))G[e.n]=v;else V[e.n]=v;return}let g=lire1(e.g,V,true);if(g===undefined||g===null){g=new Arr();ecrire(e.g,g,V)}if(!(g instanceof Arr))faute('cette variable n\'est pas un tableau.',e.ln);e.i?g.set(ev(e.i,V),v):g.add(v)};
+ const bin=(o,a,b,ln)=>{switch(o){case'.':return str(a,ln)+str(b,ln);case'+':return num(a,ln,'+')+num(b,ln,'+');case'-':return num(a,ln,'-')-num(b,ln,'-');case'*':return num(a,ln,'*')*num(b,ln,'*');case'/':{const d=num(b,ln,'/');if(!d)faute('Division by zero : on ne peut pas diviser par 0.',ln);return num(a,ln,'/')/d}case'%':{const d=Math.trunc(num(b,ln,'%'));if(!d)faute('Modulo by zero : on ne peut pas diviser par 0.',ln);return Math.trunc(num(a,ln,'%'))%d+0}
+   case'==':return egal(a,b);case'!=':case'<>':return!egal(a,b);case'===':return a===b;case'!==':return a!==b;case'<':return cmp(a,b)<0;case'>':return cmp(a,b)>0;case'<=':return cmp(a,b)<=0;case'>=':return cmp(a,b)>=0}};
+ const pas=ln=>{if(++n>60000)faute('la boucle ne s\'arrête jamais.',ln,'Vérifie que la condition devient fausse.')};
+ const ev=(e,V)=>{switch(e.t){case'lit':return e.v;case'interp':return e.l.map(x=>typeof x=='string'?x:str(ev(x,V),e.ln)).join('');case'var':case'idx':return lire(e,V);
+   case'aff':{let v=ev(e.d,V);if(e.op){v=bin(e.op,lire(e.g,V),v,e.ln)}v=cp(v);ecrire(e.g,v,V);return v}case'inc':{const a=lire(e.g,V),b=num(a,e.ln)+(e.o=='++'?1:-1);ecrire(e.g,b,V);return e.av?b:a}
+   case'non':return!bool(ev(e.e,V));case'neg':return e.s=='-'?-num(ev(e.e,V),e.ln,'*')+0:num(ev(e.e,V),e.ln,'*');case'tern':return bool(ev(e.c,V))?ev(e.a,V):ev(e.b,V);
+   case'bin':if(e.o=='&&'||e.o=='and')return bool(ev(e.g,V))&&bool(ev(e.d,V));if(e.o=='||'||e.o=='or')return bool(ev(e.g,V))||bool(ev(e.d,V));return bin(e.o,ev(e.g,V),ev(e.d,V),e.ln);
+   case'cast':{const v=ev(e.e,V);if(/^int/.test(e.c))return entier(v);if(/^(f|d)/.test(e.c))return flot(v);if(e.c=='string')return str(v,e.ln);if(e.c[0]=='b')return bool(v);return v instanceof Arr?v:v===null?new Arr():Arr.de([v])}
+   case'arr':{const a=new Arr();e.l.forEach(([k,v])=>k?a.set(ev(k,V),cp(ev(v,V))):a.add(cp(ev(v,V))));return a}
+   case'isset':if(!e.a.length)faute('isset attend une variable.',e.ln);return e.a.every(x=>{if(x.t!='var'&&x.t!='idx')faute('isset attend une variable, pas une valeur.',e.ln);const v=lire(x,V,true);return v!==undefined&&v!==null});
+   case'die':{if(e.a.length){const v=ev(e.a[0],V);if(typeof v!='number')out+=str(v,e.ln)}throw new Fin()}
+   case'req':{const f=str(ev(e.e,V),e.ln);if(!(f in XF)){if(e.w=='require')faute(`Failed opening required '${f}' : ce fichier n'existe pas, le script s'arrête.`,e.ln);warn(`include(${f}): Failed to open stream`,e.ln);return false}exe(parse(XF[f]),V);return 1}
+   case'app':return app(e,V)}throw new Error(e.t)};
+ const entier=v=>{if(typeof v=='string'){const m=/^\s*[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?/.exec(v);return m?Math.trunc(parseFloat(m[0])):0}return v instanceof Arr?+!!v.m.size:Math.trunc(num(v))},flot=v=>{if(typeof v=='string'){const m=/^\s*[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?/.exec(v);return m?parseFloat(m[0]):0}return num(v)};
+ const DT=(t,ln)=>new Date(t*1000),p2=x=>String(x).padStart(2,'0');
+ const temps=(s,ln)=>{s=String(s).trim();let m;if(s==''||/^0000/.test(s))return false;if(/^now$/i.test(s))return NOW;if(/^today$/i.test(s))return NOW-9*3600;if(m=/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/.exec(s)){if(+m[2]>12||!+m[2]||+m[3]>31||!+m[3]||+m[4]>23||+m[5]>59)return false;return Date.UTC(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0))/1000}if(m=/^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(s))return +m[2]>12?false:Date.UTC(+m[3],m[2]-1,+m[1])/1000;if(m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s))return +m[1]>12?false:Date.UTC(+m[3],m[1]-1,+m[2])/1000;if(m=/^([+-]\d+) (day|week|month|year)s?$/.exec(s)){const d=DT(NOW),k=+m[1];if(m[2]=='month')d.setUTCMonth(d.getUTCMonth()+k);else if(m[2]=='year')d.setUTCFullYear(d.getUTCFullYear()+k);else return NOW+k*(m[2]=='week'?7:1)*86400;return d/1000}return false};
+ const cnx=(v,ln,f)=>{if(!(v instanceof Res)||v.t!='cnx')faute(`${f} attend la connexion en premier paramètre.`,ln,`Écris \`${f}($cnx, ...)\`. L'ordre est : la connexion, puis la requête.`);if(v.ferme)faute('la connexion est déjà fermée.',ln)},res=(v,ln,f)=>{if(!(v instanceof Res)||v.t!='res')faute(`${f} attend le résultat d'une requête SELECT${v===false?', mais la requête a échoué : '+derr:v===true?', mais cette requête ne donne pas de lignes':''}.`,ln,v===false?'Affiche la requête avec `echo` pour trouver la faute.':'')};
+ const S=(v,ln)=>str(v,ln),FN={abs:v=>Math.abs(num(v,0,'*')),sqrt:v=>Math.sqrt(num(v,0,'*')),round:(v,d=0)=>{const x=num(v,0,'*'),k=10**num(d),y=parseFloat((Math.abs(x)*k).toPrecision(15));return Math.sign(x)*Math.round(y)/k+0},rand:(a,b)=>a===undefined?1234:Math.min(num(a),num(b))+Math.floor(.5*(Math.abs(num(b)-num(a))+1)),chr:v=>String.fromCharCode((entier(v)%256+256)%256),ord:v=>S(v)===''?0:new TextEncoder().encode(S(v))[0],strlen:v=>new TextEncoder().encode(S(v)).length,
+  substr:(s,d,l)=>{s=S(s);d=entier(d);const N=s.length;if(d<0)d=Math.max(0,N+d);if(d>N)return'';if(l===undefined||l===null)return s.slice(d);l=entier(l);return l<0?s.slice(d,Math.max(d,N+l)):s.slice(d,d+l)},strpos:(s,x,d=0)=>{const i=S(s).indexOf(S(x),entier(d));return i<0?false:i},str_replace:(a,b,s)=>S(s).split(S(a)).join(S(b)),strtolower:s=>S(s).replace(/[A-Z]/g,c=>c.toLowerCase()),strtoupper:s=>S(s).replace(/[a-z]/g,c=>c.toUpperCase()),trim:s=>S(s).replace(/^[ \n\r\t\v\0]+|[ \n\r\t\v\0]+$/g,''),
+  checkdate:(m,j,a)=>{m=entier(m);j=entier(j);a=entier(a);return m>=1&&m<=12&&j>=1&&a>=1&&j<=new Date(Date.UTC(a,m,0)).getUTCDate()},time:()=>NOW,strtotime:s=>temps(S(s)),
+  date:(f,t)=>{const d=DT(t===undefined||t===null?NOW:num(t)),h=d.getUTCHours(),R={Y:d.getUTCFullYear(),y:p2(d.getUTCFullYear()%100),m:p2(d.getUTCMonth()+1),n:d.getUTCMonth()+1,d:p2(d.getUTCDate()),j:d.getUTCDate(),H:p2(h),G:h,h:p2(h%12||12),g:h%12||12,i:p2(d.getUTCMinutes()),s:p2(d.getUTCSeconds()),A:h<12?'AM':'PM',a:h<12?'am':'pm',N:d.getUTCDay()||7,w:d.getUTCDay(),D:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()],l:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getUTCDay()],t:new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()};return S(f).replace(/[YymndjHGhgisAaNwDlt]/g,c=>R[c])},
+  count:v=>{if(!(v instanceof Arr))throw{cnt:1};return v.m.size}};
+ const HORS={mysqli_fetch_assoc:1,is_numeric:1,empty:1,strcmp:1,in_array:1,floor:1,ceil:1,max:1,min:1,implode:1,explode:1,intval:1,floatval:1,htmlspecialchars:1,number_format:1,array_push:1,ctype_digit:1,ucfirst:1,mb_strlen:1};
+ const EXT={is_numeric:v=>typeof v=='number'||typeof v=='string'&&numS(v),empty:v=>!bool(v),floor:v=>Math.floor(num(v)),ceil:v=>Math.ceil(num(v)),max:(...a)=>Math.max(...a.map(x=>num(x))),min:(...a)=>Math.min(...a.map(x=>num(x))),intval:entier,floatval:flot,strcmp:(a,b)=>S(a)<S(b)?-1:S(a)>S(b)?1:0,in_array:(x,a)=>[...a.m.values()].some(y=>egal(x,y)),implode:(s,a)=>[...a.m.values()].map(x=>S(x)).join(S(s)),explode:(s,c)=>Arr.de(S(c).split(S(s))),htmlspecialchars:s=>S(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),ctype_digit:s=>/^\d+$/.test(S(s)),mb_strlen:s=>[...S(s)].length,ucfirst:s=>S(s).charAt(0).toUpperCase()+S(s).slice(1)};
+ const requete=(q,ln)=>{derr='';daff=-1;q=S(q).trim();if(!base)faute('aucune base de données ici.',ln);if(/;\s*\S/.test(q.replace(/'(?:\\.|''|[^'\\])*'|"[^"]*"/g,'')))q=q;const av=JSON.stringify(Object.values(base.t).map(t=>t.rows)),cop=/^\s*UPDATE/i.test(q)?Object.fromEntries(Object.values(base.t).map(t=>[t.name,t.rows.map(r=>JSON.stringify(r))])):null;let r;try{if(!q)throw{no:0,message:'la requête est vide'};r=base.run(q);r=r[r.length-1]}catch(x){if(x instanceof TypeError)throw x;derr=(x.no?'#'+x.no+' : ':'')+x.message;avis.add('Requête refusée par la base : '+derr);return false}
+   if(r.do=='select'){daff=r.rows.length;return new Res('res',{c:r.cols.map(c=>c.n),r:r.rows,i:0})}daff=r.k??0;if(cop)daff=Object.values(base.t).reduce((a,t)=>a+t.rows.filter((x,i)=>JSON.stringify(x)!=cop[t.name]?.[i]).length,0);return true};
+ const sV=v=>v===null||v===undefined?null:typeof v=='number'?String(v):v;
+ const My={mysqli_connect:(ln,h,u,p,b)=>{if(h===undefined||u===undefined||p===undefined||b===undefined)faute('mysqli_connect attend quatre paramètres : serveur, utilisateur, mot de passe, base.',ln);const c=o.cnx||{h:'localhost',u:'root',p:'',b:''};if(S(h)!=c.h||S(u)!=c.u||S(p)!=c.p||S(b).toLowerCase()!=c.b.toLowerCase()){warn(S(b).toLowerCase()!=c.b.toLowerCase()?`mysqli_connect(): Unknown database '${S(b)}'`:'mysqli_connect(): connexion refusée, vérifie le serveur, l\'utilisateur et le mot de passe',ln);return false}return new Res('cnx',{})},
+  mysqli_query:(ln,c,q)=>{if(typeof c=='string')faute('mysqli_query : la connexion vient en premier, la requête en deuxième.',ln,'`mysqli_query($cnx, $req)`');cnx(c,ln,'mysqli_query');if(q===undefined)faute('mysqli_query : il manque la requête.',ln);return requete(q,ln)},mysqli_close:(ln,c)=>{cnx(c,ln,'mysqli_close');c.ferme=1;return true},
+  mysqli_num_rows:(ln,r)=>{res(r,ln,'mysqli_num_rows');return r.r.length},mysqli_affected_rows:(ln,c)=>{cnx(c,ln,'mysqli_affected_rows');return daff},mysqli_error:(ln,c)=>{if(c===false)return'connexion refusée';cnx(c,ln,'mysqli_error');return derr},
+  mysqli_fetch_row:(ln,r)=>{res(r,ln,'mysqli_fetch_row');const l=r.r[r.i++];return l?Arr.de(l.map(sV)):null},mysqli_fetch_array:(ln,r)=>{res(r,ln,'mysqli_fetch_array');const l=r.r[r.i++];if(!l)return null;const a=new Arr();l.forEach((v,i)=>{a.set(i,sV(v));a.set(r.c[i],sV(v))});return a},mysqli_fetch_assoc:(ln,r)=>{res(r,ln,'mysqli_fetch_assoc');const l=r.r[r.i++];if(!l)return null;const a=new Arr();l.forEach((v,i)=>a.set(r.c[i],sV(v)));return a}};
+ const NB={abs:1,sqrt:1,round:[1,2],rand:[0,2],chr:1,ord:1,strlen:1,substr:[2,3],strpos:[2,3],str_replace:3,strtolower:1,strtoupper:1,trim:1,checkdate:3,time:0,strtotime:1,date:[1,2],count:1};
+ const app=(e,V)=>{pas(e.ln);const n0=e.n.toLowerCase();if(n0=='count'||F[n0]||FN[n0]||My[n0]||EXT[n0]){const a=e.a.map(x=>ev(x,V));if(HORS[n0])avis.add(`\`${n0}\` n'est pas dans l'annexe du bac.`);
+   if(F[n0]){const f=F[n0],L=Object.create(null);if(niveau>200)faute('la fonction s\'appelle sans fin.',e.ln);f.a.forEach(([x,df],i)=>{if(i<a.length)L[x]=cp(a[i]);else if(df)L[x]=ev(df,V);else faute(`la fonction ${f.n} attend ${f.a.length} paramètre(s), il y en a ${a.length}.`,e.ln)});niveau++;try{exe(f.b,L)}catch(x){if(x instanceof Ret)return x.v;throw x}finally{niveau--}return null}
+   if(My[n0])return My[n0](e.ln,...a);const nb=NB[n0];if(nb!==undefined){const[u,v]=Array.isArray(nb)?nb:[nb,nb];if(a.length<u||a.length>v)faute(`${n0} attend ${u==v?u:u+' ou '+v} paramètre(s), il y en a ${a.length}.`,e.ln)}
+   if(FN[n0])try{return FN[n0](...a)}catch(x){if(x.cnt)faute('count attend un tableau.',e.ln);if(x instanceof Faute&&!x.ln)x.ln=e.ln;throw x}return EXT[n0](...a)}
+  faute(`Call to undefined function ${e.n}() : cette fonction n'existe pas, ou elle n'est pas dans l'annexe.`,e.ln,/^(alert|getElementById|parseInt|Number|isNaN|length|toUpperCase|indexOf|substring)$/.test(e.n)?'C\'est une fonction JavaScript. Cherche son équivalent PHP dans l\'annexe.':'Vérifie l\'orthographe dans l\'annexe.')};
+ const exe=(L,V)=>{for(const x of L)if(x.t=='fonction')F[x.n.toLowerCase()]=x;for(const x of L)ex1(x,V)};
+ const boucle=f=>{try{f()}catch(x){if(x instanceof Saut){if(x.t=='break')return true;return false}throw x}return false};
+ const ex1=(x,V)=>{pas(x.ln);switch(x.t){case'html':out+=x.h;break;case'vide':case'fonction':break;case'bloc':exe(x.b,V);break;case'echo':for(const e of x.a)out+=str(ev(e,V),x.ln);break;case'ex':ev(x.e,V);break;case'if':if(bool(ev(x.c,V)))exe(x.a,V);else if(x.b)exe(x.b,V);break;
+   case'while':while(bool(ev(x.c,V))){pas(x.ln);if(boucle(()=>exe(x.b,V)))break}break;case'do':do{pas(x.ln);if(boucle(()=>exe(x.b,V)))break}while(bool(ev(x.c,V)));break;case'for':x.a.forEach(e=>ev(e,V));for(;;){pas(x.ln);let c=true;x.c.forEach(e=>c=bool(ev(e,V)));if(!c)break;if(boucle(()=>exe(x.b,V)))break;x.s.forEach(e=>ev(e,V))}break;
+   case'foreach':{avis.add('`foreach` n\'est pas dans l\'annexe du bac. Utilise `for` ou `while`.');const a=ev(x.c,V);if(!(a instanceof Arr))faute('foreach attend un tableau.',x.ln);for(const[k,v]of[...a.m]){pas(x.ln);if(x.k)ecrire(x.k,k,V);ecrire(x.v,cp(v),V);if(boucle(()=>exe(x.b,V)))break}break}
+   case'switch':{avis.add('`switch` n\'est pas dans l\'annexe du bac en PHP. Utilise `if`.');const v=ev(x.c,V);let i=x.cs.findIndex(c=>c.x&&egal(v,ev(c.x,V)));if(i<0)i=x.cs.findIndex(c=>!c.x);if(i>=0)boucle(()=>{for(;i<x.cs.length;i++)exe(x.cs[i].b,V)});break}
+   case'break':case'continue':throw new Saut(x.t);case'return':throw new Ret(x.e?ev(x.e,V):null);case'global':x.l.forEach(n=>{Object.defineProperty(V,n,{get:()=>G[n],set:v=>{G[n]=v},enumerable:true,configurable:true})});break}};
+ let err=null;try{exe(parse(src,o.d||0),G)}catch(x){if(x instanceof Fin||x instanceof Ret);else if(x instanceof Faute)err=x;else if(x instanceof Saut)err=new Faute('break est en dehors d\'une boucle.',0);else throw x}
+ return{out,err,W,avis:[...avis]}}
+return{run,parse,Faute}})();
+// ---------------------------------------------------------------
+// Bases des sujets du bac (mêmes tables et champs, lignes inventées) et vérification des scripts PHP
+// ---------------------------------------------------------------
+Sgbd.OPT.sel=true;Sgbd.OPT.jour='2026-06-10 09:00:00';
+const baseP=(...s)=>{const b=new Sgbd.Base();s.forEach(x=>x&&b.run(x));return b};
+const valP=v=>v===null?'<i class="nu">NULL</i>':E(v);
+const tablP=(t,hit=()=>false)=>{const pk=t.cons.find(c=>c.kind=='pk')?.cols||[];return`<p class="cap"><b>${E(t.name)}</b></p><div class="scroll"><table class="data"><tr>${t.cols.map(c=>`<th><span class="${pk.includes(c.name)?'pk':''}">${E(c.name)}</span></th>`).join('')}</tr>${t.rows.map(r=>`<tr class="${hit(r)?'hit':''}">${t.cols.map(c=>`<td>${valP(r[c.name])}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${t.cols.length}">Aucune ligne</td></tr>`}</table></div>`};
+const etatP=b=>JSON.stringify(Object.values(b.t).map(t=>[t.name,t.rows.map(r=>t.cols.map(c=>simp(r[c.name]??'∅')).join('¦')).sort()]));
+const EXPO=`CREATE TABLE Client (codeCl VARCHAR(3) PRIMARY KEY, nomCl VARCHAR(30) NOT NULL, telCl INT, pays VARCHAR(20));
+CREATE TABLE Location (idLoc INT PRIMARY KEY AUTO_INCREMENT, codeStand VARCHAR(3), dateLoc DATE, prix INT, codeCl VARCHAR(3), FOREIGN KEY (codeCl) REFERENCES Client(codeCl));
+INSERT INTO Client VALUES ('C01','Info Plus',71200300,'Tunisie'),('C02','Dar Kteb',73440550,'Tunisie'),('C03','Soft Atlas',21600100,'Maroc');
+INSERT INTO Location VALUES (1,'S01','2026-02-10',2400,'C01'),(2,'S02','2026-02-12',1200,'C02'),(3,'S05','2026-05-20',5000,'C01');`;
+const ESPACE=`CREATE TABLE Mission (idMis VARCHAR(5) PRIMARY KEY, libMis VARCHAR(30), dateMis DATE);
+CREATE TABLE Intervention (idInt INT PRIMARY KEY AUTO_INCREMENT, dateHeure DATETIME, description VARCHAR(60), idMis VARCHAR(5), FOREIGN KEY (idMis) REFERENCES Mission(idMis));
+INSERT INTO Mission VALUES ('M0012','Réglage de l\\'antenne','2026-05-28'),('D0004','Mise en orbite','2026-02-27');
+INSERT INTO Intervention VALUES (1,'2026-06-01 08:20:00','changement de panneau','M0012'),(2,'2026-03-04 16:45:00','mise en orbite','D0004');`;
+const CNX=b=>`$cnx = mysqli_connect("localhost", "root", "", "${b}");`;
+const fichiersP=b=>({'connexion.php':`<?php ${CNX(b)} ?>`,'entete.php':'<?php echo "En-tête. "; ?>'});
+// Exécute un script avec des données de formulaire et une base
+function lance(code,l,x={},pre='',d=0){const b=l.sql?baseP(l.sql,x.sql):null,av=b&&baseP(l.sql,x.sql),r=PHP.run(pre+code,{post:x.post,get:x.get,base:b,cnx:{h:'localhost',u:'root',p:'',b:l.bd||''},fichiers:fichiersP(l.bd||''),d});return{...r,b,av,et:b?etatP(b):''}}
+const texteP=h=>h.replace(/<(style|script)[\s\S]*?<\/\1>/gi,'').replace(/<br\s*\/?>|<\/?(p|div|h\d|tr|li|option|table|ul|ol|select|td|th)\b[^>]*>/gi,' ').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+const squelette=h=>(h.match(/<\/?(table|tr|td|th|ul|ol|li|select|option)\b/gi)||[]).join('').toLowerCase();
+const mouv=o=>{if(!o.b)return[];return Object.values(o.b.t).flatMap(t=>{const a=o.av.t[Object.keys(o.av.t).find(k=>o.av.t[k].name==t.name)].rows.map(r=>JSON.stringify(r)),b=t.rows.map(r=>JSON.stringify(r)),p=b.filter(x=>!a.includes(x)).length,m=a.filter(x=>!b.includes(x)).length;return!p&&!m?[]:[`${t.name} : `+(p&&p==m?plu(p,'ligne modifiée','lignes modifiées'):[p?plu(p,'ligne ajoutée','lignes ajoutées'):'',m?plu(m,'ligne supprimée','lignes supprimées'):''].filter(Boolean).join(', '))]})};
+const court=s=>s.length>150?s.slice(0,147)+'...':s;
+const decrisP=o=>{const r=[],t=texteP(o.out);if(t)r.push(court(t));if(o.err)r.push('erreur : '+o.err.message);if(o.W.length)r.push('Warning : '+o.W[0].m);r.push(...mouv(o));return r.join(' ; ')||'rien'};
+const egalP=(a,b)=>!b.err&&(!b.W.length||a.W.length)&&simp(texteP(a.out)).replace(/ ?([:;.,!?]) ?/g,'$1')==simp(texteP(b.out)).replace(/ ?([:;.,!?]) ?/g,'$1')&&squelette(a.out)==squelette(b.out)&&a.et==b.et;
+const recu=x=>['post','get'].filter(k=>x[k]).map(k=>`<p class="cap"><b>Reçu dans $_${k.toUpperCase()}</b></p><div class="scroll"><table class="data"><tr>${Object.keys(x[k]).map(n=>`<th>${E(n)}</th>`).join('')}</tr><tr>${Object.values(x[k]).map(v=>`<td>${v===''?'<i class="nu">vide</i>':E(v)}</td>`).join('')}</tr></table></div>`).join('');
+const sortie=o=>(o.err?`<p class="er"><b>Erreur${o.err.ln?', ligne '+o.err.ln:''} : </b>${E(o.err.message)}</p>${o.err.tip?`<p>${md(o.err.tip)}</p>`:''}`:'')+o.W.slice(0,3).map(w=>`<p class="er"><b>Warning, ligne ${w.ln} : </b>${E(w.m)}</p>`).join('')+(/<\w/.test(o.out)?cadreP(page(o.out)):`<div class="sor">${E(o.out)||'<i>rien</i>'}</div>`)+(o.b?Object.values(o.b.t).filter(t=>mouv(o).some(m=>m.startsWith(t.name+' :'))).map(t=>{const a=o.av.t[Object.keys(o.av.t).find(k=>o.av.t[k].name==t.name)].rows.map(r=>JSON.stringify(r));return tablP(t,r=>!a.includes(JSON.stringify(r)))+(mouv(o).some(m=>/supprim/.test(m))?`<p class="nt">${E(mouv(o).join(' ; '))}</p>`:'')}).join(''):'');
+const nuP=s=>{s=s.replace(/^(\s*)<\?php/i,'$1     ');const i=s.lastIndexOf('?>');return i>=0&&!s.slice(i+2).trim()?s.slice(0,i):s};
+const MOT={
+ juge(l,q,s,d){const pre=q.pre??(l.sql&&!q.sansCnx?CNX(l.bd)+' ':'');const A=q.obs??=q.s.map(x=>lance(q.sol,l,x[1],pre));let B;s=nuP(s);
+  try{PHP.parse(s,d)}catch(e){if(!(e instanceof PHP.Faute))throw e;return{err:e,rows:q.s.map((x,i)=>({n:x[0],w:decrisP(A[i]),ok:false}))}}B=q.s.map(x=>lance(s,l,x[1],pre,d));
+  const e=B.find(b=>b.err),av=[...new Set(B.flatMap(b=>b.avis))];if(e)av.unshift(`Erreur${e.err.ln?', ligne '+e.err.ln:''} : ${e.err.message} ${e.err.tip||''}`);const w=B.find(b=>b.W.length);if(w)av.unshift(`Warning, ligne ${w.W[0].ln} : ${w.W[0].m}`);
+  let rowsR=q.s.map((x,i)=>({n:x[0],w:decrisP(A[i]),g:decrisP(B[i]),ok:egalP(A[i],B[i])}));if(q.f){const r=q.f(sansCom(s));rowsR.push({n:q.fn,w:'conforme',ok:r,g:r?'':'à corriger',tip:q.ft})}
+  const k=Math.max(0,rowsR.findIndex(r=>!r.ok));return{rows:rowsR,avis:av,vue:`<p class="cap"><b>Essai : ${E(q.s[k]?.[0]||q.s[0][0])}</b></p>${recu(q.s[k]?.[1]||{})}${sortie(B[k]||B[0])}`}},
+ avant:(l,c,o)=>cmd(c[0])+recu(o),
+ contexte:(l,c,o)=>o.db?Object.values(baseP(l.sql).t).map(t=>tablP(t)).join(''):'',
+ montre:(l,c,o)=>{const r=lance(c[0],l,o,o.db?CNX(l.bd)+' ':'');return o.m&&!mouv(r).length?'<p class="cap"><b>La base ne change pas.</b></p>':`<p class="cap"><b>${o.m?'La base après le script':'Le script produit'}</b></p>${o.m?sortie(r).replace('<div class="sor"><i>rien</i></div>',''):sortie(r)}`},
+ prevoir(l,v){const o=v[4]||{};if(o.v===0)return null;const r=lance(v[0],l,o,o.db?CNX(l.bd)+' ':'');return r.err?'Une erreur':r.W.length?'Warning':o.m?mouv(r).join()||'rien ne change':texteP(r.out)||'rien'},
+ fautes:s=>{const o=[];for(const[a,b]of[[/==/g,'!='],[/!=/g,'=='],[/&&/g,'||'],[/\|\|/g,'&&'],[/<=/g,'>'],[/>=/g,'<'],[/ < /g,' > '],[/ > /g,' < '],[/\b1\b/g,'2'],[/\b0\b/g,'1'],[/ \. /g,' + '],[/\btrue\b/g,'false'],[/\bfalse\b/g,'true'],[/"([^"$]+)"/g,'"zz"'],[/\['\w+'\]|\["\w+"\]/g,'["zz"]'],[/'\$\w+'/g,"'x'"],[/\$(\w+)/g,'$zz'],[/POST/g,'GET'],[/;/g,'']])for(const x of s.matchAll(a))o.push(s.slice(0,x.index)+b+s.slice(x.index+x[0].length));return o}};
+const baseD=(l)=>({donne:`<p>Base ${l.bd}. La connexion est déjà dans la variable <code>$cnx</code>, sauf si l'énoncé dit le contraire.</p><details><summary>Voir les tables</summary>${Object.values(baseP(l.sql).t).map(t=>tablP(t)).join('')}</details>`});
+porte({id:'variable',nom:'Variable',t:'Variables, texte et calculs',r:'Une variable PHP commence par $. echo écrit dans la page. Le point colle des textes, + calcule. Entre guillemets doubles, la variable est remplacée par sa valeur.',
+but:'Distingue le point et le plus, les guillemets et les apostrophes.',ask:'Que produit le script ?',qs:'P24 P26',syn:`<?php
+$x = 5;                    // int
+$p = 12.5;                 // float
+$ok = true;                // bool
+$nom = "Ali";              // string
+echo "Bonjour " . $nom;    // le point colle
+echo "Bonjour $nom";       // guillemets : la valeur
+echo 'Bonjour $nom';       // apostrophes : le texte tel quel
+echo "<b>$nom</b><br>";    // des balises HTML
++  -  *  /  %
+(int) (float) (string) (bool) (array)    conversions
+abs($x)  sqrt($x)  round($x, 2)  rand(1, 6)
+?>`,intro:'Écris seulement le PHP : les balises `<?php` et `?>` sont déjà placées.',
+cas:[
+['Point ou plus',['echo "2" . "3";',['5','23','Une erreur'],1,'Le point colle les deux textes.'],
+['echo "2" + "3";',['5','23','Une erreur'],0,'`+` calcule toujours en PHP : les textes numériques deviennent des nombres. C\'est l\'inverse de JavaScript.']],
+['Guillemets ou apostrophes',['$n = 4;\necho "n vaut $n";',['n vaut $n','n vaut 4','Une erreur'],1,'Entre guillemets doubles, `$n` est remplacé par sa valeur.'],
+['$n = 4;\necho \'n vaut $n\';',['n vaut $n','n vaut 4','Une erreur'],0,'Entre apostrophes, le texte est affiché tel quel.']],
+['Conversion',['$x = (int)2.99;\necho $x;',['3','2','2.99'],1,'`(int)` enlève la partie décimale, sans arrondir.'],
+['$x = round(2.99);\necho $x;',['3','2','2.99'],0,'`round` arrondit au plus proche.']],
+['Calculs',['echo 17 % 5 + 7 / 2;',['5.5','5','6'],0,'Le reste de 17 par 5 est 2. 7 / 2 donne 3.5.'],
+['$t = 100;\n$t = $t + 20;\necho "Total : " . $t / 2;',['Total : 60','Total : 110','Une erreur'],0,'Le calcul 120 / 2 est fait avant de coller.']]],
+Q:[
+['Bonjour','La variable $nom est donnée. Affiche « Bonjour », un espace, puis sa valeur.','⟦echo⟧ "Bonjour " ⟦. $nom⟧;','Le point colle un texte et une variable.',{pre:'$nom = $_POST["n"]; ',donne:'$nom = ...;',s:[['Lina',{post:{n:'Lina'}}],['Sami',{post:{n:'Sami'}}]]}],
+['Prix','Les variables $prix et $qte sont données. Calcule $total, le produit des deux, puis affiche « Total : », le total et « DT ». Exemple : Total : 75 DT','⟦$total⟧ = $prix ⟦*⟧ $qte;\necho "Total : " . $total ⟦. " DT"⟧;','Exemple d\'affichage : Total : 75 DT.',{pre:'$prix = $_POST["p"]; $qte = $_POST["q"]; ',donne:'$prix = ...;\n$qte = ...;',s:[['25 et 3',{post:{p:'25',q:'3'}}],['12.5 et 4',{post:{p:'12.5',q:'4'}}]]}],
+['Moyenne','Les notes $dc et $ds sont données ($ds compte deux fois). Affiche la moyenne arrondie à deux chiffres après la virgule.','$m = ($dc + ⟦2 * $ds⟧) / 3;\necho ⟦round⟧($m, ⟦2⟧);','`round($m, 2)` garde deux chiffres.',{pre:'$dc = $_POST["a"]; $ds = $_POST["b"]; ',donne:'$dc = ...;\n$ds = ...;',s:[['12 et 15',{post:{a:'12',b:'15'}}],['10 et 13',{post:{a:'10',b:'13'}}],['11.5 et 9',{post:{a:'11.5',b:'9'}}]]}],
+['Balises','La variable $ville est donnée. Affiche-la en gras avec la balise b, puis va à la ligne avec br et affiche « Tunisie ».','echo "⟦<b>⟧" . $ville . "</b>⟦<br>⟧";\necho "Tunisie";','Les balises sont dans le texte affiché.',{pre:'$ville = $_POST["v"]; ',donne:'$ville = ...;',s:[['Gabès',{post:{v:'Gabès'}}]],f:s=>/<b>/i.test(s)&&/<\/b>/i.test(s)&&/<br\s*\/?>/i.test(s),fn:'balises',ft:'Il faut `<b>`, `</b>` et `<br>`.'}]],
+qcm:[
+['P24','Que vaut $X après `$X = (int)2.99;` ?',['2','3','NULL'],0,'La partie décimale est enlevée.'],
+['P26','Quelle expression colle la date et l\'heure avec un espace ?',['$d + " " + $h','$d . " " . $h','$d & " " & $h'],1,'En PHP, on colle avec le point.'],
+['E','Quelle variable est bien écrite ?',['nom$','$nom','$1nom'],1,'Le signe $, puis une lettre ou _.'],
+['E','`$a = 3; echo \'$a\';` affiche :',['3','$a','rien'],1,'Les apostrophes gardent le texte tel quel.'],
+['P23','Quelle instruction PHP affiche une ou plusieurs expressions ?',['alert','write','echo'],2,'alert est en JavaScript.']],
+bis:[
+['E','`echo "5" + "4";` affiche :',['54','9','une erreur'],1,'+ calcule toujours en PHP.'],
+['E','`echo 9 % 4;` affiche :',['2.25','1','2'],1,'9 = 4 × 2 + 1.'],
+['E','Chaque instruction PHP finit par :',['un point-virgule','un point','une virgule'],0,'Son oubli provoque une erreur Parse error.'],
+['E','`rand(1, 6)` donne :',['1 ou 6','un entier de 1 à 6','un nombre décimal'],1,'Les deux bornes sont comprises.'],
+['E','Où s\'exécute le code PHP ?',['Dans le navigateur','Sur le serveur','Dans la base de données'],1,'Le navigateur reçoit seulement le résultat.']]});
+
+porte({id:'chaine',nom:'Chaîne',t:'Les fonctions sur les chaînes',r:'Une fonction PHP reçoit la chaîne entre ses parenthèses : strlen($ch), pas $ch.length. Elle donne une nouvelle valeur : la variable ne change pas toute seule.',
+but:'Numérote les caractères à partir de 0.',ask:'Que produit le script ?',qs:'P26 C26 P24 C23',syn:`strlen($ch)                       longueur
+trim($ch)                         enlève les espaces au début et à la fin
+strtoupper($ch)  strtolower($ch)  majuscules, minuscules
+substr($ch, debut, nombre)        extrait
+strpos($ch, "a")                  position, ou false
+str_replace("a", "b", $ch)        remplace tous les a par b
+$ch[0]                            premier caractère
+ord("A")  chr(65)                 code et caractère`,intro:'Attention : `substr($ch, debut, nombre)` compte des caractères. En JavaScript, `substring` utilise une position de fin.',
+cas:[
+['Extraire',['echo substr("Bizerte", 1, 3);',['ize','iz','zer'],0,'On part de la position 1 et on prend 3 caractères.'],
+['echo substr("Bizerte", 4);',['Bize','rte','erte'],1,'Sans le nombre, on prend jusqu\'à la fin.']],
+['Remplacer',['echo str_replace(" ", "", "Sidi El Barrak");',['SidiElBarrak','SidiEl Barrak','Sidi El Barrak'],0,'En PHP, tous les espaces sont remplacés.'],
+['echo str_replace("a", "o", "banane");',['bonone','bonane','banane'],0,'Chaque a devient o. En JavaScript, `replace` change seulement le premier.']],
+['La variable change-t-elle ?',['$ch = "bac";\nstrtoupper($ch);\necho $ch;',['BAC','bac','Une erreur'],1,'Le résultat est perdu : il fallait écrire `$ch = strtoupper($ch);`.'],
+['$ch = "bac";\n$ch = strtoupper($ch);\necho $ch;',['BAC','bac','Une erreur'],0,'L\'affectation garde le résultat.']],
+['Nettoyer',['echo strlen(trim("  IA. "));',['3','6','5'],0,'`trim` donne "IA.", donc trois caractères.'],
+['echo strlen("  IA. ");',['3','6','4'],1,'Les espaces comptent aussi : 2 + 3 + 1.']]],
+Q:[
+['Description','La variable $description est donnée. Place dans $desc son texte en minuscules, sans espaces au début ni à la fin, puis affiche-le.','$desc = ⟦strtolower⟧(⟦trim($description)⟧);\necho $desc;','Deux fonctions : une dans l\'autre.',{pre:'$description = $_POST["d"]; ',donne:'$description = ...;',s:[['"  Mise En ORBITE "',{post:{d:'  Mise En ORBITE '}}]],f:s=>/trim\s*\(/i.test(s),fn:'espaces enlevés',ft:'Utilise `trim`.'}],
+['Code','La variable $nom est donnée. Affiche ses trois premières lettres en majuscules, suivies de sa longueur. Exemple : TUN5 pour Tunis.','echo strtoupper(⟦substr($nom, 0, 3)⟧) . ⟦strlen($nom)⟧;','`substr` : position 0, trois caractères.',{pre:'$nom = $_POST["n"]; ',donne:'$nom = ...;',s:[['Tunis',{post:{n:'Tunis'}}],['Sejnane',{post:{n:'Sejnane'}}]]}],
+['Fichier image','La variable $barrage contient un nom avec des espaces. Affiche le nom du fichier : le nom sans espaces, en minuscules, suivi de .png. Exemple : sidielbarrak.png','$f = ⟦str_replace(" ", "", $barrage)⟧;\necho ⟦strtolower($f)⟧ . ".png";','Remplace l\'espace par une chaîne vide.',{pre:'$barrage = $_POST["b"]; ',donne:'$barrage = ...;',s:[['Sidi El Barrak',{post:{b:'Sidi El Barrak'}}],['Joumine',{post:{b:'Joumine'}}]]}],
+['Domaine','La variable $mail contient une adresse avec un seul @. Affiche ce qui suit le signe @.','$p = ⟦strpos($mail, "@")⟧;\necho substr($mail, ⟦$p + 1⟧);','Le domaine commence juste après la position de @.',{pre:'$mail = $_POST["m"]; ',donne:'$mail = ...;',s:[['info@plus.example',{post:{m:'info@plus.example'}}],['a@soft.example',{post:{m:'a@soft.example'}}]]}]],
+qcm:[
+['P26','Quelle instruction met `$description` en minuscules, sans espaces au début et à la fin ?',['$desc = strtolower(trim($description));','$desc = $description.toLowerCase();','$desc = lower($description);'],0,'toLowerCase est en JavaScript.'],
+['C23','Quelle fonction donne la longueur d\'une chaîne ?',['count','length','strlen'],2,'count compte les éléments d\'un tableau.'],
+['P24','Pour enlever les espaces à l\'intérieur d\'un nom, on écrit :',['trim($nom)','str_replace(" ", "", $nom)','substr($nom, " ")'],1,'trim agit seulement au début et à la fin.'],
+['E','`substr("Carthage", 0, 4)` donne :',['Cart','Carth','Car'],0,'Quatre caractères à partir du premier.'],
+['C26','`strtoupper(trim(" agentic ai "))` donne :',['" AGENTIC AI "','"AGENTIC AI"','"agentic ai"'],1,'trim enlève les espaces des bouts, pas celui du milieu.']],
+bis:[
+['E','`strpos("Tunis", "z")` donne :',['-1','false','0'],1,'En JavaScript, indexOf donnerait -1.'],
+['E','`ord("A")` vaut 65. `chr(66)` donne :',['"B"','66','"b"'],0,'chr fait l\'inverse de ord.'],
+['E','`$ch = "bac"; echo $ch[0];` affiche :',['a','b','bac'],1,'Le premier caractère a la position 0.'],
+['E','`trim("  a b  ")` donne :',['"ab"','"a b  "','"a b"'],2,'L\'espace du milieu reste.'],
+['E','`strtolower("PHP 8")` donne :',['"php 8"','"php"','"Php 8"'],0,'Les chiffres ne changent pas.']]});
+
+porte({id:'boucle',nom:'Boucle',t:'Conditions, boucles et tableaux',r:'if, while et for s\'écrivent comme en JavaScript, avec $ devant les variables. count($t) donne le nombre d\'éléments. Un tableau peut aussi utiliser des noms comme clés.',
+but:'Suis les variables, tour par tour.',ask:'Que produit le script ?',qs:'P24',syn:`if ($x >= 10) { ... } else { ... }
+for ($i = 0; $i < 5; $i++) { ... }
+while ($i < 5) { ... }
+do { ... } while ($i < 5);
+==  !=  <  >  <=  >=     &&  ||  !
+
+$t = array(12, 8, 15);
+$t[0]          premier élément
+count($t)      nombre d'éléments
+$t[] = 20;     ajoute à la fin
+$p = array("nom" => "Ali", "age" => 17);
+$p["nom"]      élément de clé nom`,
+cas:[
+['Compter',['$t = array(12, 8, 15);\necho count($t);',['2','3','35'],1,'Le tableau a trois éléments, numérotés 0, 1 et 2.'],
+['$t = array(12, 8, 15);\n$t[] = 20;\necho $t[3] . " " . count($t);',['20 4','15 4','Warning'],0,'`$t[] = 20` ajoute à la fin, à la position 3.']],
+['Une case qui n\'existe pas',['$t = array(12, 8, 15);\necho $t[3];',['15','0','Warning'],2,'La dernière position est 2. PHP avertit : Undefined array key 3.'],
+['$t = array(12, 8, 15);\necho $t[count($t) - 1];',['15','8','Warning'],0,'3 - 1 = 2 : c\'est la dernière position.']],
+['Boucle',['for ($i = 1; $i <= 3; $i++) {\n    echo $i * 2 . " ";\n}',['2 4 6','1 2 3','2 4'],0,'Trois tours : 2, 4, 6.'],
+['$i = 10;\nwhile ($i > 0) {\n    echo $i . " ";\n    $i = $i - 4;\n}',['10 6 2','10 6 2 -2','10 6'],0,'Après 2, $i vaut -2 : la condition est fausse.']],
+['Clés et conditions',['$p = array("nom" => "Lina", "note" => 14);\nif ($p["note"] >= 10) {\n    echo $p["nom"] . " admis";\n}',['Lina admis','nom admis','rien'],0,'La clé note donne 14, la clé nom donne Lina.'],
+['$note = 8;\nif ($note >= 10);\n{\n    echo "admis";\n}',['admis','rien','Une erreur'],0,'Le ; termine le `if` tout de suite. Le bloc qui suit s\'exécute toujours.']]],
+Q:[
+['Résultat','La moyenne $m est donnée. Affiche « Admis » si elle est au moins 10, « Contrôle » si elle est au moins 7, sinon « Refusé ».','if ($m ⟦>= 10⟧) {\n    echo "Admis";\n} else if (⟦$m >= 7⟧) {\n    echo "Contrôle";\n} ⟦else⟧ {\n    echo "Refusé";\n}','Commence par la plus grande valeur.',{pre:'$m = $_POST["m"]; ',donne:'$m = ...;',s:[['10',{post:{m:'10'}}],['9.99',{post:{m:'9.99'}}],['7',{post:{m:'7'}}],['5',{post:{m:'5'}}]]}],
+['Somme','Le tableau $t est donné. Calcule la somme de ses éléments et affiche-la.','$s = ⟦0⟧;\nfor ($i = 0; $i < ⟦count($t)⟧; $i++) {\n    $s = $s + ⟦$t[$i]⟧;\n}\necho $s;','La somme commence à 0.',{pre:'$t = array($_POST["a"], $_POST["b"], $_POST["c"]); ',donne:'$t = array(...);',s:[['12, 8, 15',{post:{a:12,b:8,c:15}}],['1, 0, 4',{post:{a:1,b:0,c:4}}]]}],
+['Liste','Le tableau $t contient des noms. Affiche-les dans une liste à puces HTML (ul et li).','echo "⟦<ul>⟧";\nfor ($i = 0; ⟦$i < count($t)⟧; $i++) {\n    echo "<li>" . ⟦$t[$i]⟧ . "</li>";\n}\necho "⟦</ul>⟧";','`<ul>` une seule fois, avant la boucle.',{pre:'$t = array($_POST["a"], $_POST["b"], "Orbite"); ',donne:'$t = array(...);',s:[['trois noms',{post:{a:'Santé',b:'Transport'}}]]}],
+['Années','Affiche les options d\'une liste déroulante pour les années de $debut à 2026, avec la même valeur. Exemple : <option value="2025">2025</option>','for ($a = ⟦$debut⟧; $a ⟦<=⟧ 2026; $a++) {\n    echo "<option value=\'$a\'>⟦$a⟧</option>";\n}','2026 est compris : `<=`.',{pre:'$debut = $_POST["d"]; ',donne:'$debut = ...;',s:[['depuis 2023',{post:{d:2023}}],['depuis 2026',{post:{d:2026}}]],f:s=>/<option\s+value\s*=/i.test(s),fn:'attribut value',ft:'Chaque option a un attribut `value`.'}]],
+qcm:[
+['P24','Pour afficher le nombre d\'éléments du tableau $A, on écrit :',['echo(count($A));','echo(num_rows($A));','echo(array($A));'],0,'num_rows concerne le résultat d\'une requête.'],
+['P23','Quelle boucle est écrite en PHP ?',['for (let i = 0; i < 5; i++)','for ($i = 0; $i < 5; $i++)','for (i = 0; i < 5; i++)'],1,'Chaque variable a son signe $.'],
+['E','`$t = array(4, 7);` Le deuxième élément est :',['$t[2]','$t(1)','$t[1]'],2,'Les positions commencent à 0.'],
+['E','`$t[] = 5;` :',['vide le tableau','ajoute 5 à la fin','met 5 partout'],1,'PHP choisit la position suivante.'],
+['E','`$p = array("nom" => "Ali");` Pour lire Ali :',['$p["nom"]','$p[0]','$p["Ali"]'],0,'nom est la clé, Ali est la valeur.']],
+bis:[
+['E','`if ($x = 0) { echo "zéro"; }` avec $x = 0 affiche :',['zéro','rien','une erreur'],1,'Un seul = donne la valeur 0, qui compte comme faux.'],
+['E','Quelle boucle fait toujours au moins un tour ?',['for','while','do...while'],2,'Elle teste la condition à la fin.'],
+['E','count d\'un tableau dont la dernière position est 4 :',['5','4','3'],0,'Les positions vont de 0 à 4.'],
+['E','`while ($i < 3) { echo $i; }` avec $i = 0 :',['affiche 012','ne s\'arrête jamais','n\'affiche rien'],1,'Il manque $i++ dans la boucle.'],
+['E','Le « ou » s\'écrit en PHP :',['||','&&','//'],0,'// commence un commentaire.']]});
+
+porte({id:'date',nom:'Date',t:'Les dates',r:'date("d/m/Y") donne la date du jour. checkdate(mois, jour, année) dit si une date existe. strtotime transforme un texte en nombre de secondes : on peut alors comparer.',
+but:'Sur ce site, la date du jour est toujours le 10 juin 2026.',ask:'Que produit le script ?',qs:'C24',syn:`date("d/m/Y")            10/06/2026
+date("Y-m-d")            2026-06-10 (format de MySQL)
+date("H:i:s")            heure
+Y année  m mois  d jour  H heure  i minutes  s secondes
+date("d/m/Y", $s)        met en forme un nombre de secondes
+checkdate(6, 25, 2026)   vrai si la date existe (mois, jour, année)
+time()                   secondes jusqu'à maintenant
+strtotime("2026-06-25")  secondes jusqu'à cette date
+un jour = 86400 secondes`,intro:'Un champ de type date envoie un texte comme "2026-06-25". La date du jour est le 10 juin 2026.',
+cas:[
+['Le format',['echo date("d/m/Y");',['10/06/2026','06/10/2026','10/06/26'],0,'d : jour, m : mois, Y : année sur quatre chiffres.'],
+['echo date("Y-m-d");',['10-06-2026','2026-06-10','26-06-10'],1,'C\'est le format des dates dans MySQL.']],
+['checkdate',['if (checkdate(2, 30, 2026)) {\n    echo "existe";\n} else {\n    echo "n\'existe pas";\n}',['existe','n\'existe pas','Une erreur'],1,'Le 30 février n\'existe pas.'],
+['if (checkdate(25, 6, 2026)) {\n    echo "existe";\n} else {\n    echo "n\'existe pas";\n}',['existe','n\'existe pas','Une erreur'],1,'L\'ordre est mois, jour, année : il n\'y a pas de mois 25.']],
+['Comparer',['if (strtotime("2026-06-25") > time()) {\n    echo "à venir";\n} else {\n    echo "passée";\n}',['à venir','passée','Une erreur'],0,'Le 25 juin est après le 10 juin : plus de secondes.'],
+['if (strtotime("2025-12-20") > time()) {\n    echo "à venir";\n} else {\n    echo "passée";\n}',['à venir','passée','Une erreur'],1,'Le 20 décembre 2025 est avant aujourd\'hui.']],
+['Changer de format',['echo date("d/m/Y", strtotime("2026-05-03"));',['2026-05-03','03/05/2026','05/03/2026'],1,'`strtotime` lit le texte, `date` l\'écrit dans le nouveau format.'],
+['$j = (strtotime("2026-06-12") - strtotime("2026-06-10")) / 86400;\necho $j;',['2','172800','12'],0,'La différence est en secondes. Divisée par 86400, elle donne des jours.']]],
+Q:[
+['Aujourd\'hui','Affiche « Tunis, le », puis la date du jour sous la forme 10/06/2026.','echo "Tunis, le " . ⟦date("d/m/Y")⟧;','Le format est d/m/Y.',{s:[['aujourd\'hui',{}]],f:s=>/\bdate\s*\(/.test(s),fn:'date du système',ft:'Utilise la fonction `date`, pas un texte fixe.'}],
+['Date valide','Les variables $j, $m et $a (jour, mois, année) sont données. Affiche « Date valide » si la date existe, sinon « Date invalide ».','if (⟦checkdate($m, $j, $a)⟧) {\n    echo "Date valide";\n} else {\n    echo ⟦"Date invalide"⟧;\n}','Ordre : mois, jour, année.',{pre:'$j = (int)$_POST["j"]; $m = (int)$_POST["m"]; $a = (int)$_POST["a"]; ',donne:'$j = ...;  $m = ...;  $a = ...;',s:[['25/6/2026',{post:{j:25,m:6,a:2026}}],['30/2/2026',{post:{j:30,m:2,a:2026}}],['5/12/2026',{post:{j:5,m:12,a:2026}}],['31/4/2026',{post:{j:31,m:4,a:2026}}]]}],
+['Affichage','La variable $d contient une date de la base, comme 2026-05-03. Affiche-la sous la forme 03/05/2026.','echo date("d/m/Y", ⟦strtotime($d)⟧);','`date` attend des secondes en deuxième paramètre.',{pre:'$d = $_POST["d"]; ',donne:'$d = ...;',s:[['2026-05-03',{post:{d:'2026-05-03'}}],['2025-12-20',{post:{d:'2025-12-20'}}]]}],
+['Durée','Les dates $deb et $fin sont données. Si la fin est avant le début, affiche « Dates invalides ». Sinon, affiche le nombre de jours entre les deux, suivi de « jours ».','if (strtotime($fin) ⟦<⟧ strtotime($deb)) {\n    echo "Dates invalides";\n} else {\n    $n = (⟦strtotime($fin)⟧ - strtotime($deb)) / ⟦86400⟧;\n    echo $n . " jours";\n}','Un jour contient 86400 secondes.',{pre:'$deb = $_POST["a"]; $fin = $_POST["b"]; ',donne:'$deb = ...;\n$fin = ...;',s:[['24/04 au 03/05',{post:{a:'2026-04-24',b:'2026-05-03'}}],['fin avant début',{post:{a:'2026-05-03',b:'2026-04-24'}}],['même jour',{post:{a:'2026-05-03',b:'2026-05-03'}}]]}]],
+qcm:[
+['C24','Quelle fonction vérifie la validité d\'une date ?',['time()','checkdate()','date()'],1,'time donne des secondes, date met en forme.'],
+['E','`date("Y")` donne :',['26','2026','6'],1,'y minuscule donnerait 26.'],
+['E','L\'ordre des paramètres de `checkdate` est :',['jour, mois, année','année, mois, jour','mois, jour, année'],2,'C\'est l\'ordre américain.'],
+['E','Pour enregistrer la date du jour dans un champ DATE, le format est :',['date("Y-m-d")','date("d/m/Y")','date("j M Y")'],0,'MySQL attend année-mois-jour.'],
+['E','`strtotime("2026-06-25")` donne :',['un texte','un nombre de secondes','vrai ou faux'],1,'On peut comparer et soustraire ces nombres.']],
+bis:[
+['E','Dans `date`, la lettre i donne :',['les minutes','les secondes','le mois'],0,'m est déjà pris par le mois.'],
+['E','`checkdate(2, 29, 2026)` donne :',['vrai','faux','une erreur'],1,'2026 n\'est pas bissextile.'],
+['E','Combien de secondes dans un jour ?',['3600','43200','86400'],2,'24 × 60 × 60.'],
+['E','$a = strtotime("2026-01-10") et $b = strtotime("2026-02-01"). Quelle condition est vraie ?',['$a > $b','$a < $b','$a == $b'],1,'La date la plus récente est la plus grande.'],
+['E','`date("d/m/Y", $s)` : $s est :',['un nombre de secondes','un texte de date','le format'],0,'Avec un texte, il faut strtotime($texte).']]});
+porte({id:'formulaire',nom:'Formulaire',t:'Recevoir un formulaire',r:'PHP lit les champs avec $_POST["nom"] ou $_GET["nom"], selon la méthode du formulaire. La clé est l\'attribut name du champ. Tout arrive sous forme de texte.',
+but:'Relie chaque clé au name du champ.',ask:'Que produit le script ?',qs:'P23 P26 C23 C24 P24 C26',syn:`$nom = $_POST["nom"];      formulaire en method="post"
+$id  = $_GET["id"];        formulaire en method="get", ou lien page.php?id=5
+isset($_POST["ok"])        vrai si le champ a été envoyé
+die("message");            affiche le message et arrête le script
+require("connexion.php");  insère un autre fichier, obligatoire
+
+Une case non cochée n'est pas envoyée.
+Un champ vide est envoyé : sa valeur est "".`,
+cas:[
+['La clé',['echo $_POST["ville"];',['Sfax','v1','Warning'],0,'Le champ a `name="ville"` : c\'est la clé.',{post:{ville:'Sfax'}}],
+['echo $_POST["Ville"];',['Sfax','rien','Warning'],2,'Les majuscules comptent. PHP avertit : Undefined array key "Ville".',{post:{ville:'Sfax'}}]],
+['La méthode',['echo $_GET["ville"];',['Sfax','rien','Warning'],2,'Le formulaire a envoyé avec post : `$_GET` est vide.',{post:{ville:'Sfax'}}],
+['echo $_GET["id"] + 1;',['6','51','Warning'],0,'`$_GET["id"]` contient "5". `+` calcule : 6.',{get:{id:'5'}}]],
+['isset',['if (isset($_POST["sante"])) {\n    echo "cochée";\n} else {\n    echo "non cochée";\n}',['cochée','non cochée','Warning'],1,'Une case non cochée n\'est pas envoyée : la clé n\'existe pas.',{post:{nom:'Ali'}}],
+['if (isset($_POST["nom"])) {\n    echo "rempli";\n} else {\n    echo "vide";\n}',['rempli','vide','Warning'],0,'Le champ est vide, mais il est envoyé : la clé existe. Pour tester le vide, écris `$_POST["nom"] == ""`.',{post:{nom:''}}]],
+['Arrêter',['if ($_POST["age"] < 18) {\n    die("Trop jeune");\n}\necho "Bienvenue";',['Trop jeune','Trop jeune Bienvenue','Bienvenue'],0,'`die` affiche le message, puis arrête le script.',{post:{age:'16'}}],
+['require("absent.php");\necho "Bienvenue";',['Bienvenue','rien','Une erreur'],2,'Le fichier n\'existe pas : `require` arrête le script avec une erreur.']]],
+Q:[
+['Récupérer','Un formulaire en méthode post envoie les champs nom et classe. Affiche « nom : classe », par exemple Sami : 4SI.','$n = ⟦$_POST["nom"]⟧;\n$c = $_POST[⟦"classe"⟧];\necho $n . " : " . $c;','La clé est le `name` du champ.',{s:[['Sami, 4SI',{post:{nom:'Sami',classe:'4SI'}}],['Lina, 3SI',{post:{nom:'Lina',classe:'3SI'}}]]}],
+['Date et heure','Les champs dateInt et heureInt sont envoyés par post. Place dans $dateHeure la date, un espace, puis l\'heure. Affiche-la.','$dateHeure = $_POST["dateInt"] ⟦. " " .⟧ ⟦$_POST["heureInt"]⟧;\necho $dateHeure;','On colle avec le point.',{s:[['10/06 à 14:30',{post:{dateInt:'2026-06-10',heureInt:'14:30'}}]]}],
+['Contrôler','Le champ age est envoyé par get. S\'il est vide, arrête le script avec le message « Âge obligatoire ». Sinon, affiche « Âge : » et sa valeur.','$age = ⟦$_GET⟧["age"];\nif ($age ⟦== ""⟧) {\n    ⟦die⟧("Âge obligatoire");\n}\necho "Âge : " . $age;','`die` affiche et arrête.',{s:[['17',{get:{age:'17'}}],['vide',{get:{age:''}}]]}],
+['Cases','Trois cases à cocher peuvent être envoyées par post : sante, transport, energie. Affiche le nombre de cases cochées.','$n = 0;\nif (⟦isset($_POST["sante"])⟧) {\n    $n++;\n}\nif (isset($_POST["transport"])) {\n    ⟦$n++⟧;\n}\nif (⟦isset($_POST["energie"])⟧) {\n    $n++;\n}\necho $n;','Une case non cochée n\'existe pas dans `$_POST` : `isset`.',{s:[['aucune',{post:{}}],['sante et energie',{post:{sante:'oui',energie:'oui'}}],['les trois',{post:{sante:'oui',transport:'oui',energie:'oui'}}],['transport',{post:{transport:'oui'}}]]}]],
+qcm:[
+['P23','Le champ cin est envoyé avec la méthode GET. On le lit avec :',['$_GET["cin"]','$_Get["cin"]','$-GET["cin"]'],0,'GET est en majuscules, avec un _ après le $.'],
+['C23','`isset($a)` vérifie que :',['$a est un nombre','$a est définie','$a est vide'],1,'Une variable définie et différente de null.'],
+['P24','`require("connexion.php")` et le fichier n\'existe pas :',['le script continue','le script s\'arrête avec une erreur','une page vide est créée'],1,'Le fichier est obligatoire.'],
+['P23','Quelle instruction insère le fichier connexion.php ?',['call "connexion.php";','import "connexion.php";','require("connexion.php");'],2,'call et import n\'existent pas en PHP.'],
+['E','La clé dans `$_POST["..."]` est :',['l\'id du champ','le name du champ','le type du champ'],1,'L\'id sert à JavaScript et au CSS.']],
+bis:[
+['P22','Pour envoyer les données sans les montrer dans l\'adresse, la méthode est :',['GET','HTTP','POST'],2,'GET les ajoute à l\'adresse.'],
+['E','Une case à cocher n\'est pas cochée. `isset($_POST["case"])` donne :',['vrai','faux','""'],1,'Elle n\'est pas envoyée.'],
+['E','Un champ texte vide est envoyé. Sa valeur est :',['null','0','""'],2,'La clé existe, avec un texte vide.'],
+['E','Le lien `voir.php?id=7` donne dans voir.php :',['$_GET["id"] qui vaut "7"','$_POST["id"] qui vaut "7"','$id qui vaut 7'],0,'Ce qui suit ? dans l\'adresse arrive par GET.'],
+['E','`die("Erreur");` :',['affiche Erreur et continue','affiche Erreur et arrête le script','supprime le fichier'],1,'Les lignes suivantes ne sont pas exécutées.']]});
+
+const L_EX={sql:EXPO,bd:'expo'},L_ES={sql:ESPACE,bd:'espace'};
+porte({id:'connexion',nom:'Connexion',t:'Se connecter et chercher',r:'Trois étapes : se connecter, exécuter la requête, lire le résultat. mysqli_query donne un résultat pour SELECT. mysqli_num_rows compte ses lignes.',
+but:'Lis la requête, puis compte les lignes.',ask:'Que produit le script ?',qs:'P26 C23 C26',...L_EX,...baseD(L_EX),syn:`$cnx = mysqli_connect("localhost", "root", "", "base");
+     serveur, utilisateur, mot de passe, base
+$req = "SELECT * FROM Client WHERE codeCl = '$code'";
+     un texte est entre apostrophes dans la requête
+$res = mysqli_query($cnx, $req);
+     la connexion, puis la requête
+mysqli_num_rows($res)     nombre de lignes du SELECT
+mysqli_error($cnx)        message de la dernière erreur
+mysqli_close($cnx);       ferme la connexion`,
+cas:[
+['Compter les lignes',['$res = mysqli_query($cnx, "SELECT * FROM Client WHERE pays = \'Tunisie\'");\necho mysqli_num_rows($res);',['1','2','3'],1,'Deux clients sont en Tunisie.',{db:1}],
+['$res = mysqli_query($cnx, "SELECT COUNT(*) FROM Client");\necho mysqli_num_rows($res);',['1','2','3'],0,'`COUNT(*)` donne une seule ligne, qui contient le nombre 3.',{db:1}]],
+['Existe ou non',['$c = "C09";\n$res = mysqli_query($cnx, "SELECT * FROM Client WHERE codeCl = \'$c\'");\nif (mysqli_num_rows($res) == 0) {\n    echo "inconnu";\n} else {\n    echo "trouvé";\n}',['inconnu','trouvé','Une erreur'],0,'Aucune ligne : le client n\'existe pas. Ce n\'est pas une erreur.',{db:1}],
+['$c = "C02";\n$res = mysqli_query($cnx, "SELECT * FROM Client WHERE codeCl = \'$c\'");\nif (mysqli_num_rows($res) == 0) {\n    echo "inconnu";\n} else {\n    echo "trouvé";\n}',['inconnu','trouvé','Une erreur'],1,'C02 existe : une ligne.',{db:1}]],
+['Les apostrophes',['$c = "C02";\n$res = mysqli_query($cnx, "SELECT * FROM Client WHERE codeCl = $c");\necho mysqli_num_rows($res);',['1','0','Une erreur'],2,'La requête devient `codeCl = C02` : SQL cherche une colonne C02. Il faut des apostrophes autour d\'un texte.',{db:1}],
+['$p = 2000;\n$res = mysqli_query($cnx, "SELECT * FROM Location WHERE prix > $p");\necho mysqli_num_rows($res);',['1','2','Une erreur'],1,'Un nombre s\'écrit sans apostrophes. Deux locations dépassent 2000.',{db:1}]],
+['L\'ordre des paramètres',['$res = mysqli_query("SELECT * FROM Client", $cnx);\necho mysqli_num_rows($res);',['3','0','Une erreur'],2,'La connexion vient en premier : `mysqli_query($cnx, $req)`.',{db:1}],
+['$res = mysqli_query($cnx, "SELECT * FROM Client");\necho mysqli_num_rows($res);',['3','0','Une erreur'],0,'La table contient trois clients.',{db:1}]]],
+Q:[
+['Se connecter','Écris la connexion au serveur localhost, utilisateur root, sans mot de passe, base expo, dans la variable $cnx. Exécute ensuite la requête donnée dans $req et affiche le nombre de lignes.','⟦$cnx⟧ = mysqli_connect("localhost", "root", ⟦""⟧, ⟦"expo"⟧);\n$res = ⟦mysqli_query($cnx, $req)⟧;\necho mysqli_num_rows($res);','Ordre : serveur, utilisateur, mot de passe, base.',{pre:'$req = "SELECT * FROM Client"; ',donne:'$req = "SELECT * FROM Client";',s:[['trois clients',{}]]}],
+['Chercher un client','Le champ code est envoyé par post. Affiche « Client trouvé » si ce code existe dans la table Client, sinon « Client inconnu ».','$code = $_POST["code"];\n$req = "SELECT * FROM Client WHERE codeCl = ⟦\'$code\'⟧";\n$res = mysqli_query(⟦$cnx, $req⟧);\nif (⟦mysqli_num_rows($res)⟧ == 0) {\n    echo "Client inconnu";\n} else {\n    echo "Client trouvé";\n}','Le code est un texte : apostrophes dans la requête.',{s:[['C02',{post:{code:'C02'}}],['C09',{post:{code:'C09'}}]]}],
+['Compter','Le champ prix est envoyé par get. Affiche le nombre de locations dont le prix est au moins égal à cette valeur, suivi de « location(s) ».','$p = $_GET["prix"];\n$res = mysqli_query($cnx, "⟦SELECT * FROM Location WHERE prix >= $p⟧");\necho ⟦mysqli_num_rows($res)⟧ . " location(s)";','Un nombre s\'écrit sans apostrophes.',{s:[['2400',{get:{prix:'2400'}}],['6000',{get:{prix:'6000'}}],['0',{get:{prix:'0'}}]]}],
+['Fichier commun','Le fichier connexion.php crée $cnx. Insère-le, compte les clients du pays envoyé par post dans le champ pays, affiche ce nombre, puis ferme la connexion.','⟦require("connexion.php")⟧;\n$pays = $_POST["pays"];\n$res = mysqli_query($cnx, "SELECT * FROM Client WHERE pays = \'$pays\'");\necho mysqli_num_rows($res);\n⟦mysqli_close($cnx)⟧;','`require` insère le fichier.',{pre:'',s:[['Tunisie',{post:{pays:'Tunisie'}}],['Libye',{post:{pays:'Libye'}}]],f:s=>/mysqli_close\s*\(\s*\$\w+\s*\)/.test(s),fn:'connexion fermée',ft:'Termine par `mysqli_close($cnx);`.'}]],
+qcm:[
+['C23','Quelle fonction donne le nombre de lignes d\'un SELECT ?',['mysqli_fetch_row()','mysqli_num_rows()','mysqli_affected_rows()'],1,'affected_rows concerne INSERT, UPDATE et DELETE.'],
+['P26','Pour savoir si une mission existe, on teste :',['if (mysqli_num_rows($res) == 0)','if ($res == "existe")','if (count($req) == 0)'],0,'0 ligne : elle n\'existe pas.'],
+['E','Le quatrième paramètre de `mysqli_connect` est :',['le mot de passe','la table','la base de données'],2,'Serveur, utilisateur, mot de passe, base.'],
+['E','Quelle requête est juste si $nom contient un texte ?',['"... WHERE nomCl = $nom"','"... WHERE nomCl = \'$nom\'"','"... WHERE nomCl = nom"'],1,'Un texte est entre apostrophes en SQL.'],
+['E','`mysqli_query($cnx, $req)` donne pour un SELECT juste :',['un résultat à lire','le nombre de lignes','la première ligne'],0,'On lit ensuite les lignes une par une.']],
+bis:[
+['E','La requête contient une faute. `mysqli_query` donne :',['0','false','un résultat vide'],1,'mysqli_error($cnx) explique la faute.'],
+['E','Pourquoi mettre la connexion dans connexion.php ?',['Pour cacher la base','Pour la réutiliser dans plusieurs pages','C\'est obligatoire'],1,'On écrit les paramètres une seule fois.'],
+['E','Un SELECT ne trouve rien. `mysqli_num_rows` donne :',['0','false','une erreur'],0,'Ne rien trouver n\'est pas une erreur.'],
+['E','`mysqli_close($cnx)` :',['efface la base','ferme la connexion','vide le résultat'],1,'On l\'écrit à la fin du script.'],
+['E','Le premier paramètre de `mysqli_query` est :',['la requête','la connexion','la table'],1,'$cnx, puis $req.']]});
+
+porte({id:'insertion',nom:'Ajout',t:'Ajouter, modifier, supprimer',r:'INSERT, UPDATE et DELETE ne donnent pas de lignes à lire. mysqli_affected_rows($cnx) dit combien de lignes ont été changées. Avant d\'ajouter, on vérifie que la clé n\'existe pas.',
+intro:'Ici, une requête refusée donne `false` et le script continue. Avec PHP 8.1 ou plus récent, elle peut arrêter le script avec « Fatal error » : vérifie donc toujours avant d\'ajouter.',
+but:'Prévois ce qui change dans la base.',ask:'Que devient la base ?',qs:'P22 P26 C26',...L_ES,...baseD(L_ES),syn:`$req = "INSERT INTO Mission VALUES ('$id', '$lib', '$date')";
+$req = "INSERT INTO Intervention (dateHeure, idMis) VALUES ('$dh', '$id')";
+$req = "UPDATE Mission SET libMis = '$lib' WHERE idMis = '$id'";
+$req = "DELETE FROM Intervention WHERE idInt = $n";
+if (mysqli_query($cnx, $req)) { ... } else { echo mysqli_error($cnx); }
+mysqli_affected_rows($cnx)      lignes ajoutées, modifiées ou supprimées`,
+cas:[
+['Ajouter',['$id = "A0001";\nmysqli_query($cnx, "INSERT INTO Mission VALUES (\'$id\', \'Ravitaillement\', \'2026-06-10\')");',['Mission : 1 ligne ajoutée','rien ne change','Mission : 1 ligne modifiée'],0,'La clé A0001 est nouvelle.',{db:1,m:1}],
+['$id = "M0012";\nmysqli_query($cnx, "INSERT INTO Mission VALUES (\'$id\', \'Ravitaillement\', \'2026-06-10\')");',['Mission : 1 ligne ajoutée','rien ne change','Mission : 1 ligne modifiée'],1,'M0012 existe déjà : la clé primaire refuse le doublon. `mysqli_query` donne false.',{db:1,m:1}]],
+['Écrire la requête ne suffit pas',['$req = "DELETE FROM Intervention WHERE idInt = 1";',['Intervention : 1 ligne supprimée','rien ne change','Intervention : 2 lignes supprimées'],1,'La requête est seulement un texte dans `$req`. Il manque `mysqli_query`.',{db:1,m:1}],
+['$req = "DELETE FROM Intervention WHERE idInt = 1";\nmysqli_query($cnx, $req);',['Intervention : 1 ligne supprimée','rien ne change','Intervention : 2 lignes supprimées'],0,'`mysqli_query` envoie la requête à la base.',{db:1,m:1}]],
+['Lignes concernées',['mysqli_query($cnx, "UPDATE Mission SET libMis = \'Test\' WHERE idMis = \'Z9999\'");\necho mysqli_affected_rows($cnx);',['0','1','Une erreur'],0,'Aucune mission Z9999 : rien n\'est modifié, sans erreur.',{db:1,ask:'Que produit le script ?'}],
+['mysqli_query($cnx, "DELETE FROM Intervention");\necho mysqli_affected_rows($cnx);',['0','1','2'],2,'Sans WHERE, les deux interventions sont supprimées.',{db:1,ask:'Que produit le script ?'}]],
+['Clé étrangère',['mysqli_query($cnx, "DELETE FROM Mission WHERE idMis = \'M0012\'");',['Mission : 1 ligne supprimée','rien ne change','Mission et Intervention : 1 ligne supprimée'],1,'Une intervention utilise M0012 : la base refuse la suppression.',{db:1,m:1}],
+['mysqli_query($cnx, "DELETE FROM Intervention WHERE idMis = \'M0012\'");\nmysqli_query($cnx, "DELETE FROM Mission WHERE idMis = \'M0012\'");',['Mission et Intervention : 1 ligne supprimée chacune','rien ne change','Mission : 1 ligne supprimée'],0,'On supprime d\'abord les lignes de la table fille.',{db:1,m:1,v:0}]]],
+Q:[
+['Nouvelle mission','Les champs id, lib et date sont envoyés par post. Ajoute la mission dans la table Mission, puis affiche « Mission ajoutée ».','$id = $_POST["id"];\n$lib = $_POST["lib"];\n$date = $_POST["date"];\n$req = "⟦INSERT INTO⟧ Mission VALUES (\'$id\', ⟦\'$lib\'⟧, \'$date\')";\n⟦mysqli_query($cnx, $req)⟧;\necho "Mission ajoutée";','Les valeurs suivent l\'ordre des colonnes : idMis, libMis, dateMis.',{s:[['A0001',{post:{id:'A0001',lib:'Ravitaillement',date:'2026-06-25'}}],['B0002',{post:{id:'B0002',lib:'Observation',date:'2026-07-01'}}]]}],
+['Clé déjà utilisée','Même formulaire. Si l\'identifiant existe déjà, affiche « Mission existante » et n\'ajoute rien. Sinon, ajoute la mission et affiche « Mission ajoutée ».','$id = $_POST["id"];\n$lib = $_POST["lib"];\n$date = $_POST["date"];\n$res = mysqli_query($cnx, "SELECT * FROM Mission WHERE idMis = ⟦\'$id\'⟧");\nif (⟦mysqli_num_rows($res) > 0⟧) {\n    echo "Mission existante";\n} ⟦else⟧ {\n    mysqli_query($cnx, "INSERT INTO Mission VALUES (\'$id\', \'$lib\', \'$date\')");\n    echo "Mission ajoutée";\n}','Cherche d\'abord l\'identifiant avec SELECT.',{s:[['A0001',{post:{id:'A0001',lib:'Ravitaillement',date:'2026-06-25'}}],['M0012 existe',{post:{id:'M0012',lib:'Ravitaillement',date:'2026-06-25'}}]]}],
+['Modifier','Les champs id et lib sont envoyés par post. Remplace le libellé de cette mission. Affiche « Modification faite » si une ligne a changé, sinon « Mission introuvable ».','$id = $_POST["id"];\n$lib = $_POST["lib"];\nmysqli_query($cnx, "UPDATE Mission ⟦SET⟧ libMis = \'$lib\' ⟦WHERE idMis = \'$id\'⟧");\nif (⟦mysqli_affected_rows($cnx)⟧ == 1) {\n    echo "Modification faite";\n} else {\n    echo "Mission introuvable";\n}','Sans WHERE, toutes les missions changeraient.',{s:[['D0004',{post:{id:'D0004',lib:'Lancement'}}],['Z9999',{post:{id:'Z9999',lib:'Lancement'}}]]}],
+['Supprimer','Le numéro num est envoyé par get. Supprime l\'intervention de ce numéro et affiche le nombre de lignes supprimées.','$num = $_GET["num"];\nmysqli_query($cnx, "⟦DELETE FROM⟧ Intervention WHERE idInt = ⟦$num⟧");\necho ⟦mysqli_affected_rows($cnx)⟧;','`idInt` est un nombre : pas d\'apostrophes nécessaires.',{s:[['1',{get:{num:'1'}}],['9',{get:{num:'9'}}]]}]],
+qcm:[
+['P22','Le CIN et le nom arrivent par post. Quelle requête modifie le nom de cet élève ?',['"UPDATE Eleve SET Nom = \'$nom\' WHERE Cin = \'$cin\'"','"UPDATE Eleve WHERE Cin = \'$cin\'"','"INSERT Eleve SET Nom = \'$nom\'"'],0,'SET donne la nouvelle valeur, WHERE choisit la ligne.'],
+['E','Combien de lignes un UPDATE a changées ?',['mysqli_num_rows($res)','mysqli_affected_rows($cnx)','count($cnx)'],1,'Le paramètre est la connexion, pas le résultat.'],
+['E','La requête est dans $req, mais la base ne change pas. Il manque :',['echo $req;','mysqli_query($cnx, $req);','mysqli_num_rows($req);'],1,'Une requête est un texte tant qu\'on ne l\'exécute pas.'],
+['P26','Une intervention doit utiliser une mission existante. Avant INSERT, on fait :',['un SELECT sur Mission','un DELETE sur Mission','un UPDATE sur Mission'],0,'On teste ensuite le nombre de lignes.'],
+['E','`INSERT` avec une clé primaire déjà utilisée :',['remplace la ligne','est refusé','ajoute un doublon'],1,'mysqli_query donne false.']],
+bis:[
+['E','`mysqli_query` d\'un INSERT réussi donne :',['true','la ligne ajoutée','1'],0,'On peut écrire if (mysqli_query(...)).'],
+['E','Un DELETE sans WHERE :',['est refusé','supprime la table','supprime toutes les lignes'],2,'La table reste, vide.'],
+['E','Pour afficher la cause d\'un refus :',['echo mysqli_error($cnx);','echo $req;','die();'],0,'Le message vient de la base.'],
+['E','Le champ idInt est AUTO_INCREMENT. Dans INSERT :',['on doit le calculer','on peut ne pas le citer','on met toujours 1'],1,'MySQL donne le numéro suivant.'],
+['E','UPDATE ne trouve aucune ligne. `mysqli_affected_rows` donne :',['-1','0','false'],1,'-1 signale une requête refusée.']]});
+
+porte({id:'affichage',nom:'Affichage',t:'Lire et afficher les lignes',r:'mysqli_fetch_array lit une ligne et avance. À la fin, elle donne null : la boucle while s\'arrête. Une ligne se lit avec le nom de la colonne ou son numéro.',
+but:'Suis la lecture ligne par ligne.',ask:'Que produit le script ?',qs:'C25 P25',...L_EX,...baseD(L_EX),syn:`$res = mysqli_query($cnx, "SELECT nomCl, pays FROM Client");
+while ($ligne = mysqli_fetch_array($res)) {
+    echo $ligne["nomCl"] . " " . $ligne["pays"] . "<br>";
+}
+$ligne["nomCl"]            par le nom de la colonne ou de l'alias
+$ligne[0]                  par le numéro de la colonne
+mysqli_fetch_row($res)     seulement par le numéro
+
+$l = mysqli_fetch_array(mysqli_query($cnx, "SELECT COUNT(*) AS n FROM Client"));
+echo $l["n"];              un agrégat donne une seule ligne`,
+cas:[
+['Une ligne ou toutes',['$res = mysqli_query($cnx, "SELECT nomCl FROM Client");\n$l = mysqli_fetch_array($res);\necho $l["nomCl"];',['Info Plus','Info Plus Dar Kteb Soft Atlas','3'],0,'Un seul appel lit une seule ligne : la première.',{db:1}],
+['$res = mysqli_query($cnx, "SELECT nomCl FROM Client");\nwhile ($l = mysqli_fetch_array($res)) {\n    echo $l["nomCl"] . " ";\n}',['Info Plus','Info Plus Dar Kteb Soft Atlas','3'],1,'La boucle lit chaque ligne, jusqu\'à la fin.',{db:1}]],
+['Nom ou numéro',['$res = mysqli_query($cnx, "SELECT nomCl, pays FROM Client WHERE codeCl = \'C03\'");\n$l = mysqli_fetch_array($res);\necho $l[1];',['Soft Atlas','Maroc','C03'],1,'nomCl est la colonne 0, pays est la colonne 1.',{db:1}],
+['$res = mysqli_query($cnx, "SELECT nomCl FROM Client WHERE codeCl = \'C03\'");\n$l = mysqli_fetch_array($res);\necho $l["pays"];',['Maroc','rien','Warning'],2,'pays n\'est pas dans le SELECT : la clé n\'existe pas.',{db:1}]],
+['Un agrégat',['$res = mysqli_query($cnx, "SELECT SUM(prix) AS total FROM Location WHERE codeCl = \'C01\'");\n$l = mysqli_fetch_array($res);\necho $l["total"];',['7400','2','2400 5000'],0,'2400 + 5000, dans la colonne nommée total.',{db:1}],
+['$res = mysqli_query($cnx, "SELECT COUNT(*) FROM Location");\n$l = mysqli_fetch_row($res);\necho $l[0];',['1','3','Warning'],1,'Sans alias, on lit la colonne 0.',{db:1}]],
+['Afficher le résultat',['$res = mysqli_query($cnx, "SELECT nomCl FROM Client");\necho $res;',['Info Plus','3','Une erreur'],2,'`$res` est un résultat, pas un texte. Il faut lire une ligne avec `mysqli_fetch_array`.',{db:1}],
+['$res = mysqli_query($cnx, "SELECT nomCl FROM Client WHERE pays = \'Libye\'");\nwhile ($l = mysqli_fetch_array($res)) {\n    echo $l["nomCl"];\n}\necho "fin";',['fin','Libye fin','Une erreur'],0,'Aucune ligne : la boucle ne fait aucun tour.',{db:1}]]],
+Q:[
+['Un client','Le champ code est envoyé par get. Affiche le nom du client, une virgule, un espace, puis son pays. Exemple : Dar Kteb, Tunisie','$code = $_GET["code"];\n$res = mysqli_query($cnx, "SELECT * FROM Client WHERE codeCl = \'$code\'");\n$l = ⟦mysqli_fetch_array($res)⟧;\necho $l[⟦"nomCl"⟧] . ", " . ⟦$l["pays"]⟧;','Une seule ligne : pas de boucle.',{s:[['C02',{get:{code:'C02'}}],['C03',{get:{code:'C03'}}]]}],
+['Liste','Affiche dans une liste à puces les noms des clients triés par ordre alphabétique.','$res = mysqli_query($cnx, "SELECT nomCl FROM Client ⟦ORDER BY nomCl⟧");\necho "<ul>";\n⟦while⟧ ($l = mysqli_fetch_array($res)) {\n    echo "⟦<li>⟧" . $l["nomCl"] . "</li>";\n}\necho "</ul>";','`<ul>` est en dehors de la boucle.',{s:[['trois clients',{}],['avec un client de plus',{sql:"INSERT INTO Client VALUES ('C10','Carthage Expo',71000111,'Tunisie');"}]]}],
+['Tableau','Le champ code est envoyé par post. Affiche les locations de ce client dans un tableau HTML : une ligne par location, avec deux cellules, codeStand et prix.','$code = $_POST["code"];\n$res = mysqli_query($cnx, "SELECT codeStand, prix FROM Location WHERE codeCl = \'$code\'");\necho "⟦<table>⟧";\nwhile ($l = ⟦mysqli_fetch_array($res)⟧) {\n    echo "<tr><td>" . $l["codeStand"] . "</td>⟦<td>⟧" . $l["prix"] . "</td></tr>";\n}\necho "</table>";','Une ligne `<tr>` par tour de boucle.',{s:[['C01',{post:{code:'C01'}}],['C02',{post:{code:'C02'}}]]}],
+['Total','Le champ code est envoyé par post. Affiche « Total : » et la somme des prix des locations de ce client. S\'il n\'a aucune location, affiche « Aucune location ».','$code = $_POST["code"];\n$res = mysqli_query($cnx, "SELECT ⟦SUM(prix) AS total⟧, COUNT(*) AS n FROM Location WHERE codeCl = \'$code\'");\n$l = mysqli_fetch_array($res);\nif ($l["n"] ⟦== 0⟧) {\n    echo "Aucune location";\n} else {\n    echo "Total : " . ⟦$l["total"]⟧;\n}','L\'alias devient la clé du tableau.',{s:[['C01',{post:{code:'C01'}}],['C02',{post:{code:'C02'}}],['C03',{post:{code:'C03'}}]]}]],
+qcm:[
+['E','`mysqli_fetch_array($res)` lit :',['toutes les lignes','une ligne, puis avance','une colonne'],1,'Chaque appel lit la ligne suivante.'],
+['E','La boucle `while ($l = mysqli_fetch_array($res))` s\'arrête quand :',['il n\'y a plus de ligne','$l vaut 0','$res est affiché'],0,'La fonction donne alors null, qui compte comme faux.'],
+['E','Avec `mysqli_fetch_row`, on lit la première colonne par :',['$l["nom"]','$l[1]','$l[0]'],2,'fetch_row utilise seulement les numéros.'],
+['E','`SELECT AVG(prix) AS moy ...` se lit avec :',['$l["AVG"]','$l["moy"]','$l["prix"]'],1,'L\'alias est la clé.'],
+['E','Où écrit-on `<table>` pour afficher plusieurs lignes ?',['Avant la boucle','Dans la boucle','Après chaque ligne'],0,'Un seul tableau, plusieurs tr.']],
+bis:[
+['E','Une requête donne une seule ligne. Pour la lire, il faut :',['un seul appel à mysqli_fetch_array','une boucle obligatoire','mysqli_affected_rows'],0,'La boucle marche aussi, mais elle n\'est pas nécessaire.'],
+['E','`echo $res;` après un SELECT produit :',['la première ligne','une erreur','le nombre de lignes'],1,'$res n\'est pas un texte.'],
+['E','`SELECT nomCl, pays ...` : `$l[1]` est :',['nomCl','pays','la deuxième ligne'],1,'Les numéros commencent à 0.'],
+['E','Pour afficher chaque client sur une ligne de la page, on ajoute dans la boucle :',['"<br>"','"\\n"','"<hr>" seulement'],0,'Le navigateur ignore \\n dans le HTML.'],
+['E','`$l["pays"]` donne un Warning. La cause probable :',['pays n\'est pas dans le SELECT','la table est vide','la connexion est fermée'],0,'On lit seulement les colonnes demandées.']]});
+
+porte({id:'bac',nom:'Bac',t:'Comme au bac',r:'Au bac, le script reçoit le formulaire, nettoie les données, vérifie dans la base, puis ajoute ou affiche. Écris-le dans cet ordre.',
+but:'Lis le script comme dans le sujet.',ask:'Que produit le script ?',qs:'P26 C26 P24 C25',...L_ES,...baseD(L_ES),syn:`1. récupérer      $id = $_POST["idMis"];
+2. nettoyer       $id = strtoupper(trim($id));
+3. vérifier       SELECT, puis mysqli_num_rows($res)
+4. agir           INSERT, UPDATE ou DELETE avec mysqli_query
+5. répondre       echo "message";
+6. fermer         mysqli_close($cnx);`,
+cas:[
+['Nettoyer',['$lib = strtoupper(trim(" agentic ai. "));\necho $lib;',['AGENTIC AI.','agentic ai.','AGENTICAI.'],0,'`trim` enlève les espaces des bouts seulement, puis `strtoupper` met en majuscules.'],
+['$desc = trim(strtolower("  Mise En ORBITE "));\necho strlen($desc);',['14','17','13'],0,'« mise en orbite » compte 14 caractères, espaces du milieu compris.']],
+['Date et heure',['echo $_POST["dateInt"] . " " . $_POST["heureInt"];',['2026-06-10 14:30','2026-06-1014:30','Une erreur'],0,'Le point colle la date, l\'espace et l\'heure.',{post:{dateInt:'2026-06-10',heureInt:'14:30'}}],
+['echo $_POST["dateInt"] + " " + $_POST["heureInt"];',['2026-06-10 14:30','2026-06-1014:30','Une erreur'],2,'`+` veut calculer : une espace n\'est pas un nombre.',{post:{dateInt:'2026-06-10',heureInt:'14:30'}}]],
+['Vérifier la mission',['$res = mysqli_query($cnx, "SELECT * FROM Mission WHERE idMis = \'M0012\'");\nif (mysqli_num_rows($res) == 0) {\n    die("Mission inconnue");\n}\necho "Suite du script";',['Mission inconnue','Suite du script','Mission inconnue Suite du script'],1,'M0012 existe : le `if` est faux, le script continue.',{db:1}],
+['$res = mysqli_query($cnx, "SELECT * FROM Mission WHERE idMis = \'X0001\'");\nif (mysqli_num_rows($res) == 0) {\n    die("Mission inconnue");\n}\necho "Suite du script";',['Mission inconnue','Suite du script','Mission inconnue Suite du script'],0,'Aucune ligne : `die` arrête le script.',{db:1}]],
+['Compter par mission',['$res = mysqli_query($cnx, "SELECT idMis, COUNT(*) AS n FROM Intervention GROUP BY idMis ORDER BY idMis");\nwhile ($l = mysqli_fetch_array($res)) {\n    echo $l["idMis"] . ":" . $l["n"] . " ";\n}',['D0004:1 M0012:1','M0012:2','2'],0,'Un groupe par mission, donc une ligne par mission.',{db:1}],
+['$res = mysqli_query($cnx, "SELECT description FROM Intervention WHERE dateHeure > \'2026-05-01\'");\nwhile ($l = mysqli_fetch_array($res)) {\n    echo $l["description"];\n}',['changement de panneau','mise en orbite','changement de panneau mise en orbite'],0,'Seule l\'intervention du 1er juin est après le 1er mai.',{db:1}]]],
+Q:[
+['Récupérer et nettoyer','Les champs dateInt, heureInt et description sont envoyés par post. Place dans $dateHeure la date et l\'heure séparées par un espace, dans $desc la description en minuscules sans espaces aux bouts. Affiche $dateHeure, « / », puis $desc.','$dateHeure = $_POST["dateInt"] ⟦. " " . $_POST["heureInt"]⟧;\n$desc = ⟦strtolower(trim($_POST["description"]))⟧;\necho $dateHeure . " / " . $desc;','Le point colle, `trim` puis `strtolower` nettoient.',{s:[['réglage',{post:{dateInt:'2026-06-10',heureInt:'14:30',description:'  Réglage DU panneau '}}]]}],
+['Nouvelle intervention','Les champs idMis, dateHeure et description sont envoyés par post. Si la mission n\'existe pas, arrête avec « Mission inconnue ». Sinon, ajoute l\'intervention (dateHeure, description, idMis) et affiche « Intervention enregistrée ». Le numéro idInt est automatique.','$id = $_POST["idMis"];\n$dh = $_POST["dateHeure"];\n$desc = $_POST["description"];\n$res = mysqli_query($cnx, "SELECT * FROM Mission WHERE idMis = \'$id\'");\nif (⟦mysqli_num_rows($res) == 0⟧) {\n    ⟦die⟧("Mission inconnue");\n}\nmysqli_query($cnx, "INSERT INTO Intervention ⟦(dateHeure, description, idMis)⟧ VALUES (\'$dh\', \'$desc\', ⟦\'$id\'⟧)");\necho "Intervention enregistrée";','Cite les trois colonnes : `idInt` est donné par MySQL.',{s:[['M0012',{post:{idMis:'M0012',dateHeure:'2026-06-10 14:30:00',description:'réglage'}}],['X0001',{post:{idMis:'X0001',dateHeure:'2026-06-10 14:30:00',description:'réglage'}}]]}],
+['Afficher','Le champ idMis est envoyé par get. Affiche dans un tableau HTML la date et heure et la description de chaque intervention de cette mission.','$id = $_GET["idMis"];\n$res = mysqli_query($cnx, "⟦SELECT dateHeure, description FROM Intervention WHERE idMis = \'$id\'⟧");\necho "<table>";\nwhile (⟦$l = mysqli_fetch_array($res)⟧) {\n    echo "<tr><td>" . $l["dateHeure"] . "</td><td>" . ⟦$l["description"]⟧ . "</td></tr>";\n}\necho "</table>";','Une ligne du tableau par tour de boucle.',{s:[['M0012',{get:{idMis:'M0012'}}],['deux interventions',{get:{idMis:'M0012'},sql:"INSERT INTO Intervention (dateHeure, description, idMis) VALUES ('2026-06-05 10:00:00','contrôle','M0012');"}],['D0004',{get:{idMis:'D0004'}}]]}],
+['Supprimer une mission','Le champ idMis est envoyé par post. Si la mission a des interventions, affiche leur nombre suivi de « intervention(s), suppression impossible ». Sinon, supprime la mission et affiche « Mission supprimée ».','$id = $_POST["idMis"];\n$res = mysqli_query($cnx, "SELECT * FROM Intervention WHERE idMis = \'$id\'");\n$n = ⟦mysqli_num_rows($res)⟧;\nif (⟦$n > 0⟧) {\n    echo $n . " intervention(s), suppression impossible";\n} else {\n    mysqli_query($cnx, "⟦DELETE FROM Mission WHERE idMis = \'$id\'⟧");\n    echo "Mission supprimée";\n}','Compte d\'abord les lignes de la table fille.',{s:[['M0012',{post:{idMis:'M0012'}}],['E0001 sans intervention',{post:{idMis:'E0001'},sql:"INSERT INTO Mission VALUES ('E0001','Essai','2026-06-01');"}]]}]],
+qcm:[
+['P26','Le champ s\'appelle dateInt, la méthode est post. On le lit avec :',['$dateInt','$_POST["dateInt"]','$_POST[dateInt()]'],1,'La clé est le name du champ.'],
+['C26','`$lib = strtoupper(trim(" agentic ai "));` donne :',['AGENTIC AI','AGENTICAI','agentic ai'],0,'L\'espace du milieu reste.'],
+['P24','Pour obtenir le nom de l\'image à partir de « Sidi Salem », sans espace :',['trim($nom)','str_replace(" ", "", $nom)','strpos($nom, " ")'],1,'trim agit seulement aux bouts.'],
+['P26','Avant d\'ajouter une intervention, on vérifie la mission avec :',['mysqli_affected_rows','mysqli_num_rows','mysqli_close'],1,'On compte les lignes du SELECT.'],
+['E','Dans quel ordre ?',['requête, connexion, lecture','connexion, requête, lecture','lecture, connexion, requête'],1,'On lit le résultat à la fin.']],
+bis:[
+['E','Une page affiche « Undefined array key "idmis" ». Le champ s\'appelle idMis. La cause :',['la majuscule de la clé','la base est vide','la méthode est get'],0,'Les clés respectent les majuscules.'],
+['E','Pour ajouter une ligne sans donner idInt AUTO_INCREMENT :',['INSERT INTO Intervention (dateHeure, idMis) VALUES (...)','INSERT INTO Intervention SET idInt','UPDATE Intervention'],0,'On cite seulement les colonnes données.'],
+['E','`die("Mission inconnue");` est placé :',['après l\'INSERT','dans le if, avant l\'INSERT','à la fin du script'],1,'Il doit arrêter le script avant l\'ajout.'],
+['E','Le résultat d\'un SELECT a 3 lignes. La boucle while fait :',['3 tours','4 tours','2 tours'],0,'Le quatrième appel donne null : pas de tour.'],
+['E','Pour empêcher un code en double :',['on vérifie avec SELECT avant INSERT','on fait DELETE avant','on utilise echo'],0,'La clé primaire protège aussi la base.']]});
+// Calculs communs au site de l'élève et au tableau de bord du professeur
+const VIDE=()=>({ver:2,code:{},lv:{},b1:{},b2:{},vu:{},z:{},done:{},voeux:[],ess:{},suite:{},rate:{},tp:{},m:0});
+const question=(id,i,z)=>z&&z.v?BIS[id][i]:QCM[id][i];
+const reussi=(S,id,i)=>{const z=S.z[id]?.[i];return!!z&&z.a===question(id,i,z)[3]};
+// Progression : prévisions 20, code 30 ou 50 selon le niveau, QCM 30
+const parts=(S,l)=>[Math.floor(20*l.yn.filter((x,i)=>S.vu[l.id]?.[i]).length/l.yn.length),Math.floor(Math.max(30*(S.b1[l.id]||0),50*(S.b2[l.id]||0))),6*QCM[l.id].filter((q,i)=>reussi(S,l.id,i)).length];
+const pctDe=(S,l)=>S.done[l.id]?100:parts(S,l).reduce((a,b)=>a+b);
+const total=S=>L.reduce((a,l)=>a+pctDe(S,l),0)/L.length;
+let ELEVES=[],MODE='',LIEN='',CLS=[],FICH=[],SESSION='',classe='',tri='aider',cherche='';
+const JOUR=864e5,lst=(k,s)=>{try{return s.getItem(k)}catch(e){return null}},ecr=(k,v,s)=>{try{v===null?s.removeItem(k):s.setItem(k,v)}catch(e){}};
+const num=(v,a=0,b=1e9)=>Math.max(a,Math.min(b,Number(v)||0)),obj=o=>o&&typeof o=='object'?o:{},txt1=(v,n=200)=>String(v??'').slice(0,n);
+// Les données viennent des navigateurs des élèves : on ne garde que les valeurs attendues
+function propre(o){o=obj(o);const S=VIDE();S.m=num(o.m,0,9e15);for(const l of L){const i=l.id,g=k=>obj(o[k])[i];
+ S.b1[i]=num(g('b1'),0,1);S.b2[i]=num(g('b2'),0,1);S.ess[i]=num(g('ess'));S.suite[i]=num(g('suite'));S.tp[i]=num(g('tp'));S.lv[i]=g('lv')==2?2:1;if(g('done'))S.done[i]=1;
+ S.rate[i]=Array.isArray(g('rate'))?g('rate').slice(0,20).map(x=>txt1(x)):[];S.vu[i]={};l.yn.forEach((x,k)=>{if(obj(g('vu'))[k])S.vu[i][k]=1});
+ S.z[i]={};QCM[i].forEach((q,k)=>{const z=obj(g('z'))[k];if(z)S.z[i][k]={v:z.v?1:0,n:num(z.n,0,999),...(Number.isInteger(z.a)&&{a:z.a})}});
+ for(const c of[i,i+'2'])if(typeof obj(o.code)[c]=='string')S.code[c]=o.code[c].slice(0,20000)}return S}
+const ouvre=e=>{if(!e)return null;if(typeof e=='string')try{e=JSON.parse(e)}catch(x){return null}return propre(e)};
+const fiche=e=>{const S=ouvre(e.etat);return{id:txt1(e.id||e.nom+'|'+e.classe),compte:!!e.id,nom:txt1(e.nom,80)||'Sans nom',classe:txt1(e.classe,30)||'Sans classe',vu:S?num(e.vu,0,9e15)||S.m:0,S}};
+const errQ=(S,id)=>QCM[id].reduce((a,q,i)=>{const z=S.z[id][i];return a+(z?z.n+(z.a!==undefined&&!reussi(S,id,i)?1:0):0)},0);
+const porteT=S=>L.find(l=>pctDe(S,l)<100);
+const duree=s=>{const m=Math.round(s/60);return m<1?(s?'moins de 1 min':'0 min'):m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const temps=S=>L.reduce((a,l)=>a+S.tp[l.id],0),pl=(n,m)=>n+' '+m+(n>1?'s':'');
+const quand=t=>{if(!t)return'jamais';const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/JOUR);return d<=0?'aujourd\'hui':d==1?'hier':d<31?`il y a ${d} jours`:new Date(t).toLocaleDateString('fr-FR')};
+// Qui aider : [urgence, raison]
+function besoin(e){const S=e.S;if(!S)return[1,'n\'a pas encore commencé'];const l=porteT(S);if(!l)return null;const n=S.suite[l.id];
+ if(n>=5)return[3+n/1e3,`${n} essais ratés de suite dans la porte ${l.nom}`];
+ const q=errQ(S,l.id);if(q>=4)return[2.5,`${q} erreurs au QCM de la porte ${l.nom}`];
+ const j=Math.floor((Date.now()-e.vu)/JOUR);if(j>=7)return[2+Math.min(j,90)/1e3,`aucun travail depuis ${j} jours`];return null}
+const moy=S=>S?Math.round(total(S)):0;
+const liste=()=>{const n=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return ELEVES.filter(e=>(!classe||e.classe==classe)&&n(e.nom).includes(n(cherche)))};
+const range=a=>{const nom=(x,y)=>x.nom.localeCompare(y.nom,'fr');return[...a].sort({nom,aider:(x,y)=>(besoin(y)?.[0]||0)-(besoin(x)?.[0]||0)||moy(x.S)-moy(y.S)||nom(x,y),haut:(x,y)=>moy(y.S)-moy(x.S)||nom(x,y),vu:(x,y)=>y.vu-x.vu||nom(x,y)}[tri])};
+const cell=p=>`<td class="p ${p==100?'f':''}"><span>${p==100?'✓ ':''}${p} %</span><i class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></i></td>`;
+const mur=(t,rows,vide)=>`<div><h3>${t}</h3>${rows.length?`<ul class="bl">${rows.map(r=>`<li><p>${r[0]}</p><small>${r[1]}</small><div class="ligne"><i class="tr"><b style="width:${100*r[2]/r[3]}%"></b></i><span>${r[2]} sur ${r[3]}</span></div></li>`).join('')}</ul>`:`<p>${vide}</p>`}</div>`;
+
+function classeV(){const cl=[...new Set(ELEVES.map(e=>e.classe))].sort((a,b)=>a.localeCompare(b,'fr'));if(!cl.includes(classe))classe='';
+ $('#vue').innerHTML=`<div class="wrap"><div class="outils"><label>Classe <select id="cl"><option value="">Toutes</option>${cl.map(c=>`<option ${c==classe?'selected':''}>${E(c)}</option>`).join('')}</select></label>
+ <label>Chercher <input id="ch" type="search" placeholder="Nom" value="${E(cherche)}"></label>
+ <label>Trier par <select id="tr">${[['aider','À aider en premier'],['nom','Nom'],['haut','Progression'],['vu','Dernier travail']].map(([a,b])=>`<option value="${a}" ${a==tri?'selected':''}>${b}</option>`).join('')}</select></label></div><div id="res"></div></div>`;
+ $('#cl').onchange=e=>{classe=e.target.value;tab()};$('#ch').oninput=e=>{cherche=e.target.value;tab()};$('#tr').onchange=e=>{tri=e.target.value;tab()};tab()}
+function tab(){const a=liste(),act=a.filter(e=>e.S),aide=a.map(e=>[e,besoin(e)]).filter(x=>x[1]).sort((x,y)=>y[1][0]-x[1][0]),fini=act.filter(e=>!porteT(e.S)).length;
+ if(!a.length){$('#res').innerHTML='<p class="vide">Aucun élève ne correspond.</p>';return}
+ const R=[],Q=[];for(const l of L){const n=act.filter(e=>e.S.ess[l.id]&&pctDe(e.S,l)<100),m={};n.forEach(e=>e.S.rate[l.id].forEach(x=>m[x]=(m[x]||0)+1));for(const x in m)R.push([E(x),'Porte '+l.nom,m[x],n.length]);
+  QCM[l.id].forEach((q,i)=>{const r=act.filter(e=>{const z=e.S.z[l.id][i];return z&&(z.n||z.a!==undefined)}),f=r.filter(e=>{const z=e.S.z[l.id][i];return z.n||!reussi(e.S,l.id,i)});if(f.length)Q.push([q[1],'Porte '+l.nom,f.length,r.length])})}
+ const top=x=>x.sort((p,q)=>q[2]-p[2]||q[2]/q[3]-p[2]/p[3]).slice(0,5);
+ $('#res').innerHTML=`<p class="bilan"><b>${act.length} sur ${a.length}</b> ont commencé. Progression moyenne : <b>${Math.round(a.reduce((s,e)=>s+(e.S?total(e.S):0),0)/a.length)} %</b>. <b>${fini}</b> ${fini>1?'ont':'a'} terminé les ${MOD.nb} portes.</p>
+ <section><h2>À aider en premier</h2>${aide.length?`<ul class="aid">${aide.slice(0,6).map(([e,b])=>`<li><a href="#e=${encodeURIComponent(e.id)}">${E(e.nom)}</a> <span>${E(b[1])}</span></li>`).join('')}</ul>${aide.length>6?`<p>Et ${pl(aide.length-6,'autre')}, en haut du tableau avec le tri « À aider en premier ».</p>`:''}`:'<p>Personne n\'est bloqué pour le moment.</p>'}
+ <p class="nt">Un élève apparaît ici après 5 essais ratés de suite, 4 erreurs au QCM de sa porte, 7 jours sans travail, ou s'il n'a pas commencé.</p></section>
+ <section><h2>Chaque élève</h2><div class="scroll" tabindex="0" role="region" aria-label="Progression de chaque élève"><table class="gr"><thead><tr><th>Élève</th><th>Total</th>${L.map(l=>`<th>${l.nom}</th>`).join('')}<th>Temps</th><th>Dernier travail</th></tr></thead><tbody>${range(a).map(e=>`<tr><th scope="row"><a href="#e=${encodeURIComponent(e.id)}">${E(e.nom)}</a><small>${E(e.classe)}</small></th>${e.S?`<td class="t">${moy(e.S)} %</td>${L.map(l=>cell(pctDe(e.S,l))).join('')}<td>${duree(temps(e.S))}</td><td>${quand(e.vu)}</td>`:`<td class="t">0 %</td><td colspan="${L.length+2}" class="nt">Pas encore commencé</td>`}</tr>`).join('')}</tbody>
+ <tfoot><tr><th scope="row">Moyenne</th><td class="t">${Math.round(a.reduce((s,e)=>s+(e.S?total(e.S):0),0)/a.length)} %</td>${L.map(l=>cell(Math.min(act.length==a.length&&act.every(e=>pctDe(e.S,l)==100)?100:99,Math.round(a.reduce((s,e)=>s+(e.S?pctDe(e.S,l):0),0)/a.length)))).join('')}<td></td><td></td></tr></tfoot></table></div></section>
+ <section><h2>Où la classe bloque</h2><div class="deuxc">${mur('Tests ratés dans le code',top(R),'Aucun test raté pour le moment.')}${mur('Questions de QCM manquées',top(Q),'Aucune erreur au QCM pour le moment.')}</div><p class="nt">Tests : élèves qui ratent encore ce test, parmi ceux qui travaillent sur la porte. QCM : élèves qui se sont trompés au moins une fois, parmi ceux qui ont répondu.</p></section>`}
+
+function eleveV(e){const S=e.S,b=besoin(e);$('#vue').innerHTML=`<div class="wrap fic"><p><a href="#" class="ret">Retour à la classe</a></p><h2 id="ti" tabindex="-1">${E(e.nom)}</h2><p>${E(e.classe)}${SESSION&&e.compte?`, identifiant <code>${E(e.id)}</code>`:''}. ${S?`Progression : <b>${moy(S)} %</b>. Temps de travail : <b>${duree(temps(S))}</b>. Dernier travail : <b>${quand(e.vu)}</b>.`:'Pas encore commencé.'}</p>${b&&S?`<p class="al">À aider : ${E(b[1])}.</p>`:''}
+ ${S?L.map(l=>{const p=pctDe(S,l),[x,y,z]=parts(S,l),i=l.id,q=errQ(S,i),r=S.rate[i],fq=QCM[i].map((_,k)=>k).filter(k=>{const w=S.z[i][k];return w&&(w.n||w.a!==undefined&&!reussi(S,i,k))}),c=[[l.lv?l.lv[0]:'Code à compléter',S.code[i],i=='relation'||i=='erreur'],[l.lv?l.lv[1]:'Tout écrire',S.code[i+'2'],i=='relation']].filter(w=>w[1]);
+  if(!p&&!S.ess[i]&&!c.length&&!fq.length)return`<section class="po"><h3>${l.nom}<span>0 %</span></h3><p class="nt">Pas encore commencée.</p></section>`;
+  return`<section class="po"><h3>${l.nom}<span>${p==100?'✓ ':''}${p} %</span></h3><i class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></i><p>Prévisions ${x} / 20, code ${y} / 50, QCM ${z} / 30. ${pl(S.ess[i],'essai')} du code, ${pl(q,'erreur')} au QCM, ${duree(S.tp[i])} de travail.</p>
+  ${r.length?`<p><b>Raté au dernier essai :</b> ${r.map(E).join(' ; ')}</p>`:''}${fq.length?`<p><b>Questions manquées :</b></p><ul>${fq.map(k=>`<li>${QCM[i][k][1]}</li>`).join('')}</ul>`:''}
+  ${c.map(([t,v,tx])=>`<details><summary>Son code : ${t}</summary><pre>${tx?colTxt(v):color(v)}</pre></details>`).join('')}</section>`}).join(''):''}${SESSION&&e.compte?`<section class="po"><h3>Compte de l'élève</h3><p>S'il a oublié son mot de passe, donnez-lui un mot de passe provisoire : il en choisira un nouveau à la connexion.</p><div class="act"><button id="prov">Mot de passe provisoire</button><button id="supp" class="dg">Supprimer cet élève</button></div></section>`:''}</div>`;if($('#prov')){$('#prov').onclick=()=>dial('Donner un mot de passe provisoire ?',`L'ancien mot de passe de ${E(e.nom)} ne marchera plus. Son travail est conservé.`,'Créer',async()=>{const r=await prof({a:'provisoire',id:e.id});return`<p>Donnez ce mot de passe à ${E(e.nom)} :</p><p class="idt">${E(r.mdp)}</p><p>Identifiant : <code>${E(e.id)}</code></p>`});$('#supp').onclick=()=>dial('Supprimer cet élève ?',`Le compte et tout le travail de ${E(e.nom)} seront effacés. On ne peut pas revenir en arrière.`,'Supprimer',async()=>{await prof({a:'supprimer',id:e.id});location.hash='';await charger();return''},1)}$('#ti').focus({preventScroll:true});scrollTo(0,0)}
+
+// Classes et inscriptions
+function classesV(){const u=LIEN;$('#vue').innerHTML=`<div class="wrap"><h2>Classes et inscriptions</h2><p>Donnez aux élèves l'adresse du site et le code de leur classe. Chacun crée son compte lui-même.</p>
+ <p class="lien"><a href="${E(u)}">${E(u)}</a><button id="cop">Copier l'adresse</button></p>
+ <form id="fc"><label>Nouvelle classe <input name="n" required maxlength="30" placeholder="4SI1"></label><button class="go">Ajouter</button><p class="er" id="ec" role="alert"></p></form>
+ ${CLS.length?`<div class="scroll"><table class="cla"><tr><th>Classe</th><th>Code de classe</th><th>Inscrits</th><th></th></tr>${CLS.map(([a,b],i)=>`<tr><td><b>${E(a)}</b></td><td>${b?`<code>${E(b)}</code>`:'Inscriptions fermées'}</td><td>${ELEVES.filter(e=>e.classe==a).length}</td><td><button data-n="${i}">${b?'Changer le code':'Rouvrir'}</button>${b?`<button data-f="${i}">Fermer les inscriptions</button>`:''}</td></tr>`).join('')}</table></div>`:'<p class="vide">Ajoutez votre première classe : son code apparaîtra ici.</p>'}</div>`;
+ $('#cop').onclick=async e=>{try{await navigator.clipboard.writeText(u);e.target.textContent='Adresse copiée'}catch(x){e.target.textContent='Copie impossible'}};
+ const fait=async(b,o)=>{b.disabled=true;try{await prof(o);await charger()}catch(x){b.disabled=false;const m=$('#ec');if(m)m.textContent=faute(x)}};
+ $('#fc').onsubmit=e=>{e.preventDefault();const n=e.target.n.value.trim();if(CLS.some(c=>c[0].toLowerCase()==n.toLowerCase())){$('#ec').textContent='Cette classe existe déjà.';return}fait(e.target.querySelector('button'),{a:'classe',nom:n})};
+ $('#vue').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>fait(b,{a:'classe',nom:CLS[b.dataset.n][0]}));$('#vue').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>fait(b,{a:'fermer',nom:CLS[b.dataset.f][0]}))}
+// Fenêtre de confirmation
+function dial(t,p,ok,fn,dg){const d=$('#dlg');d.innerHTML=`<h2>${t}</h2><div id="dc"><p>${p}</p></div><p class="er" role="alert"></p><div class="act"><button id="dn">Annuler</button><button id="do" class="${dg?'dg':'go'}">${ok}</button></div>`;d.showModal();$('#dn').onclick=()=>d.close();
+ $('#do').onclick=async e=>{e.target.disabled=true;try{const h=await fn();if(h){$('#dc').innerHTML=h;e.target.remove();$('#dn').textContent='Fermer'}else d.close()}catch(x){d.querySelector('.er').textContent=faute(x);e.target.disabled=false}}}
+
+function rendre(){const h=location.hash,e=h.startsWith('#e=')&&ELEVES.find(x=>'#e='+encodeURIComponent(x.id)==h),dans=!!MODE,cl=SESSION&&h=='#classes';
+ $('#etat').textContent=MODE;$('#menu').hidden=!dans;$('#acc').hidden=dans;for(const x of['#act2','#ncl','#nel'])$(x).hidden=!SESSION;$('#csv').hidden=!ELEVES.length||!!window.claude;$('#quit').textContent=SESSION?'Se déconnecter':'Fermer';
+ $('#ncl').toggleAttribute('aria-current',!!cl);$('#nel').toggleAttribute('aria-current',!cl);$('#log').hidden=!SID;$('#pose').hidden=$('#inst').hidden=!!SID;
+ if(!dans){$('#vue').innerHTML='';return}if(cl){classesV();return}
+ if(!ELEVES.length){$('#vue').innerHTML=`<div class="wrap"><h2>Aucun élève inscrit pour le moment</h2><p>${CLS.length?'Donnez aux élèves l\'adresse du site et le code de leur classe.':'Commencez par ajouter une classe.'}</p><p><a class="btn" href="#classes">${CLS.length?'Voir les codes de classe':'Ajouter une classe'}</a></p></div>`;return}e?eleveV(e):classeV()}
+addEventListener('hashchange',rendre);
+
+// Connexion du professeur : session de six heures, gardée dans l'onglet
+const SID=(q=>/^[\w-]{20,150}$/.test(q)?q:'')(new URLSearchParams(location.search).get('suivi')||$('meta[name=suivi]').content);
+const appel=async o=>{let r;try{r=await fetch(`https://script.google.com/macros/s/${SID}/exec`,{method:'POST',body:JSON.stringify(o),signal:AbortSignal.timeout(30000)}).then(r=>r.json())}catch(x){throw new Error('net')}if(!r.ok)throw new Error(r.e);return r};
+const FAUTES={vieux:'Le script de votre feuille Google ne connaît pas encore ce site. Mettez-le à jour : le travail des élèves est gardé sur leurs appareils en attendant.',net:'Connexion impossible. Vérifiez Internet, puis réessayez.',acces:'Mot de passe incorrect.',essais:'Trop d\'essais. Attendez 15 minutes.',installation:'Choisissez d\'abord votre mot de passe : dans votre feuille Google, menu Suivi LDD > Choisir mon mot de passe professeur.',session:'Votre session est terminée. Connectez-vous de nouveau.',nomclasse:'Écrivez un nom court, avec des lettres et des chiffres.',plein:'La liste des classes est pleine.',jeton:'Cet élève n\'existe plus.'};
+const faute=e=>FAUTES[e.message]||'Le service ne répond pas. Réessayez dans une minute.';
+const prof=async o=>{try{return await appel({...o,session:SESSION})}catch(e){if(e.message=='session'){dehors();$('#em').textContent=FAUTES.session}throw e}};
+async function charger(){const r=await prof({a:'lire',m:MOD.id});if(MOD.id!='ldd'&&!(r.mods?r.mods.includes(MOD.id):MOD.id=='lmd'&&r.v>=2))throw new Error('vieux');ELEVES=r.eleves.map(fiche);CLS=(r.classes||[]).map(c=>[txt1(c.classe,30),txt1(c.code,10)]);const u=location.protocol=='file:'?'https://…/':new URL('.',location.href.split(/[?#]/)[0]).href;LIEN=u+(new URLSearchParams(location.search).get('suivi')?'index.html?suivi='+SID:'');MODE=`Mis à jour à ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`;rendre()}
+function dehors(){$('#dlg').close();ELEVES=[];FICH=[];CLS=[];SESSION=MODE=LIEN='';ecr('ldd-prof',null,sessionStorage);ecr(MOD.id+'-fichiers',null,localStorage);history.replaceState(null,'',location.pathname+location.search);rendre();scrollTo(0,0)}
+$('#log').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.go'),m=$('#em');if(b.disabled)return;b.disabled=true;m.textContent='';b.textContent='Un instant…';try{SESSION=(await appel({a:'prof',mdp:f.p.value})).session;ecr('ldd-prof',SESSION,sessionStorage);await charger();f.reset()}catch(x){SESSION='';m.textContent=faute(x)}b.disabled=false;b.textContent='Se connecter'};
+$('#oeil').onclick=e=>{const i=$('#log').p,v=i.type=='password';i.type=v?'text':'password';e.currentTarget.setAttribute('aria-pressed',v)};
+$('#aut').onchange=e=>{location.href=e.target.value+location.search};
+$('#act2').onclick=async e=>{const b=e.target;b.disabled=true;try{await charger()}catch(x){$('#etat').textContent=faute(x)}b.disabled=false};
+$('#quit').onclick=()=>{if(SESSION)appel({a:'sortir',session:SESSION}).catch(()=>{});dehors()};
+$('#pf').onsubmit=e=>{e.preventDefault();const m=e.target.u.value.match(/\/s\/([\w-]{20,150})\/exec/);if(m)location.search='?suivi='+m[1];else $('#pm').textContent='L\'adresse doit finir par /exec.'};
+// Fichiers remis par les élèves : le plus récent de chaque élève est gardé
+function fichiers(a){for(const d of a){const k=(d.nom+'|'+d.classe).toLowerCase(),i=FICH.findIndex(x=>(x.nom+'|'+x.classe).toLowerCase()==k);if(i<0)FICH.push(d);else if(num(d.date,0,9e15)>=num(FICH[i].date,0,9e15))FICH[i]=d}ELEVES=FICH.map(d=>fiche({...d,vu:d.date}));SESSION=LIEN='';MODE=`${pl(FICH.length,'fichier')} d'élèves.`;ecr(MOD.id+'-fichiers',JSON.stringify(FICH),localStorage);rendre()}
+const imp=async e=>{const ok=[];let ko=0;for(const f of e.target.files)try{const d=JSON.parse(await f.text());if(d.suivi!=MOD.id||!d.nom||!d.etat)throw 0;ok.push({nom:txt1(d.nom,80),classe:txt1(d.classe,30),date:d.date,etat:d.etat})}catch(x){ko++}e.target.value='';if(ok.length)fichiers(ok);$(ok.length?'#etat':'#fm').textContent=(ok.length?MODE:'')+(ko?` ${pl(ko,'fichier')} illisible${ko>1?'s':''}.`:'')};
+$('#fi').onchange=imp;
+// Export pour Excel : point-virgule, accents, et pas de formule cachée dans un nom
+$('#csv').onclick=()=>{const q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},T=[['Classe','Nom et prénom','Total %',...L.map(l=>l.nom+' %'),'Essais','Erreurs QCM','Temps (min)','Dernier travail','À aider'],...range(liste()).map(e=>[e.classe,e.nom,moy(e.S),...L.map(l=>e.S?pctDe(e.S,l):0),e.S?L.reduce((a,l)=>a+e.S.ess[l.id],0):0,e.S?L.reduce((a,l)=>a+errQ(e.S,l.id),0):0,e.S?Math.round(temps(e.S)/60):0,e.vu?new Date(e.vu).toLocaleDateString('fr-FR'):'',besoin(e)?.[1]||''])],a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+T.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download='suivi_'+MOD.court+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9999)};
+$('#cg').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(GS);b.textContent='Script copié'}catch(x){const r=document.createRange();r.selectNodeContents($('#gs'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Sélectionné : faites Ctrl + C'}};
+$('#gs').textContent=GS;
+
+// Classe d'exemple : élèves inventés
+async function exemple(){const now=Date.now(),D=[['Amine Exemple',7,0,0],['Bochra Exemple',3,7,0],['Dorra Exemple',5,2,1],['Fares Exemple',2,6,2],['Hiba Exemple',4,0,0],['Ines Exemple',7,0,3],['Karim Exemple',1,3,12],['Lina Exemple',4,1,1],['Marwen Exemple',2,0,0],['Nour Exemple',5,5,0],['Omar Exemple',-1],['Rim Exemple',3,2,9]];
+ ELEVES=await Promise.all(D.map(async([nom,n0,s,j],k)=>{const n=Math.round(n0*L.length/7);if(n<0)return fiche({nom,classe:'Exemple 2'});const S=VIDE();for(const[i,l]of L.entries()){const d=l.id,t=(a,m)=>(k*7+i*5+a*3)%m;if(i>n)continue;const ok=i<n;S.vu[d]={};l.yn.forEach((x,a)=>{if(ok||!a)S.vu[d][a]=1});S.z[d]={};
+   QCM[d].forEach((q,a)=>{if(ok){const e=t(a,4)==0?1:0;S.z[d][a]={v:e,n:e,a:(e?BIS:QCM)[d][a][3]}}else if(a<t(0,4))S.z[d][a]={v:0,n:0,a:t(a,2)?q[3]:(q[3]+1)%q[2].length}});
+   S.b1[d]=1;S.b2[d]=ok?1:0;S.done[d]=ok?1:0;S.ess[d]=2+t(1,5)+(ok?0:s);S.suite[d]=ok?0:s;S.tp[d]=600+t(2,9)*170;S.lv[d]=2;S.code[d]=d=='erreur'?l.sol1:l.sol;
+   if(ok)S.code[d+'2']=l.sol;else if(s){const w=l.sol.split('\n');w.splice(w.length>5?3+k%2:1,1);S.code[d+'2']=w.join('\n');cur=l;const r=await verifier(l,S.code[d+'2'],2);S.rate[d]=r.err?['Commande refusée : '+r.err.message.slice(0,90)]:r.T.filter((x,i)=>!r.R[i].ok).map(x=>x.n);S.b2[d]=r.R&&!r.err?Math.min(.9,r.good/r.T.length):0}else{S.b1[d]=0}}
+  if(n==L.length)S.done.bac=1;return fiche({nom,classe:k<8?'Exemple 1':'Exemple 2',vu:now-j*JOUR-36e5*(k%3)*(j?1:0),etat:S})}));MODE='Classe d\'exemple, élèves inventés';SESSION=LIEN='';rendre()}
+let cur;$('#exe').onclick=exemple;
+(async()=>{rendre();SESSION=SID&&lst('ldd-prof',sessionStorage)||'';if(SESSION)try{await charger();return}catch(e){SESSION='';if(!$('#em').textContent)$('#em').textContent=faute(e)}
+ const f=lst(MOD.id+'-fichiers',localStorage);if(f)try{fichiers(JSON.parse(f))}catch(e){}})();
+}
+</script></body></html>

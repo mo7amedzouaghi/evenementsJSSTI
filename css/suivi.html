@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Espace professeur : Neuf portes CSS</title>
+<meta name="suivi" content="AKfycbzN2jZFHbkOrDOMoNHXFb7uQ96QuaqRokpU9URf8vOZ2r7lr06dGqyCrfGpNSzIF55F-g">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Tableau de bord du professeur pour suivre chaque élève sur le site Neuf portes CSS : le CSS. Progression par porte, élèves à aider, essais, temps de travail, code écrit, erreurs de la classe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Great+Vibes&family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--b:#0b4f9c;--b2:#083a75;--pale:#e8f2fc;--rose:#b3165f;--ink:#14263d;--mut:#4a5d74;--ok:#1b7f3b;--no:#b3261e;--line:#b9cbe0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,sans-serif}
+h1,h2,h3{font-family:"El Messiri",Georgia,serif;line-height:1.15;margin:0;color:var(--b)}h2{font-size:28px;margin-bottom:12px;outline:0}h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:75ch}code,pre{font-family:"Source Code Pro",Consolas,monospace}code{background:var(--pale);padding:1px 5px;border-radius:4px;font-size:.9em}a{color:var(--b);font-weight:600}
+.wrap{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}.scroll{overflow-x:auto}
+button,select,input{font:inherit}button,.btn{display:inline-flex;align-items:center;cursor:pointer;min-height:44px;border-radius:8px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:600;padding:6px 16px}button.go{background:var(--b);color:#fff}button:disabled{opacity:.6;cursor:default}
+input:not([type=checkbox]):not([type=file]),select{min-height:44px;border:1px solid #6b7d92;border-radius:8px;padding:4px 10px;background:#fff;color:var(--ink);max-width:100%}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.aut{color:var(--b);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+#barre{border-bottom:1px solid var(--line);background:#fff}#barre .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:66px;padding-top:8px;padding-bottom:8px}#barre b.mq{font:700 22px "El Messiri",Georgia,serif;color:var(--b)}#barre b.mq small{display:block;font:600 14px "Source Sans 3",Arial,sans-serif;color:var(--mut)}
+#menu{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1 1 0}#menu a{padding:10px 14px;border-radius:8px;text-decoration:none}#menu a[aria-current]{background:var(--pale);color:var(--b2)}#etat{margin:0 0 0 auto;font-size:15px;color:var(--mut)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.dg{border-color:var(--no);color:var(--no)}.er{color:var(--no);font-weight:600;margin:8px 0;min-height:26px}
+.porte{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);max-width:820px;margin:20px auto 34px;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(20,38,61,.14)}.fg{background:linear-gradient(#5fb0e6,#d8eefb 78%,#fff 78.2%);display:grid;place-items:end center;padding:36px 20px 40px}.pt{display:block;width:150px;height:235px;border-radius:999px 999px 0 0;border:9px solid #d9c7a3;border-bottom:0;background:radial-gradient(circle,#06254b 0 2px,transparent 2.6px) 0 0/14px 16px,linear-gradient(90deg,#1565bd 49%,#06254b 49% 51%,#0b4f9c 51%)}
+.fd{padding:38px clamp(20px,5vw,48px)}.fd h1{font-size:32px;margin-bottom:10px}.fd label{font-weight:600;display:block;margin-bottom:4px}.fd input{width:100%;min-height:50px!important}.fd .go{width:100%;min-height:50px;justify-content:center}.oe{position:relative;display:block}.oe input{padding-right:54px!important}.oe button{position:absolute;right:2px;top:3px;width:44px;padding:10px;border:0;background:none;color:var(--mut)}.oe [aria-pressed=true]{color:var(--b)}.oe svg{width:24px}@media(max-width:700px){.porte{grid-template-columns:minmax(0,1fr)}.fg{display:none}}
+#dlg{border:0;border-radius:16px;padding:28px;width:min(520px,calc(100vw - 24px));color:var(--ink);box-shadow:0 30px 80px rgba(6,37,75,.45)}#dlg::backdrop{background:rgba(6,37,75,.62)}.idt{font:600 25px "Source Code Pro",monospace;background:var(--pale);border-radius:10px;padding:14px;text-align:center}
+#fc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px}#fc label{font-weight:600}#fc .er{width:100%;margin:0}.lien{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;max-width:none;overflow-wrap:anywhere}.cla{border-collapse:collapse;min-width:640px}.cla th,.cla td{text-align:left;padding:10px 26px 10px 0;border-bottom:1px solid var(--line)}.cla code{font-size:21px;letter-spacing:.08em}.cla button{margin-right:8px}
+main{padding:28px 0 56px}main section{margin-top:36px}
+.outils{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:18px}.outils label{display:flex;align-items:center;gap:8px;font-weight:600}
+.bilan{font-size:20px}.nt{color:var(--mut);font-size:15px}.vide{font-size:19px}
+.aid{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 32px}.aid li{padding:9px 0;border-bottom:1px solid var(--line)}.aid span{display:block}@media(max-width:400px){.aid{grid-template-columns:1fr}}
+.tr{display:block;height:7px;border-radius:9px;background:#d5e1ee;overflow:hidden}.tr b{display:block;height:100%;background:var(--b);border-radius:9px}.tr.full b{background:var(--ok)}
+.gr{border-collapse:separate;border-spacing:0;width:100%;min-width:1060px;font-size:16px}.gr th,.gr td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.gr thead th{background:var(--pale);color:var(--b2);font-size:15px;white-space:nowrap}
+.gr tr>th:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:150px;font-weight:600}.gr thead tr>th:first-child{background:var(--pale)}.gr th small{display:block;font-weight:400;color:var(--mut)}
+.gr td.p{min-width:84px}.gr td.p span{display:block;font-variant-numeric:tabular-nums;margin-bottom:3px;white-space:nowrap}.gr td.f span{font-weight:700}.gr .t{font-weight:700;white-space:nowrap}.gr tfoot th,.gr tfoot td{border-top:2px solid var(--b);font-weight:700}
+.deuxc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px;margin-bottom:14px}@media(max-width:760px){.deuxc{grid-template-columns:minmax(0,1fr)}}
+.bl{list-style:none;margin:0;padding:0}.bl li{padding:10px 0;border-bottom:1px solid var(--line)}.bl p{margin:0;overflow-wrap:anywhere}.bl small{color:var(--mut);font-size:15px}.ligne{display:flex;align-items:center;gap:12px}.ligne .tr{flex:1;height:10px}.ligne span{min-width:74px;text-align:right;font-weight:600}
+.po{border-top:1px solid var(--line);padding-top:18px;margin-top:22px!important}.po h3{display:flex;justify-content:space-between;gap:12px}.po .tr{margin-bottom:10px}.al{background:#fde4e2;color:#7d1510;font-weight:600;border-radius:8px;padding:10px 14px}
+details{margin-top:6px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;color:var(--b)}pre{margin:0 0 10px;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;line-height:1.5;overflow:auto;max-height:420px}
+.c1{color:#008000}.c2{color:#a31515}.c3{color:#0000ff}.c4{color:#098658}.c5{color:#7a3e9d}.key{text-decoration:underline;color:#0b4f9c}.br{color:#6b7885}
+#fm,#pm{color:var(--no);font-weight:600;margin:8px 0}#pf{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}#pf label{flex:1;min-width:240px;font-weight:600}#pf input{width:100%}
+ol{padding-left:24px;max-width:75ch}ol li{margin-bottom:8px}
+@media(max-width:700px){#menu{flex-basis:100%}}
+</style></head><body>
+<div id="barre"><div class="wrap"><b class="mq">Neuf portes CSS<small>Espace professeur, CSS</small></b><label class="aut">Site <select id="aut"><option value="../html/suivi.html">HTML</option><option value="../css/suivi.html" selected>CSS</option><option value="../js/suivi.html">JavaScript</option><option value="../sql-ldd/suivi.html">SQL, le LDD</option><option value="../sql-lmd/suivi.html">SQL, le LMD</option><option value="../php/suivi.html">PHP</option></select></label><nav id="menu" aria-label="Espace professeur" hidden><a href="#" id="nel">Élèves</a><a href="#classes" id="ncl">Classes</a><p id="etat" role="status"></p><button id="act2">Actualiser</button><button id="csv">Exporter pour Excel</button><button id="quit">Se déconnecter</button></nav></div></div>
+<main><div id="acc" class="wrap">
+<div class="porte"><div class="fg" aria-hidden="true"><i class="pt"></i></div><div class="fd"><h1>Espace professeur</h1>
+<form id="log"><p>Suivez vos élèves, aidez ceux qui bloquent et gérez vos classes.</p><label for="mp">Mot de passe</label><span class="oe"><input id="mp" name="p" type="password" required autocomplete="current-password"><button type="button" id="oeil" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button></span><p id="em" class="er" role="alert"></p><button class="go">Se connecter</button><p class="nt" style="margin-top:14px">Mot de passe oublié ? Dans votre feuille Google : Suivi LDD > Choisir mon mot de passe professeur.</p></form>
+<p id="pose">Ce site n'est pas encore relié à votre feuille Google. Suivez l'installation ci-dessous, ou découvrez l'espace avec des élèves inventés.</p>
+<p style="margin-top:18px"><button id="exe">Voir une classe d'exemple</button></p><p><a href="index.html">Aller au site des élèves</a></p></div></div>
+<details><summary>Ouvrir les fichiers remis par des élèves</summary><p>Si le site est utilisé sans compte, l'élève clique en bas de page sur « Remettre mon suivi au professeur » et vous donne son fichier. Vous pouvez en choisir plusieurs.</p><p><input type="file" id="fi" accept=".json,application/json" multiple aria-label="Fichiers de suivi des élèves"></p><p id="fm" role="alert"></p></details>
+<details id="inst"><summary>Installation avec Google Sheets</summary><ol>
+<li>Créez une feuille Google Sheets, puis ouvrez <b>Extensions > Apps Script</b>. Effacez le contenu, collez le script ci-dessous et enregistrez.</li>
+<li>Rechargez la feuille. Dans le menu <b>Suivi LDD</b>, choisissez <b>Choisir mon mot de passe professeur</b> et acceptez l'autorisation demandée par Google.</li>
+<li>Dans Apps Script : <b>Déployer > Nouveau déploiement > Application Web</b>. Exécuter en tant que : <b>Moi</b>. Accès : <b>Tout le monde</b>. Copiez l'adresse qui finit par /exec et collez-la ici.</li></ol>
+<form id="pf"><label>Adresse de l'application Web<input name="u" required autocomplete="off"></label><button class="go">Relier</button></form><p id="pm" role="alert"></p><p><button id="cg">Copier le script</button></p><pre id="gs"></pre></details>
+</div><div id="vue"></div></main><dialog id="dlg"></dialog>
+<script>
+{
+const GS="/** @OnlyCurrentDoc */\n// Comptes et suivi des élèves : sites HTML, CSS, JavaScript, SQL et PHP. À coller dans Extensions > Apps Script d'une feuille Google Sheets.\n// Un site : le nom de sa feuille de suivi, puis ses portes\nvar MODULES = {\n  ldd: ['Suivi', 'relation', 'creation', 'contrainte', 'etrangere', 'erreur', 'modification', 'bac'],\n  lmd: ['Suivi LMD', 'maj', 'selection', 'condition', 'date', 'jointure', 'agregat', 'groupe', 'imbriquee', 'passage', 'bac'],\n  html: ['Suivi HTML', 'page', 'zone', 'texte', 'media', 'liste', 'tableau', 'champ', 'choix', 'bac'],\n  css: ['Suivi CSS', 'selecteur', 'texte', 'fond', 'boite', 'place', 'liste', 'etat', 'animation', 'bac'],\n  js: ['Suivi JavaScript', 'variable', 'portee', 'condition', 'boucle', 'chaine', 'date', 'attribut', 'style', 'select', 'chiffres', 'liste', 'radio', 'checkbox', 'complet', 'bac'],\n  php: ['Suivi PHP', 'variable', 'chaine', 'boucle', 'date', 'formulaire', 'connexion', 'insertion', 'affichage', 'bac']\n};\nvar MODS = Object.keys(MODULES);\nvar LETTRES = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';\n\nfunction onOpen() {\n  SpreadsheetApp.getUi().createMenu('Suivi LDD')\n    .addItem('Choisir mon mot de passe professeur', 'motDePasseProf')\n    .addToUi();\n}\n\n// ---------- Feuilles ----------\nfunction classeur() { return SpreadsheetApp.getActiveSpreadsheet(); }\nfunction feuilleClasses() { return feuille('Classes', ['Classe', 'Code de classe']); }\nfunction feuilleEleves() { return feuille('Eleves', ['Classe', 'Nom', 'Prénom', 'Identifiant', 'Inscrit le', 'Sel', 'Empreinte', 'Jeton']); }\n// m : le site. Un site inconnu est traité comme le LDD, le premier site\nfunction site(m) { return MODULES[MODS.indexOf(m) < 0 ? 'ldd' : m]; }\nfunction portes(m) { return site(m).slice(1); }\nfunction nomSuivi(m) { return site(m)[0]; }\nfunction feuilleSuivi(m) { return feuille(nomSuivi(m), ['Jeton', 'Dernier envoi'].concat(portes(m), ['Etat'])); }\n// Lecture seule : ne crée pas la feuille\nfunction suivis(m, large) { var f = classeur().getSheetByName(nomSuivi(m)); return f ? lignes(f, large) : []; }\nfunction preparer() { feuilleClasses(); feuilleEleves(); MODS.forEach(feuilleSuivi); secret('poivre'); }\n\nfunction feuille(nom, titres) {\n  var f = classeur().getSheetByName(nom) || classeur().insertSheet(nom);\n  if (f.getLastRow() < 2 && f.getRange(1, 1, 1, titres.length).getValues()[0].join() !== titres.join()) {\n    f.getRange(1, 1, 1, titres.length).setValues([titres]).setFontWeight('bold');\n    f.setFrozenRows(1);\n  }\n  return f;\n}\nfunction lignes(f, large) {\n  var n = f.getLastRow() - 1;\n  return n < 1 ? [] : f.getRange(2, 1, n, large).getValues();\n}\n// Tout est écrit comme du texte : « 4E1 » ne devient pas un nombre\nfunction ecrire(f, r, l) { f.getRange(r, 1, 1, l.length).setNumberFormat('@').setValues([l]); }\n\nfunction classes() {\n  return lignes(feuilleClasses(), 2).map(function (l, i) { return { ligne: i + 2, classe: String(l[0]).trim(), code: String(l[1]).trim() }; })\n    .filter(function (c) { return c.classe; });\n}\nfunction eleves() {\n  return lignes(feuilleEleves(), 8).map(function (l, i) {\n    return { ligne: i + 2, classe: String(l[0]), nom: String(l[1]), prenom: String(l[2]), id: String(l[3]), le: String(l[4]), sel: String(l[5]), emp: String(l[6]), jeton: String(l[7]) };\n  }).filter(function (x) { return x.id; });\n}\nfunction garder(x) { ecrire(feuilleEleves(), x.ligne, [x.classe, x.nom, x.prenom, x.id, x.le, x.sel, x.emp, x.jeton]); }\nfunction trouver(champ, v) { return v ? eleves().filter(function (x) { return x[champ] === v; })[0] : null; }\n\n// ---------- Mots de passe : la feuille contient une empreinte, jamais le mot de passe ----------\nfunction secret(nom) {\n  var p = PropertiesService.getScriptProperties(), c = p.getProperty(nom);\n  if (!c) { c = alea(); p.setProperty(nom, c); }\n  return c;\n}\nfunction alea() { return Utilities.getUuid().replace(/-/g, ''); }\nfunction code(n) {\n  var h = alea() + alea(), c = '';\n  for (var i = 0; i < n; i++) c += LETTRES[parseInt(h.substr(i * 2, 2), 16) % LETTRES.length];\n  return c;\n}\nfunction b64(t) { return Utilities.base64Encode(t, Utilities.Charset.UTF_8); }\nfunction empreinte(sel, mdp) { return Utilities.base64Encode(Utilities.computeHmacSha256Signature(sel + ':' + mdp, secret('poivre'), Utilities.Charset.UTF_8)); }\nfunction mdpBon(m) { return typeof m === 'string' && m.length >= 6 && m.length <= 60; }\n// H : mot de passe choisi par l'élève ; P : mot de passe provisoire donné par le professeur\nfunction poserMdp(x, mdp, type) { x.sel = 'S' + alea(); x.emp = type + empreinte(x.sel, mdp); }\nfunction mdpJuste(x, mdp) { return x.emp.length > 1 && x.emp.slice(1) === empreinte(x.sel, String(mdp || '')); }\n// Au plus max essais en 15 minutes\nfunction limite(k, max, fn) {\n  var c = CacheService.getScriptCache(), n = Number(c.get(k)) || 0;\n  if (n >= max) return { ok: false, e: 'essais' };\n  var r = fn();\n  if (r.ok) c.remove(k); else c.put(k, String(n + 1), 900);\n  return r;\n}\n\nfunction motDePasseProf() {\n  var ui = SpreadsheetApp.getUi(), r = ui.prompt('Mot de passe professeur', 'Choisissez un mot de passe d\\'au moins 8 caractères. Il ouvre votre espace professeur sur le site.', ui.ButtonSet.OK_CANCEL);\n  if (r.getSelectedButton() !== ui.Button.OK) return;\n  var m = r.getResponseText().trim();\n  if (m.length < 8) { ui.alert('Ce mot de passe est trop court. Rien n\\'a changé.'); return; }\n  preparer();\n  var sel = alea();\n  PropertiesService.getScriptProperties().setProperty('prof', sel + ' ' + empreinte(sel, m));\n  secret('poivre');\n  ui.alert('Mot de passe enregistré. Vous pouvez ouvrir votre espace professeur.');\n}\n\n// ---------- Élèves ----------\nfunction simple(t) { return String(t).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^\\p{L}]+/gu, ' ').trim(); }\nfunction identite(x) { return simple(x.nom) + '|' + simple(x.prenom) + '|' + x.classe; }\n// Un nom commence par une lettre : il ne peut pas devenir une formule dans la feuille\nfunction nomPropre(t) {\n  t = String(t || '').replace(/\\u2019/g, \"'\").replace(/\\s+/g, ' ').trim();\n  return /^\\p{L}[\\p{L}\\p{M}' .-]{0,39}$/u.test(t) ? t : '';\n}\nfunction nouvelId(prenom, nom, tous) {\n  var l = function (t) { return simple(t).replace(/[^a-z]/g, ''); }, b = (l(prenom) + '.' + l(nom)).replace(/^\\.|\\.$/g, '').slice(0, 40) || 'eleve', id = b, n = 1;\n  while (tous.some(function (x) { return x.id === id; })) id = b + (++n);\n  return id;\n}\n// mods annonce les sites que le script connaît ; v sert aux pages plus anciennes\nfunction session(x) { return { ok: true, v: 3, mods: MODS, jeton: x.jeton, id: x.id, nom: x.prenom + ' ' + x.nom, classe: x.classe, provisoire: x.emp[0] === 'P' }; }\n\nfunction inscrire(d) {\n  var x = { nom: nomPropre(d.nom), prenom: nomPropre(d.prenom), le: new Date().toISOString(), jeton: 'J' + alea() };\n  if (!x.nom || !x.prenom) return { ok: false, e: 'nom' };\n  if (!mdpBon(d.mdp)) return { ok: false, e: 'mdp' };\n  var c = classes().filter(function (y) { return y.classe === String(d.classe) && y.code; })[0];\n  if (!c || c.code !== String(d.code || '').trim().toUpperCase()) return { ok: false, e: 'classe' };\n  x.classe = c.classe;\n  var tous = eleves();\n  if (tous.some(function (y) { return identite(y) === identite(x); })) return { ok: false, e: 'existe' };\n  if (tous.length >= 400) return { ok: false, e: 'plein' };\n  x.id = nouvelId(x.prenom, x.nom, tous);\n  poserMdp(x, d.mdp, 'H');\n  x.ligne = feuilleEleves().getLastRow() + 1;\n  garder(x);\n  SpreadsheetApp.flush();\n  return session(x);\n}\nfunction connecter(d) {\n  var id = String(d.id || '').trim().toLowerCase().slice(0, 60);\n  return limite('eleve:' + b64(id), 10, function () {\n    var x = trouver('id', id);\n    return x && mdpJuste(x, d.mdp) ? session(x) : { ok: false, e: 'acces' };\n  });\n}\n// Un nouveau jeton ferme les autres connexions de l'élève ; son travail suit\nfunction changerJeton(x) {\n  var a = x.jeton;\n  x.jeton = 'J' + alea();\n  MODS.forEach(function (m) {\n    suivis(m, 1).forEach(function (l, i) { if (l[0] === a) feuilleSuivi(m).getRange(i + 2, 1, 1, 1).setValues([[x.jeton]]); });\n  });\n}\nfunction changer(d) {\n  var x = trouver('jeton', String(d.jeton || ''));\n  if (!x) return { ok: false, e: 'jeton' };\n  if (!mdpBon(d.mdp)) return { ok: false, e: 'mdp' };\n  return limite('eleve:' + b64(x.id), 10, function () {\n    if (!mdpJuste(x, d.ancien)) return { ok: false, e: 'ancien' };\n    if (d.mdp === d.ancien) return { ok: false, e: 'meme' };\n    poserMdp(x, d.mdp, 'H'); changerJeton(x); garder(x); SpreadsheetApp.flush();\n    return session(x);\n  });\n}\n\n// ---------- Professeur ----------\nfunction entrerProf(d) {\n  var p = PropertiesService.getScriptProperties().getProperty('prof');\n  if (!p) return { ok: false, e: 'installation' };\n  return limite('prof', 20, function () {\n    p = p.split(' ');\n    if (empreinte(p[0], String(d.mdp || '').trim()) !== p[1]) return { ok: false, e: 'acces' };\n    var s = 'P' + alea();\n    CacheService.getScriptCache().put('session:' + s, p[0], 21600);\n    return { ok: true, session: s };\n  });\n}\n// La session dure 6 heures et s'arrête si le mot de passe professeur change\nfunction estProf(s) {\n  var p = PropertiesService.getScriptProperties().getProperty('prof');\n  return !!p && /^P\\w{32}$/.test(String(s)) && CacheService.getScriptCache().get('session:' + s) === p.split(' ')[0];\n}\nvar PROF = {\n  sortir: function (d) { CacheService.getScriptCache().remove('session:' + d.session); return { ok: true }; },\n  lire: function (d) {\n    var par = {}, S = portes(d.m).length + 2;\n    suivis(d.m, S + 1).forEach(function (l) { par[l[0]] = l; });\n    return { ok: true, v: 3, mods: MODS, classes: classes().map(function (c) { return { classe: c.classe, code: c.code }; }), eleves: eleves().map(function (x) {\n      var l = par[x.jeton];\n      return { id: x.id, classe: x.classe, nom: x.nom + ' ' + x.prenom, vu: l ? new Date(l[1]).getTime() : 0, etat: l ? l[S] : '' };\n    }) };\n  },\n  // Ajoute une classe, ou change son code si elle existe\n  classe: function (d) {\n    var n = String(d.nom || '').replace(/\\s+/g, ' ').trim(), f = feuilleClasses(), tous = classes();\n    if (!/^[\\p{L}\\p{N}][\\p{L}\\p{N} ._-]{0,29}$/u.test(n)) return { ok: false, e: 'nomclasse' };\n    var c = tous.filter(function (y) { return y.classe.toLowerCase() === n.toLowerCase(); })[0];\n    if (!c && tous.length >= 40) return { ok: false, e: 'plein' };\n    ecrire(f, c ? c.ligne : f.getLastRow() + 1, [c ? c.classe : n, 'C' + code(5)]);\n    return { ok: true };\n  },\n  // Ferme les inscriptions : les élèves déjà inscrits gardent leur compte\n  fermer: function (d) {\n    var c = classes().filter(function (y) { return y.classe === String(d.nom); })[0];\n    if (!c) return { ok: false, e: 'format' };\n    ecrire(feuilleClasses(), c.ligne, [c.classe, '']);\n    return { ok: true };\n  },\n  provisoire: function (d) {\n    var x = trouver('id', String(d.id || '')), m = code(8).toLowerCase();\n    if (!x) return { ok: false, e: 'jeton' };\n    poserMdp(x, m, 'P'); changerJeton(x); garder(x);\n    CacheService.getScriptCache().remove('eleve:' + b64(x.id));\n    return { ok: true, mdp: m };\n  },\n  supprimer: function (d) {\n    var x = trouver('id', String(d.id || ''));\n    if (!x) return { ok: false, e: 'jeton' };\n    MODS.forEach(function (m) {\n      var i = suivis(m, 1).map(function (l) { return l[0]; }).indexOf(x.jeton);\n      if (i >= 0) feuilleSuivi(m).deleteRow(i + 2);\n    });\n    feuilleEleves().deleteRow(x.ligne);\n    return { ok: true };\n  }\n};\n\n// ---------- Réception ----------\nfunction avecVerrou(fn) {\n  var v = LockService.getScriptLock();\n  try { v.waitLock(20000); } catch (x) { return { ok: false, e: 'occupe' }; }\n  try { var r = fn(); SpreadsheetApp.flush(); return r; } finally { v.releaseLock(); }\n}\nfunction doGet() { return ContentService.createTextOutput('Le suivi fonctionne.'); }\nfunction doPost(e) {\n  var d, r;\n  try { d = JSON.parse(e.postData.contents); } catch (x) { }\n  r = d && typeof d.a === 'string' ? traiter(d) : { ok: false, e: 'format' };\n  return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);\n}\nfunction traiter(d) {\n  if (d.a === 'classes') return { ok: true, classes: classes().filter(function (c) { return c.code; }).map(function (c) { return c.classe; }) };\n  if (d.a === 'inscrire') return avecVerrou(function () { return inscrire(d); });\n  if (d.a === 'connecter') return connecter(d);\n  if (d.a === 'changer') return avecVerrou(function () { return changer(d); });\n  if (d.a === 'prof') return entrerProf(d);\n  if (d.session !== undefined) {\n    if (!estProf(d.session)) return { ok: false, e: 'session' };\n    if (!Object.prototype.hasOwnProperty.call(PROF, d.a)) return { ok: false, e: 'format' };\n    return d.a === 'lire' ? PROF.lire(d) : avecVerrou(function () { return PROF[d.a](d); });\n  }\n  if (d.a !== 'entrer' && d.a !== 'envoyer') return { ok: false, e: 'format' };\n\n  // Un élève ne lit et n'écrit que son propre travail\n  var moi = trouver('jeton', String(d.jeton || '')), S = portes(d.m).length + 2;\n  if (!moi) return { ok: false, e: 'jeton' };\n  if (d.a === 'entrer') {\n    var t = suivis(d.m, S + 1).filter(function (l) { return l[0] === moi.jeton; })[0], s = session(moi);\n    s.etat = t ? String(t[S]) : '';\n    return s;\n  }\n  var etat = String(d.etat || '');\n  try { if (etat.length > 45000 || etat[0] !== '{') throw 0; JSON.parse(etat); } catch (x) { return { ok: false, e: 'format' }; }\n  var ligne = [moi.jeton, new Date()].concat(portes(d.m).map(function (p) {\n    return Math.max(0, Math.min(100, Math.round(Number(d.pct && d.pct[p]) || 0)));\n  }), [etat]);\n  return avecVerrou(function () {\n    if (!trouver('jeton', moi.jeton)) return { ok: false, e: 'jeton' };\n    var f = feuilleSuivi(d.m), i = lignes(f, 1).map(function (l) { return l[0]; }).indexOf(moi.jeton);\n    f.getRange(i < 0 ? f.getLastRow() + 1 : i + 2, 1, 1, ligne.length).setValues([ligne]);\n    return { ok: true };\n  });\n}\n";
+// Ce qui distingue le site du CSS
+const MOD={id:'css',cle:'portes-css-v1',nom:'Neuf portes CSS',court:'CSS',nb:'neuf',sous:'Le CSS, comme au bac',ext:'css',com:['/*',' */'],
+K:['    ','{','}',':',';','#','.','-','(',')','"','[',']','%','@',','],h2:'Ce que montre le navigateur',h3:'Écris les règles CSS',
+accT:'Apprends à mettre une page en forme',accP:'Tu prévois l\'effet d\'une règle, tu vérifies dans une vraie page, puis tu écris ton CSS. Chaque erreur est expliquée.',acc:'Du sélecteur à l\'animation, comme au bac.',
+bilan:'Tu sais choisir le bon sélecteur, régler le texte, le fond, les bordures et la position, puis animer une page.',fin:'Le navigateur ignore une règle mal écrite sans rien dire. Maintenant, tu sais la retrouver.',
+autre:{t:'JavaScript',u:'../js/',m:'La suite : faire réagir la page aux actions de l\'utilisateur.',b:'Ouvrir les quinze portes du JavaScript'},
+suite:[['Projet','Mettre en forme un petit site entier'],['Sujet complet','S\'entraîner sur un sujet entier du bac']]};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tf=v=>`<span class="${v?'T':'F'}">${v?'oui':'non'}</span>`;
+const $=s=>document.querySelector(s);
+const rows=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${E(x)}</th>`).join('')}</tr>${r.map(x=>`<tr class="${x.hit?'hit':''}">${x.c.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+// Coloration : commentaires, chaînes, mots du SQL, nombres, types
+// Première porte : ce qui est entre crochets est souligné
+const colTxt=s=>s.split('\n').map(l=>/^\s*--/.test(l)?`<span class="c1">${E(l)}</span>`:E(l).replace(/\[([^\]]*)\]/g,'<span class="br">[</span><span class="key">$1</span><span class="br">]</span>').replace(/#/g,'<span class="c2">#</span>')).join('\n');
+// ---------------------------------------------------------------
+// Outils communs aux sites HTML, CSS, JavaScript et PHP
+// ---------------------------------------------------------------
+const QCM={},BIS={},L=[],VAR={};
+const SRC={P26:'2026, principale',C26:'2026, contrôle',P25:'2025, principale',C25:'2025, contrôle',P24:'2024, principale',C24:'2024, contrôle',P23:'2023, principale',C23:'2023, contrôle',P22:'2022, principale',C22:'2022, contrôle'};
+const source=c=>SRC[c]?'D\'après : Bac théorique '+SRC[c]:'Entraînement';
+const plu=(n,s,p)=>n+' '+(n>1?p||s+'s':s);
+// `code` dans un texte devient <code>code</code>
+const md=s=>E(s).replace(/`([^`]*)`/g,'<code>$1</code>');
+const cmd=s=>`<pre class="cmd">${color(s)}</pre>`;
+const simp=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+// Une image de remplacement par nom de fichier : les pages d'essai n'ont pas de vraies images
+const dessin=n=>{const c=['#0b4f9c','#c2185b','#1f7a4d','#8a5a00'][[...n].reduce((a,x)=>a+x.charCodeAt(0),0)%4];return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70"><rect width="120" height="70" fill="${c}"/><circle cx="60" cy="27" r="13" fill="#fff" opacity=".85"/><text x="60" y="58" font-size="12" font-family="Arial" fill="#fff" text-anchor="middle">${n.replace(/[^\w.-]/g,'')}</text></svg>`)};
+const images=s=>s.replace(/[\w./-]*?([\w-]+\.(?:png|jpg|jpeg|gif|bmp))\b/gi,(_,n)=>dessin(n));
+const cadreP=(doc,js)=>`<iframe class="ap" title="Aperçu de la page" sandbox="${js?'allow-scripts':'allow-same-origin'}" srcdoc="${E(doc)}"></iframe>`;
+const page=(h,css='')=>pageH(h.replace(/ on\w+="[^"]*"/g,'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,''),css);
+const pageH=(h,css)=>/<html/i.test(h)?images(h):`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>body{font:16px Arial,sans-serif;margin:12px}</style>${css?`<style>${images(css)}</style>`:''}</head><body>${images(h)}</body></html>`;
+// La hauteur de l'aperçu suit son contenu
+if(typeof document!='undefined')document.addEventListener('load',e=>{const f=e.target;if(f.classList?.contains('ap'))try{const b=f.contentDocument;if(b)f.style.height=Math.max(60,Math.min(460,Math.max(b.body.scrollHeight,b.documentElement.offsetHeight)+22))+'px'}catch(x){}},true);
+
+// Découpe le code : la ligne « 1) ... » en commentaire annonce la réponse à la question 1
+const CO=MOD.com;
+const marque=(i,t)=>CO[0]+` ${i}) ${t}`+CO[1];
+function decoupe(code,n){const o={},R=/^\s*(?:<\!--|\/\*|\/\/|#)\s*(\d+)\s*\)/;let k=0,vu=0;code.split('\n').forEach((l,i)=>{const m=R.exec(l);if(m&&+m[1]>=1&&+m[1]<=n){k=+m[1];vu=1;o[k]??={s:'',d:i+1};return}if(k)o[k].s+=l+'\n'});if(!vu&&code.trim())o[1]={s:code,d:0};return o}
+// Vérifie chaque réponse : MOT.juge renvoie {err, rows:[{n,ok,g,w,tip}], vue}
+async function verifier(l,code){const B=decoupe(code,l.Q.length),T=[],R=[],det=[];
+ const J=await Promise.all(l.Q.map((q,i)=>MOT.juge(l,q,B[i+1]?B[i+1].s.trimEnd():'',B[i+1]?.d||0)));
+ l.Q.forEach((q,i)=>{const b=B[i+1],vide=!b||!sansCom(b.s).trim(),r=J[i];det.push({no:i+1,q,vide,...r});r.rows.forEach(x=>{T.push({n:`${i+1}. ${q.t} : ${x.n}`,w:x.w||'conforme',tip:x.tip||q.tip});R.push({ok:!!x.ok&&!vide&&!r.err,g:vide?'aucune réponse':r.err?'erreur : '+r.err.message:x.ok?x.g||'conforme':x.g||'à corriger'})})});
+ return{err:null,T,R,det,good:R.filter(x=>x.ok).length}}
+const sansCom=s=>s.replace(/<\!--[\s\S]*?-->/g,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'').replace(/^\s*#(?!\w).*$/gm,'');
+function apresTest(l,V){return V.det.filter(d=>!d.vide).map(d=>{const ok=!d.err&&d.rows.every(x=>x.ok);
+ return`<details class="rep" ${ok?'':'open'}><summary class="${ok?'T':'F'}">${ok?'✓':'✗'} Question ${d.no} : ${E(d.q.t)}</summary>${d.err?`<p class="er"><b>Erreur${d.err.ln?', ligne '+d.err.ln:''} : </b>${E(d.err.message)}</p>${d.err.tip?`<p>${md(d.err.tip)}</p>`:''}`:''}${(d.avis||[]).map(a=>`<p class="er">${md(a)}</p>`).join('')}${d.vue||''}</details>`}).join('')}
+
+// Une porte. Q : [titre, énoncé, corrigé avec ⟦trous⟧, conseil, options]. cas : [nom, essai A, essai B] ; essai : [code, réponses, bonne réponse, explication, options]
+function porte(l){if(l.cas)l.yn=l.cas.map(c=>c[0]);l.src||='Choisis un cas, puis prévois';l.h2||=MOD.h2;l.h3||=MOD.h3;l.qs=l.qs?l.qs.split(' ').map(source).map((x,i)=>i?x.replace('D\'après : Bac théorique ',''):x).join(' ; '):'Entraînement';
+ if(l.cas)l.form=`<label for="f-cas">Cas :</label><select id="f-cas">${l.cas.map((c,i)=>`<option value="${i}">${E(c[0])}</option>`).join('')}</select><div id="rq"></div>`;
+ if(l.cas)l.see=()=>{const i=+$('#f-cas').value,v=VAR[l.id+i]||0,c=l.cas[i][1+v],o=c[4]||{};$('#rq').innerHTML=MOT.avant?MOT.avant(l,c,o):cmd(c[0]);return[c[2],`<p class="ex2">${md(c[3])}</p>`+MOT.montre(l,c,o),MOT.contexte?MOT.contexte(l,c,o):'',c[1].map(String),i,o.ask||l.ask]};
+ l.Q=l.Q.map(([t,e,s,tip,o])=>({t,e,tip,sol:s.replace(/[⟦⟧]/g,''),k:s.replace(/⟦[^⟧]*⟧/g,'____'),...o}));
+ l.q=`${l.intro?`<p>${md(l.intro)}</p>`:''}${l.donne||''}<p>Écris la réponse de chaque question sous son numéro. Garde les lignes numérotées : elles séparent tes réponses.</p><ol>${l.Q.map(q=>`<li>${md(q.e)}${q.donne?`<pre>${color(q.donne)}</pre>`:''}</li>`).join('')}</ol>`;
+ const T=f=>l.Q.map((q,i)=>marque(i+1,q.t)+'\n'+f(q)).join('\n');l.k=T(q=>q.k+'\n').trimEnd();l.v=T(()=>'\n');l.sol=T(q=>q.sol+'\n').trimEnd();
+ // La bonne réponse change de place d'une question à l'autre
+ const z=(a,n)=>a.map(([s,q,o,r,j],i)=>{const m=o.length,k=(i*2+n+l.id.length+L.length)%m;return[source(s),md(q),o.map((_,x)=>o[(x+k)%m]),(r-k+m)%m,j]});QCM[l.id]=z(l.qcm,0);BIS[l.id]=z(l.bis,1);l.base='';L.push(l)}
+// ---------------------------------------------------------------
+// Moteur CSS : lit les règles, les applique à une page cachée, compare les styles calculés par le navigateur
+// ---------------------------------------------------------------
+function color(s){let o='',p=0;const R=/(\/\*[\s\S]*?(?:\*\/|$))|(<\/?[A-Za-z]\w*)|("[^"\n]*"?)|([\w-]+)(?=\s*:[^;{}\n]*(?:;|\n|$))|(#[0-9a-fA-F]{3,6}\b(?=\s*[;,\s)])|-?\b\d+(?:\.\d+)?(?:px|%|deg|s)?)/g;for(const m of s.matchAll(R)){o+=E(s.slice(p,m.index));const c=m[1]?1:m[2]?3:m[3]?2:m[4]?3:4;o+=m[2]?E(m[2].match(/<\/?/)[0])+`<span class="c3">${E(m[2].replace(/<\/?/,''))}</span>`:`<span class="c${c}">${E(m[0])}</span>`;p=m.index+m[0].length}return o+E(s.slice(p))}
+const PROPS='font-family font-weight font-style font-size font text-align text-shadow text-transform color list-style-type list-style-position list-style-image list-style background-color background-image background-repeat background-size background-position background transform filter table-layout border-collapse width height position float clear padding margin box-shadow display top bottom left right overflow opacity visibility border-color border-style border-radius border-width border transition-delay transition-duration transition-property transition animation-name animation-delay animation-duration animation-iteration-count animation-direction animation'.split(' ');
+const DERIV=/^(margin|padding|border)-(top|right|bottom|left)(-(color|style|width))?$/;
+const LAB={color:'couleur du texte','font-weight':'gras','font-style':'style du texte','font-size':'taille du texte','font-family':'police','text-align':'alignement','text-transform':'majuscules','text-shadow':'ombre du texte','background-color':'couleur de fond','background-image':'image de fond','background-repeat':'répétition du fond','background-size':'taille du fond','background-position':'place du fond',border:'bordure','border-radius':'coins','border-style':'style de bordure','border-color':'couleur de bordure','border-width':'épaisseur de bordure','border-collapse':'bordures du tableau',width:'largeur',height:'hauteur',margin:'marge extérieure',padding:'marge intérieure',display:'affichage',position:'position',top:'haut',left:'gauche',right:'droite',bottom:'bas',float:'flottement',clear:'clear',opacity:'opacité',visibility:'visibilité',overflow:'débordement','box-shadow':'ombre',transform:'transformation',filter:'filtre',transition:'transition',animation:'animation','list-style-type':'type de puce','list-style-image':'image de puce','list-style-position':'place de la puce'};
+// Lit les règles et signale la première faute, avec sa ligne
+function lireCss(s,d=0){const S=s.replace(/\/\*[\s\S]*?(\*\/|$)/g,x=>x.replace(/[^\n]/g,' ')),ln=p=>d+1+(S.slice(0,p).match(/\n/g)||[]).length,faute=(m,p,tip)=>{throw{message:m,ln:ln(p),tip}};
+ const bloc=(i,fin,cle)=>{const R=[];for(;;){while(/\s/.test(S[i]||''))i++;if(i>=S.length){if(fin)faute('il manque une accolade } à la fin.',S.length-1);return[R,i]}if(S[i]=='}'){if(!fin)faute('il y a une accolade } en trop.',i);return[R,i+1]}
+   const a=S.indexOf('{',i),z=S.indexOf('}',i);if(a<0||z>=0&&z<a)faute('il manque une accolade { après le sélecteur.',i);const sel=S.slice(i,a).trim();if(!sel)faute('il manque un sélecteur avant {.',a);if(sel.includes(';'))faute('une règle est mal fermée avant cette ligne.',i,'Vérifie les accolades : `sélecteur { propriété: valeur; }`.');
+   if(/^@keyframes\b/.test(sel)){const n=sel.slice(10).trim();if(!/^[\w-]+$/.test(n))faute('il manque le nom de l\'animation après @keyframes.',i);const[r,j]=bloc(a+1,true,true);R.push({kf:n,r,ln:ln(i)});i=j;continue}if(sel[0]=='@')faute(`${sel.split(/\s/)[0]} n'est pas dans l'annexe du bac.`,i);
+   if(cle){if(!sel.split(',').every(x=>/^(from|to|\d+%)$/.test(x.trim())))faute('dans @keyframes, une étape s\'écrit from, to ou un pourcentage.',i)}else verifSel(sel,i,faute);
+   const f=S.indexOf('}',a);if(f<0)faute('il manque une accolade } pour fermer la règle.',a);const D=[];let p=a+1;const corps=S.slice(a+1,f);if(corps.includes('{'))faute('il manque une accolade } avant la règle suivante.',a+1+corps.indexOf('{'));
+   for(const t of corps.split(/;(?![^(]*\))/)){const p1=p+(t.length-t.trimStart().length);p+=t.length+1;const x=t.trim();if(!x)continue;const k=x.indexOf(':');if(k<0)faute(`il manque : entre la propriété et la valeur (« ${x.slice(0,30)} »).`,p1);const n=x.slice(0,k).trim().toLowerCase(),v=x.slice(k+1).trim();
+    if(/\n\s*[\w-]+\s*:/.test(v))faute('il manque un point-virgule à la fin de la ligne.',p1);if(/=/.test(n))faute('en CSS, on écrit propriété: valeur, sans signe =.',p1);if(!v)faute(`il manque la valeur de ${n}.`,p1);
+    if(typeof CSS!='undefined'){if(!CSS.supports(n,'inherit'))faute(`la propriété ${n} n'existe pas.`,p1,'Vérifie l\'orthographe dans l\'annexe.');if(!CSS.supports(n,v))faute(`la valeur « ${v.slice(0,40)} » ne convient pas à ${n}.`,p1,/^\d+$/.test(v)?'Il manque l\'unité, par exemple `px`.':/\d\s+(px|%)/.test(v)?'Pas d\'espace entre le nombre et l\'unité.':'')}
+    D.push([n,v])}
+   R.push({sel,D,ln:ln(i)});i=f+1}};
+ return bloc(0,false,false)[0]}
+function verifSel(sel,i,faute){for(const x of sel.split(','))if(!x.trim())faute('il manque un sélecteur près de la virgule.',i);if(typeof document!='undefined')try{document.createElement('p').matches(sel)}catch(e){faute(`le sélecteur « ${sel} » est mal écrit.`,i)}
+ const m=/^[\w-]+$/.exec(sel);if(m&&!/^(html|body|header|nav|footer|section|article|aside|main|cite|u|em|strong|p|mark|h[1-6]|hr|img|figure|figcaption|audio|video|a|br|address|details|summary|span|div|iframe|[uo]l|li|table|thead|tbody|tfoot|t[rhd]|caption|form|fieldset|legend|label|input|textarea|select|option|datalist|output)$/i.test(sel))faute(`aucune balise ne s'appelle ${sel}.`,i,`Pour une classe, écris \`.${sel}\`. Pour un identifiant, écris \`#${sel}\`.`)}
+const avisCss=R=>{const o=[],P=[...new Set(R.flatMap(r=>r.kf?r.r:[r]).flatMap(r=>r.D))];for(const[n,v]of P){if(!PROPS.includes(n)&&!DERIV.test(n))o.push(`\`${n}\` marche, mais n'est pas dans l'annexe du bac.`);if(/\d(em|rem|vh|vw)\b/.test(v))o.push('L\'annexe utilise les unités `px` et `%`.')}return[...new Set(o)]};
+// Chaque état (survol, clic...) devient une classe : on peut ainsi le calculer sans souris
+const ETATS=['hover','focus','active','visited','link'],enClasse=s=>s.replace(/:(hover|focus|active|visited|link)\b/g,'.z_$1');
+function cadreC(html){const f=document.createElement('iframe');f.setAttribute('sandbox','allow-same-origin');f.style.cssText='position:absolute;left:-9999px;top:0;width:600px;height:400px;visibility:hidden';document.body.append(f);const d=f.contentDocument;d.open();d.write(page(html));d.close();return{f,d}}
+function calcule(html,css,etat,D){const{f,d}=cadreC(html);try{const A=[...d.body.querySelectorAll('*')];A.push(d.body);A.forEach(e=>{if(etat)e.classList.add('z_'+etat);if(etat!='visited'&&e.matches('a[href]'))e.classList.add('z_link')});const st=d.createElement('style');st.textContent=enClasse(images(css))+'\n*{animation-play-state:paused!important}';d.head.append(st);
+  const w=f.contentWindow;return A.map(e=>{const c=w.getComputedStyle(e);return Object.fromEntries(D.map(p=>[p,c.getPropertyValue(p)]))})}finally{f.remove()}}
+const longs=R=>{const o=new Set(),e=document.createElement('p');for(const r of R)if(!r.kf)for(const[n,v]of r.D){e.style.cssText='';e.style.setProperty(n,v);for(const k of e.style)o.add(k)}return[...o]};
+const touche=(html,R)=>{const{f,d}=cadreC(html);try{const A=[...d.body.querySelectorAll('*'),d.body],s=R.filter(r=>!r.kf).map(r=>r.sel.replace(/:(hover|focus|active|visited|link)\b/g,'')||'*').map(x=>x.split(',').map(y=>y.trim()||'*').join(','));return A.map(e=>s.some(x=>e.matches(x)))}finally{f.remove()}};
+const nomE=(html,i)=>{const{f,d}=cadreC(html);try{const e=[...d.body.querySelectorAll('*'),d.body][i];return'<'+e.tagName.toLowerCase()+(e.id?` id="${e.id}"`:e.className?` class="${e.className}"`:'')+'>'}finally{f.remove()}};
+const cles=R=>Object.fromEntries(R.filter(r=>r.kf).map(r=>[r.kf,r.r.flatMap(x=>x.sel.split(',').map(k=>{const e=document.createElement('p');x.D.forEach(([n,v])=>e.style.setProperty(n,v));return[k.trim().replace('from','0%').replace('to','100%'),e.style.cssText.split(';').map(y=>y.trim()).sort().join(';')]})).sort((a,b)=>parseInt(a[0])-parseInt(b[0]))]));
+function jugeCss(html,sol,R){const rows=[],D=longs(sol),LR=longs(R),X=LR.filter(p=>!D.includes(p)),css=x=>x,et=['',...ETATS.filter(e=>e!='link'&&[...sol,...R].some(r=>r.sel?.includes(':'+e)))];
+ const tx=r=>r.map(x=>x.kf?`@keyframes ${x.kf}{${tx(x.r)}}`:`${x.sel}{${x.D.map(y=>y.join(':')).join(';')}}`).join('\n'),A={},B={},Z={};for(const e of et){A[e]=calcule(html,tx(sol),e,D);B[e]=calcule(html,tx(R),e,[...D,...X]);if(X.length)Z[e]=calcule(html,'',e,X)}
+ if(sol.some(r=>!r.kf)){const a=touche(html,sol),b=touche(html,R),i=a.findIndex((x,k)=>x!=b[k]);rows.push({n:'éléments choisis',ok:i<0,g:i<0?'':a[i]?`la règle ne touche pas ${nomE(html,i)}`:`la règle touche aussi ${nomE(html,i)}`})}
+ const vus=new Set();for(const r of sol)if(!r.kf)for(const[n]of r.D){const ps=longs([{D:[[n,r.D.find(x=>x[0]==n)[1]]]}]),e0=r.sel.match(/:(hover|focus|active|visited)/)?.[1]||'';const c=n+'|'+e0;if(vus.has(c))continue;vus.add(c);let g=ps.every(p=>LR.includes(p))?'':'cette propriété n\'est pas réglée';for(const e of e0?[e0]:et)for(let i=0;i<A[e].length&&!g;i++)for(const p of ps)if(!g&&A[e][i][p]!=B[e][i][p])g=/image/.test(p)?`à corriger sur ${nomE(html,i)}`:`${B[e][i][p]||'rien'} sur ${nomE(html,i)}`;rows.push({n:(LAB[n]||n)+(e0?` (${e0})`:''),ok:!g,g:g.slice(0,110)})}
+ let gx='';for(const e of et)if(X.length&&!gx)for(let i=0;i<Z[e].length&&!gx;i++)for(const p of X)if(!gx&&Z[e][i][p]!=B[e][i][p])gx=`${p} n'est pas demandé`;if(rows.length&&gx){const r=rows[0];if(r.ok){r.ok=false;r.g=gx}}
+ const ka=cles(sol),kb=cles(R);for(const k in ka){const ok=JSON.stringify(ka[k])==JSON.stringify(kb[k]);rows.push({n:'étapes de '+k,ok,g:ok?'':kb[k]?'étapes à corriger':`@keyframes ${k} manque`})}return rows}
+const vueCss=(html,css)=>`<div class="avap"><div><p class="cap"><b>Sans la règle</b></p>${cadreP(page(html))}</div><div><p class="cap"><b>Avec la règle</b></p>${cadreP(page(html,css))}</div></div>`;
+const MOT={
+ juge(l,q,s,d){const h=q.page||l.page,S=lireCss(q.sol),v=q.r0??=jugeCss(h,S,S);let R;try{R=lireCss(s,d)}catch(e){if(e instanceof Error)throw e;return{err:e,rows:v}}return{rows:jugeCss(h,S,R),avis:avisCss(R),vue:vueCss(h,s)}},
+ avant:(l,c,o)=>`<p class="cap"><b>La page</b></p>${cmd(o.page||l.page)}<p class="cap"><b>La règle</b></p>${cmd(c[0])}`,
+ contexte:(l,c,o)=>`<p class="cap"><b>Sans la règle</b></p>${cadreP(page(o.page||l.page))}`,
+ montre:(l,c,o)=>vueCss(o.page||l.page,c[0])};
+const pageC=(h)=>({page:h,donne:`<p>Voici la page à mettre en forme :</p><pre>${color(h)}</pre>${cadreP(page(h))}`});
+const SP='h2 { color: red; }          tous les éléments h2\n#titre { }                  l\'élément d\'identifiant titre\n.menu { }                   les éléments de classe menu\nlabel, option { }           plusieurs sélecteurs\np.note { }                  les p de classe note\ninput[type="text"] { }      les input de type text\nfieldset[name="ajout"] { }\n* { }                       tous les éléments';
+porte({id:'selecteur',nom:'Sélecteur',t:'Choisir les bons éléments',r:'Une règle CSS commence par un sélecteur. Il dit quels éléments changent. # désigne un identifiant, le point désigne une classe.',
+but:'Trouve les éléments touchés par la règle.',ask:'Quels textes deviennent rouges ?',qs:'P23 P24 P26 C26',syn:SP,
+...pageC('<h2 id="titre">Événements</h2>\n<p class="note">Entrée gratuite</p>\n<p>Tunis</p>\n<label for="mis">Mission</label>\n<input type="text" id="mis" name="mis" value="A1234">\n<input type="submit" value="Enregistrer">'),
+cas:[
+['Balise',['p { color: red; }',['Entrée gratuite et Tunis','Entrée gratuite seulement','Tout le texte'],0,'Le nom de la balise touche tous les `p` de la page.'],
+['h2, label { color: red; }',['Seulement Événements','Événements et Mission','Aucun'],1,'La virgule regroupe deux sélecteurs : la règle s\'applique aux deux.']],
+['Classe et identifiant',['.note { color: red; }',['Événements','Entrée gratuite','Entrée gratuite et Tunis'],1,'Le point désigne une classe. Seul le premier `p` a la classe note.'],
+['#titre { color: red; }',['Entrée gratuite','Aucun','Événements'],2,'# désigne l\'identifiant : un seul élément porte `id="titre"`.']],
+['Le signe oublié',['note { color: red; }',['Entrée gratuite','Aucun','Tunis'],1,'Sans le point, le navigateur cherche une balise `<note>`. Elle n\'existe pas.'],
+['#note { color: red; }',['Entrée gratuite','Tunis','Aucun'],2,'note est une classe, pas un identifiant. Il faut `.note`.']],
+['Attribut et étoile',['input[type="text"] { color: red; }',['A1234','A1234 et Enregistrer','Mission'],0,'Les crochets choisissent selon un attribut : seul le champ texte a `type="text"`.'],
+['* { color: red; }',['Seulement les paragraphes','Tout, même le texte des champs','Aucun'],1,'L\'étoile désigne tous les éléments.']]],
+Q:[
+['Titre','Le titre d\'identifiant titre est écrit en bleu (blue).','⟦#titre⟧ { color: ⟦blue⟧; }','Un identifiant commence par #.'],
+['Classe','Les éléments de classe note sont écrits en vert (green).','⟦.note⟧ { ⟦color⟧: green; }','Une classe commence par un point.'],
+['Groupe','Le libellé et le titre h2 sont écrits en rouge (red), avec une seule règle.','label⟦,⟧ h2 { color: red; }','Sépare les deux sélecteurs par une virgule.'],
+['Champ texte','Seul le champ de type text est écrit en bleu (blue). Le bouton ne change pas.','input⟦[type="text"]⟧ { color: blue; }','Le sélecteur précise l\'attribut entre crochets.']],
+qcm:[
+['P24','Dans `#cercle { color: green; }`, que représente `#cercle` ?',['Une propriété','Un sélecteur','Une valeur'],1,'color est la propriété, green est la valeur.'],
+['P23','`p.eleve { color: blue; }` s\'applique à :',['<p id="eleve">','<p name="eleve">','<p class="eleve">'],2,'Le point désigne une classe.'],
+['P23','Quelle règle met en rouge les éléments d\'identifiants p1 et p2 ?',['#p1, #p2 { color: red; }','#p1 & #p2 { color: red; }','#p1 || #p2 { color: red; }'],0,'On regroupe des sélecteurs avec une virgule.'],
+['C23','Quelle règle met un fond bleu à tous les h6 ?',['*h6 { background-color: blue; }','h6 { background-color: blue; }','.h6 { background-color: blue; }'],1,'Le nom de la balise suffit.'],
+['C26','Quel sélecteur désigne le `fieldset` nommé ajout ?',['fieldset#ajout','fieldset[name="ajout"]','fieldset.ajout'],1,'name est un attribut : on le met entre crochets.']],
+bis:[
+['C23','Quelle règle centre le texte de `<p class="bloc">` ?',['bloc { text-align: center; }','#bloc { text-align: center; }','.bloc { text-align: center; }'],2,'bloc est une classe.'],
+['E','Par quoi sépare-t-on deux déclarations dans une règle ?',['Une virgule','Un point-virgule','Deux points'],1,'Chaque déclaration finit par ;.'],
+['E','Que se passe-t-il si une propriété est mal orthographiée ?',['Le navigateur l\'ignore','Un message apparaît','La page devient blanche'],0,'Le navigateur passe à la déclaration suivante, sans rien dire.'],
+['E','`* { color: red; }` touche :',['le premier élément','les éléments sans classe','tous les éléments'],2,'* veut dire tous.'],
+['P26','Pour mettre en forme les `label` et les `option` ensemble, on écrit :',['label.option { }','label, option { }','label = option { }'],1,'label.option chercherait un label de classe option.']]});
+
+porte({id:'texte',nom:'Texte',t:'Mettre le texte en forme',r:'Taille, gras, italique, alignement, majuscules : chaque aspect a sa propriété. La valeur se termine par un point-virgule.',
+but:'Prévois l\'effet sur le texte.',ask:'Que devient le texte ?',qs:'P25 C26 P26 C24',syn:`color: red;
+font-family: Arial;
+font-size: 20px;
+font-weight: bold | bolder | lighter;
+font-style: italic;
+text-align: left | center | right;
+text-transform: uppercase | lowercase | capitalize;
+text-shadow: 2px 2px 3px gray;   décalage droite, bas, flou, couleur`,
+...pageC('<h2>évaluation d\'une manifestation</h2>\n<p id="service">Service : accueil</p>\n<p>Tunis</p>\n<label for="n">Note</label>\n<input type="text" id="n" name="n" value="cinq">'),
+cas:[
+['Gras ou italique',['#service { font-weight: bold; }',['En italique','En gras','Plus grand'],1,'`font-weight` règle l\'épaisseur des lettres.'],
+['#service { font-style: italic; }',['En italique','En gras','Souligné'],0,'`font-style` règle le style : italic penche les lettres.']],
+['Alignement',['#service { text-align: center; }',['Le texte est au milieu de la page','Le texte est à droite','Rien ne change'],0,'Le paragraphe prend toute la largeur : son texte se centre.'],
+['label { text-align: center; }',['Note est au milieu de la page','Rien ne change','Note est à droite'],1,'`label` est en ligne : il a juste la largeur de son texte. Il n\'y a rien à centrer.']],
+['Majuscules',['h2 { text-transform: uppercase; }',['ÉVALUATION D\'UNE MANIFESTATION','Évaluation D\'une Manifestation','évaluation d\'une manifestation'],0,'`uppercase` affiche tout en majuscules. Le texte du code ne change pas.'],
+['h2 { text-transform: capitalize; }',['ÉVALUATION D\'UNE MANIFESTATION','Évaluation D\'une Manifestation','évaluation d\'une manifestation'],1,'`capitalize` met une majuscule au début de chaque mot.']],
+['Taille',['#service { font-size: 30px; }',['Plus grand','Plus gras','Plus large, même hauteur'],0,'La taille normale est 16px. 30px est presque le double.'],
+['#service { font-size: 30; }',['Plus grand','Rien ne change','Le texte disparaît'],1,'Il manque l\'unité `px`. La valeur n\'est pas valable, le navigateur l\'ignore.']]],
+Q:[
+['Titre','Le titre h2 est rouge (red), de taille 20 pixels, en caractères plus gras (bolder).','h2 {\n    ⟦color⟧: red;\n    ⟦font-size⟧: 20px;\n    font-weight: ⟦bolder⟧;\n}','Trois propriétés : `color`, `font-size`, `font-weight`.'],
+['Saisie','Le texte du champ est bleu (blue), en italique et centré.','input {\n    color: ⟦blue⟧;\n    ⟦font-style⟧: italic;\n    ⟦text-align⟧: center;\n}','Italique : `font-style`. Centré : `text-align`.'],
+['Libellé','Le libellé est en gras (bold) et affiché en majuscules, sans changer le code HTML.','label {\n    ⟦font-weight⟧: bold;\n    text-transform: ⟦uppercase⟧;\n}','Majuscules : `text-transform: uppercase`.'],
+['Service','Le paragraphe service est aligné à droite, en police Arial, avec une ombre grise (gray) décalée de 2px à droite, 2px en bas, avec un flou de 3px.','#service {\n    text-align: ⟦right⟧;\n    ⟦font-family⟧: Arial;\n    text-shadow: ⟦2px 2px 3px⟧ gray;\n}','L\'ordre est : droite, bas, flou, couleur.']],
+qcm:[
+['P24','Quelle déclaration met un texte en gras ?',['font-family: bold;','font-weight: bold;','text-style: bold;'],1,'font-family choisit la police.'],
+['C24','Quel est le rôle de `text-transform` ?',['Changer les majuscules et minuscules','Changer la couleur','Faire tourner le texte'],0,'Faire tourner : transform.'],
+['P25','Pour des caractères en italique, on écrit :',['font-weight: italic;','text-align: italic;','font-style: italic;'],2,'font-style donne le style des lettres.'],
+['C23','Quelle propriété centre un texte ?',['text-align','font-align','position'],0,'text-align accepte left, center et right.'],
+['P25','Quelle déclaration donne une taille de 20 pixels ?',['text-size: 20px;','font-size: 20px;','font: 20px;'],1,'text-size n\'existe pas.']],
+bis:[
+['C25','`text-transform: uppercase` affiche le texte :',['en minuscules','en majuscules','en gras'],1,'lowercase donne des minuscules.'],
+['E','Quelle valeur de `font-weight` amincit les lettres ?',['lighter','bolder','italic'],0,'lighter veut dire plus léger.'],
+['E','`font-family` change :',['la taille','la police','la couleur'],1,'Par exemple Arial ou Verdana.'],
+['E','Dans `text-shadow: 2px 4px 3px red`, que vaut le décalage vers le bas ?',['2px','3px','4px'],2,'Ordre : droite, bas, flou, couleur.'],
+['E','`color` change la couleur :',['du fond','du texte','de la page'],1,'Pour le fond : background-color.']]});
+
+porte({id:'fond',nom:'Fond',t:'Couleur et image de fond',r:'background-color donne une couleur. background-image donne une image avec url(). Au départ, l\'image se répète pour remplir l\'élément.',
+but:'Prévois l\'aspect du fond.',ask:'Que devient le fond ?',qs:'P25 C25 P23',syn:`background-color: yellow;
+background-image: url("fond.png");
+background-repeat: repeat | no-repeat | repeat-x | repeat-y;
+background-size: 30px 30px;     largeur hauteur
+background-position: right top;
+background: yellow url("fond.png") no-repeat;`,
+...pageC('<div id="boite">Résultats</div>\n<p class="service">Accueil</p>\n<p>Tunis</p>\n<input type="button" class="bouton" id="bt1" value="Envoyer">\n<style>\n    #boite { height: 150px; }\n    .bouton { width: 160px; height: 40px; }\n</style>'),
+cas:[
+['Couleur',['.service { background-color: yellow; }',['Le texte devient jaune','Le fond de Accueil devient jaune, sur toute la largeur','Seul le mot est sur fond jaune'],1,'Un paragraphe est un bloc : son fond couvre toute la largeur.'],
+['.service { color: yellow; }',['Le texte devient jaune','Le fond devient jaune','Rien'],0,'`color` concerne le texte. Le fond, c\'est `background-color`.']],
+['Répétition',['#boite { background-image: url("fond.png"); }',['L\'image une seule fois','L\'image répétée partout','L\'image étirée'],1,'Sans autre règle, l\'image se répète.'],
+['#boite {\n    background-image: url("fond.png");\n    background-repeat: no-repeat;\n}',['L\'image une seule fois, en haut à gauche','L\'image au centre','L\'image répétée'],0,'`no-repeat` arrête la répétition. La place de départ est en haut à gauche.']],
+['Une seule direction',['#boite {\n    background-image: url("fond.png");\n    background-repeat: repeat-x;\n}',['Une ligne d\'images','Une colonne d\'images','Une seule image'],0,'x est l\'axe horizontal.'],
+['#boite {\n    background-image: url("fond.png");\n    background-repeat: repeat-y;\n}',['Une ligne d\'images','Une colonne d\'images','Une seule image'],1,'y est l\'axe vertical.']],
+['Taille et place',['.bouton {\n    background-image: url("valider.png");\n    background-repeat: no-repeat;\n    background-size: 30px 30px;\n}',['Le bouton mesure 30px','L\'image mesure 30px dans le bouton','L\'image est à 30px du bord'],1,'`background-size` règle l\'image, pas l\'élément.'],
+['#boite {\n    background-image: url("fond.png");\n    background-repeat: no-repeat;\n    background-position: right bottom;\n}',['L\'image est en haut à droite','L\'image est en bas à droite','L\'image est en bas à gauche'],1,'`right bottom` : à droite, en bas.']]],
+Q:[
+['Couleur','Le paragraphe de classe service a un fond jaune (yellow) et un texte rouge (red).','.service {\n    ⟦background-color⟧: yellow;\n    ⟦color⟧: red;\n}','Fond et texte ont chacun leur propriété.'],
+['Bouton','Le bouton d\'identifiant bt1 a l\'image de fond valider.png, sans répétition, de 30 pixels sur 30.','#bt1 {\n    background-image: ⟦url("valider.png")⟧;\n    ⟦background-repeat⟧: no-repeat;\n    ⟦background-size⟧: 30px 30px;\n}','Le fichier se place dans `url("...")`.'],
+['Bandeau','L\'élément boite a l\'image fond.png répétée seulement sur une ligne horizontale.','#boite {\n    ⟦background-image⟧: url("fond.png");\n    background-repeat: ⟦repeat-x⟧;\n}','Horizontal : l\'axe x.'],
+['Page','Toute la page (body) a un fond de couleur #d8eefb et l\'image logo.png une seule fois, en haut à droite.','body {\n    background-color: ⟦#d8eefb⟧;\n    background-image: url("logo.png");\n    background-repeat: ⟦no-repeat⟧;\n    ⟦background-position⟧: right top;\n}','La place est `background-position: right top`.']],
+qcm:[
+['C25','Pour afficher valider.png en fond d\'un bouton, on utilise :',['img','background-image','list-style-image'],1,'list-style-image change la puce d\'une liste.'],
+['C25','`background-size: 30px 30px` définit :',['la taille du bouton','la taille de l\'image de fond','la distance au bord'],1,'La taille du bouton : width et height.'],
+['C23','Quelle déclaration met un fond bleu ?',['color: blue;','background-color: blue;','border-color: blue;'],1,'color change le texte.'],
+['E','Quelle valeur affiche l\'image une seule fois ?',['no-repeat','repeat','repeat-x'],0,'Au départ, la valeur est repeat.'],
+['E','Comment écrit-on le chemin d\'une image de fond ?',['src="fond.png"','url("fond.png")','href("fond.png")'],1,'src et href sont des attributs HTML.']],
+bis:[
+['E','`background-repeat: repeat-y` répète l\'image :',['de haut en bas','de gauche à droite','une seule fois'],0,'y est l\'axe vertical.'],
+['E','`background-position: left bottom` place l\'image :',['en haut à gauche','en bas à droite','en bas à gauche'],2,'left : gauche, bottom : bas.'],
+['E','Une image de fond et une couleur de fond sont données. On voit la couleur :',['par-dessus l\'image','là où l\'image ne couvre pas','jamais'],1,'La couleur est derrière l\'image.'],
+['E','`background-color: #ff0000` donne :',['du rouge','du vert','du bleu'],0,'Les deux premiers chiffres sont le rouge.'],
+['P25','Pour un arrière-plan jaune, on écrit :',['color: yellow;','background: color yellow;','background-color: yellow;'],2,'La propriété est background-color.']]});
+
+porte({id:'boite',nom:'Boîte',t:'Dimensions, marges et bordures',r:'Un élément est une boîte : contenu, padding (marge intérieure), border (bordure), margin (marge extérieure). Quatre valeurs se lisent : haut, droite, bas, gauche.',
+but:'Prévois la forme de la boîte.',ask:'Quel est l\'effet ?',qs:'P25 C26 P24 P23',syn:`width: 150px;  height: 100px;
+padding: 5px;                    marge intérieure
+margin: 0px 15px 0px 0px;        haut droite bas gauche
+border: 3px dashed red;          épaisseur style couleur
+styles : solid, dashed (tirets), dotted (points), double, none
+border-radius: 50%;
+box-shadow: 3px 3px 5px gray;`,
+...pageC('<div class="zone" id="b1">Benmtir</div>\n<div class="zone" id="b2">Sejnane</div>\n<input type="text" id="mis" name="mis" value="A1234">\n<style>\n    .zone { background-color: #cfe6f7; }\n</style>'),
+cas:[
+['Intérieur ou extérieur',['#b1 { padding: 30px; }',['Plus d\'espace dans la boîte bleue','Plus d\'espace autour de la boîte bleue','Un texte plus grand'],0,'`padding` est entre la bordure et le texte : le fond s\'agrandit.'],
+['#b1 { margin: 30px; }',['Plus d\'espace dans la boîte bleue','Plus d\'espace autour de la boîte bleue','Rien'],1,'`margin` éloigne la boîte des autres éléments.']],
+['Quatre valeurs',['#b1 { margin: 0px 0px 40px 0px; }',['40px à droite','40px en bas','40px à gauche'],1,'L\'ordre suit l\'aiguille d\'une montre : haut, droite, bas, gauche.'],
+['#b1 { margin: 0px 0px 0px 40px; }',['40px en haut','40px à droite','40px à gauche'],2,'La quatrième valeur est la gauche.']],
+['Style de bordure',['#b1 { border: 3px dashed red; }',['Des tirets rouges','Des points rouges','Une ligne rouge continue'],0,'`dashed` : tirets. `dotted` : points. `solid` : ligne continue.'],
+['#b1 { border: 3px dotted red; }',['Des tirets rouges','Des points rouges','Deux lignes rouges'],1,'`dotted` vient de dot, le point.']],
+['Coins',['.zone {\n    width: 100px;\n    height: 100px;\n    border-radius: 50%;\n}',['Deux carrés','Deux cercles','Deux carrés aux coins un peu ronds'],1,'Largeur égale à la hauteur et rayon de 50 % : c\'est un cercle.'],
+['.zone {\n    width: 100px;\n    height: 100px;\n    border-radius: 10px;\n}',['Deux cercles','Deux carrés aux coins ronds','Deux ovales'],1,'Un petit rayon arrondit seulement les coins.']]],
+Q:[
+['Bordure','L\'élément b1 a une bordure rouge (red) en tirets de 3 pixels et une largeur de 150 pixels.','#b1 {\n    ⟦border⟧: 3px ⟦dashed⟧ red;\n    ⟦width⟧: 150px;\n}','Tirets : `dashed`.'],
+['Champ','Le champ de type text a une bordure double, une largeur de 250 pixels et une marge intérieure de 5 pixels.','input[type="text"] {\n    ⟦border-style⟧: double;\n    width: 250px;\n    ⟦padding⟧: 5px;\n}','La marge intérieure est `padding`.'],
+['Cercles','Les éléments de classe zone sont des cercles de 80 pixels.','.zone {\n    width: 80px;\n    ⟦height⟧: 80px;\n    ⟦border-radius⟧: ⟦50%⟧;\n}','Un cercle a une largeur égale à sa hauteur.'],
+['Marge et ombre','L\'élément b2 a une marge extérieure de 15 pixels à droite et 0 ailleurs, et une ombre grise (gray) : 3px à droite, 3px en bas, flou de 5px.','#b2 {\n    margin: ⟦0px 15px 0px 0px⟧;\n    ⟦box-shadow⟧: 3px 3px 5px gray;\n}','Ordre des marges : haut, droite, bas, gauche.']],
+qcm:[
+['P24','Quelle déclaration rend ronde une boîte carrée ?',['border-width: thin;','border-radius: 50%;','border-style: round;'],1,'border-style n\'a pas de valeur round.'],
+['P25','`border: 3px dashed red` trace :',['des points','une ligne continue','des tirets'],2,'Points : dotted. Continue : solid.'],
+['C25','`margin: 0px 15px 0px 0px` donne 15 pixels :',['en haut','à droite','à gauche'],1,'Haut, droite, bas, gauche.'],
+['P25','La marge intérieure est :',['margin','padding','border'],1,'margin est la marge extérieure.'],
+['C26','Une bordure en pointillés de 2px s\'écrit :',['border: 2px dotted;','border: 2px solid;','border: dotted-2px;'],0,'dotted vient de dot, le point.']],
+bis:[
+['P23','Quelle propriété donne à une bordure le style double ?',['border-width','border-radius','border-style'],2,'border-width donne l\'épaisseur.'],
+['E','`padding: 5px 10px` donne :',['5px en haut et en bas, 10px à droite et à gauche','5px à gauche, 10px à droite','5px en haut, 10px en bas'],0,'Deux valeurs : vertical, puis horizontal.'],
+['E','`box-shadow` ajoute une ombre :',['aux lettres','à la boîte','à l\'image de fond'],1,'Pour les lettres : text-shadow.'],
+['P26','Quel style de bordure affiche des tirets ?',['dotted','dashed','double'],1,'dash veut dire tiret.'],
+['E','Une boîte a `width: 50%`. Sa largeur est :',['50 pixels','la moitié de l\'élément qui la contient','la moitié de sa hauteur'],1,'Le pourcentage se calcule avec l\'élément parent.']]});
+porte({id:'place',nom:'Place',t:'Afficher et placer les éléments',r:'display change la façon de se ranger : block va à la ligne, inline reste dans la ligne, inline-block reste dans la ligne et accepte une largeur. position permet de déplacer.',
+but:'Prévois la place des éléments.',ask:'Où sont les éléments ?',qs:'C25 P24 P25 P26 C24',syn:`display: inline | block | inline-block | flex;
+position: static | relative | absolute | fixed | sticky;
+top, bottom, left, right: 20px;
+float: left | right;   clear: both;
+visibility: hidden | visible;   opacity: 0.5;
+overflow: auto | hidden | scroll;`,
+...pageC('<div id="cadre">\n    <div class="menu" id="m1">Accueil</div>\n    <div class="menu" id="m2">Ajout</div>\n    <div class="menu" id="m3">Statistiques</div>\n</div>\n<style>\n    .menu { background-color: #cfe6f7; }\n</style>'),
+cas:[
+['Sur la même ligne',['.menu { display: inline; }',['Les trois sur une ligne','Les trois l\'un sous l\'autre','Rien n\'apparaît'],0,'`inline` : l\'élément reste dans la ligne.'],
+['.menu { display: block; width: 100px; }',['Les trois sur une ligne','Les trois l\'un sous l\'autre','Un seul visible'],1,'Même étroit, un bloc va à la ligne.']],
+['Une largeur en ligne',['.menu { display: inline; width: 150px; }',['Chaque boîte mesure 150px','La largeur est ignorée','Les boîtes sont l\'une sous l\'autre'],1,'Un élément `inline` a la largeur de son texte.'],
+['.menu { display: inline-block; width: 150px; }',['Chaque boîte mesure 150px, sur la même ligne','La largeur est ignorée','Les boîtes sont l\'une sous l\'autre'],0,'`inline-block` reste dans la ligne et accepte `width`.']],
+['Cacher',['#m2 { visibility: hidden; }',['Ajout disparaît et laisse un vide','Ajout disparaît, Statistiques remonte','Ajout est pâle'],0,'`visibility: hidden` cache l\'élément, mais garde sa place.'],
+['#m2 { display: none; }',['Ajout disparaît et laisse un vide','Ajout disparaît, Statistiques remonte','Ajout est pâle'],1,'`display: none` enlève l\'élément de la mise en page.']],
+['Déplacer',['#m1 {\n    position: relative;\n    left: 60px;\n}',['Accueil se décale vers la droite','Accueil se décale vers la gauche','Tout se décale'],0,'`left: 60px` ajoute 60px à gauche de l\'élément : il part vers la droite.'],
+['#m1 { left: 60px; }',['Accueil se décale vers la droite','Rien ne change','Accueil disparaît'],1,'Sans `position`, `left` est ignoré : la valeur de départ est static.']]],
+Q:[
+['Menu','Les éléments de classe menu sont sur la même ligne (inline), avec une marge extérieure de 15 pixels à droite et 0 ailleurs.','.menu {\n    ⟦display⟧: inline;\n    margin: 0px 15px 0px 0px;\n}','La propriété est `display`.'],
+['Boîtes','Les éléments de classe menu sont des boîtes en ligne de 120 pixels de large et 40 de haut.','.menu {\n    display: ⟦inline-block⟧;\n    width: 120px;\n    ⟦height⟧: 40px;\n}','Pour garder la largeur dans la ligne : `inline-block`.'],
+['Position','L\'élément cadre est en position relative. L\'élément m3 est placé dans cadre, à 10 pixels du haut et à 20 pixels de la droite, en position absolue.','#cadre { position: ⟦relative⟧; }\n#m3 {\n    position: ⟦absolute⟧;\n    top: 10px;\n    ⟦right⟧: 20px;\n}','L\'élément absolu se place par rapport au parent positionné.'],
+['Cacher','L\'élément m2 devient invisible, mais garde sa place. L\'élément m1 a une opacité de 50 %.','#m2 { ⟦visibility⟧: hidden; }\n#m1 { ⟦opacity⟧: ⟦50%⟧; }','`display: none` ne garde pas la place.']],
+qcm:[
+['P24','Pour garder des boîtes sur la même ligne avec leur largeur, on utilise :',['display: none','display: inline-block','display: block'],1,'inline ignorerait la largeur, block irait à la ligne.'],
+['P23','Quelle propriété place un élément par rapport au bas ?',['bottom','clear','margin'],0,'bottom, avec une position absolue, fixe ou relative.'],
+['P26','`opacity: 0.5` rend l\'élément :',['invisible','à moitié transparent','deux fois plus petit'],1,'0 est invisible, 1 est opaque.'],
+['P25','`display: inline-block` donne :',['un bloc en ligne','un bloc caché','un bloc sur toute la largeur'],0,'L\'élément reste dans la ligne et garde ses dimensions.'],
+['E','Quel élément reste au même endroit quand on fait défiler la page ?',['position: relative','position: fixed','position: absolute'],1,'fixed se place par rapport à la fenêtre.']],
+bis:[
+['P26','Quelle déclaration rend une image invisible sans enlever sa place ?',['display: none;','opacity: 1;','visibility: hidden;'],2,'display: none enlève aussi la place.'],
+['E','`float: right` place une image :',['à droite, le texte passe à côté','au centre','en bas à droite de l\'écran'],0,'Le texte entoure l\'image.'],
+['E','Le contenu dépasse la boîte. `overflow: auto` :',['efface le contenu','ajoute une barre de défilement si nécessaire','agrandit la boîte'],1,'hidden cache ce qui dépasse.'],
+['C25','`.menu { display: inline; }` affiche les éléments :',['l\'un sous l\'autre','sur la même ligne','cachés'],1,'inline reste dans la ligne.'],
+['E','`top: 20px` agit si l\'élément a :',['une bordure','une position autre que static','une largeur'],1,'static est la valeur de départ : top est ignoré.']]});
+
+porte({id:'liste',nom:'Liste',t:'Listes et tableaux',r:'list-style-type change la puce. Pour un tableau, border-collapse: collapse réunit les bordures voisines en une seule.',
+but:'Prévois l\'aspect de la liste ou du tableau.',ask:'Quel est l\'effet ?',qs:'E',syn:`list-style-type: none | disc | circle | square | decimal | upper-roman | lower-alpha;
+list-style-image: url("puce.png");
+list-style-position: inside | outside;
+border-collapse: collapse | separate;
+table-layout: fixed | auto;`,
+...pageC('<ul id="menu">\n    <li>Accueil</li>\n    <li>Contact</li>\n</ul>\n<table>\n    <tr><th>Stand</th><th>Surface</th></tr>\n    <tr><td>S01</td><td>24</td></tr>\n</table>'),
+cas:[
+['La puce',['ul { list-style-type: none; }',['Des puces carrées','Aucune puce','La liste disparaît'],1,'`none` enlève la puce. C\'est utile pour un menu.'],
+['ul { list-style-type: square; }',['Des puces carrées','Des numéros','Des puces rondes'],0,'`square` : carré. `circle` : cercle vide. `disc` : rond plein.']],
+['Numéros en CSS',['ul { list-style-type: decimal; }',['1. et 2.','a. et b.','Des puces rondes'],0,'Le CSS peut numéroter une liste `ul`.'],
+['ul { list-style-type: upper-roman; }',['1. et 2.','A. et B.','I. et II.'],2,'`upper-roman` : chiffres romains majuscules.']],
+['Bordures',['td, th { border: 1px solid black; }',['Chaque cellule a sa bordure, avec un espace entre elles','Une seule ligne entre deux cellules','Seul le tour du tableau est tracé'],0,'Au départ, les bordures sont séparées.'],
+['table { border-collapse: collapse; }\ntd, th { border: 1px solid black; }',['Chaque cellule a sa bordure, avec un espace','Une seule ligne entre deux cellules','Aucune bordure'],1,'`collapse` réunit les deux bordures voisines.']],
+['Qui a une bordure ?',['table { border: 2px solid red; }',['Toutes les cellules','Seulement le tour du tableau','Rien'],1,'La bordure ne passe pas aux cellules.'],
+['th { border: 2px solid red; }',['Stand et Surface','S01 et 24','Tout le tableau'],0,'La règle touche seulement les cellules d\'en-tête.']]],
+Q:[
+['Menu','La liste d\'identifiant menu n\'a pas de puce, et son contenu n\'a ni marge intérieure ni marge extérieure (0px).','#menu {\n    list-style-type: ⟦none⟧;\n    ⟦padding⟧: 0px;\n    ⟦margin⟧: 0px;\n}','Le retrait d\'une liste vient de `padding`.'],
+['Puces','Les puces de la liste sont l\'image puce.png, placées à l\'intérieur du texte.','ul {\n    ⟦list-style-image⟧: url("puce.png");\n    list-style-position: ⟦inside⟧;\n}','À l\'intérieur : `inside`.'],
+['Bordures','Le tableau a des bordures réunies. Les cellules td et th ont une bordure noire (black) continue de 1 pixel.','table { ⟦border-collapse⟧: collapse; }\nth⟦,⟧ td { border: 1px ⟦solid⟧ black; }','`border-collapse` s\'écrit sur `table`.'],
+['En-têtes','Les cellules d\'en-tête ont un fond bleu (blue), un texte blanc (white) et une marge intérieure de 8 pixels. Le tableau occupe toute la largeur (100 %).','⟦th⟧ {\n    background-color: blue;\n    color: white;\n    padding: 8px;\n}\ntable { width: ⟦100%⟧; }','La cellule d\'en-tête est `th`.']],
+qcm:[
+['E','Quelle déclaration enlève les puces ?',['list-style-type: none;','text-decoration: none;','display: none;'],0,'display: none cacherait toute la liste.'],
+['E','`border-collapse: collapse` s\'applique à :',['td','table','tr'],1,'Elle concerne tout le tableau.'],
+['E','`list-style-type: square` donne :',['des ronds pleins','des carrés','des numéros'],1,'disc donne des ronds pleins.'],
+['C25','`list-style-image` permet :',['de mettre une image dans un bouton','de remplacer la puce par une image','de placer une image dans une cellule'],1,'Pour un bouton : background-image.'],
+['E','Pour une bordure autour de chaque cellule, le sélecteur est :',['table','tr','th, td'],2,'Les cellules sont th et td.']],
+bis:[
+['E','`list-style-position: inside` place la puce :',['dans la marge','avec le texte','à droite'],1,'outside, la valeur de départ, la place dans la marge.'],
+['E','Quelle valeur donne a, b, c ?',['lower-alpha','upper-roman','decimal'],0,'alpha : alphabet, lower : minuscule.'],
+['E','Sans `border-collapse`, deux cellules voisines avec bordure montrent :',['une ligne','aucune ligne','deux lignes séparées'],2,'La valeur de départ est separate.'],
+['E','`table { width: 100%; }` :',['met chaque cellule à 100 pixels','donne au tableau toute la largeur disponible','ajoute 100 colonnes'],1,'Le pourcentage se calcule avec l\'élément parent.'],
+['E','Quelle propriété fixe la largeur des colonnes sans regarder le contenu ?',['table-layout: fixed','position: fixed','border-collapse: fixed'],0,'position: fixed fixe un élément dans la fenêtre.']]});
+
+porte({id:'etat',nom:'État',t:'Liens, survol et transition',r:'Le signe : après un sélecteur décrit un état. a:hover est le lien survolé. transition rend le changement progressif.',
+but:'Dis quand la règle s\'applique. Tu peux essayer dans l\'aperçu.',ask:'Quand la règle agit-elle ?',qs:'C25 P26',syn:`a:link { }        lien jamais visité
+a:visited { }     lien visité
+a:hover { }       la souris est dessus
+input:focus { }   le champ est actif
+img:active { }    pendant le clic
+transition: background-color 2s;      propriété durée
+transition-property, transition-duration, transition-delay`,
+...pageC('<p><a href="accueil.html">Accueil</a></p>\n<p><input type="text" id="mis" name="mis" value="A1234"></p>\n<p><input type="button" class="bouton" value="Envoyer"></p>\n<img src="logo.png" alt="Logo" id="logo">'),
+cas:[
+['Le survol',['.bouton:hover { text-transform: uppercase; }',['Toujours','Quand la souris est sur le bouton','Après un clic'],1,'`hover` : survol. Le texte revient quand la souris part.'],
+['.bouton { text-transform: uppercase; }',['Toujours','Quand la souris est sur le bouton','Jamais'],0,'Sans état après le sélecteur, la règle s\'applique tout le temps.']],
+['Le champ actif',['input:focus { background-color: yellow; }',['Quand on écrit dans le champ','Quand le champ est vide','Toujours'],0,'`focus` : le champ est actif, le curseur est dedans.'],
+['img:active { opacity: 50%; }',['Quand la souris passe','Pendant le clic','Après le chargement'],1,'`active` : le bouton de la souris est appuyé.']],
+['Les liens',['a:visited { color: green; }',['Le lien déjà ouvert','Tous les liens','Le lien survolé'],0,'`visited` : la page du lien a déjà été ouverte.'],
+['a { color: green; }',['Seulement les liens ouverts','Tous les liens','Aucun lien'],1,'Le sélecteur `a` touche tous les liens, dans tous les états.']],
+['La transition',['.bouton { transition: width 2s; width: 100px; }\n.bouton:hover { width: 250px; }',['Le bouton s\'élargit d\'un coup','Le bouton s\'élargit en deux secondes','Le bouton s\'élargit après deux secondes'],1,'2s est la durée du changement.',{ask:'Que se passe-t-il au survol ?'}],
+['.bouton { width: 100px; }\n.bouton:hover { width: 250px; }',['Le bouton s\'élargit d\'un coup','Le bouton s\'élargit lentement','Rien'],0,'Sans `transition`, le changement est immédiat.',{ask:'Que se passe-t-il au survol ?'}]]],
+Q:[
+['Lien','Les liens sont verts (green). Au survol, ils deviennent rouges (red).','a { color: green; }\na⟦:hover⟧ { ⟦color⟧: red; }','Le survol est `:hover`, sans espace.'],
+['Image cliquée','L\'opacité de toute image est de 50 % pendant le clic.','img⟦:active⟧ { ⟦opacity⟧: 50%; }','Pendant le clic : `:active`.'],
+['Champ actif','Quand le champ de type text est actif, son fond est jaune (yellow) et sa bordure est rouge (red), continue, de 2 pixels.','input[type="text"]⟦:focus⟧ {\n    background-color: yellow;\n    border: ⟦2px solid red⟧;\n}','Le champ actif est `:focus`.'],
+['Transition','Le bouton de classe bouton a un fond blanc (white). Au survol, le fond devient jaune (yellow), en 2 secondes.','.bouton {\n    background-color: white;\n    ⟦transition⟧: ⟦background-color⟧ 2s;\n}\n.bouton:hover { background-color: yellow; }','La transition se place dans la règle normale, pas dans `:hover`.']],
+qcm:[
+['C25','Quel est l\'effet de `.bouton:hover { text-transform: uppercase; }` ?',['Le texte est toujours en majuscules','Le texte passe en majuscules au survol','Le texte passe en majuscules après un clic'],1,'hover : la souris est sur l\'élément.'],
+['P26','Quel état correspond au clic sur une image ?',['img:active','img:hover','img:focus'],0,'active dure le temps du clic.'],
+['E','`input:focus` désigne :',['le champ survolé','le champ actif','le champ vide'],1,'focus : le curseur est dans le champ.'],
+['E','Dans `transition: color 3s`, 3s est :',['le délai avant le départ','la durée','le nombre de répétitions'],1,'Le délai est transition-delay.'],
+['C25','Pour écrire tous les liens en blanc, on écrit :',['a { color: white; }','link { color: white; }','.a { color: white; }'],0,'La balise du lien est a.']],
+bis:[
+['E','Quelle écriture est juste ?',['a hover { }','a:hover { }','a.hover { }'],1,'L\'état est collé au sélecteur avec deux points.'],
+['E','`a:visited` concerne les liens :',['jamais ouverts','survolés','déjà ouverts'],2,'Jamais ouverts : a:link.'],
+['E','Quelle propriété retarde le début d\'une transition ?',['transition-delay','transition-duration','transition-property'],0,'delay : délai.'],
+['E','Sans `transition`, le changement au survol est :',['impossible','lent','immédiat'],2,'La durée de départ est 0.'],
+['E','`transition-property: width` indique :',['la durée','la propriété qui change progressivement','la largeur finale'],1,'property : propriété.']]});
+
+porte({id:'animation',nom:'Animation',t:'Transformer et animer',r:'transform tourne, déplace, agrandit ou incline. @keyframes décrit les étapes d\'une animation. animation l\'applique à un élément.',
+but:'Prévois le mouvement ou la forme.',ask:'Que voit-on ?',qs:'P24 C24',syn:`transform: rotate(45deg) | translate(50px, 20px) | scale(2) | skew(15deg, 15deg);
+filter: blur(3px) | grayscale(100%) | invert(100%);
+@keyframes bouge {
+    from { left: 0px; }
+    50%  { left: 100px; }
+    to   { left: 0px; }
+}
+#logo {
+    animation-name: bouge;
+    animation-duration: 3s;
+    animation-iteration-count: 2 | infinite;
+    animation-direction: normal | reverse | alternate;
+    animation-delay: 1s;
+}`,
+...pageC('<div id="scene"><img src="fusee.png" alt="Fusée" id="logo"></div>\n<style>\n    #scene { height: 150px; padding: 40px 0px 0px 60px; }\n    #logo { position: relative; }\n</style>'),
+cas:[
+['Tourner ou déplacer',['#logo { transform: rotate(45deg); }',['L\'image tourne de 45 degrés','L\'image se déplace de 45 pixels','L\'image grandit'],0,'`rotate` fait tourner dans le sens des aiguilles d\'une montre.'],
+['#logo { transform: translate(100px, 20px); }',['L\'image tourne','L\'image va à droite et un peu en bas','L\'image va à gauche'],1,'`translate(x, y)` : x vers la droite, y vers le bas.']],
+['Agrandir ou incliner',['#logo { transform: scale(2); }',['Deux images','Une image deux fois plus grande','Une image deux fois plus petite'],1,'`scale` multiplie les dimensions.'],
+['#logo { transform: skew(15deg, 15deg); }',['L\'image est inclinée et déformée','L\'image tourne sans se déformer','L\'image grandit'],0,'`skew` incline les côtés : l\'image se déforme.']],
+['Filtre',['#logo { filter: grayscale(100%); }',['L\'image est floue','L\'image est en gris','L\'image est invisible'],1,'`grayscale` enlève les couleurs.'],
+['#logo { filter: blur(4px); }',['L\'image est floue','L\'image est en gris','L\'image est inversée'],0,'`blur` rend flou.']],
+['Répéter',['@keyframes bouge {\n    from { left: 0px; }\n    to { left: 150px; }\n}\n#logo {\n    animation-name: bouge;\n    animation-duration: 2s;\n    animation-iteration-count: infinite;\n}',['L\'image va à droite une fois','L\'image va à droite, puis recommence sans fin','L\'image ne bouge pas'],1,'`infinite` : l\'animation recommence toujours.'],
+['@keyframes bouge {\n    from { left: 0px; }\n    to { left: 150px; }\n}\n#logo { animation-name: bouge; }',['L\'image va à droite','L\'image va à droite sans fin','L\'image ne bouge pas'],2,'Il manque la durée : `animation-duration` vaut 0 au départ.']]],
+Q:[
+['Rotation','L\'image logo tourne de 45 degrés.','#logo { ⟦transform⟧: ⟦rotate(45deg)⟧; }','La propriété est `transform`, la fonction est `rotate`.'],
+['Survol','Au survol, l\'image logo grandit de moitié (1.5) et devient grise à 100 %.','#logo:hover {\n    transform: ⟦scale(1.5)⟧;\n    ⟦filter⟧: grayscale(100%);\n}','Agrandir : `scale`. Gris : `filter`.'],
+['Étapes','Écris les étapes de l\'animation monter : au départ top vaut 0px, à la moitié -40px, à la fin 0px.','⟦@keyframes⟧ monter {\n    ⟦from⟧ { top: 0px; }\n    ⟦50%⟧ { top: -40px; }\n    to { top: 0px; }\n}','Les étapes sont `from`, `50%` et `to`.'],
+['Animation','Applique l\'animation monter à l\'image logo : durée 3 secondes, départ après 1 seconde, 4 répétitions.','#logo {\n    ⟦animation-name⟧: monter;\n    animation-duration: 3s;\n    ⟦animation-delay⟧: 1s;\n    ⟦animation-iteration-count⟧: 4;\n}','Répétitions : `animation-iteration-count`.']],
+qcm:[
+['P24','Quelle déclaration fait pivoter un élément de 45 degrés ?',['rotate: transform(45deg);','transform: rotate(45deg);','translate: rotate(45deg);'],1,'transform est la propriété, rotate est la fonction.'],
+['C24','`transform: skew(15deg, 15deg)` sur une image :',['l\'incline','la fait tourner','la déplace'],0,'Tourner : rotate. Déplacer : translate.'],
+['E','`@keyframes` sert à :',['appliquer une animation','décrire les étapes d\'une animation','arrêter une animation'],1,'On l\'applique avec animation-name.'],
+['E','Quelle valeur répète une animation sans fin ?',['always','repeat','infinite'],2,'infinite va dans animation-iteration-count.'],
+['E','`transform: scale(0.5)` :',['réduit l\'élément de moitié','double l\'élément','cache l\'élément'],0,'On multiplie par 0,5.']],
+bis:[
+['E','`translate(0px, 50px)` déplace l\'élément :',['vers la droite','vers le bas','vers le haut'],1,'La deuxième valeur est verticale, vers le bas.'],
+['E','Une animation a un nom, mais pas de durée. Que se passe-t-il ?',['Elle dure une seconde','Elle est infinie','On ne voit rien bouger'],2,'La durée de départ est 0.'],
+['E','`animation-direction: alternate` :',['joue une fois sur deux à l\'envers','change la couleur','arrête l\'animation'],0,'L\'élément va, puis revient.'],
+['E','Quelle étape est la fin de l\'animation ?',['from','to','end'],1,'to est égal à 100%.'],
+['E','`filter: invert(100%)` :',['retourne l\'image','inverse les couleurs','rend l\'image floue'],1,'Le noir devient blanc.']]});
+
+porte({id:'bac',nom:'Bac',t:'Comme au bac',r:'Au bac, on te donne la page et une liste de propriétés. Tu écris le sélecteur et les déclarations de chaque mise en forme demandée.',
+but:'Lis la règle comme dans le sujet.',ask:'Quel est l\'effet de la règle ?',qs:'P25 P26 C26 P24',syn:'sélecteur {\n    propriété: valeur;\n    propriété: valeur;\n}\n\n'+SP,
+...pageC('<h2>Évaluation d\'une manifestation</h2>\n<fieldset name="ajout">\n    <legend>Service</legend>\n    <label for="lib">Libellé</label>\n    <input type="text" id="lib" name="lib" value="Accueil"><br>\n    <label for="note">Note</label>\n    <select id="note" name="note">\n        <option value="0">0</option>\n        <option value="1">1</option>\n    </select>\n    <input type="submit" class="bouton" value="Enregistrer">\n</fieldset>'),
+cas:[
+['Le groupe',['fieldset[name="ajout"] { border: 2px dotted red; }',['Le cadre du groupe est en pointillés','Tous les champs ont des pointillés','Le titre Service est en pointillés'],0,'Le sélecteur désigne le `fieldset` nommé ajout.'],
+['legend { border: 2px dotted red; }',['Le cadre du groupe est en pointillés','Le titre Service est encadré en pointillés','Les libellés sont encadrés'],1,'`legend` est le titre du groupe.']],
+['Les libellés',['label { display: inline-block; width: 100px; }',['Les champs s\'alignent l\'un sous l\'autre','Les libellés vont à la ligne','Rien ne change'],0,'Tous les libellés ont la même largeur : les champs commencent au même endroit.'],
+['label { width: 100px; }',['Les champs s\'alignent','Les libellés vont à la ligne','Rien ne change'],2,'`label` est en ligne : sans `inline-block`, la largeur est ignorée.']],
+['Deux règles',['input { color: blue; }\n#lib { color: red; }',['Accueil est rouge','Accueil est bleu','Accueil est violet'],0,'L\'identifiant est plus précis que la balise : il gagne.'],
+['#lib { color: red; }\ninput { color: blue; }',['Accueil est rouge','Accueil est bleu','Accueil est noir'],0,'L\'ordre ne change rien ici : l\'identifiant reste plus précis.']],
+['Une faute',['h2 {\n    color: red\n    font-size: 40px;\n}',['Titre rouge et plus grand','Rien ne change','Titre rouge seulement'],1,'Il manque ; après red. Le navigateur lit une seule valeur, qui n\'existe pas, et l\'ignore.'],
+['h2 {\n    color: red;\n    font-size: 40\n}',['Titre rouge et plus grand','Rien ne change','Titre rouge seulement'],2,'La taille n\'a pas d\'unité : elle est ignorée. La couleur reste valable.']]],
+Q:[
+['Texte en gras','Mettre en gras (bold), avec une seule règle, les libellés, les options de la liste et le bouton de classe bouton.','label⟦, option, .bouton⟧ {\n    ⟦font-weight: bold⟧;\n}','Trois sélecteurs séparés par des virgules.'],
+['Titre du service','Le titre « Service » est centré, sur fond jaune (yellow), avec une bordure rouge (red) en tirets de 3 pixels, une largeur de 150 pixels, en italique.','⟦legend⟧ {\n    text-align: center;\n    ⟦background-color: yellow⟧;\n    border: ⟦3px dashed red⟧;\n    width: 150px;\n    font-style: ⟦italic⟧;\n}','« Service » est dans `legend`.'],
+['Cadre','L\'élément fieldset nommé ajout a une bordure en pointillés de 2 pixels, de couleur black.','fieldset⟦[name="ajout"]⟧ {\n    border: 2px ⟦dotted⟧ black;\n}','Le nom est un attribut : crochets.'],
+['Libellés','Les libellés sont des blocs en ligne, avec une marge intérieure de 5 pixels.','label {\n    ⟦display: inline-block⟧;\n    ⟦padding⟧: 5px;\n}','Bloc en ligne : `inline-block`.'],
+['Bouton','Au survol, le texte du bouton de classe bouton passe en majuscules et son fond devient jaune (yellow).','⟦.bouton:hover⟧ {\n    text-transform: ⟦uppercase⟧;\n    background-color: yellow;\n}','Le survol est `:hover`.']],
+qcm:[
+['P26','Quelle règle met en gras les options d\'une liste déroulante ?',['option { font-weight: bold; }','select { font: option; }','.option { font-weight: bold; }'],0,'option est une balise.'],
+['P25','Le titre d\'un `fieldset` se met en forme avec le sélecteur :',['title','legend','h2'],1,'legend est la balise du titre.'],
+['P24','Déclaration qui affiche une boîte carrée sous forme circulaire :',['border-width: thin;','border-style: circle;','border-radius: 50%;'],2,'Le rayon vaut la moitié du côté.'],
+['C25','Où écrit-on des règles CSS utilisées par plusieurs pages ?',['Dans chaque balise','Dans un fichier .css relié par link','Dans title'],1,'On change le fichier une seule fois pour toutes les pages.'],
+['C26','Couleur bleue, italique et centré : quelles propriétés ?',['color, font-style, text-align','background, font-weight, align','color, italic, center'],0,'italic et center sont des valeurs.']],
+bis:[
+['P23','`.saisie { width: 250px; border-style: double; }` s\'applique à :',['<input id="saisie">','<input class="saisie">','<input name="saisie">'],1,'Le point désigne une classe.'],
+['E','Deux règles donnent une couleur au même élément : `p` et `#p1`. Laquelle gagne ?',['p','La dernière écrite','#p1'],2,'L\'identifiant est plus précis que la balise.'],
+['P26','Pour rendre une image à moitié transparente pendant le clic :',['img:active { opacity: 50%; }','img:hover { opacity: 50%; }','img { active: 50%; }'],0,'active : pendant le clic.'],
+['E','Une seule déclaration d\'une règle a une valeur fausse. Le navigateur :',['ignore toute la règle','ignore cette déclaration','affiche une erreur'],1,'Les autres déclarations restent valables, si les ; sont bien placés.'],
+['C23','`#idAut, #tel { width: 120px; }` règle la largeur :',['d\'un seul élément','de deux éléments','de tous les champs'],1,'Un élément par identifiant.']]});
+// Calculs communs au site de l'élève et au tableau de bord du professeur
+const VIDE=()=>({ver:2,code:{},lv:{},b1:{},b2:{},vu:{},z:{},done:{},voeux:[],ess:{},suite:{},rate:{},tp:{},m:0});
+const question=(id,i,z)=>z&&z.v?BIS[id][i]:QCM[id][i];
+const reussi=(S,id,i)=>{const z=S.z[id]?.[i];return!!z&&z.a===question(id,i,z)[3]};
+// Progression : prévisions 20, code 30 ou 50 selon le niveau, QCM 30
+const parts=(S,l)=>[Math.floor(20*l.yn.filter((x,i)=>S.vu[l.id]?.[i]).length/l.yn.length),Math.floor(Math.max(30*(S.b1[l.id]||0),50*(S.b2[l.id]||0))),6*QCM[l.id].filter((q,i)=>reussi(S,l.id,i)).length];
+const pctDe=(S,l)=>S.done[l.id]?100:parts(S,l).reduce((a,b)=>a+b);
+const total=S=>L.reduce((a,l)=>a+pctDe(S,l),0)/L.length;
+let ELEVES=[],MODE='',LIEN='',CLS=[],FICH=[],SESSION='',classe='',tri='aider',cherche='';
+const JOUR=864e5,lst=(k,s)=>{try{return s.getItem(k)}catch(e){return null}},ecr=(k,v,s)=>{try{v===null?s.removeItem(k):s.setItem(k,v)}catch(e){}};
+const num=(v,a=0,b=1e9)=>Math.max(a,Math.min(b,Number(v)||0)),obj=o=>o&&typeof o=='object'?o:{},txt1=(v,n=200)=>String(v??'').slice(0,n);
+// Les données viennent des navigateurs des élèves : on ne garde que les valeurs attendues
+function propre(o){o=obj(o);const S=VIDE();S.m=num(o.m,0,9e15);for(const l of L){const i=l.id,g=k=>obj(o[k])[i];
+ S.b1[i]=num(g('b1'),0,1);S.b2[i]=num(g('b2'),0,1);S.ess[i]=num(g('ess'));S.suite[i]=num(g('suite'));S.tp[i]=num(g('tp'));S.lv[i]=g('lv')==2?2:1;if(g('done'))S.done[i]=1;
+ S.rate[i]=Array.isArray(g('rate'))?g('rate').slice(0,20).map(x=>txt1(x)):[];S.vu[i]={};l.yn.forEach((x,k)=>{if(obj(g('vu'))[k])S.vu[i][k]=1});
+ S.z[i]={};QCM[i].forEach((q,k)=>{const z=obj(g('z'))[k];if(z)S.z[i][k]={v:z.v?1:0,n:num(z.n,0,999),...(Number.isInteger(z.a)&&{a:z.a})}});
+ for(const c of[i,i+'2'])if(typeof obj(o.code)[c]=='string')S.code[c]=o.code[c].slice(0,20000)}return S}
+const ouvre=e=>{if(!e)return null;if(typeof e=='string')try{e=JSON.parse(e)}catch(x){return null}return propre(e)};
+const fiche=e=>{const S=ouvre(e.etat);return{id:txt1(e.id||e.nom+'|'+e.classe),compte:!!e.id,nom:txt1(e.nom,80)||'Sans nom',classe:txt1(e.classe,30)||'Sans classe',vu:S?num(e.vu,0,9e15)||S.m:0,S}};
+const errQ=(S,id)=>QCM[id].reduce((a,q,i)=>{const z=S.z[id][i];return a+(z?z.n+(z.a!==undefined&&!reussi(S,id,i)?1:0):0)},0);
+const porteT=S=>L.find(l=>pctDe(S,l)<100);
+const duree=s=>{const m=Math.round(s/60);return m<1?(s?'moins de 1 min':'0 min'):m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const temps=S=>L.reduce((a,l)=>a+S.tp[l.id],0),pl=(n,m)=>n+' '+m+(n>1?'s':'');
+const quand=t=>{if(!t)return'jamais';const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/JOUR);return d<=0?'aujourd\'hui':d==1?'hier':d<31?`il y a ${d} jours`:new Date(t).toLocaleDateString('fr-FR')};
+// Qui aider : [urgence, raison]
+function besoin(e){const S=e.S;if(!S)return[1,'n\'a pas encore commencé'];const l=porteT(S);if(!l)return null;const n=S.suite[l.id];
+ if(n>=5)return[3+n/1e3,`${n} essais ratés de suite dans la porte ${l.nom}`];
+ const q=errQ(S,l.id);if(q>=4)return[2.5,`${q} erreurs au QCM de la porte ${l.nom}`];
+ const j=Math.floor((Date.now()-e.vu)/JOUR);if(j>=7)return[2+Math.min(j,90)/1e3,`aucun travail depuis ${j} jours`];return null}
+const moy=S=>S?Math.round(total(S)):0;
+const liste=()=>{const n=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return ELEVES.filter(e=>(!classe||e.classe==classe)&&n(e.nom).includes(n(cherche)))};
+const range=a=>{const nom=(x,y)=>x.nom.localeCompare(y.nom,'fr');return[...a].sort({nom,aider:(x,y)=>(besoin(y)?.[0]||0)-(besoin(x)?.[0]||0)||moy(x.S)-moy(y.S)||nom(x,y),haut:(x,y)=>moy(y.S)-moy(x.S)||nom(x,y),vu:(x,y)=>y.vu-x.vu||nom(x,y)}[tri])};
+const cell=p=>`<td class="p ${p==100?'f':''}"><span>${p==100?'✓ ':''}${p} %</span><i class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></i></td>`;
+const mur=(t,rows,vide)=>`<div><h3>${t}</h3>${rows.length?`<ul class="bl">${rows.map(r=>`<li><p>${r[0]}</p><small>${r[1]}</small><div class="ligne"><i class="tr"><b style="width:${100*r[2]/r[3]}%"></b></i><span>${r[2]} sur ${r[3]}</span></div></li>`).join('')}</ul>`:`<p>${vide}</p>`}</div>`;
+
+function classeV(){const cl=[...new Set(ELEVES.map(e=>e.classe))].sort((a,b)=>a.localeCompare(b,'fr'));if(!cl.includes(classe))classe='';
+ $('#vue').innerHTML=`<div class="wrap"><div class="outils"><label>Classe <select id="cl"><option value="">Toutes</option>${cl.map(c=>`<option ${c==classe?'selected':''}>${E(c)}</option>`).join('')}</select></label>
+ <label>Chercher <input id="ch" type="search" placeholder="Nom" value="${E(cherche)}"></label>
+ <label>Trier par <select id="tr">${[['aider','À aider en premier'],['nom','Nom'],['haut','Progression'],['vu','Dernier travail']].map(([a,b])=>`<option value="${a}" ${a==tri?'selected':''}>${b}</option>`).join('')}</select></label></div><div id="res"></div></div>`;
+ $('#cl').onchange=e=>{classe=e.target.value;tab()};$('#ch').oninput=e=>{cherche=e.target.value;tab()};$('#tr').onchange=e=>{tri=e.target.value;tab()};tab()}
+function tab(){const a=liste(),act=a.filter(e=>e.S),aide=a.map(e=>[e,besoin(e)]).filter(x=>x[1]).sort((x,y)=>y[1][0]-x[1][0]),fini=act.filter(e=>!porteT(e.S)).length;
+ if(!a.length){$('#res').innerHTML='<p class="vide">Aucun élève ne correspond.</p>';return}
+ const R=[],Q=[];for(const l of L){const n=act.filter(e=>e.S.ess[l.id]&&pctDe(e.S,l)<100),m={};n.forEach(e=>e.S.rate[l.id].forEach(x=>m[x]=(m[x]||0)+1));for(const x in m)R.push([E(x),'Porte '+l.nom,m[x],n.length]);
+  QCM[l.id].forEach((q,i)=>{const r=act.filter(e=>{const z=e.S.z[l.id][i];return z&&(z.n||z.a!==undefined)}),f=r.filter(e=>{const z=e.S.z[l.id][i];return z.n||!reussi(e.S,l.id,i)});if(f.length)Q.push([q[1],'Porte '+l.nom,f.length,r.length])})}
+ const top=x=>x.sort((p,q)=>q[2]-p[2]||q[2]/q[3]-p[2]/p[3]).slice(0,5);
+ $('#res').innerHTML=`<p class="bilan"><b>${act.length} sur ${a.length}</b> ont commencé. Progression moyenne : <b>${Math.round(a.reduce((s,e)=>s+(e.S?total(e.S):0),0)/a.length)} %</b>. <b>${fini}</b> ${fini>1?'ont':'a'} terminé les ${MOD.nb} portes.</p>
+ <section><h2>À aider en premier</h2>${aide.length?`<ul class="aid">${aide.slice(0,6).map(([e,b])=>`<li><a href="#e=${encodeURIComponent(e.id)}">${E(e.nom)}</a> <span>${E(b[1])}</span></li>`).join('')}</ul>${aide.length>6?`<p>Et ${pl(aide.length-6,'autre')}, en haut du tableau avec le tri « À aider en premier ».</p>`:''}`:'<p>Personne n\'est bloqué pour le moment.</p>'}
+ <p class="nt">Un élève apparaît ici après 5 essais ratés de suite, 4 erreurs au QCM de sa porte, 7 jours sans travail, ou s'il n'a pas commencé.</p></section>
+ <section><h2>Chaque élève</h2><div class="scroll" tabindex="0" role="region" aria-label="Progression de chaque élève"><table class="gr"><thead><tr><th>Élève</th><th>Total</th>${L.map(l=>`<th>${l.nom}</th>`).join('')}<th>Temps</th><th>Dernier travail</th></tr></thead><tbody>${range(a).map(e=>`<tr><th scope="row"><a href="#e=${encodeURIComponent(e.id)}">${E(e.nom)}</a><small>${E(e.classe)}</small></th>${e.S?`<td class="t">${moy(e.S)} %</td>${L.map(l=>cell(pctDe(e.S,l))).join('')}<td>${duree(temps(e.S))}</td><td>${quand(e.vu)}</td>`:`<td class="t">0 %</td><td colspan="${L.length+2}" class="nt">Pas encore commencé</td>`}</tr>`).join('')}</tbody>
+ <tfoot><tr><th scope="row">Moyenne</th><td class="t">${Math.round(a.reduce((s,e)=>s+(e.S?total(e.S):0),0)/a.length)} %</td>${L.map(l=>cell(Math.min(act.length==a.length&&act.every(e=>pctDe(e.S,l)==100)?100:99,Math.round(a.reduce((s,e)=>s+(e.S?pctDe(e.S,l):0),0)/a.length)))).join('')}<td></td><td></td></tr></tfoot></table></div></section>
+ <section><h2>Où la classe bloque</h2><div class="deuxc">${mur('Tests ratés dans le code',top(R),'Aucun test raté pour le moment.')}${mur('Questions de QCM manquées',top(Q),'Aucune erreur au QCM pour le moment.')}</div><p class="nt">Tests : élèves qui ratent encore ce test, parmi ceux qui travaillent sur la porte. QCM : élèves qui se sont trompés au moins une fois, parmi ceux qui ont répondu.</p></section>`}
+
+function eleveV(e){const S=e.S,b=besoin(e);$('#vue').innerHTML=`<div class="wrap fic"><p><a href="#" class="ret">Retour à la classe</a></p><h2 id="ti" tabindex="-1">${E(e.nom)}</h2><p>${E(e.classe)}${SESSION&&e.compte?`, identifiant <code>${E(e.id)}</code>`:''}. ${S?`Progression : <b>${moy(S)} %</b>. Temps de travail : <b>${duree(temps(S))}</b>. Dernier travail : <b>${quand(e.vu)}</b>.`:'Pas encore commencé.'}</p>${b&&S?`<p class="al">À aider : ${E(b[1])}.</p>`:''}
+ ${S?L.map(l=>{const p=pctDe(S,l),[x,y,z]=parts(S,l),i=l.id,q=errQ(S,i),r=S.rate[i],fq=QCM[i].map((_,k)=>k).filter(k=>{const w=S.z[i][k];return w&&(w.n||w.a!==undefined&&!reussi(S,i,k))}),c=[[l.lv?l.lv[0]:'Code à compléter',S.code[i],i=='relation'||i=='erreur'],[l.lv?l.lv[1]:'Tout écrire',S.code[i+'2'],i=='relation']].filter(w=>w[1]);
+  if(!p&&!S.ess[i]&&!c.length&&!fq.length)return`<section class="po"><h3>${l.nom}<span>0 %</span></h3><p class="nt">Pas encore commencée.</p></section>`;
+  return`<section class="po"><h3>${l.nom}<span>${p==100?'✓ ':''}${p} %</span></h3><i class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></i><p>Prévisions ${x} / 20, code ${y} / 50, QCM ${z} / 30. ${pl(S.ess[i],'essai')} du code, ${pl(q,'erreur')} au QCM, ${duree(S.tp[i])} de travail.</p>
+  ${r.length?`<p><b>Raté au dernier essai :</b> ${r.map(E).join(' ; ')}</p>`:''}${fq.length?`<p><b>Questions manquées :</b></p><ul>${fq.map(k=>`<li>${QCM[i][k][1]}</li>`).join('')}</ul>`:''}
+  ${c.map(([t,v,tx])=>`<details><summary>Son code : ${t}</summary><pre>${tx?colTxt(v):color(v)}</pre></details>`).join('')}</section>`}).join(''):''}${SESSION&&e.compte?`<section class="po"><h3>Compte de l'élève</h3><p>S'il a oublié son mot de passe, donnez-lui un mot de passe provisoire : il en choisira un nouveau à la connexion.</p><div class="act"><button id="prov">Mot de passe provisoire</button><button id="supp" class="dg">Supprimer cet élève</button></div></section>`:''}</div>`;if($('#prov')){$('#prov').onclick=()=>dial('Donner un mot de passe provisoire ?',`L'ancien mot de passe de ${E(e.nom)} ne marchera plus. Son travail est conservé.`,'Créer',async()=>{const r=await prof({a:'provisoire',id:e.id});return`<p>Donnez ce mot de passe à ${E(e.nom)} :</p><p class="idt">${E(r.mdp)}</p><p>Identifiant : <code>${E(e.id)}</code></p>`});$('#supp').onclick=()=>dial('Supprimer cet élève ?',`Le compte et tout le travail de ${E(e.nom)} seront effacés. On ne peut pas revenir en arrière.`,'Supprimer',async()=>{await prof({a:'supprimer',id:e.id});location.hash='';await charger();return''},1)}$('#ti').focus({preventScroll:true});scrollTo(0,0)}
+
+// Classes et inscriptions
+function classesV(){const u=LIEN;$('#vue').innerHTML=`<div class="wrap"><h2>Classes et inscriptions</h2><p>Donnez aux élèves l'adresse du site et le code de leur classe. Chacun crée son compte lui-même.</p>
+ <p class="lien"><a href="${E(u)}">${E(u)}</a><button id="cop">Copier l'adresse</button></p>
+ <form id="fc"><label>Nouvelle classe <input name="n" required maxlength="30" placeholder="4SI1"></label><button class="go">Ajouter</button><p class="er" id="ec" role="alert"></p></form>
+ ${CLS.length?`<div class="scroll"><table class="cla"><tr><th>Classe</th><th>Code de classe</th><th>Inscrits</th><th></th></tr>${CLS.map(([a,b],i)=>`<tr><td><b>${E(a)}</b></td><td>${b?`<code>${E(b)}</code>`:'Inscriptions fermées'}</td><td>${ELEVES.filter(e=>e.classe==a).length}</td><td><button data-n="${i}">${b?'Changer le code':'Rouvrir'}</button>${b?`<button data-f="${i}">Fermer les inscriptions</button>`:''}</td></tr>`).join('')}</table></div>`:'<p class="vide">Ajoutez votre première classe : son code apparaîtra ici.</p>'}</div>`;
+ $('#cop').onclick=async e=>{try{await navigator.clipboard.writeText(u);e.target.textContent='Adresse copiée'}catch(x){e.target.textContent='Copie impossible'}};
+ const fait=async(b,o)=>{b.disabled=true;try{await prof(o);await charger()}catch(x){b.disabled=false;const m=$('#ec');if(m)m.textContent=faute(x)}};
+ $('#fc').onsubmit=e=>{e.preventDefault();const n=e.target.n.value.trim();if(CLS.some(c=>c[0].toLowerCase()==n.toLowerCase())){$('#ec').textContent='Cette classe existe déjà.';return}fait(e.target.querySelector('button'),{a:'classe',nom:n})};
+ $('#vue').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>fait(b,{a:'classe',nom:CLS[b.dataset.n][0]}));$('#vue').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>fait(b,{a:'fermer',nom:CLS[b.dataset.f][0]}))}
+// Fenêtre de confirmation
+function dial(t,p,ok,fn,dg){const d=$('#dlg');d.innerHTML=`<h2>${t}</h2><div id="dc"><p>${p}</p></div><p class="er" role="alert"></p><div class="act"><button id="dn">Annuler</button><button id="do" class="${dg?'dg':'go'}">${ok}</button></div>`;d.showModal();$('#dn').onclick=()=>d.close();
+ $('#do').onclick=async e=>{e.target.disabled=true;try{const h=await fn();if(h){$('#dc').innerHTML=h;e.target.remove();$('#dn').textContent='Fermer'}else d.close()}catch(x){d.querySelector('.er').textContent=faute(x);e.target.disabled=false}}}
+
+function rendre(){const h=location.hash,e=h.startsWith('#e=')&&ELEVES.find(x=>'#e='+encodeURIComponent(x.id)==h),dans=!!MODE,cl=SESSION&&h=='#classes';
+ $('#etat').textContent=MODE;$('#menu').hidden=!dans;$('#acc').hidden=dans;for(const x of['#act2','#ncl','#nel'])$(x).hidden=!SESSION;$('#csv').hidden=!ELEVES.length||!!window.claude;$('#quit').textContent=SESSION?'Se déconnecter':'Fermer';
+ $('#ncl').toggleAttribute('aria-current',!!cl);$('#nel').toggleAttribute('aria-current',!cl);$('#log').hidden=!SID;$('#pose').hidden=$('#inst').hidden=!!SID;
+ if(!dans){$('#vue').innerHTML='';return}if(cl){classesV();return}
+ if(!ELEVES.length){$('#vue').innerHTML=`<div class="wrap"><h2>Aucun élève inscrit pour le moment</h2><p>${CLS.length?'Donnez aux élèves l\'adresse du site et le code de leur classe.':'Commencez par ajouter une classe.'}</p><p><a class="btn" href="#classes">${CLS.length?'Voir les codes de classe':'Ajouter une classe'}</a></p></div>`;return}e?eleveV(e):classeV()}
+addEventListener('hashchange',rendre);
+
+// Connexion du professeur : session de six heures, gardée dans l'onglet
+const SID=(q=>/^[\w-]{20,150}$/.test(q)?q:'')(new URLSearchParams(location.search).get('suivi')||$('meta[name=suivi]').content);
+const appel=async o=>{let r;try{r=await fetch(`https://script.google.com/macros/s/${SID}/exec`,{method:'POST',body:JSON.stringify(o),signal:AbortSignal.timeout(30000)}).then(r=>r.json())}catch(x){throw new Error('net')}if(!r.ok)throw new Error(r.e);return r};
+const FAUTES={vieux:'Le script de votre feuille Google ne connaît pas encore ce site. Mettez-le à jour : le travail des élèves est gardé sur leurs appareils en attendant.',net:'Connexion impossible. Vérifiez Internet, puis réessayez.',acces:'Mot de passe incorrect.',essais:'Trop d\'essais. Attendez 15 minutes.',installation:'Choisissez d\'abord votre mot de passe : dans votre feuille Google, menu Suivi LDD > Choisir mon mot de passe professeur.',session:'Votre session est terminée. Connectez-vous de nouveau.',nomclasse:'Écrivez un nom court, avec des lettres et des chiffres.',plein:'La liste des classes est pleine.',jeton:'Cet élève n\'existe plus.'};
+const faute=e=>FAUTES[e.message]||'Le service ne répond pas. Réessayez dans une minute.';
+const prof=async o=>{try{return await appel({...o,session:SESSION})}catch(e){if(e.message=='session'){dehors();$('#em').textContent=FAUTES.session}throw e}};
+async function charger(){const r=await prof({a:'lire',m:MOD.id});if(MOD.id!='ldd'&&!(r.mods?r.mods.includes(MOD.id):MOD.id=='lmd'&&r.v>=2))throw new Error('vieux');ELEVES=r.eleves.map(fiche);CLS=(r.classes||[]).map(c=>[txt1(c.classe,30),txt1(c.code,10)]);const u=location.protocol=='file:'?'https://…/':new URL('.',location.href.split(/[?#]/)[0]).href;LIEN=u+(new URLSearchParams(location.search).get('suivi')?'index.html?suivi='+SID:'');MODE=`Mis à jour à ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`;rendre()}
+function dehors(){$('#dlg').close();ELEVES=[];FICH=[];CLS=[];SESSION=MODE=LIEN='';ecr('ldd-prof',null,sessionStorage);ecr(MOD.id+'-fichiers',null,localStorage);history.replaceState(null,'',location.pathname+location.search);rendre();scrollTo(0,0)}
+$('#log').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.go'),m=$('#em');if(b.disabled)return;b.disabled=true;m.textContent='';b.textContent='Un instant…';try{SESSION=(await appel({a:'prof',mdp:f.p.value})).session;ecr('ldd-prof',SESSION,sessionStorage);await charger();f.reset()}catch(x){SESSION='';m.textContent=faute(x)}b.disabled=false;b.textContent='Se connecter'};
+$('#oeil').onclick=e=>{const i=$('#log').p,v=i.type=='password';i.type=v?'text':'password';e.currentTarget.setAttribute('aria-pressed',v)};
+$('#aut').onchange=e=>{location.href=e.target.value+location.search};
+$('#act2').onclick=async e=>{const b=e.target;b.disabled=true;try{await charger()}catch(x){$('#etat').textContent=faute(x)}b.disabled=false};
+$('#quit').onclick=()=>{if(SESSION)appel({a:'sortir',session:SESSION}).catch(()=>{});dehors()};
+$('#pf').onsubmit=e=>{e.preventDefault();const m=e.target.u.value.match(/\/s\/([\w-]{20,150})\/exec/);if(m)location.search='?suivi='+m[1];else $('#pm').textContent='L\'adresse doit finir par /exec.'};
+// Fichiers remis par les élèves : le plus récent de chaque élève est gardé
+function fichiers(a){for(const d of a){const k=(d.nom+'|'+d.classe).toLowerCase(),i=FICH.findIndex(x=>(x.nom+'|'+x.classe).toLowerCase()==k);if(i<0)FICH.push(d);else if(num(d.date,0,9e15)>=num(FICH[i].date,0,9e15))FICH[i]=d}ELEVES=FICH.map(d=>fiche({...d,vu:d.date}));SESSION=LIEN='';MODE=`${pl(FICH.length,'fichier')} d'élèves.`;ecr(MOD.id+'-fichiers',JSON.stringify(FICH),localStorage);rendre()}
+const imp=async e=>{const ok=[];let ko=0;for(const f of e.target.files)try{const d=JSON.parse(await f.text());if(d.suivi!=MOD.id||!d.nom||!d.etat)throw 0;ok.push({nom:txt1(d.nom,80),classe:txt1(d.classe,30),date:d.date,etat:d.etat})}catch(x){ko++}e.target.value='';if(ok.length)fichiers(ok);$(ok.length?'#etat':'#fm').textContent=(ok.length?MODE:'')+(ko?` ${pl(ko,'fichier')} illisible${ko>1?'s':''}.`:'')};
+$('#fi').onchange=imp;
+// Export pour Excel : point-virgule, accents, et pas de formule cachée dans un nom
+$('#csv').onclick=()=>{const q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},T=[['Classe','Nom et prénom','Total %',...L.map(l=>l.nom+' %'),'Essais','Erreurs QCM','Temps (min)','Dernier travail','À aider'],...range(liste()).map(e=>[e.classe,e.nom,moy(e.S),...L.map(l=>e.S?pctDe(e.S,l):0),e.S?L.reduce((a,l)=>a+e.S.ess[l.id],0):0,e.S?L.reduce((a,l)=>a+errQ(e.S,l.id),0):0,e.S?Math.round(temps(e.S)/60):0,e.vu?new Date(e.vu).toLocaleDateString('fr-FR'):'',besoin(e)?.[1]||''])],a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+T.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download='suivi_'+MOD.court+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9999)};
+$('#cg').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(GS);b.textContent='Script copié'}catch(x){const r=document.createRange();r.selectNodeContents($('#gs'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Sélectionné : faites Ctrl + C'}};
+$('#gs').textContent=GS;
+
+// Classe d'exemple : élèves inventés
+async function exemple(){const now=Date.now(),D=[['Amine Exemple',7,0,0],['Bochra Exemple',3,7,0],['Dorra Exemple',5,2,1],['Fares Exemple',2,6,2],['Hiba Exemple',4,0,0],['Ines Exemple',7,0,3],['Karim Exemple',1,3,12],['Lina Exemple',4,1,1],['Marwen Exemple',2,0,0],['Nour Exemple',5,5,0],['Omar Exemple',-1],['Rim Exemple',3,2,9]];
+ ELEVES=await Promise.all(D.map(async([nom,n0,s,j],k)=>{const n=Math.round(n0*L.length/7);if(n<0)return fiche({nom,classe:'Exemple 2'});const S=VIDE();for(const[i,l]of L.entries()){const d=l.id,t=(a,m)=>(k*7+i*5+a*3)%m;if(i>n)continue;const ok=i<n;S.vu[d]={};l.yn.forEach((x,a)=>{if(ok||!a)S.vu[d][a]=1});S.z[d]={};
+   QCM[d].forEach((q,a)=>{if(ok){const e=t(a,4)==0?1:0;S.z[d][a]={v:e,n:e,a:(e?BIS:QCM)[d][a][3]}}else if(a<t(0,4))S.z[d][a]={v:0,n:0,a:t(a,2)?q[3]:(q[3]+1)%q[2].length}});
+   S.b1[d]=1;S.b2[d]=ok?1:0;S.done[d]=ok?1:0;S.ess[d]=2+t(1,5)+(ok?0:s);S.suite[d]=ok?0:s;S.tp[d]=600+t(2,9)*170;S.lv[d]=2;S.code[d]=d=='erreur'?l.sol1:l.sol;
+   if(ok)S.code[d+'2']=l.sol;else if(s){const w=l.sol.split('\n');w.splice(w.length>5?3+k%2:1,1);S.code[d+'2']=w.join('\n');cur=l;const r=await verifier(l,S.code[d+'2'],2);S.rate[d]=r.err?['Commande refusée : '+r.err.message.slice(0,90)]:r.T.filter((x,i)=>!r.R[i].ok).map(x=>x.n);S.b2[d]=r.R&&!r.err?Math.min(.9,r.good/r.T.length):0}else{S.b1[d]=0}}
+  if(n==L.length)S.done.bac=1;return fiche({nom,classe:k<8?'Exemple 1':'Exemple 2',vu:now-j*JOUR-36e5*(k%3)*(j?1:0),etat:S})}));MODE='Classe d\'exemple, élèves inventés';SESSION=LIEN='';rendre()}
+let cur;$('#exe').onclick=exemple;
+(async()=>{rendre();SESSION=SID&&lst('ldd-prof',sessionStorage)||'';if(SESSION)try{await charger();return}catch(e){SESSION='';if(!$('#em').textContent)$('#em').textContent=faute(e)}
+ const f=lst(MOD.id+'-fichiers',localStorage);if(f)try{fichiers(JSON.parse(f))}catch(e){}})();
+}
+</script></body></html>
