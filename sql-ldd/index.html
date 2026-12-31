@@ -108,10 +108,17 @@ footer .wrap{color:#fff}#barre{position:relative;z-index:9;background:#fff;borde
 footer a{color:#fff;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:700px){.fen[open]{grid-template-columns:minmax(0,1fr)}.fg{display:none}#sv{display:none}.cpt summary span{display:none}#barre .wrap>b{font-size:18px}#barre button{padding:6px 10px;font-size:15px}}@media(max-width:420px){.d2{grid-template-columns:minmax(0,1fr)}}
 .rem{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;width:100%}.rem input{min-height:44px;border:0;border-radius:6px;padding:4px 10px;margin-left:6px}
+.aut{color:var(--b);font-weight:600;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}@media(max-width:700px){#barre .aut{display:none}}
 </style>
 <footer><div class="wrap"><p>Ton travail reste dans ce navigateur : il n'est envoyé à personne.</p><button id="reset">Effacer mon travail</button></div></footer>
 <script>
 {
+// Ce qui distingue le site du LDD de celui du LMD
+const MOD={id:'ldd',cle:'portes-ldd-v1',nom:'Sept portes SQL',court:'LDD',nb:'sept',sous:'Le LDD, comme au bac',
+accT:'Apprends à créer une base de données',acc:'De la relation entre deux tables à l\'extension d\'une base, comme au bac.',
+bilan:'Tu sais lire une règle de gestion, placer les clés, créer une table, la protéger par des contraintes et la modifier sans perdre ses données.',
+autre:{t:'LMD',u:'../sql-lmd/',m:'La suite : ajouter, modifier, supprimer et interroger les données.',b:'Ouvrir les dix portes du LMD'},
+suite:[['PHP et MySQL','Relier un formulaire à la base'],['Sujet complet','S\'entraîner sur un sujet entier du bac']]};
 // ---------------------------------------------------------------
 // Mini SGBD : il comprend le LDD de l'annexe (CREATE, ALTER, DROP)
 // et INSERT, UPDATE, DELETE pour vérifier les contraintes.
@@ -123,8 +130,8 @@ const low=s=>String(s).toLowerCase();
 const plat=s=>low(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const STR=['CHAR','VARCHAR','TEXT'];
 const TYPES=['INT','DECIMAL','CHAR','VARCHAR','TEXT','DATE','TIME','DATETIME'];
-const RES='CREATE TABLE DATABASE ALTER DROP ADD PRIMARY KEY FOREIGN REFERENCES CHECK UNIQUE NOT NULL DEFAULT CONSTRAINT INSERT INTO VALUES UPDATE DELETE FROM WHERE SELECT AND OR IN BETWEEN LIKE IS CASCADE ON SET CHANGE'.split(' ');
-const PROCHE={NOTNULL:'NOT NULL (en deux mots)',NOTNUL:'NOT NULL',REFERENCE:'REFERENCES (avec un S)',REFERANCES:'REFERENCES',REFERENCE_:'REFERENCES',PRIMARYKEY:'PRIMARY KEY (en deux mots)',PRIMARI:'PRIMARY',PRYMARY:'PRIMARY',FORIEGN:'FOREIGN',FOREING:'FOREIGN',AUTOINCREMENT:'AUTO_INCREMENT (avec _)',AUTO:'AUTO_INCREMENT (avec _)',INCREMENT:'AUTO_INCREMENT',CONTRAINT:'CONSTRAINT',CONTRAINTE:'CONSTRAINT',CONSTRAINTE:'CONSTRAINT',DEFAUT:'DEFAULT',UNIQ:'UNIQUE',CHEK:'CHECK',CASCAD:'CASCADE',MODIFIY:'MODIFY'};
+const RES='CREATE TABLE DATABASE ALTER DROP ADD PRIMARY KEY FOREIGN REFERENCES CHECK UNIQUE NOT NULL DEFAULT CONSTRAINT INSERT INTO VALUES UPDATE DELETE FROM WHERE SELECT AND OR IN BETWEEN LIKE IS CASCADE ON SET CHANGE GROUP ORDER BY HAVING LIMIT DISTINCT AS ASC DESC'.split(' ');
+const PROCHE={NOTNULL:'NOT NULL (en deux mots)',NOTNUL:'NOT NULL',REFERENCE:'REFERENCES (avec un S)',REFERANCES:'REFERENCES',REFERENCE_:'REFERENCES',PRIMARYKEY:'PRIMARY KEY (en deux mots)',PRIMARI:'PRIMARY',PRYMARY:'PRIMARY',FORIEGN:'FOREIGN',FOREING:'FOREIGN',AUTOINCREMENT:'AUTO_INCREMENT (avec _)',AUTO:'AUTO_INCREMENT (avec _)',INCREMENT:'AUTO_INCREMENT',CONTRAINT:'CONSTRAINT',CONTRAINTE:'CONSTRAINT',CONSTRAINTE:'CONSTRAINT',DEFAUT:'DEFAULT',UNIQ:'UNIQUE',CHEK:'CHECK',CASCAD:'CASCADE',MODIFIY:'MODIFY',SELCT:'SELECT',SELET:'SELECT',SELECTE:'SELECT',FORM:'FROM',WERE:'WHERE',WHER:'WHERE',DISTINT:'DISTINCT',DISTINC:'DISTINCT',HAVIN:'HAVING',ORDRE:'ORDER',GROUPE:'GROUP',INSER:'INSERT',UPDAT:'UPDATE',DELET:'DELETE',VALUE:'VALUES (avec un S)',BETWEN:'BETWEEN',BETWWEN:'BETWEEN',LIK:'LIKE'};
 
 function lex(src){const T=[];let i=0,ln=1;const R=/(\s+)|(--[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^'\\]|\\.|'')*'|"(?:[^"\\]|\\.|"")*")|(\d+(?:\.\d+)?)|(`[^`]*`|[\p{L}_][\p{L}\p{N}_]*)|(<=|>=|<>|!=|==|&&|\|\||[=<>(),;*+\-\/.%])/uy;
  while(i<src.length){R.lastIndex=i;const m=R.exec(src);
@@ -137,6 +144,12 @@ function lex(src){const T=[];let i=0,ln=1;const R=/(\s+)|(--[^\n]*|#[^\n]*|\/\*[
   ln+=t.split('\n').length-1;i=R.lastIndex}
  return T}
 
+// sel : SELECT permis (site du LMD) ; jour : date fixe renvoyée par NOW()
+const OPT={sel:false,jour:null};
+const AG=['COUNT','SUM','AVG','MIN','MAX'],FN={YEAR:1,MONTH:1,DAY:1,DATE:1,LENGTH:1,DATEDIFF:2,ADDDATE:2};
+const HORS={CURDATE:'Écris DATE(NOW()).',CURRENT_DATE:'Écris DATE(NOW()).',DATE_ADD:'Écris ADDDATE(date, nombre de jours).',DATE_SUB:'Écris ADDDATE(date, -nombre de jours).',MOY:'La moyenne s\'écrit AVG.',MOYENNE:'La moyenne s\'écrit AVG.',AVERAGE:'La moyenne s\'écrit AVG.',SOMME:'La somme s\'écrit SUM.',NB:'Le nombre s\'écrit COUNT.'};
+// Texte d'une expression, pour l'en-tête de la colonne
+const enTexte=T=>T.map((t,i)=>{const p=T[i-1],v=t.k=='s'?`'${t.v}'`:t.raw??t.v;return(p&&!(['(','.'].includes(p.v)&&p.k=='o')&&!(t.k=='o'&&['(',')','.',','].includes(t.v)&&!(t.v=='('&&(p.k=='o'||RES.includes(p.u))))?' ':'')+v}).join('');
 class P{constructor(t){this.t=t;this.i=0}
  get c(){return this.t[this.i]||{k:'e',v:'la fin de la commande',ln:this.t.length?this.t[this.t.length-1].ln:1}}
  fail(att,tip){const c=this.c,near=c.u&&PROCHE[c.u];throw new Err(1064,`Erreur de syntaxe près de « ${c.v} »${att?' : '+att:''}.`,{ln:c.ln,tip:near?`Écris ${near}.`:tip||''})}
@@ -153,17 +166,38 @@ class P{constructor(t){this.t=t;this.i=0}
  not(){return this.eat('NOT')?{e:'not',a:this.not()}:this.cmp()}
  cmp(){const a=this.sum(),c=this.c;
   if(c.v==='==')this.fail('== n\'existe pas en SQL','L\'égalité s\'écrit avec un seul =.');
-  if(c.k=='o'&&['=','<>','!=','<','>','<=','>='].includes(c.v)){this.i++;return{e:'cmp',o:c.v,a,b:this.sum()}}
+  if(c.k=='o'&&['=','<>','!=','<','>','<=','>='].includes(c.v)){this.i++;if(this.is('ALL'))this.fail('ALL n\'est pas dans l\'annexe','Compare avec (SELECT MAX(...)) ou (SELECT MIN(...)).');if(this.is('ANY')&&this.t[this.i+1]?.v==='('){this.i++;return{e:'any',o:c.v,a,s:this.sous()}}return{e:'cmp',o:c.v,a,b:this.sum()}}
   if(this.eat('IS')){const n=this.eat('NOT');this.need('NULL');return{e:'null',a,n}}
   const n=this.eat('NOT');
-  if(this.eat('IN')){if(!this.is('('))this.fail('on attend une parenthèse','Écris IN (valeur1, valeur2).');return{e:'in',a,n,l:this.list(()=>this.sum())}}
+  if(this.eat('IN')){if(!this.is('('))this.fail('on attend une parenthèse','Écris IN (valeur1, valeur2).');if(this.t[this.i+1]?.u=='SELECT')return{e:'in',a,n,s:this.sous()};return{e:'in',a,n,l:this.list(()=>this.sum())}}
   if(this.eat('BETWEEN')){if(this.is('('))this.fail('BETWEEN s\'écrit sans parenthèses','Écris champ BETWEEN 30 AND 100.');const b=this.sum();this.need('AND','BETWEEN s\'écrit avec AND entre les deux bornes.');return{e:'btw',a,n,b,c:this.sum()}}
   if(this.eat('LIKE'))return{e:'like',a,n,b:this.sum()};
   if(n)this.fail('on attend IN, BETWEEN ou LIKE');return a}
- sum(){let a=this.pri();while(this.is('+')||this.is('-')||this.is('*')||this.is('/')){const o=this.c.v;this.i++;a={e:'ar',o,a,b:this.pri()}}return a}
- pri(){const c=this.c;if(this.eat('(')){const e=this.or();this.need(')');return e}
-  if(c.k=='i'&&!c.q&&['YEAR','MONTH','DAY','LENGTH','DATE'].includes(c.u)&&this.t[this.i+1]?.v==='('){this.i+=2;const a=this.sum();this.need(')');return{e:'fn',f:c.u,a}}
-  if(c.k=='i'&&!RES.includes(c.u)&&c.u!='NOW'){this.i++;return{e:'c',c:c.v,ln:c.ln}}return this.lit()}
+ sum(){let a=this.mul();while(this.is('+')||this.is('-')){const o=this.c.v;this.i++;a={e:'ar',o,a,b:this.mul()}}return a}
+ mul(){let a=this.pri();while(this.is('*')||this.is('/')){const o=this.c.v;this.i++;a={e:'ar',o,a,b:this.pri()}}return a}
+ // ( SELECT ... )
+ sous(){this.need('(');const q=this.select();this.need(')','La requête imbriquée se ferme avec une parenthèse.');return q}
+ alias(o){if(this.eat('AS')){const c=this.c;if(c.k=='s'){this.i++;return c.v}return this.name('un alias')}const c=this.c;if(c.k=='i'&&(c.q||!RES.includes(c.u))||o&&c.k=='s'){this.i++;return c.v}return null}
+ select(){const ln=this.c.ln;this.need('SELECT');const q={ln,dis:this.eat('DISTINCT'),it:[],from:[],w:null,g:[],h:null,o:[],l:null};
+  do{if(this.is('FROM'))this.fail('il y a une virgule en trop','Pas de virgule avant FROM.');const s=this.i;if(this.eat('*')){q.it.push({tout:1});continue}if(this.c.k=='i'&&this.t[this.i+1]?.v==='.'&&this.t[this.i+2]?.v==='*'){q.it.push({tout:1,a:this.c.v});this.i+=3;continue}
+   const x=this.or(),n=enTexte(this.t.slice(s,this.i)),imp=!this.is('AS'),a=this.alias(1);q.it.push({x,n:a??(x.e=='c'?x.c:n),al:a,imp:a!==null&&imp})}while(this.eat(','));
+  if(!this.eat('FROM')){if(this.c.k=='e'||this.is(')')||this.is(';'))return q;this.fail('on attend FROM ou une virgule','Sépare les champs par des virgules, puis écris FROM et le nom de la table.')}
+  do{if(this.is('('))this.fail('on attend une table','Dans ce cours, la requête imbriquée se place après WHERE ou HAVING.');const l=this.c.ln,n=this.name('le nom d\'une table');q.from.push({n,ln:l,a:this.alias()??n})}while(this.eat(','));
+  if(['JOIN','INNER','LEFT','RIGHT','NATURAL'].includes(this.c.u)||(['JOIN'].includes(this.t[this.i-1]?.u)))this.fail('JOIN n\'est pas dans l\'annexe','Écris les tables après FROM, séparées par une virgule, et la condition de jointure après WHERE.');
+  if(this.is('ON'))this.fail('ON s\'écrit avec JOIN, qui n\'est pas dans l\'annexe','Écris la condition de jointure après WHERE.');
+  if(this.eat('WHERE'))q.w=this.or();if(this.eat('GROUP')){this.need('BY');do q.g.push(this.sum());while(this.eat(','))}
+  if(this.is('WHERE'))this.fail(q.w?'il y a deux WHERE':'WHERE est mal placé',q.w?'Un seul WHERE : relie les conditions avec AND.':'WHERE s\'écrit avant GROUP BY.');
+  if(this.eat('HAVING'))q.h=this.or();if(this.eat('ORDER')){this.need('BY');do{const x=this.sum(),d=this.eat('DESC');if(!d)this.eat('ASC');q.o.push({x,d})}while(this.eat(','))}
+  for(const w of['WHERE','GROUP','HAVING'])if(this.is(w))this.fail(`${w} est mal placé`,'Ordre des clauses : SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.');
+  if(this.eat('LIMIT')){const f=()=>{const c=this.c;if(c.k!='n')this.fail('on attend un nombre');this.i++;return c.v},a=f();q.l=this.eat(',')?[a,f()]:[0,a]}
+  if(this.is('ORDER')||this.is('WHERE'))this.fail(`${this.c.u} est mal placé`,'LIMIT s\'écrit en dernier.');return q}
+ // Valeur d'un INSERT : un texte sans apostrophes est signalé
+ val(){return this.c.k=='i'&&this.t[this.i+1]?.v!=='('?this.lit():this.sum()}
+ pri(){const c=this.c,f=this.t[this.i+1]?.v==='(';if(this.is('(')&&this.t[this.i+1]?.u=='SELECT')return{e:'sub',s:this.sous()};if(this.eat('(')){const e=this.or();this.need(')');return e}
+  if(c.k=='i'&&!c.q&&f&&AG.includes(c.u)){this.i+=2;let d=false,a=null;if(this.is('*')){if(c.u!='COUNT')this.fail(`${c.u}(*) n'existe pas`,`Écris ${c.u}(champ). Seul COUNT accepte *.`);this.i++}else{d=this.eat('DISTINCT');a=this.sum()}this.need(')');return{e:'agg',f:c.u,d,a,ln:c.ln}}
+  if(c.k=='i'&&!c.q&&f&&FN[c.u]){this.i+=2;const a=this.sum();let b=null,u='DAY';if(FN[c.u]>1){this.need(',',c.u=='DATEDIFF'?'Écris DATEDIFF(date de fin, date de début).':'Écris ADDDATE(date, nombre de jours).');if(c.u=='ADDDATE'&&this.eat('INTERVAL')){b=this.sum();u=this.c.u;if(!['DAY','MONTH','YEAR'].includes(u))this.fail('on attend DAY, MONTH ou YEAR');this.i++}else b=this.sum()}this.need(')');return{e:'fn',f:c.u,a,b,u}}
+  if(c.k=='i'&&!c.q&&f&&c.u!='NOW'&&!RES.includes(c.u))throw new Err(1305,`La fonction ${c.v} n'est pas dans l'annexe.`,{ln:c.ln,tip:HORS[c.u]||'Fonctions de l\'annexe : COUNT, SUM, AVG, MIN, MAX, YEAR, MONTH, DAY, DATE, NOW, ADDDATE, DATEDIFF.'});
+  if(c.k=='i'&&!RES.includes(c.u)&&!(c.u=='NOW'&&f)){this.i++;if(this.is('.')){this.i++;const n=this.name('un champ');return{e:'c',t:c.v,c:n,ln:c.ln}}return{e:'c',c:c.v,ln:c.ln}}return this.lit()}
  type(){const c=this.c;if(c.k!='i')this.fail('on attend un type','Chaque champ a un type : INT, VARCHAR(50), DATE...');let t=c.u=='INTEGER'?'INT':c.u=='NUMERIC'?'DECIMAL':c.u;
   if(!TYPES.includes(t))this.fail('ce type n\'est pas dans l\'annexe',`Types de l'annexe : ${TYPES.join(', ')}.`);this.i++;let n=null,d=0;
   if(this.is('(')){if(['DATE','TEXT','TIME','DATETIME'].includes(t))this.fail(`${t} s'écrit sans taille`);const a=this.list(()=>{const x=this.c;if(x.k!='n')this.fail('on attend une taille');this.i++;return x.v});n=a[0];d=a[1]||0;if(a.length>1&&t!='DECIMAL')this.fail('une seule taille est attendue')}
@@ -190,7 +224,7 @@ class P{constructor(t){this.t=t;this.i=0}
 function cast(v,c){if(v===null)return null;const bad=(no,m)=>{throw new Err(no,m,{kind:'ty',col:c.name})},ch=c.name?` pour le champ ${c.name}`:'';
  if(c.t=='INT'||c.t=='DECIMAL'){const s=String(v).trim();if(!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s))bad(1366,`« ${v} » n'est pas un nombre${ch}`);let x=+s;
   if(c.t=='INT'){x=Math.sign(x)*Math.round(Math.abs(x));if(Math.abs(x)>2147483647)bad(1264,`Nombre trop grand${ch}`);return x}
-  const f=x.toFixed(c.d);if(f.replace('-','').split('.')[0].replace(/^0+/,'').length>c.n-c.d)bad(1264,`Nombre trop grand${ch} : ${c.n-c.d} chiffre(s) au plus avant la virgule`);return f}
+  const f=(x+Math.sign(x)*1e-9).toFixed(c.d);if(f.replace('-','').split('.')[0].replace(/^0+/,'').length>c.n-c.d)bad(1264,`Nombre trop grand${ch} : ${c.n-c.d} chiffre(s) au plus avant la virgule`);return f}
  const s=String(v);if(c.t=='TEXT')return s;
  if(c.t=='CHAR'||c.t=='VARCHAR'){if([...s].length>c.n)bad(1406,`Texte trop long${ch} : ${c.n} caractère(s) au plus`);return s}
  const D=/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/,H=/^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?$/,z=x=>String(x||0).padStart(2,'0');
@@ -199,22 +233,78 @@ function cast(v,c){if(v===null)return null;const bad=(no,m)=>{throw new Err(no,m
  const d=`${m[1]}-${z(m[2])}-${z(m[3])}`;return c.t=='DATE'?d:`${d} ${z(m[4])}:${z(m[5])}:${z(m[6])}`}
 // Pendant ALTER TABLE, une valeur trop longue donne l'erreur 1265
 const tronc=(v,k)=>{try{return cast(v,k)}catch(e){if(e.no==1406)e.no=1265;throw e}};
-const now=()=>{const d=new Date(),z=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`};
+const now=()=>{if(OPT.jour)return OPT.jour;const d=new Date(),z=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`};
+const OPS={'=':c=>c==0,'<>':c=>c!=0,'!=':c=>c!=0,'<':c=>c<0,'>':c=>c>0,'<=':c=>c<=0,'>=':c=>c>=0};
+const jours=s=>{const m=/^(\d{4})-(\d{1,2})-(\d{1,2})(.*)$/.exec(s);if(!m)return null;const d=new Date(Date.UTC(m[1],m[2]-1,m[3]));return d.getUTCMonth()==m[2]-1?[d,m[4]]:null};
 // Évaluation à trois valeurs : vrai, faux, null (inconnu)
-function ev(e,r){const cp=(a,b)=>{if(a===null||b===null)return null;if(typeof a=='number'||typeof b=='number'){const x=parseFloat(a)||0,y=parseFloat(b)||0;return x<y?-1:x>y?1:0}if(/^-?\d+(\.\d+)?$/.test(a)&&/^-?\d+(\.\d+)?$/.test(b)&&/\./.test(a+b))return Math.sign(a-b);const x=plat(a),y=plat(b);return x<y?-1:x>y?1:0};
+function ev(e,r){const cp=(a,b)=>{if(a===null||b===null)return null;if(typeof a=='number'||typeof b=='number'){const x=parseFloat(a)||0,y=parseFloat(b)||0;return x<y?-1:x>y?1:0}if(/^-?\d+(\.\d+)?$/.test(a)&&/^-?\d+(\.\d+)?$/.test(b)&&/\./.test(a+b))return Math.sign(a-b);const J=/^(\d{4})-(\d{1,2})-(\d{1,2})( .*)?$/,g=s=>{const m=J.exec(s);return m&&`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}${m[4]||''}`};let p=g(a),q=g(b);if(p&&q){if(p.length==10&&q.length>10)p+=' 00:00:00';if(q.length==10&&p.length>10)q+=' 00:00:00';return p<q?-1:p>q?1:0}const x=plat(a),y=plat(b);return x<y?-1:x>y?1:0};
  const neg=(v,n)=>v===null?null:n?!v:v;
- switch(e.e){case'v':return e.v;case'now':return now();case'c':{const k=Object.keys(r).find(k=>low(k)==low(e.c));return k===undefined?null:r[k]}
+ switch(e.e){case'v':return e.v;case'now':return now();case'c':{if(r instanceof Env)return r.val(e);const k=Object.keys(r).find(k=>low(k)==low(e.c));return k===undefined?null:r[k]}
  case'and':{const a=ev(e.a,r),b=ev(e.b,r);return a===false||b===false?false:a===null||b===null?null:!!a&&!!b}case'or':{const a=ev(e.a,r),b=ev(e.b,r);return a||b?true:a===null||b===null?null:false}
  case'not':{const a=ev(e.a,r);return a===null?null:!a}
- case'cmp':{const c=cp(ev(e.a,r),ev(e.b,r));return c===null?null:{'=':c==0,'<>':c!=0,'!=':c!=0,'<':c<0,'>':c>0,'<=':c<=0,'>=':c>=0}[e.o]}
- case'null':return(ev(e.a,r)===null)!=!!e.n;case'in':{const a=ev(e.a,r);if(a===null)return null;return neg(e.l.some(x=>cp(a,ev(x,r))===0),e.n)}
+ case'cmp':{const c=cp(ev(e.a,r),ev(e.b,r));return c===null?null:OPS[e.o](c)}
+ case'null':return(ev(e.a,r)===null)!=!!e.n;case'in':{const a=ev(e.a,r);if(a===null)return null;const l=e.s?r.lire(e.s).rows.map(x=>x[0]):e.l.map(x=>ev(x,r));return l.some(x=>cp(a,x)===0)?!e.n:l.includes(null)?null:!!e.n}
+ case'any':{const a=ev(e.a,r),l=r.lire(e.s).rows.map(x=>x[0]);let u=false;for(const x of l){const c=cp(a,x);if(c===null)u=null;else if(OPS[e.o](c))return true}return u}case'sub':{const l=r.lire(e.s).rows;if(l.length>1)throw new Err(1242,'La requête imbriquée donne plusieurs lignes : = attend une seule valeur.',{ln:e.s.ln,tip:'Utilise IN à la place de =.'});return l.length?l[0][0]:null}case'agg':return r.agg(e)
  case'btw':{const a=ev(e.a,r),x=cp(a,ev(e.b,r)),y=cp(a,ev(e.c,r));return x===null||y===null?null:neg(x>=0&&y<=0,e.n)}
  case'like':{const a=ev(e.a,r),b=ev(e.b,r);if(a===null||b===null)return null;return neg(new RegExp('^'+plat(b).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'[\\s\\S]*').replace(/_/g,'[\\s\\S]')+'$').test(plat(a)),e.n)}
  case'ar':{const a=ev(e.a,r),b=ev(e.b,r);return a===null||b===null?null:e.o=='+'?+a+ +b:e.o=='-'?a-b:e.o=='*'?a*b:+b?a/b:null}
- case'fn':{const a=ev(e.a,r);if(a===null)return null;const s=String(a);return e.f=='LENGTH'?s.length:e.f=='DATE'?s.slice(0,10):+s.split(/[- ]/)[{YEAR:0,MONTH:1,DAY:2}[e.f]]}}}
+ case'fn':{const a=ev(e.a,r);if(a===null)return null;const s=String(a);if(e.f=='LENGTH')return s.length;const J=jours(s);if(!J)return null;const[d]=J;if(e.f=='DATE')return d.toISOString().slice(0,10);
+  if(e.f=='DATEDIFF'){const b=ev(e.b,r),K=b===null?null:jours(String(b));return K?Math.round((d-K[0])/864e5):null}
+  if(e.f=='ADDDATE'){const n=ev(e.b,r);if(n===null)return null;if(e.u=='DAY')d.setUTCDate(d.getUTCDate()+ +n);else{const j=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+n*(e.u=='YEAR'?12:1));d.setUTCDate(Math.min(j,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()))}return d.toISOString().slice(0,10)+J[1]}
+  return e.f=='YEAR'?d.getUTCFullYear():e.f=='MONTH'?d.getUTCMonth()+1:d.getUTCDate()}}}
+// Parcourt une expression sans entrer dans les requêtes imbriquées ; ag : on est dans une fonction d'agrégat
+const voir=(e,f,ag=0)=>{if(!e||typeof e!='object')return;f(e,ag);for(const k of['a','b','c'])if(e[k]&&typeof e[k]=='object')voir(e[k],f,ag||e.e=='agg');if(e.l)e.l.forEach(x=>voir(x,f,ag))};
+const nb=x=>typeof x=='number'?Math.round(x*1e6)/1e6:x===true?1:x===false?0:x;
+// Tables ouvertes par une requête : trouve la valeur d'un champ, calcule les agrégats
+class Env{constructor(b,tabs,up){this.b=b;this.tabs=tabs;this.up=up;this.row=[];this.grp=null;this.al=null;this.m=new Map}
+ trouve(e){let r=this.m.get(e);if(r)return r;const H=[];
+  if(!e.t&&this.al){const i=this.al.find(i=>i.al!=null&&low(i.al)==low(e.c));if(i){r={x:i.x};this.m.set(e,r);return r}}
+  this.tabs.forEach((T,i)=>{if(e.t&&low(e.t)!=low(T.a))return;const c=this.b.col(T.t,e.c);if(c)H.push({i,c})});
+  if(H.length>1)throw new Err(1052,`Le champ ${e.c} est ambigu : il existe dans plusieurs tables.`,{ln:e.ln,tip:`Écris le nom de la table avant le champ : ${this.tabs[H[0].i].a}.${e.c}.`});
+  if(H.length)r=H[0];else if(this.up){r=this.up.trouve(e);r={u:r.u||this.up,...r};this.ext=1}
+  else{const T=e.t&&!this.tabs.some(T=>low(T.a)==low(e.t)),d=T&&this.tabs.find(x=>low(x.t.name)==low(e.t));throw new Err(1054,`Le champ ${e.t?e.t+'.':''}${e.c} n'existe pas ici.`,{ln:e.ln,tip:d?`La table ${d.t.name} a l'alias ${d.a} : écris ${d.a}.${e.c}.`:T?`Ajoute la table ${e.t} après FROM, ou corrige son alias.`:this.tip?.(e)||'Vérifie l\'orthographe du champ et les tables écrites après FROM. Un texte s\'écrit entre apostrophes.'})}
+  this.m.set(e,r);return r}
+ val(e){const r=this.trouve(e);if(r.x)return ev(r.x,this);const E=r.u||this,o=E.row[r.i];if(!o)return null;const v=o[r.c.name];return v!==null&&r.c.t=='DECIMAL'?+v:v}
+ lire(q){if(q.res&&!q.env.ext)return q.res;return q.res=this.b.faire(q)}
+ agg(e){if(!this.grp)throw new Err(1111,`${e.f} est mal placé : une fonction d'agrégat ne va pas dans WHERE.`,{ln:e.ln,tip:'Une condition sur un agrégat s\'écrit après HAVING.'});if(!e.a)return this.grp.length;
+  const s=this.row,g=this.grp;this.grp=null;let L=g.map(t=>{this.row=t;return ev(e.a,this)}).filter(x=>x!==null);this.row=s;this.grp=g;if(e.d){const v=new Set;L=L.filter(x=>{const k=plat(x);return!v.has(k)&&v.add(k)})}
+  if(e.f=='COUNT')return L.length;if(!L.length)return null;if(e.f=='SUM'||e.f=='AVG'){const S=L.reduce((a,x)=>a+(parseFloat(x)||0),0);return nb(e.f=='SUM'?S:S/L.length)}
+  return L.reduce((a,x)=>(ev({e:'cmp',o:e.f=='MIN'?'<':'>',a:{e:'v',v:x},b:{e:'v',v:a}})?x:a))}}
 const cols=(e,o=[])=>{if(e&&typeof e=='object'){if(e.e=='c')o.push(e);else for(const k in e)if(k!='ln')Array.isArray(e[k])?e[k].forEach(x=>cols(x,o)):cols(e[k],o)}return o};
 
 class Base{constructor(){this.t={};this.dbs=[];this.cur=null}
+ // Prépare une requête : tables, champs, requêtes imbriquées. Les erreurs de nom apparaissent ici, avant l'exécution
+ prep(q,up){const T=q.from.map(f=>({a:f.a,t:this.tab(f.n,f.ln)}));T.forEach((x,i)=>{if(T.some((y,j)=>j<i&&low(y.a)==low(x.a)))throw new Err(1066,`La table ${x.a} est écrite deux fois après FROM.`,{ln:q.ln,tip:'Une table s\'écrit une seule fois, ou avec deux alias différents.'})});
+  const E=q.env=new Env(this,T,up),H=new Env(this,T,up);q.envH=H;
+  q.col=q.it.flatMap(i=>{if(!i.tout)return[i];if(!T.length)throw new Err(1096,'Aucune table : écris FROM.',{ln:q.ln});const L=T.filter(x=>!i.a||low(x.a)==low(i.a));if(!L.length)throw new Err(1051,`Table ${i.a} inconnue.`,{ln:q.ln});return L.flatMap(x=>x.t.cols.map(c=>({x:{e:'c',t:x.a,c:c.name},n:c.name,al:null})))});
+  H.al=q.col;E.tip=e=>q.col.some(i=>i.al!=null&&low(i.al)==low(e.c))?'Un alias du SELECT ne peut pas s\'écrire dans WHERE. Récris l\'expression.':'';
+  const P=(e,env,no)=>voir(e,(x,ag)=>{if(x.e=='c')env.trouve(x);if(x.e=='agg'&&(no||ag))throw new Err(1111,no?`${x.f} est mal placé : une fonction d'agrégat ne va pas dans ${no}.`:'Un agrégat ne contient pas un autre agrégat.',{ln:x.ln,tip:no=='WHERE'?'Une condition sur un agrégat s\'écrit après HAVING, ou dans une requête imbriquée.':''});if(x.s){this.prep(x.s,env);if(x.s.col.length!=1)throw new Err(1241,'La requête imbriquée doit donner une seule colonne.',{ln:x.s.ln,tip:'Affiche un seul champ dans la requête entre parenthèses.'})}});
+  q.col.forEach(i=>P(i.x,E));P(q.w,E,'WHERE');const pos=(x,quoi)=>{if(x.e!='v'||typeof x.v!='number')return x;const i=q.col[x.v-1];if(!i)throw new Err(1054,`${quoi} ${x.v} : il n'y a pas de colonne numéro ${x.v}.`,{ln:q.ln});return i.x};
+  q.g=q.g.map(x=>pos(x,'GROUP BY'));q.g.forEach(x=>P(x,H,'GROUP BY'));P(q.h,H);q.o.forEach(o=>{o.x=pos(o.x,'ORDER BY');P(o.x,H)});
+  q.agr=q.g.length>0;[...q.col.map(i=>i.x),q.h,...q.o.map(o=>o.x)].forEach(e=>voir(e,x=>{if(x.e=='agg')q.agr=true}));
+  const memo=(a,b)=>{const p=E.trouve(a),r=(b.e=='c'?H.trouve(b):0);return r&&(r.x===a||!r.x&&!p.x&&r.i===p.i&&r.c===p.c)};
+  if(q.h)voir(q.h,(x,ag)=>{if(x.e!='c'||ag||H.trouve(x).x||H.trouve(x).u)return;if(![...q.col.map(i=>i.x),...q.g].some(y=>y.e=='c'&&memo(y,x)))throw new Err(1054,`Le champ ${x.c} ne peut pas s'écrire dans HAVING.`,{ln:x.ln,tip:'HAVING filtre les groupes. Une condition sur les lignes s\'écrit dans WHERE.'})});return q}
+ // Exécute une requête préparée ; tr garde les étapes pour les montrer à l'élève
+ faire(q){const E=q.env,H=q.envH,T=E.tabs,K=[],C=[];const et=e=>e&&e.e=='and'?(et(e.a),et(e.b)):e&&C.push(e);et(q.w);
+  const niv=C.map(e=>{let m=-1;voir(e,x=>{if(x.e=='c'){const r=E.trouve(x);if(!r.u)m=Math.max(m,r.i)}if(x.s)m=T.length-1});return m}),tr={tabs:T.map(x=>[x.a,x.t.name,x.t.rows.length]),prod:T.reduce((a,x)=>a*x.t.rows.length,1)};
+  E.grp=null;const go=i=>{if(!C.every((e,k)=>niv[k]!=i-1||!!ev(e,E)))return;if(i==T.length){K.push([...E.row]);if(K.length>60000)throw new Err(0,'Le résultat a trop de lignes.',{ln:q.ln,tip:'Il manque une condition de jointure.'});return}for(const r of T[i].t.rows){E.row[i]=r;go(i+1)}E.row.length=i};E.row=[];go(0);tr.garde=K;
+  let L;const cle=(L,env)=>JSON.stringify(L.map(x=>{const v=nb(ev(x,env));return typeof v=='string'?plat(v):v})),avis=new Set;
+  if(q.agr){const G=new Map;if(!q.g.length)G.set('',K);else for(const t of K){H.row=t;H.grp=null;const k=cle(q.g,H);G.has(k)?G.get(k).push(t):G.set(k,[t])}L=[...G.values()].map(g=>({t:g[0]||[],g}));
+   // Champ affiché sans agrégat et absent du GROUP BY : le SGBD prend une valeur au hasard
+   for(const i of q.col)voir(i.x,(x,ag)=>{if(x.e!='c'||ag)return;const r=E.trouve(x);if(r.u)return;if(L.some(({g})=>g.some(t=>t[r.i][r.c.name]!==g[0][r.i][r.c.name])))avis.add(`${x.c} change dans un même groupe : le SGBD en affiche une valeur au hasard. Écris ce champ dans GROUP BY.`)})}
+  else L=K.map(t=>({t,g:null}));
+  const pose=(env,l)=>{env.row=l.t;env.grp=l.g};tr.groupes=q.agr?L.map(l=>{pose(H,l);return{n:l.g.length,g:l.g,ok:q.h?!!ev(q.h,H):true,cle:q.g.map(x=>ev(x,H))}}):null;
+  if(q.h)L=L.filter((l,i)=>{if(tr.groupes)return tr.groupes[i].ok;pose(H,l);return!!ev(q.h,H)});
+  const plain=i=>i.x.e=='c'&&!E.trouve(i.x).u?E.trouve(i.x):null;
+  L.forEach(l=>{pose(E,l);l.r=q.col.map(i=>{const p=plain(i);if(p&&l.t[p.i])return l.t[p.i][p.c.name];return nb(ev(i.x,E))});pose(H,l);l.o=q.o.map(o=>nb(ev(o.x,H)))});
+  if(q.dis){const v=new Set;L=L.filter(l=>{const k=JSON.stringify(l.r.map(x=>typeof x=='string'?plat(x):x));return!v.has(k)&&v.add(k)})}
+  const cp=(a,b)=>a===null?b===null?0:-1:b===null?1:ev({e:'cmp',o:'<',a:{e:'v',v:a},b:{e:'v',v:b}})?-1:ev({e:'cmp',o:'>',a:{e:'v',v:a},b:{e:'v',v:b}})?1:0;
+  if(q.o.length)L.sort((a,b)=>{for(let i=0;i<q.o.length;i++){const c=cp(a.o[i],b.o[i]);if(c)return q.o[i].d?-c:c}return 0});
+  tr.avant=L.length;if(q.l)L=L.slice(q.l[0],q.l[0]+q.l[1]);E.grp=null;
+  for(const i of q.col)if(i.imp&&T.some(x=>this.col(x.t,i.al)))avis.add(`${i.al} est devenu le nom de la colonne ${i.x.c||''} : il manque une virgule entre les deux champs.`);
+  return{do:'select',q,cols:q.col.map(i=>({n:i.n,src:i.x.e=='c'?low(E.trouve(i.x).c?.name||''):'' })),rows:L.map(l=>l.r),cles:L.map(l=>l.o),tr,avis:[...avis]}}
+ env(t){return new Env(this,[{a:t.name,t}],null)}
+ pose(e,E){voir(e,x=>{if(x.e=='c')E.trouve(x);if(x.e=='agg')throw new Err(1111,`${x.f} ne va pas ici.`,{ln:x.ln,tip:'Utilise une requête imbriquée : (SELECT ...).'});if(x.s){this.prep(x.s,E);if(x.s.col.length!=1)throw new Err(1241,'La requête imbriquée doit donner une seule colonne.',{ln:x.s.ln})}})}
  clone(){const b=new Base();b.t=JSON.parse(JSON.stringify(this.t,(k,v)=>v===undefined?null:v));b.dbs=[...this.dbs];b.cur=this.cur;return b}
  has(n){return this.t[low(n)]}
  tab(n,ln){const t=this.t[low(n)];if(!t)throw new Err(1146,`La table ${n} n'existe pas.`,{ln,tip:'Vérifie le nom de la table. Une table mère doit être créée avant sa table fille.'});return t}
@@ -241,7 +331,7 @@ class Base{constructor(){this.t={};this.dbs=[];this.cur=null}
   for(const c of t.cons)if(c.kind=='ck'&&[false,0].includes(ev(c.x,r)))throw new Err(4025,`La condition CHECK sur ${[...new Set(cols(c.x).map(x=>x.c))].join(', ')} n'est pas respectée.`,{kind:'ck',col:cols(c.x)[0]?.c});
   for(const c of t.cons)if(c.kind=='pk'||c.kind=='uq'){const v=c.cols.map(n=>r[this.col(t,n).name]);if(v.includes(null))continue;if(others.some(o=>c.cols.every((n,i)=>plat(o[this.col(t,n).name])===plat(v[i]))))throw new Err(1062,`Valeur en double « ${v.join('-')} » pour ${c.kind=='pk'?'la clé primaire':'le champ unique '+c.cols.join(', ')}.`,{kind:c.kind,col:c.cols[0]})}
   for(const c of t.cons)if(c.kind=='fk'){const v=c.cols.map(n=>r[this.col(t,n).name]);if(v.includes(null))continue;const m=this.tab(c.ref);if(!m.rows.some(o=>c.rcols.every((n,i)=>plat(o[this.col(m,n).name])===plat(v[i]))))throw new Err(1452,`${c.cols.join(', ')} = « ${v.join('-')} » n'existe pas dans la table ${m.name}.`,{kind:'fk',col:c.cols[0]})}}
- insert(t,names,vals,ln){if(names.length!=vals.length)throw new Err(1136,`${names.length} champ(s) mais ${vals.length} valeur(s).`,{ln});const r={},g={};names.forEach((n,i)=>g[this.mustCol(t,n,ln).name]=ev(vals[i],{}));
+ insert(t,names,vals,ln){if(names.length!=vals.length)throw new Err(1136,`${names.length} champ(s) mais ${vals.length} valeur(s).`,{ln});const r={},g={};names.forEach((n,i)=>g[this.mustCol(t,n,ln).name]=ev(vals[i],new Env(this,[],null)));
   for(const c of t.cols){let v;if(c.name in g)v=g[c.name];else if(c.def)v=ev(c.def,{});else if(c.ai)v=null;else if(c.nn)throw new Err(1364,`Le champ ${c.name} est obligatoire : aucune valeur n'est donnée.`,{kind:'nn',col:c.name,ln});else v=null;
    if(c.ai&&(v===null||v===0))v=t.rows.reduce((m,x)=>Math.max(m,x[c.name]),0)+1;r[c.name]=cast(v,c)}
   this.verif(t,r,t.rows);t.rows.push(r)}
@@ -266,11 +356,12 @@ class Base{constructor(){this.t={};this.dbs=[];this.cur=null}
    p.end();this.t[low(n)]=t;K.sort((a,b)=>(a.kind=='fk')-(b.kind=='fk')).forEach(k=>this.addCon(t,k,ln));this.auto(t,ln);return{do:'create',n}}
   if(p.eat('DROP','TABLE')){p.eat('IF','EXISTS');const n=p.name('le nom de la table'),t=this.has(n);p.end();if(!t)throw new Err(1051,`La table ${n} n'existe pas.`,{ln,tip:'Vérifie le nom de la table.'});const f=this.children(t).find(([x])=>x!==t);if(f)throw new Err(1451,`Impossible de supprimer ${t.name} : la table ${f[0].name} y fait référence.`,{ln,kind:'fk',tip:'Supprime d\'abord la table fille, ou sa clé étrangère.'});delete this.t[low(n)];return{do:'drop',n}}
   if(p.eat('ALTER')){p.need('TABLE','Une modification commence par ALTER TABLE.');const t=this.tab(p.name('le nom de la table'),ln);do this.alter(t,p);while(p.eat(','));p.end();this.auto(t,ln);return{do:'alter',n:t.name}}
-  if(p.eat('INSERT')){p.need('INTO');const t=this.tab(p.name('le nom de la table'),ln);let n=t.cols.map(c=>c.name);if(p.is('('))n=p.list(()=>p.name('un champ'));p.need('VALUES');const L=[p.list(()=>p.lit())];while(p.eat(','))L.push(p.list(()=>p.lit()));p.end();L.forEach(v=>this.insert(t,n,v,ln));return{do:'insert',n:t.name,k:L.length}}
-  if(p.eat('DELETE')){p.need('FROM');const t=this.tab(p.name('le nom de la table'),ln);let w=null;if(p.eat('WHERE'))w=p.or();p.end();return{do:'delete',k:this.del(t,r=>!w||!!ev(w,r))}}
-  if(p.eat('UPDATE')){const t=this.tab(p.name('le nom de la table'),ln);p.need('SET','UPDATE modifie les données. Pour la structure, utilise ALTER TABLE.');const S=[];do{const n=p.name('un champ');p.need('=');S.push([this.mustCol(t,n,ln),p.sum()])}while(p.eat(','));let w=null;if(p.eat('WHERE'))w=p.or();p.end();let k=0;t.rows.forEach((r,i)=>{if(w&&!ev(w,r))return;const old={...r};S.forEach(([c,e])=>r[c.name]=cast(ev(e,r),c));this.verif(t,r,t.rows.filter(x=>x!==r));this.suivre(t,old,r);k++});return{do:'update',k}}
+  if(p.eat('INSERT')){p.need('INTO');const t=this.tab(p.name('le nom de la table'),ln);let n=t.cols.map(c=>c.name);if(p.is('('))n=p.list(()=>p.name('un champ'));p.need('VALUES');if(p.is('SELECT'))p.fail('on attend VALUES');const L=[p.list(()=>p.val())];while(p.eat(','))L.push(p.list(()=>p.val()));p.end();L.flat().forEach(x=>this.pose(x,new Env(this,[],null)));L.forEach(v=>this.insert(t,n,v,ln));return{do:'insert',n:t.name,k:L.length}}
+  if(p.eat('DELETE')){p.need('FROM','DELETE efface des lignes entières : écris DELETE FROM table, sans nom de champ et sans *.');const t=this.tab(p.name('le nom de la table'),ln);let w=null;if(p.eat('WHERE'))w=p.or();p.end();const E=this.env(t);this.pose(w,E);const av=[...t.rows],k=this.del(t,r=>{E.row=[r];return!w||!!ev(w,E)});return{do:'delete',n:t.name,k}}
+  if(p.eat('UPDATE')){const t=this.tab(p.name('le nom de la table'),ln);p.need('SET','UPDATE modifie les données. Pour la structure, utilise ALTER TABLE.');const S=[];do{let n=p.name('un champ');if(p.eat('.'))n=p.name('un champ');p.need('=','Écris SET champ = valeur.');const x=p.sum();if(p.is('AND'))p.fail('AND est mal placé','Pour modifier plusieurs champs, sépare-les par une virgule.');S.push([this.mustCol(t,n,ln),x])}while(p.eat(','));let w=null;if(p.eat('WHERE'))w=p.or();if(p.is('HAVING'))p.fail('HAVING est mal placé','Avec UPDATE et DELETE, la condition s\'écrit après WHERE.');p.end();const E=this.env(t);this.pose(w,E);S.forEach(x=>this.pose(x[1],E));let k=0;const V=t.rows.map(r=>{E.row=[r];return!w||!!ev(w,E)});t.rows.forEach((r,i)=>{if(!V[i])return;const old={...r};E.row=[r];S.forEach(([c,e])=>r[c.name]=cast(ev(e,E),c));this.verif(t,r,t.rows.filter(x=>x!==r));this.suivre(t,old,r);k++});return{do:'update',n:t.name,k}}
+  if(p.is('SELECT')&&OPT.sel){const q=p.select();p.end();return this.faire(this.prep(q,null))}
   if(p.is('SELECT'))throw new Err(0,'Ici on travaille sur la structure : pas de SELECT.',{ln});
-  p.fail('on attend CREATE, ALTER ou DROP')}
+  p.fail(OPT.sel?'on attend SELECT, INSERT, UPDATE ou DELETE':'on attend CREATE, ALTER ou DROP')}
  auto(t,ln){const a=t.cols.filter(c=>c.ai);if(!a.length)return;if(a.length>1||!t.cons.some(k=>(k.kind=='pk'||k.kind=='uq')&&low(k.cols[0])==low(a[0].name)))throw new Err(1075,'Un seul champ AUTO_INCREMENT par table, et il doit être une clé.',{ln,tip:`Déclare ${a[0].name} comme clé primaire.`})}
  used(t,n,ln){const f=t.cons.find(c=>c.kind=='fk'&&c.cols.some(x=>low(x)==low(n)));if(f)throw new Err(1553,`${n} est une clé étrangère : supprime d'abord la contrainte.`,{ln});
   if(this.children(t).some(([,c])=>c.rcols.some(x=>low(x)==low(n))))throw new Err(1829,`Une autre table fait référence à ${n}.`,{ln});if(t.cons.some(c=>c.kind=='ck'&&c.col==null&&cols(c.x).some(x=>low(x.c)==low(n))))throw new Err(1054,`${n} est utilisé dans une contrainte CHECK.`,{ln,tip:'Supprime d\'abord cette contrainte.'})}
@@ -291,13 +382,13 @@ class Base{constructor(){this.t={};this.dbs=[];this.cur=null}
   if(p.is('DELETE'))p.fail('DELETE efface des lignes','Pour supprimer un champ, écris DROP.');if(p.is('UPDATE'))p.fail('UPDATE modifie les données','Pour un champ, utilise MODIFY ou CHANGE.');
   p.fail('on attend ADD, DROP, MODIFY, CHANGE ou RENAME')}
 }
-return{Base,cast,lex,TYPES}})();
+return{Base,cast,lex,TYPES,OPT,voir}})();
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tf=v=>`<span class="${v?'T':'F'}">${v?'oui':'non'}</span>`;
 const $=s=>document.querySelector(s);
 const rows=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${E(x)}</th>`).join('')}</tr>${r.map(x=>`<tr class="${x.hit?'hit':''}">${x.c.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
 // Coloration : commentaires, chaînes, mots du SQL, nombres, types
-function color(s){let o='',p=0;const R=/(--[^\n]*)|('[^'\n]*'?|"[^"\n]*"?)|\b(CREATE|TABLE|DATABASE|ALTER|DROP|ADD|COLUMN|MODIFY|CHANGE|RENAME|TO|PRIMARY|FOREIGN|KEY|REFERENCES|CONSTRAINT|CHECK|UNIQUE|NOT|NULL|DEFAULT|AUTO_INCREMENT|ON|DELETE|UPDATE|CASCADE|INSERT|INTO|VALUES|FROM|WHERE|SET|AND|OR|IN|BETWEEN|LIKE|IS)\b|\b(\d+(?:\.\d+)?)\b|\b(INT|DECIMAL|CHAR|VARCHAR|TEXT|DATE|TIME|DATETIME)\b/gi;for(const m of s.matchAll(R)){o+=E(s.slice(p,m.index));const k=m.slice(1).findIndex(x=>x!==undefined)+1;o+=`<span class="c${k}">${E(m[0])}</span>`;p=m.index+m[0].length}return o+E(s.slice(p))}
+function color(s){let o='',p=0;const R=/(--[^\n]*)|('[^'\n]*'?|"[^"\n]*"?)|\b(CREATE|TABLE|DATABASE|ALTER|DROP|ADD|COLUMN|MODIFY|CHANGE|RENAME|TO|PRIMARY|FOREIGN|KEY|REFERENCES|CONSTRAINT|CHECK|UNIQUE|NOT|NULL|DEFAULT|AUTO_INCREMENT|ON|DELETE|UPDATE|CASCADE|INSERT|INTO|VALUES|FROM|WHERE|SET|AND|OR|IN|BETWEEN|LIKE|IS|SELECT|DISTINCT|AS|GROUP|ORDER|BY|HAVING|LIMIT|ASC|DESC|ANY|INTERVAL|COUNT|SUM|AVG|MIN|MAX|YEAR|MONTH|DAY|NOW|DATEDIFF|ADDDATE)\b|\b(\d+(?:\.\d+)?)\b|\b(INT|DECIMAL|CHAR|VARCHAR|TEXT|DATE|TIME|DATETIME)\b/gi;for(const m of s.matchAll(R)){o+=E(s.slice(p,m.index));const k=m.slice(1).findIndex(x=>x!==undefined)+1;o+=`<span class="c${k}">${E(m[0])}</span>`;p=m.index+m[0].length}return o+E(s.slice(p))}
 // Première porte : ce qui est entre crochets est souligné
 const colTxt=s=>s.split('\n').map(l=>/^\s*--/.test(l)?`<span class="c1">${E(l)}</span>`:E(l).replace(/\[([^\]]*)\]/g,'<span class="br">[</span><span class="key">$1</span><span class="br">]</span>').replace(/#/g,'<span class="c2">#</span>')).join('\n');
 // ---------------------------------------------------------------
@@ -665,6 +756,17 @@ const reussi=(S,id,i)=>{const z=S.z[id]?.[i];return!!z&&z.a===question(id,i,z)[3
 const parts=(S,l)=>[Math.floor(20*l.yn.filter((x,i)=>S.vu[l.id]?.[i]).length/l.yn.length),Math.floor(Math.max(30*(S.b1[l.id]||0),50*(S.b2[l.id]||0))),6*QCM[l.id].filter((q,i)=>reussi(S,l.id,i)).length];
 const pctDe=(S,l)=>S.done[l.id]?100:parts(S,l).reduce((a,b)=>a+b);
 const total=S=>L.reduce((a,l)=>a+pctDe(S,l),0)/L.length;
+// Exécute le code de l'élève, puis chaque test sur une copie de la base
+function verifier(l,code,n=2){let err=null,o;const diag=l.id=='erreur'&&n==1,T=diag?l.T1:l.T;
+ if(diag||l.id=='relation'){try{o=diag?lireDiag(code):lireTxt(code)}catch(e){return{err:e,R:null,T}}}
+ else{o=base(l.base);try{o.run(code)}catch(e){err=e}}
+ const R=T.map(t=>{try{if(t.f){const r=t.f(o,code);return{ok:r===true,g:r===true?'conforme':r}}
+  const b=o.clone();if(l.pre)b.run(l.pre);const e=essai(b,t.s);
+  if(t.no)return e?{ok:t.no.includes(e.no),g:'refusée : '+e.message}:{ok:false,g:'acceptée'};
+  if(e)return{ok:false,g:'refusée : '+e.message};if(!t.after)return{ok:true,g:'acceptée'};const a=t.after(b);return{ok:a===true,g:a===true?t.w:a}
+ }catch(e){return{ok:false,g:e.message}}});
+ return{err,T,R,good:R.filter(x=>x.ok).length}}
+const apresTest=()=>'';
 // Travail de l'élève. code et lv : texte et niveau choisi (1 à compléter, 2 tout écrire) ; b1, b2 : meilleurs résultats ;
 // ess : essais du code ; suite : essais ratés de suite ; rate : tests ratés au dernier essai ; tp : secondes de travail ;
 // vu : réponses bien prévues ; z : QCM (v : question posée, a : réponse, n : nombre d'erreurs)
@@ -672,7 +774,7 @@ let S=VIDE(),cur=L[0],PROF=false,PRED=null;
 const quiz=(id,i)=>{const z=(S.z[id]??={})[i]??={v:0,n:0};return[z,z.v?BIS[id][i]:QCM[id][i]]};
 const part=l=>parts(S,l),pct=l=>pctDe(S,l);
 const bar=p=>`<span class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></span>`;
-const KEY0='portes-ldd-v1';let KEY=KEY0;
+const KEY0=MOD.cle;let KEY=KEY0;
 const save=()=>{if(SID&&!SES)return;S.m=Date.now();plan(20+Math.random()*15);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // Une porte s'ouvre si la précédente est à 100 %. L'adresse terminée par #prof ouvre toutes les portes au professeur.
 const free=l=>{const i=L.indexOf(l);return PROF||!i||!!S.done[l.id]||!!S.done[L[i-1].id]};
@@ -683,9 +785,9 @@ function prog(){const l=cur,p=pct(l),nx=L[L.indexOf(l)+1];if(p==100&&!S.done[l.i
  e.querySelector('.tr').className='tr '+(p==100?'full':'');e.querySelector('.tr b').style.width=p+'%';e.querySelector('strong').textContent=p+' %';
  const h=p==100?`<div class="end">${nx?`Bravo, 100 % ! Tu peux ouvrir la porte ${nx.nom}.<a class="nx" href="#${nx.id}">Ouvrir la porte ${nx.nom}</a>`:'Bravo, 100 % ! Tu as terminé la dernière porte.<a class="nx" href="#bac" id="vf">Lire ton message</a>'}</div>`:`<ul>${li('Prévisions',a,20)}${li('Code',b,50)}${li('QCM',c,30)}</ul>`;if($('#pgt').innerHTML!=h)$('#pgt').innerHTML=h;const f=$('#fin');e.style.position=!nx&&p==100?'static':'';if(!nx&&p==100&&!f.firstChild)fin()}
 // L'élève prévoit d'abord ; la réponse du SGBD s'affiche ensuite
-function look(e){if(e)PRED=null;const [r,h,cx]=cur.see(),k=typeof r=='boolean'?(r?0:1):r,vu=S.vu[cur.id]||{},d=$('#dec');
- if(PRED===null){d.className='dec q';d.innerHTML=`<p>${cur.ask||'Que va-t-il se passer ?'}</p><div class="pr">${cur.yn.map((x,i)=>`<button type="button" data-p="${i}">${x}</button>`).join('')}</div>`;$('#see').innerHTML=(cx||'')+'<p class="att">Donne ta prévision pour voir la réponse.</p>'}
- else{const b=PRED==k;if(b){(S.vu[cur.id]??={})[k]=1;prog()}d.className='dec '+(b?'y':'n');d.innerHTML=(b?'Bien prévu : ':'Non, la réponse est : ')+cur.yn[k]+(b?'':'<small>Lis l\'explication, puis essaie un autre cas.</small>');$('#see').innerHTML=h}
+function look(e){if(e)PRED=null;const [r,h,cx,op,ca,qu]=cur.see(),O=op||cur.yn,k=typeof r=='boolean'?(r?0:1):r,vu=S.vu[cur.id]||{},d=$('#dec');
+ if(PRED===null){d.className='dec q';d.innerHTML=`<p>${qu||cur.ask||'Que va-t-il se passer ?'}</p><div class="pr">${O.map((x,i)=>`<button type="button" data-p="${i}">${op?E(x):x}</button>`).join('')}</div>`;$('#see').innerHTML=(cx||'')+'<p class="att">Donne ta prévision pour voir la réponse.</p>'}
+ else{const b=PRED==k;if(b){(S.vu[cur.id]??={})[ca??k]=1;prog()}d.className='dec '+(b?'y':'n');d.innerHTML=(b?'Bien prévu : ':'Non, la réponse est : ')+(op?E(O[k]):O[k])+(b?'':op?'<small>Lis les étapes, puis essaie une autre requête.</small><button type="button" id="nvr">Nouvelle requête</button>':'<small>Lis l\'explication, puis essaie un autre cas.</small>');$('#see').innerHTML=h}
  const w=S.vu[cur.id]||{};$('#vus').innerHTML=cur.yn.map((x,i)=>`<span class="${w[i]?'T':''}">${w[i]?'✓':'○'} ${x}</span>`).join('')}
 // Niveau du code : 1 à compléter, 2 tout écrire
 const niv=()=>S.lv[cur.id]||1,cle=()=>cur.id+(niv()==2?'2':''),depart=()=>niv()==2?cur.v:cur.k;
@@ -698,7 +800,7 @@ function setCode(t){$('#code').value=t;typed();$('#out').innerHTML=''}
 
 function show(l){cur=l;PRED=null;doors();
 if(!free(l)){const p=L.find(x=>free(x)&&!S.done[x.id]);$('#lesson').innerHTML=`<div class="wrap intro"><h2>${l.t} : porte fermée</h2><p>Pour l'ouvrir, atteins d'abord 100 % dans la porte « ${L[L.indexOf(l)-1].nom} ».</p><p><a class="nx" href="#${p.id}">Aller à la porte ${p.nom}</a></p></div>`;return}
-const K=l.id=='erreur'?['    ','(',')',',',"'",';']:l.mode=='txt'?['[',']','#','(',')',',','_']:['    ','(',')',',',';',"'",'_','=','<','>','.'];
+const K=MOD.id=='lmd'?['(',')',',',"'",';','*','%','=','<','>','.','_']:l.id=='erreur'?['    ','(',')',',',"'",';']:l.mode=='txt'?['[',']','#','(',')',',','_']:['    ','(',')',',',';',"'",'_','=','<','>','.'];
 $('#lesson').innerHTML=`<div class="wrap intro"><h2>${l.t}</h2><p>${E(l.r)}</p></div><div class="pg" id="pg"></div>
 <section class="try"><div class="wrap two"><div><h3>Prévois, puis vérifie</h3><p>${E(l.but)}</p><p class="vus" id="vus"></p><div class="win"><div class="u">${E(l.src||'Choisis un type, puis une valeur')}</div><form id="demo">${l.form}<div id="dec" role="status" tabindex="-1"></div></form></div>
 ${l.html?`<details><summary>Voir le code SQL de l'exemple</summary><pre>${color(l.html)}</pre></details>`:''}</div>
@@ -712,7 +814,7 @@ ${l.desc?`<div class="scroll"><table class="desc"><tr><th>Champ</th><th>Descript
 <div class="lv" style="margin-top:14px"><button class="go" id="run">Tester mon code</button></div><div id="out" role="status"></div></section>
 <section class="sec"><h3>QCM</h3><div id="qcm"></div></section></div><div id="fin"></div>`;
 ouvrir();look();qcm();prog();
-$('#demo').addEventListener('input',look);$('#demo').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){PRED=+b.dataset.p;look();$('#dec').focus()}});$('#demo').addEventListener('submit',e=>e.preventDefault());
+$('#demo').addEventListener('input',look);$('#demo').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){PRED=+b.dataset.p;look();$('#dec').focus()}if(e.target.id=='nvr'){const k=l.id+$('#f-cas').value;VAR[k]=1-(VAR[k]||0);PRED=null;look();$('#dec').focus()}});$('#demo').addEventListener('submit',e=>e.preventDefault());
 $('#code').addEventListener('input',typed);
 $('#code').addEventListener('keydown',e=>{const a=e.target;if(e.key=='Enter'){e.preventDefault();const b=a.value.slice(0,a.selectionStart),t=b.slice(b.lastIndexOf('\n')+1);put('\n'+t.match(/^ */)[0]+(/\(\s*$/.test(t)?'    ':''))}});
 $('.keys').onpointerdown=e=>e.preventDefault();$('.keys').onclick=e=>{const b=e.target.closest('button');if(b)put(b.dataset.k)};
@@ -730,37 +832,28 @@ $('#lesson').addEventListener('click',e=>{const b=e.target.closest('[data-q]'),n
  if(n){const i=n.dataset.n,[z]=quiz(cur.id,i);delete z.a;z.n++;z.v=1-z.v;qcm();save();$('#q'+i+' legend').focus({preventScroll:true})}});
 
 // Message de fin et choix des prochaines portes
-const SUITE=[['LMD','Écrire INSERT, UPDATE et DELETE'],['Requêtes SELECT','Interroger une base, comme au bac'],['PHP et MySQL','Relier un formulaire à la base']];
-const voeu=()=>S.voeux.length?'Bonjour Monsieur, j\'ai ouvert les sept portes du LDD. Pour la suite, je voudrais : '+SUITE.map(x=>x[0]).filter(x=>S.voeux.includes(x)).join(', ')+'.':'';
+const SUITE=MOD.suite;
+const voeu=()=>S.voeux.length?'Bonjour Monsieur, j\'ai ouvert les '+MOD.nb+' portes du '+MOD.court+'. Pour la suite, je voudrais : '+SUITE.map(x=>x[0]).filter(x=>S.voeux.includes(x)).join(', ')+'.':'';
 function fin(){$('#fin').innerHTML=`<section class="fin"><div class="wrap"><h2 id="finh" tabindex="-1">Bravo, tu as terminé la porte Bac !</h2>
-<p>Tu sais lire une règle de gestion, placer les clés, créer une table, la protéger par des contraintes et la modifier sans perdre ses données.</p><p>Tu as vu des messages d'erreur ? C'est normal : le SGBD t'a dit ce qu'il refusait, et tu as appris à le lire. Au bac, on te demande souvent cette explication. Courage, continue !</p>
+<p>${MOD.bilan}</p><p>Tu as vu des messages d'erreur ? C'est normal : le SGBD t'a dit ce qu'il refusait, et tu as appris à le lire. Au bac, on te demande souvent cette explication. Courage, continue !</p>
+<p>${MOD.autre.m} <a class="nx" href="${MOD.autre.u}${location.search}">${MOD.autre.b}</a></p>
 <h3>Quelles portes veux-tu ouvrir ensuite ?</h3><p>Choisis une ou plusieurs portes.</p><div class="vx">${SUITE.map(([a,b])=>`<button data-v="${a}" aria-pressed="false"><b>${a}</b>${b}</button>`).join('')}</div><div id="vm" role="status"></div></div></section>`;
 $('.vx').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;S.voeux=S.voeux.includes(v)?S.voeux.filter(x=>x!=v):[...S.voeux,v];save();vote()};vote()}
 function vote(){document.querySelectorAll('.vx button').forEach(b=>b.setAttribute('aria-pressed',S.voeux.includes(b.dataset.v)));const t=voeu();$('#vm').innerHTML=t?`<p>Envoie ce message à ton professeur :</p><textarea id="vt" readonly rows="3" aria-label="Message pour ton professeur">${E(t)}</textarea><p><button id="cp">Copier le message</button></p>`:'';
  if(t)$('#cp').onclick=async e=>{const a=$('#vt'),b=e.target;try{await navigator.clipboard.writeText(a.value);b.textContent='Message copié'}catch(x){a.focus();a.select();b.textContent='Texte sélectionné : copie-le'}}}
 $('#lesson').addEventListener('click',e=>{if(e.target.id=='vf'){e.preventDefault();$('.fin').scrollIntoView();$('#finh').focus({preventScroll:true})}});
 
-// Exécute le code de l'élève, puis chaque test sur une copie de la base
-function verifier(l,code,n=2){let err=null,o;const diag=l.id=='erreur'&&n==1,T=diag?l.T1:l.T;
- if(diag||l.id=='relation'){try{o=diag?lireDiag(code):lireTxt(code)}catch(e){return{err:e,R:null,T}}}
- else{o=base(l.base);try{o.run(code)}catch(e){err=e}}
- const R=T.map(t=>{try{if(t.f){const r=t.f(o,code);return{ok:r===true,g:r===true?'conforme':r}}
-  const b=o.clone();if(l.pre)b.run(l.pre);const e=essai(b,t.s);
-  if(t.no)return e?{ok:t.no.includes(e.no),g:'refusée : '+e.message}:{ok:false,g:'acceptée'};
-  if(e)return{ok:false,g:'refusée : '+e.message};if(!t.after)return{ok:true,g:'acceptée'};const a=t.after(b);return{ok:a===true,g:a===true?t.w:a}
- }catch(e){return{ok:false,g:e.message}}});
- return{err,T,R,good:R.filter(x=>x.ok).length}}
 function run(){const c=$('#code').value,l=cur,o=$('#out'),msg=(k,m,s)=>`<p class="msg ${k}">${m}${s?`<small>${s}</small>`:''}</p>`;
  const nu=c.replace(/--.*/g,'');if(/_{3,}/.test(nu)){const i=c.split('\n').findIndex(x=>/_{3,}/.test(x.replace(/--.*/,'')));o.innerHTML=msg('n','Le code n\'est pas encore complet.',`Il reste des ____ à compléter, à partir de la ligne ${i+1}.`);return}
  if(!nu.trim()){o.innerHTML=msg('n','Ton code est vide.','Écris les commandes, ou reviens au premier niveau.');return}
- const nv=niv(),{err,R,good,T}=verifier(l,c,nv);let h='';
+ const nv=niv(),{err,R,good,T,det}=verifier(l,c,nv);let h='';
  if(err)h+=msg('n',`${err.no?'Erreur #'+err.no:'Erreur'}${err.ln?', ligne '+err.ln:''} : ${E(err.message)}`,E(err.tip||'Relis cette ligne.')+(R?'<br>Le SGBD s\'arrête ici : les commandes suivantes ne sont pas exécutées.':''));
  if(!R){S.ess[l.id]=(S.ess[l.id]||0)+1;S.suite[l.id]=(S.suite[l.id]||0)+1;S.rate[l.id]=['Écriture : '+err.message.slice(0,90)];save()}
  if(R){const n=T.length,all=good==n&&!err,B=nv==2?S.b2:S.b1;S.ess[l.id]=(S.ess[l.id]||0)+1;S.suite[l.id]=all?0:(S.suite[l.id]||0)+1;S.rate[l.id]=err?['Commande refusée : '+err.message.slice(0,90)]:T.filter((t,i)=>!R[i].ok).map(t=>t.n);B[l.id]=Math.max(B[l.id]||0,Math.min(good/n,err?.98:1));prog();
   const tips=[...new Set(T.filter((t,i)=>!R[i].ok&&t.tip).map(t=>t.tip))].slice(0,err?0:2);
   if(all)h+=nv==1?msg('y','Tous les tests sont justes : 30 points.',S.b2[l.id]==1?'':`Passe maintenant au niveau « ${l.lv?l.lv[1]:'Tout écrire'} » pour obtenir les 50 points.`):msg('y','Tous les tests sont justes : 50 points.'+(pct(l)==100?'':' Termine les prévisions et le QCM pour atteindre 100 %.'));else if(!err)h+=msg('n',`${good} test${good>1?'s':''} sur ${n}.`,tips.map(E).join('<br>')||'Compare la première ligne fausse avec la description des champs.');
   h+=`<div class="scroll"><table class="res"><tr><th>Test</th><th>Attendu</th><th>Obtenu</th><th>Résultat</th></tr>${T.map((t,i)=>`<tr><td>${E(t.n)}</td><td>${E(t.w)}</td><td>${E(R[i].g)}</td><td class="${R[i].ok?'T':'F'}">${R[i].ok?'juste':'faux'}</td></tr>`).join('')}</table></div>`;
-  if(all&&nv==2)h+=`<details><summary>Comparer avec le corrigé</summary><pre>${teinte(l.sol)}</pre></details>`}
+  if(all&&nv==2)h+=`<details><summary>Comparer avec le corrigé</summary><pre>${teinte(l.sol)}</pre></details>`;h+=apresTest(l,{T,R,det})}
  o.innerHTML=h}
 
 $('#fl').innerHTML=Array.from({length:46},(_,i)=>{const a=i*2.4,r=9*Math.sqrt(i),x=236+r*1.5*Math.cos(a),y=78+r*1.1*Math.sin(a);return`<g transform="translate(${x|0} ${y|0}) rotate(${i*47%360})"><path d="M0 0C-13-7-9-19 0-20 9-19 13-7 0 0" fill="${['#c2185b','#d63a7a','#9c0f4a'][i%3]}"/><path d="M0 0C13-4 19 6 13 13 5 16-2 9 0 0" fill="${['#d63a7a','#e35d95','#c2185b'][i%3]}"/><path d="M0 0C-2 11-12 15-17 8-18-1-8-5 0 0" fill="${['#e35d95','#c2185b','#d63a7a'][i%3]}"/><circle r="2.4" fill="#fff6c9"/></g>`}).join('');
@@ -774,7 +867,9 @@ const api=o=>fetch(API,{method:'POST',body:JSON.stringify(o),signal:AbortSignal.
 const lire=c=>{try{return JSON.parse(localStorage.getItem(KEY0+':'+c))}catch(e){return null}};
 const etatS=t=>{const e=$('#sv');if(e)e.textContent=t};
 const heure=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-const paquet=()=>{let e=JSON.stringify(S);if(e.length>40000)e=JSON.stringify({...S,code:Object.fromEntries(Object.entries(S.code).map(([k,v])=>[k,String(v).slice(0,2000)]))});return{a:'envoyer',jeton:SES.jeton,etat:e,pct:Object.fromEntries(L.map(l=>[l.id,pct(l)]))}};
+const paquet=()=>{let e=JSON.stringify(S);if(e.length>40000)e=JSON.stringify({...S,code:Object.fromEntries(Object.entries(S.code).map(([k,v])=>[k,String(v).slice(0,2000)]))});return{a:'envoyer',m:MOD.id,jeton:SES.jeton,etat:e,pct:Object.fromEntries(L.map(l=>[l.id,pct(l)]))}};
+// Un script Google d'avant le LMD rangerait ce travail à la place de celui du LDD : on attend sa mise à jour
+const vieux=r=>MOD.id!='ldd'&&!(r.v>=2);
 // Garde le travail le plus avancé entre ce navigateur et celui du professeur
 const avance=(a,b)=>{if(!a||!b)return a||b;const x=total(a),y=total(b);return x>y||x==y&&(a.m||0)>=(b.m||0)?a:b};
 const complet=o=>o?{...VIDE(),...migre(o)}:null;
@@ -784,14 +879,14 @@ const lireSes=()=>{for(const m of['sessionStorage','localStorage'])try{const o=J
 const oublier=()=>{for(const m of['sessionStorage','localStorage'])try{window[m].removeItem('ldd-ses')}catch(e){}};
 const retenir=(o,m)=>{oublier();try{window[m].setItem('ldd-ses',JSON.stringify({jeton:o.jeton,id:o.id,nom:o.nom,classe:o.classe}))}catch(e){}};
 async function entrer(o,m){const loc=complet(lire(o.id));let r;
- try{r=await api({a:'entrer',jeton:o.jeton})}catch(e){if(!loc)return FAUTES.net}
+ try{r=await api({a:'entrer',m:MOD.id,jeton:o.jeton})}catch(e){if(!loc)return FAUTES.net}
  if(r&&!r.ok){if(r.e=='jeton')oublier();return FAUTES[r.e]||FAUTES.x}
  SES=r?{jeton:r.jeton,id:r.id,nom:r.nom,classe:r.classe}:o;KEY=KEY0+':'+SES.id;retenir(SES,m);
- LIE=!!r;S=avance(loc,r?.etat?complet(JSON.parse(r.etat)):null)||VIDE();pied();route();plan(3);if(r?.provisoire)fenMdp(true);return''}
+ if(r&&vieux(r))r={...r,etat:'',ancien:1};LIE=!!r&&!r.ancien;S=avance(loc,r?.etat?complet(JSON.parse(r.etat)):null)||VIDE();pied();route();plan(3);if(r?.provisoire)fenMdp(true);return''}
 function plan(s){if(!SES)return;SALE=true;if(!minut)minut=setTimeout(envoyer,s*1000)}
 async function envoyer(){minut=0;if(!SES||OCC)return;OCC=true;const c=SES.jeton,moi=()=>SES&&SES.jeton==c;let fini=false;
  const ok=r=>{if(r.ok)return;if(r.e=='jeton'&&moi())fini=true;throw 0};
- try{if(!LIE){const r=await api({a:'entrer',jeton:c});if(!moi())return;ok(r);const d=r.etat?complet(JSON.parse(r.etat)):null,g=avance(S,d);LIE=true;if(g!==S){S=g;route()}}
+ try{if(!LIE){const r=await api({a:'entrer',m:MOD.id,jeton:c});if(!moi())return;ok(r);if(vieux(r))throw 0;const d=r.etat?complet(JSON.parse(r.etat)):null,g=avance(S,d);LIE=true;if(g!==S){S=g;route()}}
   SALE=false;const r=await api(paquet());ok(r);if(moi())etatS('Enregistré à '+heure())}
  catch(e){if(moi()){SALE=true;etatS('Hors connexion : ton travail est gardé ici')}}
  finally{OCC=false;if(fini){sortir();fen(1,FAUTES.jeton)}else if(SALE&&!minut)minut=setTimeout(envoyer,45000)}}
@@ -802,15 +897,15 @@ if(SID){addEventListener('pagehide',partir);document.addEventListener('visibilit
 for(const t of['pointerdown','keydown','scroll'])addEventListener(t,()=>{actif=Date.now()},{passive:true});
 setInterval(()=>{if(document.hidden||Date.now()-actif>60000||SID&&!SES||!free(cur))return;S.tp[cur.id]=(S.tp[cur.id]||0)+15;save()},15000);
 // Page d'accueil avant la connexion
-function accueil(){doors();$('#lesson').innerHTML=`<div class="wrap acc"><div><h2>Apprends à créer une base de données</h2><p>Tu prévois ce que fera la base, tu vérifies, puis tu écris ton code SQL. Chaque erreur est expliquée.</p><div class="lv"><button class="go" id="a0">Créer mon compte</button><button id="a1">Se connecter</button></div></div>
-<ul><li><b>Sept portes</b>De la relation entre deux tables à l'extension d'une base, comme au bac.</li><li><b>Ton travail te suit</b>Tu le retrouves sur l'ordinateur du lycée et sur ton téléphone.</li><li><b>Ton professeur t'aide</b>Il voit où tu bloques et le code que tu as écrit.</li></ul></div>`;
+function accueil(){doors();$('#lesson').innerHTML=`<div class="wrap acc"><div><h2>${MOD.accT}</h2><p>Tu prévois ce que fera la base, tu vérifies, puis tu écris ton code SQL. Chaque erreur est expliquée.</p><div class="lv"><button class="go" id="a0">Créer mon compte</button><button id="a1">Se connecter</button></div></div>
+<ul><li><b>${MOD.nb[0].toUpperCase()+MOD.nb.slice(1)} portes</b>${MOD.acc}</li><li><b>Ton travail te suit</b>Tu le retrouves sur l'ordinateur du lycée et sur ton téléphone.</li><li><b>Ton professeur t'aide</b>Il voit où tu bloques et le code que tu as écrit.</li><li><b>Un seul compte</b>Le même compte ouvre aussi le <a href="${MOD.autre.u}${location.search}">site du ${MOD.autre.t}</a>.</li></ul></div>`;
  $('#a0').onclick=()=>fen(0);$('#a1').onclick=()=>fen(1)}
 // Fenêtre de connexion : 0 créer un compte, 1 se connecter
 let CL=null;const DLG=document.createElement('dialog');DLG.className='fen';DLG.setAttribute('aria-labelledby','ft');document.body.append(DLG);
 DLG.addEventListener('click',e=>{if(e.target==DLG&&!DLG.dataset.oblige)DLG.close()});DLG.addEventListener('cancel',e=>{if(DLG.dataset.oblige)e.preventDefault()});
 const OEIL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
 const champ=(n,t,a='',aide='')=>`<div class="ch"><label for="f_${n}">${t}</label>${a.includes('password')?`<span class="oe"><input id="f_${n}" name="${n}" required maxlength="60" ${a}><button type="button" aria-label="Afficher le mot de passe" aria-pressed="false">${OEIL}</button></span>`:`<input id="f_${n}" name="${n}" required ${a}>`}${aide?`<small>${aide}</small>`:''}</div>`;
-function cadre(h,oblige){DLG.innerHTML=`<div class="fg" aria-hidden="true"><i class="pt"></i><b>Sept portes SQL</b><span>Le LDD, comme au bac</span></div><div class="fd">${oblige?'':'<button class="x" aria-label="Fermer">×</button>'}${h}</div>`;if(oblige)DLG.dataset.oblige=1;else delete DLG.dataset.oblige;
+function cadre(h,oblige){DLG.innerHTML=`<div class="fg" aria-hidden="true"><i class="pt"></i><b>${MOD.nom}</b><span>${MOD.sous}</span></div><div class="fd">${oblige?'':'<button class="x" aria-label="Fermer">×</button>'}${h}</div>`;if(oblige)DLG.dataset.oblige=1;else delete DLG.dataset.oblige;
  const x=DLG.querySelector('.x');if(x)x.onclick=()=>DLG.close();DLG.querySelectorAll('.oe button').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,v=i.type=='password';i.type=v?'text':'password';b.setAttribute('aria-pressed',v)});if(!DLG.open)DLG.showModal()}
 const occupe=(f,fn)=>{f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.go'),em=DLG.querySelector('.fe');if(b.disabled)return;const t=b.textContent;b.disabled=true;b.textContent='Un instant…';em.textContent='';let m;try{m=await fn()}catch(x){m=FAUTES.net}if(m&&f.isConnected){em.textContent=m;b.disabled=false;b.textContent=t}}};
 function fen(i,mot='',garde={}){cadre(`<div class="on" role="group" aria-label="Compte"><button type="button" aria-pressed="${i==1}">Connexion</button><button type="button" aria-pressed="${i==0}">Inscription</button></div>
@@ -828,13 +923,13 @@ function fenMdp(oblige){cadre(`<h2 id="ft">${oblige?'Choisis ton mot de passe':'
 // Barre du haut : compte de l'élève
 const init=n=>n.split(' ').filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');
 function barre(){let b=$('#barre');if(!b){b=document.createElement('div');b.id='barre';document.body.prepend(b)}
- b.innerHTML=`<div class="wrap"><b>Sept portes SQL</b>${SES?`<span id="sv" role="status"></span><details class="cpt"><summary><i aria-hidden="true">${E(init(SES.nom))}</i><span>${E(SES.nom)}</span></summary><div><p><b>${E(SES.nom)}</b><br>${E(SES.classe||'')}<br>Identifiant : ${E(SES.id)}</p><button id="cm">Changer mon mot de passe</button><button id="chg">Me déconnecter</button></div></details>`:'<button id="b1">Se connecter</button><button id="b0" class="go">Créer mon compte</button>'}</div>`;
+ b.innerHTML=`<div class="wrap"><b>${MOD.nom}</b><a class="aut" href="${MOD.autre.u}${location.search}">Site du ${MOD.autre.t}</a>${SES?`<span id="sv" role="status"></span><details class="cpt"><summary><i aria-hidden="true">${E(init(SES.nom))}</i><span>${E(SES.nom)}</span></summary><div><p><b>${E(SES.nom)}</b><br>${E(SES.classe||'')}<br>Identifiant : ${E(SES.id)}</p><button id="cm">Changer mon mot de passe</button><button id="chg">Me déconnecter</button></div></details>`:'<button id="b1">Se connecter</button><button id="b0" class="go">Créer mon compte</button>'}</div>`;
  if(SES){const d=b.querySelector('details');$('#cm').onclick=()=>{d.open=false;fenMdp(false)};$('#chg').onclick=()=>{sortir();scrollTo(0,0)};document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false})}else{$('#b1').onclick=()=>fen(1);$('#b0').onclick=()=>fen(0)}}
 // Bas de page : avec le lien de suivi, ou sans suivi (fichier à remettre au professeur)
-function pied(){const f=$('footer .wrap');if(SID){barre();f.innerHTML=`<p>${SES?'Ton professeur voit ta progression, ton temps de travail et ton code.':'TP proposé par Zouaghi Mohamed'}</p><a href="suivi.html${location.search}">Espace professeur</a>`;return}
+function pied(){const f=$('footer .wrap');if(SID){barre();f.innerHTML=`<p>${SES?'Ton professeur voit ta progression, ton temps de travail et ton code.':'TP proposé par Zouaghi Mohamed'}</p><a href="${MOD.autre.u}${location.search}">Site du ${MOD.autre.t}</a><a href="suivi.html${location.search}">Espace professeur</a>`;return}
  if(window.claude)return;const b=document.createElement('button');b.textContent='Remettre mon suivi au professeur';$('#reset').before(b);
  b.onclick=()=>{b.remove();const d=document.createElement('form');d.className='rem';d.innerHTML='<label>Nom et prénom <input name="n" required maxlength="60" autocomplete="name"></label><label>Classe <input name="c" required maxlength="20"></label><button>Télécharger le fichier</button><span role="status"></span>';f.append(d);d.n.focus();
-  d.onsubmit=e=>{e.preventDefault();const nom=d.n.value.trim(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({suivi:'ldd',nom,classe:d.c.value.trim(),date:Date.now(),etat:S})],{type:'application/json'}));a.download='suivi_'+nom.normalize('NFD').replace(/[^A-Za-z0-9]+/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9999);d.querySelector('span').textContent='Donne ce fichier à ton professeur.'}}}
+  d.onsubmit=e=>{e.preventDefault();const nom=d.n.value.trim(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({suivi:MOD.id,nom,classe:d.c.value.trim(),date:Date.now(),etat:S})],{type:'application/json'}));a.download='suivi_'+MOD.court+'_'+nom.normalize('NFD').replace(/[^A-Za-z0-9]+/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9999);d.querySelector('span').textContent='Donne ce fichier à ton professeur.'}}}
 const route=()=>{if(SID&&!SES){accueil();return}if(location.hash=='#prof'&&!SID)PROF=true;show(L.find(l=>'#'+l.id==location.hash)||L[0])};
 let armed=0;$('#reset').onclick=e=>{const b=e.target;if(!armed){armed=1;b.textContent='Confirmer l\'effacement';setTimeout(()=>{armed=0;b.textContent='Effacer mon travail'},4000);return}armed=0;b.textContent='Effacer mon travail';S=VIDE();save();route()};
 // Reprend un travail enregistré avec la première version du site

@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Espace professeur : Dix portes SQL</title>
+<meta name="suivi" content="AKfycbzN2jZFHbkOrDOMoNHXFb7uQ96QuaqRokpU9URf8vOZ2r7lr06dGqyCrfGpNSzIF55F-g">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Tableau de bord du professeur pour suivre chaque élève sur le site Dix portes SQL : le LMD. Progression par porte, élèves à aider, essais, temps de travail, code écrit, erreurs de la classe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Great+Vibes&family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--b:#0b4f9c;--b2:#083a75;--pale:#e8f2fc;--rose:#b3165f;--ink:#14263d;--mut:#4a5d74;--ok:#1b7f3b;--no:#b3261e;--line:#b9cbe0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,sans-serif}
+h1,h2,h3{font-family:"El Messiri",Georgia,serif;line-height:1.15;margin:0;color:var(--b)}h2{font-size:28px;margin-bottom:12px;outline:0}h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:75ch}code,pre{font-family:"Source Code Pro",Consolas,monospace}code{background:var(--pale);padding:1px 5px;border-radius:4px;font-size:.9em}a{color:var(--b);font-weight:600}
+.wrap{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}.scroll{overflow-x:auto}
+button,select,input{font:inherit}button,.btn{display:inline-flex;align-items:center;cursor:pointer;min-height:44px;border-radius:8px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:600;padding:6px 16px}button.go{background:var(--b);color:#fff}button:disabled{opacity:.6;cursor:default}
+input:not([type=checkbox]):not([type=file]),select{min-height:44px;border:1px solid #6b7d92;border-radius:8px;padding:4px 10px;background:#fff;color:var(--ink);max-width:100%}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.aut{color:var(--b);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+#barre{border-bottom:1px solid var(--line);background:#fff}#barre .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:66px;padding-top:8px;padding-bottom:8px}#barre b.mq{font:700 22px "El Messiri",Georgia,serif;color:var(--b)}#barre b.mq small{display:block;font:600 14px "Source Sans 3",Arial,sans-serif;color:var(--mut)}
+#menu{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1 1 0}#menu a{padding:10px 14px;border-radius:8px;text-decoration:none}#menu a[aria-current]{background:var(--pale);color:var(--b2)}#etat{margin:0 0 0 auto;font-size:15px;color:var(--mut)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.dg{border-color:var(--no);color:var(--no)}.er{color:var(--no);font-weight:600;margin:8px 0;min-height:26px}
+.porte{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);max-width:820px;margin:20px auto 34px;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(20,38,61,.14)}.fg{background:linear-gradient(#5fb0e6,#d8eefb 78%,#fff 78.2%);display:grid;place-items:end center;padding:36px 20px 40px}.pt{display:block;width:150px;height:235px;border-radius:999px 999px 0 0;border:9px solid #d9c7a3;border-bottom:0;background:radial-gradient(circle,#06254b 0 2px,transparent 2.6px) 0 0/14px 16px,linear-gradient(90deg,#1565bd 49%,#06254b 49% 51%,#0b4f9c 51%)}
+.fd{padding:38px clamp(20px,5vw,48px)}.fd h1{font-size:32px;margin-bottom:10px}.fd label{font-weight:600;display:block;margin-bottom:4px}.fd input{width:100%;min-height:50px!important}.fd .go{width:100%;min-height:50px;justify-content:center}.oe{position:relative;display:block}.oe input{padding-right:54px!important}.oe button{position:absolute;right:2px;top:3px;width:44px;padding:10px;border:0;background:none;color:var(--mut)}.oe [aria-pressed=true]{color:var(--b)}.oe svg{width:24px}@media(max-width:700px){.porte{grid-template-columns:minmax(0,1fr)}.fg{display:none}}
+#dlg{border:0;border-radius:16px;padding:28px;width:min(520px,calc(100vw - 24px));color:var(--ink);box-shadow:0 30px 80px rgba(6,37,75,.45)}#dlg::backdrop{background:rgba(6,37,75,.62)}.idt{font:600 25px "Source Code Pro",monospace;background:var(--pale);border-radius:10px;padding:14px;text-align:center}
+#fc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px}#fc label{font-weight:600}#fc .er{width:100%;margin:0}.lien{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;max-width:none;overflow-wrap:anywhere}.cla{border-collapse:collapse;min-width:640px}.cla th,.cla td{text-align:left;padding:10px 26px 10px 0;border-bottom:1px solid var(--line)}.cla code{font-size:21px;letter-spacing:.08em}.cla button{margin-right:8px}
+main{padding:28px 0 56px}main section{margin-top:36px}
+.outils{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:18px}.outils label{display:flex;align-items:center;gap:8px;font-weight:600}
+.bilan{font-size:20px}.nt{color:var(--mut);font-size:15px}.vide{font-size:19px}
+.aid{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 32px}.aid li{padding:9px 0;border-bottom:1px solid var(--line)}.aid span{display:block}@media(max-width:400px){.aid{grid-template-columns:1fr}}
+.tr{display:block;height:7px;border-radius:9px;background:#d5e1ee;overflow:hidden}.tr b{display:block;height:100%;background:var(--b);border-radius:9px}.tr.full b{background:var(--ok)}
+.gr{border-collapse:separate;border-spacing:0;width:100%;min-width:1060px;font-size:16px}.gr th,.gr td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.gr thead th{background:var(--pale);color:var(--b2);font-size:15px;white-space:nowrap}
+.gr tr>th:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:150px;font-weight:600}.gr thead tr>th:first-child{background:var(--pale)}.gr th small{display:block;font-weight:400;color:var(--mut)}
+.gr td.p{min-width:84px}.gr td.p span{display:block;font-variant-numeric:tabular-nums;margin-bottom:3px;white-space:nowrap}.gr td.f span{font-weight:700}.gr .t{font-weight:700;white-space:nowrap}.gr tfoot th,.gr tfoot td{border-top:2px solid var(--b);font-weight:700}
+.deuxc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px;margin-bottom:14px}@media(max-width:760px){.deuxc{grid-template-columns:minmax(0,1fr)}}
+.bl{list-style:none;margin:0;padding:0}.bl li{padding:10px 0;border-bottom:1px solid var(--line)}.bl p{margin:0;overflow-wrap:anywhere}.bl small{color:var(--mut);font-size:15px}.ligne{display:flex;align-items:center;gap:12px}.ligne .tr{flex:1;height:10px}.ligne span{min-width:74px;text-align:right;font-weight:600}
+.po{border-top:1px solid var(--line);padding-top:18px;margin-top:22px!important}.po h3{display:flex;justify-content:space-between;gap:12px}.po .tr{margin-bottom:10px}.al{background:#fde4e2;color:#7d1510;font-weight:600;border-radius:8px;padding:10px 14px}
+details{margin-top:6px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;color:var(--b)}pre{margin:0 0 10px;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;line-height:1.5;overflow:auto;max-height:420px}
+.c1{color:#008000}.c2{color:#a31515}.c3{color:#0000ff}.c4{color:#098658}.c5{color:#7a3e9d}.key{text-decoration:underline;color:#0b4f9c}.br{color:#6b7885}
+#fm,#pm{color:var(--no);font-weight:600;margin:8px 0}#pf{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}#pf label{flex:1;min-width:240px;font-weight:600}#pf input{width:100%}
+ol{padding-left:24px;max-width:75ch}ol li{margin-bottom:8px}
+@media(max-width:700px){#menu{flex-basis:100%}}
+</style></head><body>
+<div id="barre"><div class="wrap"><b class="mq">Dix portes SQL<small>Espace professeur, LMD</small></b><a class="aut" id="aut" href="../sql-ldd/suivi.html">Suivi du LDD</a><nav id="menu" aria-label="Espace professeur" hidden><a href="#" id="nel">Élèves</a><a href="#classes" id="ncl">Classes</a><p id="etat" role="status"></p><button id="act2">Actualiser</button><button id="csv">Exporter pour Excel</button><button id="quit">Se déconnecter</button></nav></div></div>
+<main><div id="acc" class="wrap">
+<div class="porte"><div class="fg" aria-hidden="true"><i class="pt"></i></div><div class="fd"><h1>Espace professeur</h1>
+<form id="log"><p>Suivez vos élèves, aidez ceux qui bloquent et gérez vos classes.</p><label for="mp">Mot de passe</label><span class="oe"><input id="mp" name="p" type="password" required autocomplete="current-password"><button type="button" id="oeil" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button></span><p id="em" class="er" role="alert"></p><button class="go">Se connecter</button><p class="nt" style="margin-top:14px">Mot de passe oublié ? Dans votre feuille Google : Suivi LDD > Choisir mon mot de passe professeur.</p></form>
+<p id="pose">Ce site n'est pas encore relié à votre feuille Google. Suivez l'installation ci-dessous, ou découvrez l'espace avec des élèves inventés.</p>
+<p style="margin-top:18px"><button id="exe">Voir une classe d'exemple</button></p><p><a href="index.html">Aller au site des élèves</a></p></div></div>
+<details><summary>Ouvrir les fichiers remis par des élèves</summary><p>Si le site est utilisé sans compte, l'élève clique en bas de page sur « Remettre mon suivi au professeur » et vous donne son fichier. Vous pouvez en choisir plusieurs.</p><p><input type="file" id="fi" accept=".json,application/json" multiple aria-label="Fichiers de suivi des élèves"></p><p id="fm" role="alert"></p></details>
+<details id="inst"><summary>Installation avec Google Sheets</summary><ol>
+<li>Créez une feuille Google Sheets, puis ouvrez <b>Extensions > Apps Script</b>. Effacez le contenu, collez le script ci-dessous et enregistrez.</li>
+<li>Rechargez la feuille. Dans le menu <b>Suivi LDD</b>, choisissez <b>Choisir mon mot de passe professeur</b> et acceptez l'autorisation demandée par Google.</li>
+<li>Dans Apps Script : <b>Déployer > Nouveau déploiement > Application Web</b>. Exécuter en tant que : <b>Moi</b>. Accès : <b>Tout le monde</b>. Copiez l'adresse qui finit par /exec et collez-la ici.</li></ol>
+<form id="pf"><label>Adresse de l'application Web<input name="u" required autocomplete="off"></label><button class="go">Relier</button></form><p id="pm" role="alert"></p><p><button id="cg">Copier le script</button></p><pre id="gs"></pre></details>
+</div><div id="vue"></div></main><dialog id="dlg"></dialog>
+<script>
+{
+const GS="/** @OnlyCurrentDoc */\n// Comptes et suivi des élèves : sites du LDD et du LMD. À coller dans Extensions > Apps Script d'une feuille Google Sheets.\nvar PORTES = ['relation', 'creation', 'contrainte', 'etrangere', 'erreur', 'modification', 'bac'];\nvar PORTES_LMD = ['maj', 'selection', 'condition', 'date', 'jointure', 'agregat', 'groupe', 'imbriquee', 'passage', 'bac'];\nvar LETTRES = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';\n\nfunction onOpen() {\n  SpreadsheetApp.getUi().createMenu('Suivi LDD')\n    .addItem('Choisir mon mot de passe professeur', 'motDePasseProf')\n    .addToUi();\n}\n\n// ---------- Feuilles ----------\nfunction classeur() { return SpreadsheetApp.getActiveSpreadsheet(); }\nfunction feuilleClasses() { return feuille('Classes', ['Classe', 'Code de classe']); }\nfunction feuilleEleves() { return feuille('Eleves', ['Classe', 'Nom', 'Prénom', 'Identifiant', 'Inscrit le', 'Sel', 'Empreinte', 'Jeton']); }\n// m vaut 'lmd' pour le site du LMD ; sinon, c'est le LDD\nfunction portes(m) { return m === 'lmd' ? PORTES_LMD : PORTES; }\nfunction nomSuivi(m) { return m === 'lmd' ? 'Suivi LMD' : 'Suivi'; }\nfunction feuilleSuivi(m) { return feuille(nomSuivi(m), ['Jeton', 'Dernier envoi'].concat(portes(m), ['Etat'])); }\n// Lecture seule : ne crée pas la feuille\nfunction suivis(m, large) { var f = classeur().getSheetByName(nomSuivi(m)); return f ? lignes(f, large) : []; }\nfunction preparer() { feuilleClasses(); feuilleEleves(); feuilleSuivi('ldd'); feuilleSuivi('lmd'); secret('poivre'); }\n\nfunction feuille(nom, titres) {\n  var f = classeur().getSheetByName(nom) || classeur().insertSheet(nom);\n  if (f.getLastRow() < 2 && f.getRange(1, 1, 1, titres.length).getValues()[0].join() !== titres.join()) {\n    f.getRange(1, 1, 1, titres.length).setValues([titres]).setFontWeight('bold');\n    f.setFrozenRows(1);\n  }\n  return f;\n}\nfunction lignes(f, large) {\n  var n = f.getLastRow() - 1;\n  return n < 1 ? [] : f.getRange(2, 1, n, large).getValues();\n}\n// Tout est écrit comme du texte : « 4E1 » ne devient pas un nombre\nfunction ecrire(f, r, l) { f.getRange(r, 1, 1, l.length).setNumberFormat('@').setValues([l]); }\n\nfunction classes() {\n  return lignes(feuilleClasses(), 2).map(function (l, i) { return { ligne: i + 2, classe: String(l[0]).trim(), code: String(l[1]).trim() }; })\n    .filter(function (c) { return c.classe; });\n}\nfunction eleves() {\n  return lignes(feuilleEleves(), 8).map(function (l, i) {\n    return { ligne: i + 2, classe: String(l[0]), nom: String(l[1]), prenom: String(l[2]), id: String(l[3]), le: String(l[4]), sel: String(l[5]), emp: String(l[6]), jeton: String(l[7]) };\n  }).filter(function (x) { return x.id; });\n}\nfunction garder(x) { ecrire(feuilleEleves(), x.ligne, [x.classe, x.nom, x.prenom, x.id, x.le, x.sel, x.emp, x.jeton]); }\nfunction trouver(champ, v) { return v ? eleves().filter(function (x) { return x[champ] === v; })[0] : null; }\n\n// ---------- Mots de passe : la feuille contient une empreinte, jamais le mot de passe ----------\nfunction secret(nom) {\n  var p = PropertiesService.getScriptProperties(), c = p.getProperty(nom);\n  if (!c) { c = alea(); p.setProperty(nom, c); }\n  return c;\n}\nfunction alea() { return Utilities.getUuid().replace(/-/g, ''); }\nfunction code(n) {\n  var h = alea() + alea(), c = '';\n  for (var i = 0; i < n; i++) c += LETTRES[parseInt(h.substr(i * 2, 2), 16) % LETTRES.length];\n  return c;\n}\nfunction b64(t) { return Utilities.base64Encode(t, Utilities.Charset.UTF_8); }\nfunction empreinte(sel, mdp) { return Utilities.base64Encode(Utilities.computeHmacSha256Signature(sel + ':' + mdp, secret('poivre'), Utilities.Charset.UTF_8)); }\nfunction mdpBon(m) { return typeof m === 'string' && m.length >= 6 && m.length <= 60; }\n// H : mot de passe choisi par l'élève ; P : mot de passe provisoire donné par le professeur\nfunction poserMdp(x, mdp, type) { x.sel = 'S' + alea(); x.emp = type + empreinte(x.sel, mdp); }\nfunction mdpJuste(x, mdp) { return x.emp.length > 1 && x.emp.slice(1) === empreinte(x.sel, String(mdp || '')); }\n// Au plus max essais en 15 minutes\nfunction limite(k, max, fn) {\n  var c = CacheService.getScriptCache(), n = Number(c.get(k)) || 0;\n  if (n >= max) return { ok: false, e: 'essais' };\n  var r = fn();\n  if (r.ok) c.remove(k); else c.put(k, String(n + 1), 900);\n  return r;\n}\n\nfunction motDePasseProf() {\n  var ui = SpreadsheetApp.getUi(), r = ui.prompt('Mot de passe professeur', 'Choisissez un mot de passe d\\'au moins 8 caractères. Il ouvre votre espace professeur sur le site.', ui.ButtonSet.OK_CANCEL);\n  if (r.getSelectedButton() !== ui.Button.OK) return;\n  var m = r.getResponseText().trim();\n  if (m.length < 8) { ui.alert('Ce mot de passe est trop court. Rien n\\'a changé.'); return; }\n  preparer();\n  var sel = alea();\n  PropertiesService.getScriptProperties().setProperty('prof', sel + ' ' + empreinte(sel, m));\n  secret('poivre');\n  ui.alert('Mot de passe enregistré. Vous pouvez ouvrir votre espace professeur.');\n}\n\n// ---------- Élèves ----------\nfunction simple(t) { return String(t).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^\\p{L}]+/gu, ' ').trim(); }\nfunction identite(x) { return simple(x.nom) + '|' + simple(x.prenom) + '|' + x.classe; }\n// Un nom commence par une lettre : il ne peut pas devenir une formule dans la feuille\nfunction nomPropre(t) {\n  t = String(t || '').replace(/\\u2019/g, \"'\").replace(/\\s+/g, ' ').trim();\n  return /^\\p{L}[\\p{L}\\p{M}' .-]{0,39}$/u.test(t) ? t : '';\n}\nfunction nouvelId(prenom, nom, tous) {\n  var l = function (t) { return simple(t).replace(/[^a-z]/g, ''); }, b = (l(prenom) + '.' + l(nom)).replace(/^\\.|\\.$/g, '').slice(0, 40) || 'eleve', id = b, n = 1;\n  while (tous.some(function (x) { return x.id === id; })) id = b + (++n);\n  return id;\n}\n// v : 2 annonce que le script connaît aussi le site du LMD\nfunction session(x) { return { ok: true, v: 2, jeton: x.jeton, id: x.id, nom: x.prenom + ' ' + x.nom, classe: x.classe, provisoire: x.emp[0] === 'P' }; }\n\nfunction inscrire(d) {\n  var x = { nom: nomPropre(d.nom), prenom: nomPropre(d.prenom), le: new Date().toISOString(), jeton: 'J' + alea() };\n  if (!x.nom || !x.prenom) return { ok: false, e: 'nom' };\n  if (!mdpBon(d.mdp)) return { ok: false, e: 'mdp' };\n  var c = classes().filter(function (y) { return y.classe === String(d.classe) && y.code; })[0];\n  if (!c || c.code !== String(d.code || '').trim().toUpperCase()) return { ok: false, e: 'classe' };\n  x.classe = c.classe;\n  var tous = eleves();\n  if (tous.some(function (y) { return identite(y) === identite(x); })) return { ok: false, e: 'existe' };\n  if (tous.length >= 400) return { ok: false, e: 'plein' };\n  x.id = nouvelId(x.prenom, x.nom, tous);\n  poserMdp(x, d.mdp, 'H');\n  x.ligne = feuilleEleves().getLastRow() + 1;\n  garder(x);\n  SpreadsheetApp.flush();\n  return session(x);\n}\nfunction connecter(d) {\n  var id = String(d.id || '').trim().toLowerCase().slice(0, 60);\n  return limite('eleve:' + b64(id), 10, function () {\n    var x = trouver('id', id);\n    return x && mdpJuste(x, d.mdp) ? session(x) : { ok: false, e: 'acces' };\n  });\n}\n// Un nouveau jeton ferme les autres connexions de l'élève ; son travail suit\nfunction changerJeton(x) {\n  var a = x.jeton;\n  x.jeton = 'J' + alea();\n  ['ldd', 'lmd'].forEach(function (m) {\n    suivis(m, 1).forEach(function (l, i) { if (l[0] === a) feuilleSuivi(m).getRange(i + 2, 1, 1, 1).setValues([[x.jeton]]); });\n  });\n}\nfunction changer(d) {\n  var x = trouver('jeton', String(d.jeton || ''));\n  if (!x) return { ok: false, e: 'jeton' };\n  if (!mdpBon(d.mdp)) return { ok: false, e: 'mdp' };\n  return limite('eleve:' + b64(x.id), 10, function () {\n    if (!mdpJuste(x, d.ancien)) return { ok: false, e: 'ancien' };\n    if (d.mdp === d.ancien) return { ok: false, e: 'meme' };\n    poserMdp(x, d.mdp, 'H'); changerJeton(x); garder(x); SpreadsheetApp.flush();\n    return session(x);\n  });\n}\n\n// ---------- Professeur ----------\nfunction entrerProf(d) {\n  var p = PropertiesService.getScriptProperties().getProperty('prof');\n  if (!p) return { ok: false, e: 'installation' };\n  return limite('prof', 20, function () {\n    p = p.split(' ');\n    if (empreinte(p[0], String(d.mdp || '').trim()) !== p[1]) return { ok: false, e: 'acces' };\n    var s = 'P' + alea();\n    CacheService.getScriptCache().put('session:' + s, p[0], 21600);\n    return { ok: true, session: s };\n  });\n}\n// La session dure 6 heures et s'arrête si le mot de passe professeur change\nfunction estProf(s) {\n  var p = PropertiesService.getScriptProperties().getProperty('prof');\n  return !!p && /^P\\w{32}$/.test(String(s)) && CacheService.getScriptCache().get('session:' + s) === p.split(' ')[0];\n}\nvar PROF = {\n  sortir: function (d) { CacheService.getScriptCache().remove('session:' + d.session); return { ok: true }; },\n  lire: function (d) {\n    var par = {}, S = portes(d.m).length + 2;\n    suivis(d.m, S + 1).forEach(function (l) { par[l[0]] = l; });\n    return { ok: true, v: 2, classes: classes().map(function (c) { return { classe: c.classe, code: c.code }; }), eleves: eleves().map(function (x) {\n      var l = par[x.jeton];\n      return { id: x.id, classe: x.classe, nom: x.nom + ' ' + x.prenom, vu: l ? new Date(l[1]).getTime() : 0, etat: l ? l[S] : '' };\n    }) };\n  },\n  // Ajoute une classe, ou change son code si elle existe\n  classe: function (d) {\n    var n = String(d.nom || '').replace(/\\s+/g, ' ').trim(), f = feuilleClasses(), tous = classes();\n    if (!/^[\\p{L}\\p{N}][\\p{L}\\p{N} ._-]{0,29}$/u.test(n)) return { ok: false, e: 'nomclasse' };\n    var c = tous.filter(function (y) { return y.classe.toLowerCase() === n.toLowerCase(); })[0];\n    if (!c && tous.length >= 40) return { ok: false, e: 'plein' };\n    ecrire(f, c ? c.ligne : f.getLastRow() + 1, [c ? c.classe : n, 'C' + code(5)]);\n    return { ok: true };\n  },\n  // Ferme les inscriptions : les élèves déjà inscrits gardent leur compte\n  fermer: function (d) {\n    var c = classes().filter(function (y) { return y.classe === String(d.nom); })[0];\n    if (!c) return { ok: false, e: 'format' };\n    ecrire(feuilleClasses(), c.ligne, [c.classe, '']);\n    return { ok: true };\n  },\n  provisoire: function (d) {\n    var x = trouver('id', String(d.id || '')), m = code(8).toLowerCase();\n    if (!x) return { ok: false, e: 'jeton' };\n    poserMdp(x, m, 'P'); changerJeton(x); garder(x);\n    CacheService.getScriptCache().remove('eleve:' + b64(x.id));\n    return { ok: true, mdp: m };\n  },\n  supprimer: function (d) {\n    var x = trouver('id', String(d.id || ''));\n    if (!x) return { ok: false, e: 'jeton' };\n    ['ldd', 'lmd'].forEach(function (m) {\n      var i = suivis(m, 1).map(function (l) { return l[0]; }).indexOf(x.jeton);\n      if (i >= 0) feuilleSuivi(m).deleteRow(i + 2);\n    });\n    feuilleEleves().deleteRow(x.ligne);\n    return { ok: true };\n  }\n};\n\n// ---------- Réception ----------\nfunction avecVerrou(fn) {\n  var v = LockService.getScriptLock();\n  try { v.waitLock(20000); } catch (x) { return { ok: false, e: 'occupe' }; }\n  try { var r = fn(); SpreadsheetApp.flush(); return r; } finally { v.releaseLock(); }\n}\nfunction doGet() { return ContentService.createTextOutput('Le suivi fonctionne.'); }\nfunction doPost(e) {\n  var d, r;\n  try { d = JSON.parse(e.postData.contents); } catch (x) { }\n  r = d && typeof d.a === 'string' ? traiter(d) : { ok: false, e: 'format' };\n  return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);\n}\nfunction traiter(d) {\n  if (d.a === 'classes') return { ok: true, classes: classes().filter(function (c) { return c.code; }).map(function (c) { return c.classe; }) };\n  if (d.a === 'inscrire') return avecVerrou(function () { return inscrire(d); });\n  if (d.a === 'connecter') return connecter(d);\n  if (d.a === 'changer') return avecVerrou(function () { return changer(d); });\n  if (d.a === 'prof') return entrerProf(d);\n  if (d.session !== undefined) {\n    if (!estProf(d.session)) return { ok: false, e: 'session' };\n    if (!Object.prototype.hasOwnProperty.call(PROF, d.a)) return { ok: false, e: 'format' };\n    return d.a === 'lire' ? PROF.lire(d) : avecVerrou(function () { return PROF[d.a](d); });\n  }\n  if (d.a !== 'entrer' && d.a !== 'envoyer') return { ok: false, e: 'format' };\n\n  // Un élève ne lit et n'écrit que son propre travail\n  var moi = trouver('jeton', String(d.jeton || '')), S = portes(d.m).length + 2;\n  if (!moi) return { ok: false, e: 'jeton' };\n  if (d.a === 'entrer') {\n    var t = suivis(d.m, S + 1).filter(function (l) { return l[0] === moi.jeton; })[0], s = session(moi);\n    s.etat = t ? String(t[S]) : '';\n    return s;\n  }\n  var etat = String(d.etat || '');\n  try { if (etat.length > 45000 || etat[0] !== '{') throw 0; JSON.parse(etat); } catch (x) { return { ok: false, e: 'format' }; }\n  var ligne = [moi.jeton, new Date()].concat(portes(d.m).map(function (p) {\n    return Math.max(0, Math.min(100, Math.round(Number(d.pct && d.pct[p]) || 0)));\n  }), [etat]);\n  return avecVerrou(function () {\n    if (!trouver('jeton', moi.jeton)) return { ok: false, e: 'jeton' };\n    var f = feuilleSuivi(d.m), i = lignes(f, 1).map(function (l) { return l[0]; }).indexOf(moi.jeton);\n    f.getRange(i < 0 ? f.getLastRow() + 1 : i + 2, 1, 1, ligne.length).setValues([ligne]);\n    return { ok: true };\n  });\n}\n";
+// Ce qui distingue le site du LMD de celui du LDD
+const MOD={id:'lmd',cle:'portes-lmd-v1',nom:'Dix portes SQL',court:'LMD',nb:'dix',sous:'Le LMD, comme au bac',
+accT:'Apprends à interroger une base de données',acc:'De INSERT aux requêtes imbriquées : dates, agrégats, jointures et groupes, comme au bac.',
+bilan:'Tu sais mettre à jour des données, choisir des lignes, calculer avec les dates et les agrégats, relier des tables, et passer d\'une jointure à une requête imbriquée.',
+autre:{t:'LDD',u:'../sql-ldd/',m:'Besoin de revoir les clés, les contraintes ou ALTER TABLE ?',b:'Ouvrir les sept portes du LDD'},
+suite:[['PHP et MySQL','Relier un formulaire à la base'],['Sujet complet','S\'entraîner sur un sujet entier du bac']]};
+// ---------------------------------------------------------------
+// Mini SGBD : il comprend le LDD de l'annexe (CREATE, ALTER, DROP)
+// et INSERT, UPDATE, DELETE pour vérifier les contraintes.
+// Les numéros d'erreur sont ceux que phpMyAdmin affiche.
+// ---------------------------------------------------------------
+const Sgbd=(()=>{
+class Err extends Error{constructor(no,msg,o={}){super(msg);this.no=no;Object.assign(this,o)}}
+const low=s=>String(s).toLowerCase();
+const plat=s=>low(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const STR=['CHAR','VARCHAR','TEXT'];
+const TYPES=['INT','DECIMAL','CHAR','VARCHAR','TEXT','DATE','TIME','DATETIME'];
+const RES='CREATE TABLE DATABASE ALTER DROP ADD PRIMARY KEY FOREIGN REFERENCES CHECK UNIQUE NOT NULL DEFAULT CONSTRAINT INSERT INTO VALUES UPDATE DELETE FROM WHERE SELECT AND OR IN BETWEEN LIKE IS CASCADE ON SET CHANGE GROUP ORDER BY HAVING LIMIT DISTINCT AS ASC DESC'.split(' ');
+const PROCHE={NOTNULL:'NOT NULL (en deux mots)',NOTNUL:'NOT NULL',REFERENCE:'REFERENCES (avec un S)',REFERANCES:'REFERENCES',REFERENCE_:'REFERENCES',PRIMARYKEY:'PRIMARY KEY (en deux mots)',PRIMARI:'PRIMARY',PRYMARY:'PRIMARY',FORIEGN:'FOREIGN',FOREING:'FOREIGN',AUTOINCREMENT:'AUTO_INCREMENT (avec _)',AUTO:'AUTO_INCREMENT (avec _)',INCREMENT:'AUTO_INCREMENT',CONTRAINT:'CONSTRAINT',CONTRAINTE:'CONSTRAINT',CONSTRAINTE:'CONSTRAINT',DEFAUT:'DEFAULT',UNIQ:'UNIQUE',CHEK:'CHECK',CASCAD:'CASCADE',MODIFIY:'MODIFY',SELCT:'SELECT',SELET:'SELECT',SELECTE:'SELECT',FORM:'FROM',WERE:'WHERE',WHER:'WHERE',DISTINT:'DISTINCT',DISTINC:'DISTINCT',HAVIN:'HAVING',ORDRE:'ORDER',GROUPE:'GROUP',INSER:'INSERT',UPDAT:'UPDATE',DELET:'DELETE',VALUE:'VALUES (avec un S)',BETWEN:'BETWEEN',BETWWEN:'BETWEEN',LIK:'LIKE'};
+
+function lex(src){const T=[];let i=0,ln=1;const R=/(\s+)|(--[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^'\\]|\\.|'')*'|"(?:[^"\\]|\\.|"")*")|(\d+(?:\.\d+)?)|(`[^`]*`|[\p{L}_][\p{L}\p{N}_]*)|(<=|>=|<>|!=|==|&&|\|\||[=<>(),;*+\-\/.%])/uy;
+ while(i<src.length){R.lastIndex=i;const m=R.exec(src);
+  if(!m)throw new Err(1064,/['"]/.test(src[i])?'Guillemet ouvert et jamais fermé.':`Caractère inattendu : ${src[i]}`,{ln,tip:/['"]/.test(src[i])?'Une chaîne commence et finit par une apostrophe.':''});
+  const [t,sp,co,st,nu,id,op]=m;
+  if(st!==undefined)T.push({k:'s',v:t.slice(1,-1).replace(/''|""|\\(.)/g,(x,y)=>y||x[0]),ln});
+  else if(nu!==undefined)T.push({k:'n',v:+nu,ln,raw:nu});
+  else if(id!==undefined)T.push(t[0]=='`'?{k:'i',v:t.slice(1,-1),q:1,ln}:{k:'i',v:t,u:t.toUpperCase(),ln});
+  else if(op!==undefined)T.push({k:'o',v:t,ln});
+  ln+=t.split('\n').length-1;i=R.lastIndex}
+ return T}
+
+// sel : SELECT permis (site du LMD) ; jour : date fixe renvoyée par NOW()
+const OPT={sel:false,jour:null};
+const AG=['COUNT','SUM','AVG','MIN','MAX'],FN={YEAR:1,MONTH:1,DAY:1,DATE:1,LENGTH:1,DATEDIFF:2,ADDDATE:2};
+const HORS={CURDATE:'Écris DATE(NOW()).',CURRENT_DATE:'Écris DATE(NOW()).',DATE_ADD:'Écris ADDDATE(date, nombre de jours).',DATE_SUB:'Écris ADDDATE(date, -nombre de jours).',MOY:'La moyenne s\'écrit AVG.',MOYENNE:'La moyenne s\'écrit AVG.',AVERAGE:'La moyenne s\'écrit AVG.',SOMME:'La somme s\'écrit SUM.',NB:'Le nombre s\'écrit COUNT.'};
+// Texte d'une expression, pour l'en-tête de la colonne
+const enTexte=T=>T.map((t,i)=>{const p=T[i-1],v=t.k=='s'?`'${t.v}'`:t.raw??t.v;return(p&&!(['(','.'].includes(p.v)&&p.k=='o')&&!(t.k=='o'&&['(',')','.',','].includes(t.v)&&!(t.v=='('&&(p.k=='o'||RES.includes(p.u))))?' ':'')+v}).join('');
+class P{constructor(t){this.t=t;this.i=0}
+ get c(){return this.t[this.i]||{k:'e',v:'la fin de la commande',ln:this.t.length?this.t[this.t.length-1].ln:1}}
+ fail(att,tip){const c=this.c,near=c.u&&PROCHE[c.u];throw new Err(1064,`Erreur de syntaxe près de « ${c.v} »${att?' : '+att:''}.`,{ln:c.ln,tip:near?`Écris ${near}.`:tip||''})}
+ is(...w){return w.every((x,j)=>{const t=this.t[this.i+j];return t&&(t.u===x||(t.k=='o'&&t.v===x))})}
+ eat(...w){if(this.is(...w)){this.i+=w.length;return true}return false}
+ need(w,tip){if(!this.eat(...w.split(' ')))this.fail(`on attend ${w}`,tip)}
+ name(q){const c=this.c;if(c.k!='i'||(!c.q&&RES.includes(c.u)))this.fail(`on attend ${q}`);this.i++;return c.v}
+ list(f){this.need('(','Il manque une parenthèse ouvrante.');const r=[f()];while(this.eat(','))r.push(f());this.need(')','Vérifie les virgules et la parenthèse fermante.');return r}
+ lit(){const c=this.c;if(c.k=='s'||c.k=='n'){this.i++;return{e:'v',v:c.v}}if(this.eat('-')){const n=this.c;if(n.k!='n')this.fail('on attend un nombre');this.i++;return{e:'v',v:-n.v}}if(this.eat('NULL'))return{e:'v',v:null};if(this.is('NOW','(')){this.i+=2;this.need(')');return{e:'now'}}
+  if(c.k=='i')this.fail('on attend une valeur',`Un texte s'écrit entre apostrophes : '${c.v}'.`);this.fail('on attend une valeur')}
+ // expressions des CHECK et des WHERE
+ or(){let a=this.and();while(this.eat('OR')||this.eat('||'))a={e:'or',a,b:this.and()};return a}
+ and(){let a=this.not();while(this.eat('AND')||this.eat('&&'))a={e:'and',a,b:this.not()};return a}
+ not(){return this.eat('NOT')?{e:'not',a:this.not()}:this.cmp()}
+ cmp(){const a=this.sum(),c=this.c;
+  if(c.v==='==')this.fail('== n\'existe pas en SQL','L\'égalité s\'écrit avec un seul =.');
+  if(c.k=='o'&&['=','<>','!=','<','>','<=','>='].includes(c.v)){this.i++;if(this.is('ALL'))this.fail('ALL n\'est pas dans l\'annexe','Compare avec (SELECT MAX(...)) ou (SELECT MIN(...)).');if(this.is('ANY')&&this.t[this.i+1]?.v==='('){this.i++;return{e:'any',o:c.v,a,s:this.sous()}}return{e:'cmp',o:c.v,a,b:this.sum()}}
+  if(this.eat('IS')){const n=this.eat('NOT');this.need('NULL');return{e:'null',a,n}}
+  const n=this.eat('NOT');
+  if(this.eat('IN')){if(!this.is('('))this.fail('on attend une parenthèse','Écris IN (valeur1, valeur2).');if(this.t[this.i+1]?.u=='SELECT')return{e:'in',a,n,s:this.sous()};return{e:'in',a,n,l:this.list(()=>this.sum())}}
+  if(this.eat('BETWEEN')){if(this.is('('))this.fail('BETWEEN s\'écrit sans parenthèses','Écris champ BETWEEN 30 AND 100.');const b=this.sum();this.need('AND','BETWEEN s\'écrit avec AND entre les deux bornes.');return{e:'btw',a,n,b,c:this.sum()}}
+  if(this.eat('LIKE'))return{e:'like',a,n,b:this.sum()};
+  if(n)this.fail('on attend IN, BETWEEN ou LIKE');return a}
+ sum(){let a=this.mul();while(this.is('+')||this.is('-')){const o=this.c.v;this.i++;a={e:'ar',o,a,b:this.mul()}}return a}
+ mul(){let a=this.pri();while(this.is('*')||this.is('/')){const o=this.c.v;this.i++;a={e:'ar',o,a,b:this.pri()}}return a}
+ // ( SELECT ... )
+ sous(){this.need('(');const q=this.select();this.need(')','La requête imbriquée se ferme avec une parenthèse.');return q}
+ alias(o){if(this.eat('AS')){const c=this.c;if(c.k=='s'){this.i++;return c.v}return this.name('un alias')}const c=this.c;if(c.k=='i'&&(c.q||!RES.includes(c.u))||o&&c.k=='s'){this.i++;return c.v}return null}
+ select(){const ln=this.c.ln;this.need('SELECT');const q={ln,dis:this.eat('DISTINCT'),it:[],from:[],w:null,g:[],h:null,o:[],l:null};
+  do{if(this.is('FROM'))this.fail('il y a une virgule en trop','Pas de virgule avant FROM.');const s=this.i;if(this.eat('*')){q.it.push({tout:1});continue}if(this.c.k=='i'&&this.t[this.i+1]?.v==='.'&&this.t[this.i+2]?.v==='*'){q.it.push({tout:1,a:this.c.v});this.i+=3;continue}
+   const x=this.or(),n=enTexte(this.t.slice(s,this.i)),imp=!this.is('AS'),a=this.alias(1);q.it.push({x,n:a??(x.e=='c'?x.c:n),al:a,imp:a!==null&&imp})}while(this.eat(','));
+  if(!this.eat('FROM')){if(this.c.k=='e'||this.is(')')||this.is(';'))return q;this.fail('on attend FROM ou une virgule','Sépare les champs par des virgules, puis écris FROM et le nom de la table.')}
+  do{if(this.is('('))this.fail('on attend une table','Dans ce cours, la requête imbriquée se place après WHERE ou HAVING.');const l=this.c.ln,n=this.name('le nom d\'une table');q.from.push({n,ln:l,a:this.alias()??n})}while(this.eat(','));
+  if(['JOIN','INNER','LEFT','RIGHT','NATURAL'].includes(this.c.u)||(['JOIN'].includes(this.t[this.i-1]?.u)))this.fail('JOIN n\'est pas dans l\'annexe','Écris les tables après FROM, séparées par une virgule, et la condition de jointure après WHERE.');
+  if(this.is('ON'))this.fail('ON s\'écrit avec JOIN, qui n\'est pas dans l\'annexe','Écris la condition de jointure après WHERE.');
+  if(this.eat('WHERE'))q.w=this.or();if(this.eat('GROUP')){this.need('BY');do q.g.push(this.sum());while(this.eat(','))}
+  if(this.is('WHERE'))this.fail(q.w?'il y a deux WHERE':'WHERE est mal placé',q.w?'Un seul WHERE : relie les conditions avec AND.':'WHERE s\'écrit avant GROUP BY.');
+  if(this.eat('HAVING'))q.h=this.or();if(this.eat('ORDER')){this.need('BY');do{const x=this.sum(),d=this.eat('DESC');if(!d)this.eat('ASC');q.o.push({x,d})}while(this.eat(','))}
+  for(const w of['WHERE','GROUP','HAVING'])if(this.is(w))this.fail(`${w} est mal placé`,'Ordre des clauses : SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.');
+  if(this.eat('LIMIT')){const f=()=>{const c=this.c;if(c.k!='n')this.fail('on attend un nombre');this.i++;return c.v},a=f();q.l=this.eat(',')?[a,f()]:[0,a]}
+  if(this.is('ORDER')||this.is('WHERE'))this.fail(`${this.c.u} est mal placé`,'LIMIT s\'écrit en dernier.');return q}
+ // Valeur d'un INSERT : un texte sans apostrophes est signalé
+ val(){return this.c.k=='i'&&this.t[this.i+1]?.v!=='('?this.lit():this.sum()}
+ pri(){const c=this.c,f=this.t[this.i+1]?.v==='(';if(this.is('(')&&this.t[this.i+1]?.u=='SELECT')return{e:'sub',s:this.sous()};if(this.eat('(')){const e=this.or();this.need(')');return e}
+  if(c.k=='i'&&!c.q&&f&&AG.includes(c.u)){this.i+=2;let d=false,a=null;if(this.is('*')){if(c.u!='COUNT')this.fail(`${c.u}(*) n'existe pas`,`Écris ${c.u}(champ). Seul COUNT accepte *.`);this.i++}else{d=this.eat('DISTINCT');a=this.sum()}this.need(')');return{e:'agg',f:c.u,d,a,ln:c.ln}}
+  if(c.k=='i'&&!c.q&&f&&FN[c.u]){this.i+=2;const a=this.sum();let b=null,u='DAY';if(FN[c.u]>1){this.need(',',c.u=='DATEDIFF'?'Écris DATEDIFF(date de fin, date de début).':'Écris ADDDATE(date, nombre de jours).');if(c.u=='ADDDATE'&&this.eat('INTERVAL')){b=this.sum();u=this.c.u;if(!['DAY','MONTH','YEAR'].includes(u))this.fail('on attend DAY, MONTH ou YEAR');this.i++}else b=this.sum()}this.need(')');return{e:'fn',f:c.u,a,b,u}}
+  if(c.k=='i'&&!c.q&&f&&c.u!='NOW'&&!RES.includes(c.u))throw new Err(1305,`La fonction ${c.v} n'est pas dans l'annexe.`,{ln:c.ln,tip:HORS[c.u]||'Fonctions de l\'annexe : COUNT, SUM, AVG, MIN, MAX, YEAR, MONTH, DAY, DATE, NOW, ADDDATE, DATEDIFF.'});
+  if(c.k=='i'&&!RES.includes(c.u)&&!(c.u=='NOW'&&f)){this.i++;if(this.is('.')){this.i++;const n=this.name('un champ');return{e:'c',t:c.v,c:n,ln:c.ln}}return{e:'c',c:c.v,ln:c.ln}}return this.lit()}
+ type(){const c=this.c;if(c.k!='i')this.fail('on attend un type','Chaque champ a un type : INT, VARCHAR(50), DATE...');let t=c.u=='INTEGER'?'INT':c.u=='NUMERIC'?'DECIMAL':c.u;
+  if(!TYPES.includes(t))this.fail('ce type n\'est pas dans l\'annexe',`Types de l'annexe : ${TYPES.join(', ')}.`);this.i++;let n=null,d=0;
+  if(this.is('(')){if(['DATE','TEXT','TIME','DATETIME'].includes(t))this.fail(`${t} s'écrit sans taille`);const a=this.list(()=>{const x=this.c;if(x.k!='n')this.fail('on attend une taille');this.i++;return x.v});n=a[0];d=a[1]||0;if(a.length>1&&t!='DECIMAL')this.fail('une seule taille est attendue')}
+  if(t=='VARCHAR'&&n===null)this.fail('VARCHAR demande une taille','Écris par exemple VARCHAR(50).');
+  if(t=='CHAR'&&n===null)n=1;if(t=='DECIMAL'&&n===null)n=10;if(t=='INT')n=null;if(t=='DECIMAL'&&d>n)this.fail('la partie décimale dépasse la taille totale','DECIMAL(7,3) : 7 chiffres en tout, dont 3 après la virgule.');return{t,n,d}}
+ ref(){this.need('REFERENCES');const r={ref:this.name('le nom de la table mère'),rcols:null,del:null,upd:null};if(this.is('('))r.rcols=this.list(()=>this.name('un champ'));else this.fail('on attend le champ de la table mère','Écris REFERENCES table_mere(champ).');
+  while(this.eat('ON')){const w=this.eat('DELETE')?'del':this.eat('UPDATE')?'upd':this.fail('on attend DELETE ou UPDATE');if(this.eat('CASCADE'))r[w]='CASCADE';else if(this.eat('SET','NULL'))r[w]='SET NULL';else if(this.eat('RESTRICT')||this.eat('NO','ACTION'))r[w]=null;else this.fail('on attend CASCADE')}return r}
+ check(){if(!this.is('('))this.fail('la condition se met entre parenthèses','Écris CHECK (condition).');this.i++;const s=this.i,x=this.or(),src=this.t.slice(s,this.i);this.need(')','Vérifie les parenthèses de la condition.');return{x,src}}
+ col(){const l=this.c.ln,n=this.name('le nom d\'un champ'),c={name:n,...this.type(),nn:false,def:undefined,ai:false,cons:[],ln:l};
+  for(;;){let cn=null;if(this.eat('CONSTRAINT')&&!this.is('CHECK')&&!this.is('PRIMARY')&&!this.is('UNIQUE')&&!this.is('REFERENCES'))cn=this.name('le nom de la contrainte');
+   if(this.eat('NOT')){this.need('NULL');c.nn=true}else if(this.eat('NULL')){}else if(this.eat('DEFAULT'))c.def=this.lit();else if(this.eat('AUTO_INCREMENT'))c.ai=true;
+   else if(this.eat('PRIMARY')){this.need('KEY');c.cons.push({kind:'pk',cols:[n],name:cn})}else if(this.eat('UNIQUE')){this.eat('KEY');c.cons.push({kind:'uq',cols:[n],name:cn})}
+   else if(this.eat('CHECK'))c.cons.push({kind:'ck',name:cn,col:n,...this.check()});else if(this.is('REFERENCES'))c.cons.push({kind:'fk',cols:[n],name:cn,...this.ref()});else break}
+  return c}
+ isCons(){return this.is('CONSTRAINT')||this.is('PRIMARY')||this.is('UNIQUE')||this.is('CHECK')||this.is('FOREIGN')}
+ cons(){let name=null;const ln=this.c.ln;if(this.eat('CONSTRAINT')&&!this.is('PRIMARY')&&!this.is('UNIQUE')&&!this.is('CHECK')&&!this.is('FOREIGN'))name=this.name('le nom de la contrainte');const f=()=>this.name('un champ');
+  if(this.eat('PRIMARY')){this.need('KEY');return{kind:'pk',name,ln,cols:this.list(f)}}if(this.eat('UNIQUE')){this.eat('KEY');return{kind:'uq',name,ln,cols:this.list(f)}}
+  if(this.eat('CHECK'))return{kind:'ck',name,ln,...this.check()};if(this.eat('FOREIGN')){this.need('KEY');return{kind:'fk',name,ln,cols:this.list(f),...this.ref()}}
+  this.fail('on attend PRIMARY KEY, UNIQUE, CHECK ou FOREIGN KEY')}
+ end(){if(this.i<this.t.length)this.fail('',"Il manque peut-être un point-virgule entre deux commandes, ou il y a un mot en trop.")}
+}
+
+// Conversion d'une valeur selon le type du champ (mode strict)
+function cast(v,c){if(v===null)return null;const bad=(no,m)=>{throw new Err(no,m,{kind:'ty',col:c.name})},ch=c.name?` pour le champ ${c.name}`:'';
+ if(c.t=='INT'||c.t=='DECIMAL'){const s=String(v).trim();if(!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s))bad(1366,`« ${v} » n'est pas un nombre${ch}`);let x=+s;
+  if(c.t=='INT'){x=Math.sign(x)*Math.round(Math.abs(x));if(Math.abs(x)>2147483647)bad(1264,`Nombre trop grand${ch}`);return x}
+  const f=(x+Math.sign(x)*1e-9).toFixed(c.d);if(f.replace('-','').split('.')[0].replace(/^0+/,'').length>c.n-c.d)bad(1264,`Nombre trop grand${ch} : ${c.n-c.d} chiffre(s) au plus avant la virgule`);return f}
+ const s=String(v);if(c.t=='TEXT')return s;
+ if(c.t=='CHAR'||c.t=='VARCHAR'){if([...s].length>c.n)bad(1406,`Texte trop long${ch} : ${c.n} caractère(s) au plus`);return s}
+ const D=/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/,H=/^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?$/,z=x=>String(x||0).padStart(2,'0');
+ if(c.t=='TIME'){const m=H.exec(s);if(!m||m[2]>59||(m[3]||0)>59)bad(1292,`« ${v} » n'est pas une heure valide${ch}`);return`${z(m[1])}:${z(m[2])}:${z(m[3])}`}
+ const m=D.exec(s),j=m&&new Date(Date.UTC(m[1],m[2]-1,m[3]));if(!m||j.getUTCMonth()!=m[2]-1||j.getUTCDate()!=m[3]||(m[4]||0)>23||(m[5]||0)>59||(m[6]||0)>59)bad(1292,`« ${v} » n'est pas une date valide${ch} (AAAA-MM-JJ)`);
+ const d=`${m[1]}-${z(m[2])}-${z(m[3])}`;return c.t=='DATE'?d:`${d} ${z(m[4])}:${z(m[5])}:${z(m[6])}`}
+// Pendant ALTER TABLE, une valeur trop longue donne l'erreur 1265
+const tronc=(v,k)=>{try{return cast(v,k)}catch(e){if(e.no==1406)e.no=1265;throw e}};
+const now=()=>{if(OPT.jour)return OPT.jour;const d=new Date(),z=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`};
+const OPS={'=':c=>c==0,'<>':c=>c!=0,'!=':c=>c!=0,'<':c=>c<0,'>':c=>c>0,'<=':c=>c<=0,'>=':c=>c>=0};
+const jours=s=>{const m=/^(\d{4})-(\d{1,2})-(\d{1,2})(.*)$/.exec(s);if(!m)return null;const d=new Date(Date.UTC(m[1],m[2]-1,m[3]));return d.getUTCMonth()==m[2]-1?[d,m[4]]:null};
+// Évaluation à trois valeurs : vrai, faux, null (inconnu)
+function ev(e,r){const cp=(a,b)=>{if(a===null||b===null)return null;if(typeof a=='number'||typeof b=='number'){const x=parseFloat(a)||0,y=parseFloat(b)||0;return x<y?-1:x>y?1:0}if(/^-?\d+(\.\d+)?$/.test(a)&&/^-?\d+(\.\d+)?$/.test(b)&&/\./.test(a+b))return Math.sign(a-b);const J=/^(\d{4})-(\d{1,2})-(\d{1,2})( .*)?$/,g=s=>{const m=J.exec(s);return m&&`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}${m[4]||''}`};let p=g(a),q=g(b);if(p&&q){if(p.length==10&&q.length>10)p+=' 00:00:00';if(q.length==10&&p.length>10)q+=' 00:00:00';return p<q?-1:p>q?1:0}const x=plat(a),y=plat(b);return x<y?-1:x>y?1:0};
+ const neg=(v,n)=>v===null?null:n?!v:v;
+ switch(e.e){case'v':return e.v;case'now':return now();case'c':{if(r instanceof Env)return r.val(e);const k=Object.keys(r).find(k=>low(k)==low(e.c));return k===undefined?null:r[k]}
+ case'and':{const a=ev(e.a,r),b=ev(e.b,r);return a===false||b===false?false:a===null||b===null?null:!!a&&!!b}case'or':{const a=ev(e.a,r),b=ev(e.b,r);return a||b?true:a===null||b===null?null:false}
+ case'not':{const a=ev(e.a,r);return a===null?null:!a}
+ case'cmp':{const c=cp(ev(e.a,r),ev(e.b,r));return c===null?null:OPS[e.o](c)}
+ case'null':return(ev(e.a,r)===null)!=!!e.n;case'in':{const a=ev(e.a,r);if(a===null)return null;const l=e.s?r.lire(e.s).rows.map(x=>x[0]):e.l.map(x=>ev(x,r));return l.some(x=>cp(a,x)===0)?!e.n:l.includes(null)?null:!!e.n}
+ case'any':{const a=ev(e.a,r),l=r.lire(e.s).rows.map(x=>x[0]);let u=false;for(const x of l){const c=cp(a,x);if(c===null)u=null;else if(OPS[e.o](c))return true}return u}case'sub':{const l=r.lire(e.s).rows;if(l.length>1)throw new Err(1242,'La requête imbriquée donne plusieurs lignes : = attend une seule valeur.',{ln:e.s.ln,tip:'Utilise IN à la place de =.'});return l.length?l[0][0]:null}case'agg':return r.agg(e)
+ case'btw':{const a=ev(e.a,r),x=cp(a,ev(e.b,r)),y=cp(a,ev(e.c,r));return x===null||y===null?null:neg(x>=0&&y<=0,e.n)}
+ case'like':{const a=ev(e.a,r),b=ev(e.b,r);if(a===null||b===null)return null;return neg(new RegExp('^'+plat(b).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'[\\s\\S]*').replace(/_/g,'[\\s\\S]')+'$').test(plat(a)),e.n)}
+ case'ar':{const a=ev(e.a,r),b=ev(e.b,r);return a===null||b===null?null:e.o=='+'?+a+ +b:e.o=='-'?a-b:e.o=='*'?a*b:+b?a/b:null}
+ case'fn':{const a=ev(e.a,r);if(a===null)return null;const s=String(a);if(e.f=='LENGTH')return s.length;const J=jours(s);if(!J)return null;const[d]=J;if(e.f=='DATE')return d.toISOString().slice(0,10);
+  if(e.f=='DATEDIFF'){const b=ev(e.b,r),K=b===null?null:jours(String(b));return K?Math.round((d-K[0])/864e5):null}
+  if(e.f=='ADDDATE'){const n=ev(e.b,r);if(n===null)return null;if(e.u=='DAY')d.setUTCDate(d.getUTCDate()+ +n);else{const j=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+n*(e.u=='YEAR'?12:1));d.setUTCDate(Math.min(j,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()))}return d.toISOString().slice(0,10)+J[1]}
+  return e.f=='YEAR'?d.getUTCFullYear():e.f=='MONTH'?d.getUTCMonth()+1:d.getUTCDate()}}}
+// Parcourt une expression sans entrer dans les requêtes imbriquées ; ag : on est dans une fonction d'agrégat
+const voir=(e,f,ag=0)=>{if(!e||typeof e!='object')return;f(e,ag);for(const k of['a','b','c'])if(e[k]&&typeof e[k]=='object')voir(e[k],f,ag||e.e=='agg');if(e.l)e.l.forEach(x=>voir(x,f,ag))};
+const nb=x=>typeof x=='number'?Math.round(x*1e6)/1e6:x===true?1:x===false?0:x;
+// Tables ouvertes par une requête : trouve la valeur d'un champ, calcule les agrégats
+class Env{constructor(b,tabs,up){this.b=b;this.tabs=tabs;this.up=up;this.row=[];this.grp=null;this.al=null;this.m=new Map}
+ trouve(e){let r=this.m.get(e);if(r)return r;const H=[];
+  if(!e.t&&this.al){const i=this.al.find(i=>i.al!=null&&low(i.al)==low(e.c));if(i){r={x:i.x};this.m.set(e,r);return r}}
+  this.tabs.forEach((T,i)=>{if(e.t&&low(e.t)!=low(T.a))return;const c=this.b.col(T.t,e.c);if(c)H.push({i,c})});
+  if(H.length>1)throw new Err(1052,`Le champ ${e.c} est ambigu : il existe dans plusieurs tables.`,{ln:e.ln,tip:`Écris le nom de la table avant le champ : ${this.tabs[H[0].i].a}.${e.c}.`});
+  if(H.length)r=H[0];else if(this.up){r=this.up.trouve(e);r={u:r.u||this.up,...r};this.ext=1}
+  else{const T=e.t&&!this.tabs.some(T=>low(T.a)==low(e.t)),d=T&&this.tabs.find(x=>low(x.t.name)==low(e.t));throw new Err(1054,`Le champ ${e.t?e.t+'.':''}${e.c} n'existe pas ici.`,{ln:e.ln,tip:d?`La table ${d.t.name} a l'alias ${d.a} : écris ${d.a}.${e.c}.`:T?`Ajoute la table ${e.t} après FROM, ou corrige son alias.`:this.tip?.(e)||'Vérifie l\'orthographe du champ et les tables écrites après FROM. Un texte s\'écrit entre apostrophes.'})}
+  this.m.set(e,r);return r}
+ val(e){const r=this.trouve(e);if(r.x)return ev(r.x,this);const E=r.u||this,o=E.row[r.i];if(!o)return null;const v=o[r.c.name];return v!==null&&r.c.t=='DECIMAL'?+v:v}
+ lire(q){if(q.res&&!q.env.ext)return q.res;return q.res=this.b.faire(q)}
+ agg(e){if(!this.grp)throw new Err(1111,`${e.f} est mal placé : une fonction d'agrégat ne va pas dans WHERE.`,{ln:e.ln,tip:'Une condition sur un agrégat s\'écrit après HAVING.'});if(!e.a)return this.grp.length;
+  const s=this.row,g=this.grp;this.grp=null;let L=g.map(t=>{this.row=t;return ev(e.a,this)}).filter(x=>x!==null);this.row=s;this.grp=g;if(e.d){const v=new Set;L=L.filter(x=>{const k=plat(x);return!v.has(k)&&v.add(k)})}
+  if(e.f=='COUNT')return L.length;if(!L.length)return null;if(e.f=='SUM'||e.f=='AVG'){const S=L.reduce((a,x)=>a+(parseFloat(x)||0),0);return nb(e.f=='SUM'?S:S/L.length)}
+  return L.reduce((a,x)=>(ev({e:'cmp',o:e.f=='MIN'?'<':'>',a:{e:'v',v:x},b:{e:'v',v:a}})?x:a))}}
+const cols=(e,o=[])=>{if(e&&typeof e=='object'){if(e.e=='c')o.push(e);else for(const k in e)if(k!='ln')Array.isArray(e[k])?e[k].forEach(x=>cols(x,o)):cols(e[k],o)}return o};
+
+class Base{constructor(){this.t={};this.dbs=[];this.cur=null}
+ // Prépare une requête : tables, champs, requêtes imbriquées. Les erreurs de nom apparaissent ici, avant l'exécution
+ prep(q,up){const T=q.from.map(f=>({a:f.a,t:this.tab(f.n,f.ln)}));T.forEach((x,i)=>{if(T.some((y,j)=>j<i&&low(y.a)==low(x.a)))throw new Err(1066,`La table ${x.a} est écrite deux fois après FROM.`,{ln:q.ln,tip:'Une table s\'écrit une seule fois, ou avec deux alias différents.'})});
+  const E=q.env=new Env(this,T,up),H=new Env(this,T,up);q.envH=H;
+  q.col=q.it.flatMap(i=>{if(!i.tout)return[i];if(!T.length)throw new Err(1096,'Aucune table : écris FROM.',{ln:q.ln});const L=T.filter(x=>!i.a||low(x.a)==low(i.a));if(!L.length)throw new Err(1051,`Table ${i.a} inconnue.`,{ln:q.ln});return L.flatMap(x=>x.t.cols.map(c=>({x:{e:'c',t:x.a,c:c.name},n:c.name,al:null})))});
+  H.al=q.col;E.tip=e=>q.col.some(i=>i.al!=null&&low(i.al)==low(e.c))?'Un alias du SELECT ne peut pas s\'écrire dans WHERE. Récris l\'expression.':'';
+  const P=(e,env,no)=>voir(e,(x,ag)=>{if(x.e=='c')env.trouve(x);if(x.e=='agg'&&(no||ag))throw new Err(1111,no?`${x.f} est mal placé : une fonction d'agrégat ne va pas dans ${no}.`:'Un agrégat ne contient pas un autre agrégat.',{ln:x.ln,tip:no=='WHERE'?'Une condition sur un agrégat s\'écrit après HAVING, ou dans une requête imbriquée.':''});if(x.s){this.prep(x.s,env);if(x.s.col.length!=1)throw new Err(1241,'La requête imbriquée doit donner une seule colonne.',{ln:x.s.ln,tip:'Affiche un seul champ dans la requête entre parenthèses.'})}});
+  q.col.forEach(i=>P(i.x,E));P(q.w,E,'WHERE');const pos=(x,quoi)=>{if(x.e!='v'||typeof x.v!='number')return x;const i=q.col[x.v-1];if(!i)throw new Err(1054,`${quoi} ${x.v} : il n'y a pas de colonne numéro ${x.v}.`,{ln:q.ln});return i.x};
+  q.g=q.g.map(x=>pos(x,'GROUP BY'));q.g.forEach(x=>P(x,H,'GROUP BY'));P(q.h,H);q.o.forEach(o=>{o.x=pos(o.x,'ORDER BY');P(o.x,H)});
+  q.agr=q.g.length>0;[...q.col.map(i=>i.x),q.h,...q.o.map(o=>o.x)].forEach(e=>voir(e,x=>{if(x.e=='agg')q.agr=true}));
+  const memo=(a,b)=>{const p=E.trouve(a),r=(b.e=='c'?H.trouve(b):0);return r&&(r.x===a||!r.x&&!p.x&&r.i===p.i&&r.c===p.c)};
+  if(q.h)voir(q.h,(x,ag)=>{if(x.e!='c'||ag||H.trouve(x).x||H.trouve(x).u)return;if(![...q.col.map(i=>i.x),...q.g].some(y=>y.e=='c'&&memo(y,x)))throw new Err(1054,`Le champ ${x.c} ne peut pas s'écrire dans HAVING.`,{ln:x.ln,tip:'HAVING filtre les groupes. Une condition sur les lignes s\'écrit dans WHERE.'})});return q}
+ // Exécute une requête préparée ; tr garde les étapes pour les montrer à l'élève
+ faire(q){const E=q.env,H=q.envH,T=E.tabs,K=[],C=[];const et=e=>e&&e.e=='and'?(et(e.a),et(e.b)):e&&C.push(e);et(q.w);
+  const niv=C.map(e=>{let m=-1;voir(e,x=>{if(x.e=='c'){const r=E.trouve(x);if(!r.u)m=Math.max(m,r.i)}if(x.s)m=T.length-1});return m}),tr={tabs:T.map(x=>[x.a,x.t.name,x.t.rows.length]),prod:T.reduce((a,x)=>a*x.t.rows.length,1)};
+  E.grp=null;const go=i=>{if(!C.every((e,k)=>niv[k]!=i-1||!!ev(e,E)))return;if(i==T.length){K.push([...E.row]);if(K.length>60000)throw new Err(0,'Le résultat a trop de lignes.',{ln:q.ln,tip:'Il manque une condition de jointure.'});return}for(const r of T[i].t.rows){E.row[i]=r;go(i+1)}E.row.length=i};E.row=[];go(0);tr.garde=K;
+  let L;const cle=(L,env)=>JSON.stringify(L.map(x=>{const v=nb(ev(x,env));return typeof v=='string'?plat(v):v})),avis=new Set;
+  if(q.agr){const G=new Map;if(!q.g.length)G.set('',K);else for(const t of K){H.row=t;H.grp=null;const k=cle(q.g,H);G.has(k)?G.get(k).push(t):G.set(k,[t])}L=[...G.values()].map(g=>({t:g[0]||[],g}));
+   // Champ affiché sans agrégat et absent du GROUP BY : le SGBD prend une valeur au hasard
+   for(const i of q.col)voir(i.x,(x,ag)=>{if(x.e!='c'||ag)return;const r=E.trouve(x);if(r.u)return;if(L.some(({g})=>g.some(t=>t[r.i][r.c.name]!==g[0][r.i][r.c.name])))avis.add(`${x.c} change dans un même groupe : le SGBD en affiche une valeur au hasard. Écris ce champ dans GROUP BY.`)})}
+  else L=K.map(t=>({t,g:null}));
+  const pose=(env,l)=>{env.row=l.t;env.grp=l.g};tr.groupes=q.agr?L.map(l=>{pose(H,l);return{n:l.g.length,g:l.g,ok:q.h?!!ev(q.h,H):true,cle:q.g.map(x=>ev(x,H))}}):null;
+  if(q.h)L=L.filter((l,i)=>{if(tr.groupes)return tr.groupes[i].ok;pose(H,l);return!!ev(q.h,H)});
+  const plain=i=>i.x.e=='c'&&!E.trouve(i.x).u?E.trouve(i.x):null;
+  L.forEach(l=>{pose(E,l);l.r=q.col.map(i=>{const p=plain(i);if(p&&l.t[p.i])return l.t[p.i][p.c.name];return nb(ev(i.x,E))});pose(H,l);l.o=q.o.map(o=>nb(ev(o.x,H)))});
+  if(q.dis){const v=new Set;L=L.filter(l=>{const k=JSON.stringify(l.r.map(x=>typeof x=='string'?plat(x):x));return!v.has(k)&&v.add(k)})}
+  const cp=(a,b)=>a===null?b===null?0:-1:b===null?1:ev({e:'cmp',o:'<',a:{e:'v',v:a},b:{e:'v',v:b}})?-1:ev({e:'cmp',o:'>',a:{e:'v',v:a},b:{e:'v',v:b}})?1:0;
+  if(q.o.length)L.sort((a,b)=>{for(let i=0;i<q.o.length;i++){const c=cp(a.o[i],b.o[i]);if(c)return q.o[i].d?-c:c}return 0});
+  tr.avant=L.length;if(q.l)L=L.slice(q.l[0],q.l[0]+q.l[1]);E.grp=null;
+  for(const i of q.col)if(i.imp&&T.some(x=>this.col(x.t,i.al)))avis.add(`${i.al} est devenu le nom de la colonne ${i.x.c||''} : il manque une virgule entre les deux champs.`);
+  return{do:'select',q,cols:q.col.map(i=>({n:i.n,src:i.x.e=='c'?low(E.trouve(i.x).c?.name||''):'' })),rows:L.map(l=>l.r),cles:L.map(l=>l.o),tr,avis:[...avis]}}
+ env(t){return new Env(this,[{a:t.name,t}],null)}
+ pose(e,E){voir(e,x=>{if(x.e=='c')E.trouve(x);if(x.e=='agg')throw new Err(1111,`${x.f} ne va pas ici.`,{ln:x.ln,tip:'Utilise une requête imbriquée : (SELECT ...).'});if(x.s){this.prep(x.s,E);if(x.s.col.length!=1)throw new Err(1241,'La requête imbriquée doit donner une seule colonne.',{ln:x.s.ln})}})}
+ clone(){const b=new Base();b.t=JSON.parse(JSON.stringify(this.t,(k,v)=>v===undefined?null:v));b.dbs=[...this.dbs];b.cur=this.cur;return b}
+ has(n){return this.t[low(n)]}
+ tab(n,ln){const t=this.t[low(n)];if(!t)throw new Err(1146,`La table ${n} n'existe pas.`,{ln,tip:'Vérifie le nom de la table. Une table mère doit être créée avant sa table fille.'});return t}
+ col(t,n){return t.cols.find(c=>low(c.name)==low(n))}
+ mustCol(t,n,ln){const c=this.col(t,n);if(!c)throw new Err(1054,`Le champ ${n} n'existe pas dans ${t.name}.`,{ln,tip:'Vérifie l\'orthographe du champ.'});return c}
+ pk(t){return t.cons.find(c=>c.kind=='pk')}
+ children(t){const r=[];for(const x of Object.values(this.t))for(const c of x.cons)if(c.kind=='fk'&&low(c.ref)==low(t.name))r.push([x,c]);return r}
+ addCol(t,c,at){if(this.col(t,c.name))throw new Err(1060,`Le champ ${c.name} existe déjà.`,{ln:c.ln});if(c.ai&&c.t!='INT')throw new Err(1063,`AUTO_INCREMENT demande un champ INT : ${c.name}.`,{ln:c.ln});const {cons,ln,...k}=c;if(k.def&&k.def.v!=null)cast(k.def.v,k);t.cols.splice(at??t.cols.length,0,k)}
+ // Ajoute une contrainte et contrôle les lignes déjà présentes
+ addCon(t,c,ln){ln=c.ln||ln;c={...c};delete c.ln;
+  if(c.name&&t.cons.some(x=>x.name&&low(x.name)==low(c.name)))throw new Err(1826,`La contrainte ${c.name} existe déjà.`,{ln});
+  if(c.kind=='pk'){if(this.pk(t))throw new Err(1068,`La table ${t.name} a déjà une clé primaire.`,{ln,tip:'Une seule clé primaire par table. Si elle a plusieurs champs : PRIMARY KEY (champ1, champ2).'});c.cols.forEach(n=>{const k=this.mustCol(t,n,ln);k.nn=true})}
+  if(c.kind=='uq')c.cols.forEach(n=>this.mustCol(t,n,ln));
+  if(c.kind=='ck')cols(c.x).forEach(n=>this.mustCol(t,n.c,n.ln));
+  if(c.kind=='fk'){const kc=c.cols.map(n=>this.mustCol(t,n,ln)),m=low(c.ref)==low(t.name)?t:this.has(c.ref);
+   if(!m)throw new Err(1005,`La table mère ${c.ref} n'existe pas.`,{ln,tip:'Crée la table mère avant la table fille, ou vérifie son nom.'});
+   if(c.rcols.length!=c.cols.length)throw new Err(1239,'Le nombre de champs n\'est pas le même des deux côtés de REFERENCES.',{ln});
+   c.rcols.forEach((n,i)=>{const k=this.mustCol(m,n,ln);const g=x=>STR.includes(x.t)?'S':x.t;if(g(k)!=g(kc[i])||(k.t=='DECIMAL'&&(k.n!=kc[i].n||k.d!=kc[i].d)))throw new Err(1005,`${c.cols[i]} et ${m.name}.${n} n'ont pas le même type.`,{ln,tip:'La clé étrangère a le même type que la clé primaire de la table mère.'})});
+   if(!m.cons.some(x=>(x.kind=='pk'||x.kind=='uq')&&c.rcols.every((n,i)=>x.cols[i]&&low(x.cols[i])==low(n))))throw new Err(1005,`${m.name}(${c.rcols.join(', ')}) n'est pas une clé.`,{ln,tip:'Une clé étrangère fait référence à la clé primaire de la table mère.'});}
+  t.cons.push(c);try{this.all(t)}catch(e){t.cons.pop();e.ln??=ln;e.tip||='Des lignes déjà enregistrées ne respectent pas cette contrainte.';throw e}}
+ all(t){t.rows.forEach((r,i)=>this.verif(t,r,t.rows.slice(0,i)))}
+ verif(t,r,others){
+  for(const c of t.cols)if(c.nn&&r[c.name]===null)throw new Err(1048,`Le champ ${c.name} ne peut pas être vide (NOT NULL).`,{kind:'nn',col:c.name});
+  for(const c of t.cons)if(c.kind=='ck'&&[false,0].includes(ev(c.x,r)))throw new Err(4025,`La condition CHECK sur ${[...new Set(cols(c.x).map(x=>x.c))].join(', ')} n'est pas respectée.`,{kind:'ck',col:cols(c.x)[0]?.c});
+  for(const c of t.cons)if(c.kind=='pk'||c.kind=='uq'){const v=c.cols.map(n=>r[this.col(t,n).name]);if(v.includes(null))continue;if(others.some(o=>c.cols.every((n,i)=>plat(o[this.col(t,n).name])===plat(v[i]))))throw new Err(1062,`Valeur en double « ${v.join('-')} » pour ${c.kind=='pk'?'la clé primaire':'le champ unique '+c.cols.join(', ')}.`,{kind:c.kind,col:c.cols[0]})}
+  for(const c of t.cons)if(c.kind=='fk'){const v=c.cols.map(n=>r[this.col(t,n).name]);if(v.includes(null))continue;const m=this.tab(c.ref);if(!m.rows.some(o=>c.rcols.every((n,i)=>plat(o[this.col(m,n).name])===plat(v[i]))))throw new Err(1452,`${c.cols.join(', ')} = « ${v.join('-')} » n'existe pas dans la table ${m.name}.`,{kind:'fk',col:c.cols[0]})}}
+ insert(t,names,vals,ln){if(names.length!=vals.length)throw new Err(1136,`${names.length} champ(s) mais ${vals.length} valeur(s).`,{ln});const r={},g={};names.forEach((n,i)=>g[this.mustCol(t,n,ln).name]=ev(vals[i],new Env(this,[],null)));
+  for(const c of t.cols){let v;if(c.name in g)v=g[c.name];else if(c.def)v=ev(c.def,{});else if(c.ai)v=null;else if(c.nn)throw new Err(1364,`Le champ ${c.name} est obligatoire : aucune valeur n'est donnée.`,{kind:'nn',col:c.name,ln});else v=null;
+   if(c.ai&&(v===null||v===0))v=t.rows.reduce((m,x)=>Math.max(m,x[c.name]),0)+1;r[c.name]=cast(v,c)}
+  this.verif(t,r,t.rows);t.rows.push(r)}
+ del(t,f){const out=t.rows.filter(f);if(!out.length)return 0;for(const[x,c]of this.children(t)){const hit=r=>out.some(o=>c.cols.every((n,i)=>r[this.col(x,n).name]!==null&&plat(r[this.col(x,n).name])===plat(o[this.col(t,c.rcols[i]).name])));if(!x.rows.some(hit))continue;
+   if(c.del=='CASCADE')this.del(x,hit);else if(c.del=='SET NULL')x.rows.filter(hit).forEach(r=>c.cols.forEach(n=>r[this.col(x,n).name]=null));else throw new Err(1451,`Suppression refusée : des lignes de ${x.name} dépendent de cette ligne.`,{kind:'fk',tip:'Sans ON DELETE CASCADE, le SGBD protège les lignes filles.'})}
+  t.rows=t.rows.filter(r=>!out.includes(r));return out.length}
+ // La clé d'une ligne mère a changé : les lignes filles suivent (ON UPDATE CASCADE) ou la commande est refusée
+ suivre(t,old,r){for(const[x,c]of this.children(t)){const m=c.rcols.map(n=>this.col(t,n).name),f=c.cols.map(n=>this.col(x,n).name);if(m.every(n=>old[n]===r[n]))continue;const L=x.rows.filter(q=>f.every((n,i)=>q[n]!==null&&plat(q[n])===plat(old[m[i]])));if(!L.length)continue;
+   if(c.upd=='CASCADE')L.forEach(q=>f.forEach((n,i)=>q[n]=r[m[i]]));else if(c.upd=='SET NULL')L.forEach(q=>f.forEach(n=>q[n]=null));else throw new Err(1451,`Modification refusée : des lignes de ${x.name} dépendent de cette clé.`,{kind:'fk',tip:'Avec ON UPDATE CASCADE, les lignes filles suivent la clé de la ligne mère.'})}}
+ // Exécute une seule commande ; en cas d'erreur la base ne change pas
+ one(T){const sv=JSON.stringify(this.t,(k,v)=>v===undefined?null:v),ln=T[0].ln;try{return this.exec(new P(T))}catch(e){this.t=JSON.parse(sv);if(!(e instanceof Err))throw e;e.ln??=ln;throw e}}
+ run(src){const T=lex(src);let c=[];const out=[];for(const t of T){if(t.k=='o'&&t.v==';'){if(c.length)out.push(this.one(c));c=[]}else c.push(t)}if(c.length)out.push(this.one(c));return out}
+ exec(p){const ln=p.c.ln;
+  if(p.eat('CREATE','DATABASE')){p.eat('IF','NOT','EXISTS');const n=p.name('le nom de la base');p.end();if(this.dbs.some(d=>low(d)==low(n)))throw new Err(1007,`La base ${n} existe déjà.`,{ln});this.dbs.push(n);this.cur=low(n);return{do:'db',n}}
+  if(p.eat('DROP','DATABASE')){const n=p.name('le nom de la base');p.end();if(!this.dbs.some(d=>low(d)==low(n)))throw new Err(1008,`La base ${n} n'existe pas.`,{ln});this.dbs=this.dbs.filter(d=>low(d)!=low(n));if(this.cur==low(n)){this.t={};this.cur=null}return{do:'dropdb'}}
+  if(p.eat('USE')){p.name('le nom de la base');p.end();return{}}
+  if(p.eat('CREATE')){p.need('TABLE','Écris CREATE TABLE ou CREATE DATABASE.');p.eat('IF','NOT','EXISTS');const n=p.name('le nom de la table');if(this.has(n))throw new Err(1050,`La table ${n} existe déjà.`,{ln});
+   const t={name:n,cols:[],cons:[],rows:[]},K=[];p.need('(','Après le nom de la table, ouvre une parenthèse.');
+   for(;;){if(p.is(')'))p.fail('il y a une virgule en trop','Pas de virgule après la dernière ligne.');
+    if(p.isCons())K.push(p.cons());else{const c=p.col();this.addCol(t,c);c.cons.forEach(k=>K.push({...k,ln:c.ln}))}
+    if(p.eat(','))continue;if(p.eat(')'))break;p.fail('on attend une virgule ou )','Il manque une virgule à la fin de la ligne précédente, ou un mot est mal écrit.')}
+   p.end();this.t[low(n)]=t;K.sort((a,b)=>(a.kind=='fk')-(b.kind=='fk')).forEach(k=>this.addCon(t,k,ln));this.auto(t,ln);return{do:'create',n}}
+  if(p.eat('DROP','TABLE')){p.eat('IF','EXISTS');const n=p.name('le nom de la table'),t=this.has(n);p.end();if(!t)throw new Err(1051,`La table ${n} n'existe pas.`,{ln,tip:'Vérifie le nom de la table.'});const f=this.children(t).find(([x])=>x!==t);if(f)throw new Err(1451,`Impossible de supprimer ${t.name} : la table ${f[0].name} y fait référence.`,{ln,kind:'fk',tip:'Supprime d\'abord la table fille, ou sa clé étrangère.'});delete this.t[low(n)];return{do:'drop',n}}
+  if(p.eat('ALTER')){p.need('TABLE','Une modification commence par ALTER TABLE.');const t=this.tab(p.name('le nom de la table'),ln);do this.alter(t,p);while(p.eat(','));p.end();this.auto(t,ln);return{do:'alter',n:t.name}}
+  if(p.eat('INSERT')){p.need('INTO');const t=this.tab(p.name('le nom de la table'),ln);let n=t.cols.map(c=>c.name);if(p.is('('))n=p.list(()=>p.name('un champ'));p.need('VALUES');if(p.is('SELECT'))p.fail('on attend VALUES');const L=[p.list(()=>p.val())];while(p.eat(','))L.push(p.list(()=>p.val()));p.end();L.flat().forEach(x=>this.pose(x,new Env(this,[],null)));L.forEach(v=>this.insert(t,n,v,ln));return{do:'insert',n:t.name,k:L.length}}
+  if(p.eat('DELETE')){p.need('FROM','DELETE efface des lignes entières : écris DELETE FROM table, sans nom de champ et sans *.');const t=this.tab(p.name('le nom de la table'),ln);let w=null;if(p.eat('WHERE'))w=p.or();p.end();const E=this.env(t);this.pose(w,E);const av=[...t.rows],k=this.del(t,r=>{E.row=[r];return!w||!!ev(w,E)});return{do:'delete',n:t.name,k}}
+  if(p.eat('UPDATE')){const t=this.tab(p.name('le nom de la table'),ln);p.need('SET','UPDATE modifie les données. Pour la structure, utilise ALTER TABLE.');const S=[];do{let n=p.name('un champ');if(p.eat('.'))n=p.name('un champ');p.need('=','Écris SET champ = valeur.');const x=p.sum();if(p.is('AND'))p.fail('AND est mal placé','Pour modifier plusieurs champs, sépare-les par une virgule.');S.push([this.mustCol(t,n,ln),x])}while(p.eat(','));let w=null;if(p.eat('WHERE'))w=p.or();if(p.is('HAVING'))p.fail('HAVING est mal placé','Avec UPDATE et DELETE, la condition s\'écrit après WHERE.');p.end();const E=this.env(t);this.pose(w,E);S.forEach(x=>this.pose(x[1],E));let k=0;const V=t.rows.map(r=>{E.row=[r];return!w||!!ev(w,E)});t.rows.forEach((r,i)=>{if(!V[i])return;const old={...r};E.row=[r];S.forEach(([c,e])=>r[c.name]=cast(ev(e,E),c));this.verif(t,r,t.rows.filter(x=>x!==r));this.suivre(t,old,r);k++});return{do:'update',n:t.name,k}}
+  if(p.is('SELECT')&&OPT.sel){const q=p.select();p.end();return this.faire(this.prep(q,null))}
+  if(p.is('SELECT'))throw new Err(0,'Ici on travaille sur la structure : pas de SELECT.',{ln});
+  p.fail(OPT.sel?'on attend SELECT, INSERT, UPDATE ou DELETE':'on attend CREATE, ALTER ou DROP')}
+ auto(t,ln){const a=t.cols.filter(c=>c.ai);if(!a.length)return;if(a.length>1||!t.cons.some(k=>(k.kind=='pk'||k.kind=='uq')&&low(k.cols[0])==low(a[0].name)))throw new Err(1075,'Un seul champ AUTO_INCREMENT par table, et il doit être une clé.',{ln,tip:`Déclare ${a[0].name} comme clé primaire.`})}
+ used(t,n,ln){const f=t.cons.find(c=>c.kind=='fk'&&c.cols.some(x=>low(x)==low(n)));if(f)throw new Err(1553,`${n} est une clé étrangère : supprime d'abord la contrainte.`,{ln});
+  if(this.children(t).some(([,c])=>c.rcols.some(x=>low(x)==low(n))))throw new Err(1829,`Une autre table fait référence à ${n}.`,{ln});if(t.cons.some(c=>c.kind=='ck'&&c.col==null&&cols(c.x).some(x=>low(x.c)==low(n))))throw new Err(1054,`${n} est utilisé dans une contrainte CHECK.`,{ln,tip:'Supprime d\'abord cette contrainte.'})}
+ redef(t,old,c,ln){const o=this.mustCol(t,old,ln),i=t.cols.indexOf(o);if(low(c.name)!=low(old)&&this.col(t,c.name))throw new Err(1060,`Le champ ${c.name} existe déjà.`,{ln});
+  const {cons,ln:_,...k}=c;t.cons=t.cons.filter(x=>!(x.kind=='ck'&&x.col&&low(x.col)==low(old)));if(this.pk(t)?.cols.some(x=>low(x)==low(old)))k.nn=true;if(k.def&&k.def.v!=null)cast(k.def.v,k);
+  t.cols[i]=k;t.rows=t.rows.map(r=>{const q={};for(const z of t.cols)q[z.name]=z===k?tronc(r[o.name],k):r[z.name];return q});this.ren(t,o.name,k.name);cons.forEach(x=>this.addCon(t,x,ln));try{this.all(t)}catch(e){e.ln??=ln;throw e}}
+ ren(t,a,b){if(a===b)return;const f=x=>low(x)==low(a)?b:x;t.cons.forEach(c=>{if(c.cols)c.cols=c.cols.map(f);if(c.x)cols(c.x).forEach(e=>e.c=f(e.c));if(c.col)c.col=f(c.col)});this.children(t).forEach(([,c])=>c.rcols=c.rcols.map(f))}
+ alter(t,p){const ln=p.c.ln;
+  if(p.eat('ADD')){if(p.isCons())return this.addCon(t,p.cons(),ln);p.eat('COLUMN');const c=p.col();let at;if(p.eat('FIRST'))at=0;else if(p.eat('AFTER'))at=t.cols.indexOf(this.mustCol(t,p.name('un champ'),ln))+1;this.addCol(t,c,at);const v=c.def?ev(c.def,{}):c.nn?(c.t=='INT'||c.t=='DECIMAL'?0:c.t=='DATE'?'0000-00-00':''):null;
+   t.rows=t.rows.map((r,i)=>{const q={};for(const k of t.cols)q[k.name]=low(k.name)==low(c.name)?(c.ai?i+1:v===null||c.t=='DATE'&&c.nn&&!c.def?v:cast(v,c)):r[k.name];return q});return c.cons.forEach(k=>this.addCon(t,k,ln))}
+  if(p.eat('DROP')){if(p.eat('PRIMARY')){p.need('KEY');if(!this.pk(t))throw new Err(1091,'Cette table n\'a pas de clé primaire.',{ln});t.cons=t.cons.filter(c=>c.kind!='pk');return}
+   if(p.eat('CONSTRAINT')||p.eat('FOREIGN','KEY')||p.eat('CHECK')){const n=p.name('le nom de la contrainte'),c=t.cons.find(c=>c.name&&low(c.name)==low(n));if(!c)throw new Err(1091,`La contrainte ${n} n'existe pas.`,{ln,tip:'Pour supprimer un champ, écris DROP champ. Pour une contrainte, donne son nom exact.'});t.cons=t.cons.filter(x=>x!==c);return}
+   p.eat('COLUMN');const n=p.name('le nom d\'un champ'),c=this.col(t,n);if(!c)throw new Err(1091,`Impossible de supprimer ${n} : ce champ n'existe pas.`,{ln,tip:t.cons.some(x=>x.name&&low(x.name)==low(n))?'C\'est une contrainte : écris DROP CONSTRAINT.':'Vérifie son orthographe.'});this.used(t,n,ln);
+   t.cols=t.cols.filter(x=>x!==c);if(!t.cols.length)throw new Err(1090,'On ne peut pas supprimer tous les champs. Utilise DROP TABLE.',{ln});t.cons=t.cons.filter(k=>{if(k.col&&low(k.col)==low(n))return false;if(k.cols){k.cols=k.cols.filter(x=>low(x)!=low(n));return k.cols.length}return true});t.rows.forEach(r=>delete r[c.name]);return this.all(t)}
+  if(p.eat('MODIFY')||p.eat('ALTER')){p.eat('COLUMN');const s=p.i,n=p.name('le nom d\'un champ');if(p.eat('SET')){p.need('DEFAULT');this.mustCol(t,n,ln).def=p.lit();return}this.mustCol(t,n,ln);p.i=s;const c=p.col();return this.redef(t,n,c,ln)}
+  if(p.eat('CHANGE')){p.eat('COLUMN');const a=p.name('l\'ancien nom');this.mustCol(t,a,ln);if(p.is('TO'))p.fail('CHANGE s\'écrit sans TO','Écris CHANGE ancien nouveau type.');const nx=p.c;if(nx.k=='i'&&TYPES.includes(nx.u))p.fail('il manque le nouveau nom','CHANGE demande l\'ancien nom, le nouveau nom, puis le type. Sans changer le nom, utilise MODIFY.');return this.redef(t,a,p.col(),ln)}
+  if(p.eat('RENAME')){if(p.eat('TO')){const n=p.name('le nouveau nom');if(this.has(n))throw new Err(1050,`La table ${n} existe déjà.`,{ln});this.children(t).forEach(([,c])=>c.ref=n);delete this.t[low(t.name)];t.name=n;this.t[low(n)]=t;return}p.eat('COLUMN');const a=p.name('l\'ancien nom'),o=this.mustCol(t,a,ln);p.need('TO','Écris RENAME COLUMN ancien TO nouveau.');const b=p.name('le nouveau nom');if(low(a)!=low(b)&&this.col(t,b))throw new Err(1060,`Le champ ${b} existe déjà.`,{ln});const z=o.name;o.name=b;t.rows=t.rows.map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k===z?b:k,v])));return this.ren(t,z,b)}
+  if(p.is('DELETE'))p.fail('DELETE efface des lignes','Pour supprimer un champ, écris DROP.');if(p.is('UPDATE'))p.fail('UPDATE modifie les données','Pour un champ, utilise MODIFY ou CHANGE.');
+  p.fail('on attend ADD, DROP, MODIFY, CHANGE ou RENAME')}
+}
+return{Base,cast,lex,TYPES,OPT,voir}})();
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tf=v=>`<span class="${v?'T':'F'}">${v?'oui':'non'}</span>`;
+const $=s=>document.querySelector(s);
+const rows=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${E(x)}</th>`).join('')}</tr>${r.map(x=>`<tr class="${x.hit?'hit':''}">${x.c.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+// Coloration : commentaires, chaînes, mots du SQL, nombres, types
+function color(s){let o='',p=0;const R=/(--[^\n]*)|('[^'\n]*'?|"[^"\n]*"?)|\b(CREATE|TABLE|DATABASE|ALTER|DROP|ADD|COLUMN|MODIFY|CHANGE|RENAME|TO|PRIMARY|FOREIGN|KEY|REFERENCES|CONSTRAINT|CHECK|UNIQUE|NOT|NULL|DEFAULT|AUTO_INCREMENT|ON|DELETE|UPDATE|CASCADE|INSERT|INTO|VALUES|FROM|WHERE|SET|AND|OR|IN|BETWEEN|LIKE|IS|SELECT|DISTINCT|AS|GROUP|ORDER|BY|HAVING|LIMIT|ASC|DESC|ANY|INTERVAL|COUNT|SUM|AVG|MIN|MAX|YEAR|MONTH|DAY|NOW|DATEDIFF|ADDDATE)\b|\b(\d+(?:\.\d+)?)\b|\b(INT|DECIMAL|CHAR|VARCHAR|TEXT|DATE|TIME|DATETIME)\b/gi;for(const m of s.matchAll(R)){o+=E(s.slice(p,m.index));const k=m.slice(1).findIndex(x=>x!==undefined)+1;o+=`<span class="c${k}">${E(m[0])}</span>`;p=m.index+m[0].length}return o+E(s.slice(p))}
+// Première porte : ce qui est entre crochets est souligné
+const colTxt=s=>s.split('\n').map(l=>/^\s*--/.test(l)?`<span class="c1">${E(l)}</span>`:E(l).replace(/\[([^\]]*)\]/g,'<span class="br">[</span><span class="key">$1</span><span class="br">]</span>').replace(/#/g,'<span class="c2">#</span>')).join('\n');
+// ---------------------------------------------------------------
+// Site du LMD : bases des sujets du bac et outils communs aux dix portes
+// ---------------------------------------------------------------
+Sgbd.OPT.sel=true;Sgbd.OPT.jour='2026-06-10 09:00:00';
+const B26P='Bac théorique 2026, principale',B26C='Bac théorique 2026, contrôle',B25P='Bac théorique 2025, principale',B25C='Bac théorique 2025, contrôle',B24P='Bac théorique 2024, principale',B24C='Bac théorique 2024, contrôle',B23P='Bac théorique 2023, principale',B23C='Bac théorique 2023, contrôle',B22P='Bac théorique 2022, principale',B22C='Bac théorique 2022, contrôle',ENT='Entraînement',DA='D\'après : ';
+const QCM={},BIS={};
+const base=(...s)=>{const b=new Sgbd.Base();s.forEach(x=>x&&b.run(x));return b};
+const essai=(b,s)=>{try{b.run(s);return null}catch(e){return e}};
+const errH=e=>`<p class="er"><b>${e.no?'#'+e.no+' : ':''}</b>${E(e.message)}</p>`;
+const cmd=s=>`<pre class="cmd">${color(aere(s))}</pre>`;
+// Une clause par ligne ; ce qui est entre parenthèses reste sur la même ligne
+const aere=s=>{let n=0,e=0,o='';for(const t of s.split(/( (?=(?:FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|SET|VALUES|AND)\b)|[()]|\bBETWEEN\b)/)){if(t=='(')n++;if(t==')')n--;if(t=='BETWEEN')e=1;if(t===' '&&!n){if(e&&/ BETWEEN [^()]*$/.test(o)&&!/ AND /.test(o.split('BETWEEN').pop())){e=0;o+=' ';continue}o+='\n'}else o+=t}return o.replace(/^(DELETE|INSERT INTO [^\n]*?|UPDATE \w+)\n(FROM|SET)/,'$1 $2')};
+const nul='<i class="nu">NULL</i>',val=v=>v===null?nul:E(v);
+// Une table de la base ; hit : lignes à montrer
+const tabl=(b,n,o={})=>{const t=b.has(n);if(!t)return'';const pk=b.pk(t)?.cols||[],fk=t.cons.filter(c=>c.kind=='fk').flatMap(c=>c.cols);
+ return`<p class="cap"><b>${E(t.name)}</b></p><div class="scroll"><table class="data"><tr>${t.cols.map(c=>`<th><span class="${pk.includes(c.name)?'pk':''}">${E(c.name)}</span>${fk.includes(c.name)?'#':''}</th>`).join('')}</tr>${t.rows.map((r,i)=>`<tr class="${(o.hit||(()=>0))(r,i)?'hit':''}">${t.cols.map(c=>`<td>${val(r[c.name])}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${t.cols.length}">Aucune ligne</td></tr>`}</table></div>`};
+// Le résultat d'une requête
+const resT=(r,max=25)=>`<div class="scroll"><table class="data rq"><tr>${r.cols.map(c=>`<th>${E(c.n)}</th>`).join('')}</tr>${r.rows.slice(0,max).map(l=>`<tr>${l.map(v=>`<td>${val(v)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${r.cols.length}">Aucune ligne</td></tr>`}</table></div>${r.rows.length>max?`<p class="nt">Et ${r.rows.length-max} autres lignes.</p>`:''}`;
+const plu=(n,s,p)=>n+' '+(n>1?p||s+'s':s),lig=n=>plu(n,'ligne');
+// Les étapes suivies par le SGBD, calculées à partir de la requête
+function etapes(r,b){const q=r.q,t=r.tr,h=[],sous=[];const cher=e=>Sgbd.voir(e,x=>{if(x.s&&x.s.res&&!x.s.env.ext)sous.push(x.s)});cher(q.w);cher(q.h);q.col.forEach(i=>cher(i.x));
+ sous.forEach(s=>{const v=s.res.rows.map(x=>val(x[0]));h.push(`<b>La requête entre parenthèses s'exécute en premier.</b> Elle donne ${v.length>1?plu(v.length,'valeur')+' : ':''}${v.length?v.slice(0,12).join(', '):'aucune valeur'}.`)});
+ if(t.tabs.length>1)h.push(`<b>FROM</b> associe chaque ligne à toutes les autres : ${t.tabs.map(x=>x[2]).join(' × ')} = ${t.prod} combinaisons.`);else if(t.tabs.length)h.push(`<b>FROM</b> lit la table ${E(t.tabs[0][1])} : ${lig(t.tabs[0][2])}.`);
+ if(q.w){const g=t.garde.length;h.push(`<b>WHERE</b> garde ${t.tabs.length>1?plu(g,'combinaison'):lig(g)}.${t.tabs.length==1&&t.tabs[0][2]<=12?tabl(b,t.tabs[0][1],{hit:x=>t.garde.some(k=>k[0]===x)}):''}`)}
+ if(t.groupes){if(q.g.length)h.push(`<b>GROUP BY</b> forme ${plu(t.groupes.length,'groupe')} : ${t.groupes.slice(0,8).map(g=>`${g.cle.map(val).join(' ')} (${lig(g.n)})`).join(', ')}${t.groupes.length>8?'...':'.'}`);else h.push(`<b>L'agrégat</b> calcule un seul résultat avec ${plu(t.garde.length,'ligne')}.`)}
+ if(q.h&&t.groupes)h.push(`<b>HAVING</b> garde ${plu(t.groupes.filter(g=>g.ok).length,'groupe')} sur ${t.groupes.length}.`);
+ const f=[];if(q.dis)f.push('DISTINCT enlève les répétitions');if(q.o.length)f.push('ORDER BY trie');if(q.l)f.push(`LIMIT garde ${lig(r.rows.length)}`);
+ h.push(`<b>SELECT</b> affiche ${lig(r.rows.length)}${f.length?' ('+f.join(', ')+')':''} :${resT(r)}`);
+ return`<ol class="et">${h.map(x=>`<li>${x}</li>`).join('')}</ol>${r.avis.map(a=>`<p class="er">Attention : ${E(a)}</p>`).join('')}`}
+// Tables lues par une requête (avec les requêtes imbriquées)
+const lues=s=>{const o=[],R=/\b(?:FROM|INTO|UPDATE)\s+([^();]+?)(?=\s+(?:WHERE|GROUP|ORDER|HAVING|LIMIT|SET|VALUES)\b|\s*[();]|\s*$)/gi;for(const m of s.matchAll(R))m[1].split(',').forEach(x=>{const n=x.trim().split(/\s+/)[0];if(!o.some(y=>y.toLowerCase()==n.toLowerCase()))o.push(n)});return o};
+// Texte d'une base : représentation textuelle et contenu
+const texteB=b=>Object.values(b.t).map(t=>{const pk=b.pk(t)?.cols||[],fk=t.cons.filter(c=>c.kind=='fk').flatMap(c=>c.cols);return`<p>${t.name} (${t.cols.map(c=>(pk.includes(c.name)?`<u>${c.name}</u>`:c.name)+(fk.includes(c.name)?'#':'')).join(', ')})</p>`}).join('');
+
+// Comparaison de deux résultats : mêmes colonnes (dans un ordre quelconque), mêmes lignes, même tri
+const nv=v=>v===null?'∅':v!==''&&!isNaN(v)?String(Math.round(v*1e4)/1e4):String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function ordre(e,a,strict){const n=a.cols.length;if(e.cols.length!=n)return null;const C=a.rows.map(r=>r.map(nv)),D=e.rows.map(r=>r.map(nv)),cible=C.map(r=>r.join('¦')).sort().join('\n');let prem=null;
+ const p=[],go=()=>{if(p.length==n){prem??=[...p];return D.map(r=>p.map(i=>r[i]).join('¦')).sort().join('\n')==cible}const k=p.length;for(let i=0;i<n;i++){if(p.includes(i))continue;if(strict&&e.cols[i].src!=a.cols[k].src)continue;p.push(i);if(go())return true;p.pop()}return false};
+ return go()?{p,ok:true}:prem?{p:prem,ok:false}:null}
+const compare=(e,a)=>{let r=ordre(e,a,true);if(!r?.ok){const s=ordre(e,a,false);if(s?.ok)r=s}return r};
+const triOK=(e,a,p)=>{const m={};a.rows.forEach((r,i)=>m[r.map(nv).join('¦')]=JSON.stringify(a.cles[i].map(nv)));return e.rows.every((r,i)=>m[p.map(k=>nv(r[k])).join('¦')]==JSON.stringify(a.cles[i].map(nv)))};
+const etat=b=>Object.fromEntries(Object.values(b.t).map(t=>[t.name,t.rows.map(r=>t.cols.map(c=>nv(r[c.name])).join('¦')).sort().join('\n')]));
+// Découpe le code : « -- 1) » annonce la réponse à la question 1
+function decoupe(code,n){const o={},L=code.split('\n');let k=0,vu=0;L.forEach((l,i)=>{const m=/^\s*(?:--|#)\s*(\d+)/.exec(l);if(m&&+m[1]>=1&&+m[1]<=n){k=+m[1];vu=1}if(k){(o[k]??={s:'',d:i}).s+=l+'\n'}});
+ if(!vu)code.split(/(?<=;)/).filter(x=>x.replace(/--.*/g,'').trim()).forEach((s,i)=>{if(i<n)o[i+1]={s,d:0}});return o}
+const VERBE=s=>(/^\s*([A-Z]+)/i.exec(s.replace(/--.*/g,'').trim())||[])[1]?.toUpperCase()||'';
+// Vérifie chaque réponse sur la base affichée, puis sur une autre base avec d'autres lignes
+function verifier(l,code){const B=decoupe(code,l.Q.length),T=[],R=[],det=[];const av=[];
+ l.Q.forEach((q,i)=>{const no=i+1,sel=VERBE(q.sol)=='SELECT',b=B[no],nu=b?b.s.replace(/--.*/g,'').trim():'',D={no,q,sel};det.push(D);
+  const add=(n,w,ok,g,tip)=>{T.push({n:`${no}. ${n}`,w,tip});R.push({ok:!!ok,g})},P=[l.base+(av.length?av.join(';')+';':''),l.base+l.plus+(av.length?av.join(';')+';':'')];
+  const joue=(s,k)=>{const x=base(P[k]);x.av=x.clone();const r=x.run(s);return{x,r:r[r.length-1]}};
+  const A=[0,1].map(k=>joue(q.sol,k));let S=null,err=null;if(nu)try{S=[0,1].map(k=>joue('\n'.repeat(b.d)+b.s,k))}catch(e){err=e;S=null}
+  Object.assign(D,{A,S,err,vide:!nu});const mot=err?'refusée : '+err.message:!nu?'aucune requête':'';
+  if(sel){const a=A[0].r,w=a.cols.map(c=>c.n).join(', '),s=S?.[0].r;let c=null,c2=null;if(s?.do=='select'){c=compare(s,a);if(c)c2=c.ok?compare(S[1].r,A[1].r):null}
+   const g=mot||(s?.do!='select'?'ce n\'est pas un SELECT':'');add(q.t+' : colonnes',w,c,g||s.cols.map(x=>x.n).join(', '),q.tc);
+   const bon=c?.ok&&c2?.ok;add(q.t+' : lignes',lig(a.rows.length),bon,g||(c?.ok&&!c2?.ok?'juste ici, mais faux avec d\'autres données':!c&&s.rows.length==a.rows.length?'colonnes à corriger':lig(s.rows.length)+(c&&!c.ok&&s.rows.length==a.rows.length?', mais pas les bonnes valeurs':'')),q.tip);
+   if(q.sol.match(/ORDER BY/i))add(q.t+' : tri','dans l\'ordre demandé',bon&&triOK(s,a,c.p)&&triOK(S[1].r,A[1].r,c2.p),g||(bon?triOK(s,a,c.p)?'conforme':'autre ordre':'lignes à corriger'),'Relis l\'ordre demandé : ASC du plus petit au plus grand, DESC du plus grand au plus petit.')}
+  else{const v=VERBE(q.sol),vb=VERBE(nu);add(q.t+' : commande',v,S&&vb==v,mot||vb,q.tc||({INSERT:'Ajouter une ligne : INSERT INTO.',UPDATE:'Modifier une ligne : UPDATE.',DELETE:'Supprimer une ligne : DELETE FROM.'})[v]);
+   const w=[0,1].map(k=>JSON.stringify(etat(A[k].x))),ok=S&&[0,1].map(k=>JSON.stringify(etat(S[k].x))==w[k]);add(q.t+' : données',A[0].r.k?plu(A[0].r.k,'ligne concernée','lignes concernées'):'conformes',ok&&ok[0]&&ok[1],mot||(ok[0]?ok[1]?'conformes':'juste ici, mais faux avec d\'autres données':S[0].r.k===undefined?'à corriger':plu(S[0].r.k,'ligne concernée','lignes concernées')+(S[0].r.k==A[0].r.k?', mais pas les bonnes valeurs':'')),q.tip);av.push(q.sol.replace(/;\s*$/,''))}
+  if(q.f){const f=q.f(nu,S?.[0].r);add(q.t+' : méthode',q.fw,S&&f===true,mot||(f===true?'conforme':f),q.ft)}});
+ return{err:null,T,R,det,good:R.filter(x=>x.ok).length}}
+// Méthode imposée : requête imbriquée, ou jointure
+const nbSel=s=>(s.match(/\bSELECT\b/gi)||[]).length;
+const IMB=n=>(s,r)=>nbSel(s)<n+1?'pas de requête imbriquée':r?.q?.from.length>1?'il reste une jointure':true;
+const JOI=n=>(s,r)=>nbSel(s)>1?'il reste une requête imbriquée':(r?.q?.from.length||0)<n?'il manque une table après FROM':true;
+// Ce que l'élève voit après le test : son résultat, le résultat attendu, les étapes
+const change=(x,o={})=>Object.values(x.t).filter(t=>JSON.stringify(t.rows)!=JSON.stringify(x.av.has(t.name)?.rows)).map(t=>{const av=(x.av.has(t.name)?.rows||[]).map(r=>JSON.stringify(r));return tabl(x,t.name,{hit:r=>!av.includes(JSON.stringify(r))})+(t.rows.length<av.length?`<p class="nt">${plu(av.length-t.rows.length,'ligne supprimée','lignes supprimées')} dans ${E(t.name)}.</p>`:'')}).join('')||'<p>Aucune ligne n\'a changé.</p>';
+function apresTest(l,V){return V.det.filter(d=>!d.vide).map(d=>{const ok=V.R.filter((r,i)=>V.T[i].n.startsWith(d.no+'. ')).every(r=>r.ok),t=`${ok?'✓':'✗'} Requête ${d.no} : ${E(d.q.t)}`;let h='';
+  if(d.err)h=`<p class="er"><b>${d.err.no?'#'+d.err.no:'Erreur'}${d.err.ln?', ligne '+d.err.ln:''} : </b>${E(d.err.message)}</p>${d.err.tip?`<p>${E(d.err.tip)}</p>`:''}`;
+  else if(d.sel&&d.S[0].r?.do=='select'){h=`<p class="cap"><b>Ton résultat</b></p>${resT(d.S[0].r)}${d.S[0].r.avis.map(a=>`<p class="er">${E(a)}</p>`).join('')}`;if(!ok)h+=`<p class="cap"><b>Résultat attendu</b></p>${resT(d.A[0].r)}`;h+=`<details><summary>Voir les étapes de ta requête</summary>${etapes(d.S[0].r,d.S[0].x)}</details>`}
+  else h=`<p class="cap"><b>La base après ta commande</b></p>${change(d.S[0].x)}${ok?'':`<p class="cap"><b>La base attendue</b></p>${change(d.A[0].x)}`}`;
+  return`<details class="rep" ${ok?'':'open'}><summary class="${ok?'T':'F'}">${t}</summary>${h}</details>`}).join('')}
+
+// Essai : quatre cas par porte, deux requêtes par cas. Après une erreur, l'autre requête est proposée.
+// Une requête : [SQL, réponses, explication, numéro de la bonne réponse si elle n'est pas calculée]
+const VAR={},ERR='Une erreur';
+function resout(l,c){const s=[].concat(c[0]),R=s.map(x=>{const b=base(l.base);b.av=b.clone();try{const r=b.run(x);return{b,r:r[r.length-1]}}catch(e){return{b,e}}});
+ if(c[3]!==undefined)return{R,k:c[3]};if(s.length>1){const [x,y]=R;return{R,k:x.e||y.e?2:compare(x.r,y.r)?.ok?0:1}}
+ const {r,e}=R[0];const v=e?ERR:c.lit=='c'?(r.rows[0]?.[0]??null):r.do=='select'?r.rows.length:r.k;return{R,k:c[1].findIndex(o=>o===v||o!==ERR&&v!==ERR&&nv(o)==nv(v))}}
+const etiq=(c,o)=>typeof o=='number'&&c.lit!='c'?lig(o):o===null?'NULL':String(o);
+function voirCas(l){const i=+$('#f-cas').value,v=VAR[l.id+i]||0,c=l.cas[i].v[v],{R,k}=resout(l,c),s=[].concat(c[0]),b0=base(l.base);
+ $('#rq').innerHTML=s.map((x,j)=>(s.length>1?`<p class="cap"><b>Requête ${'AB'[j]}</b></p>`:'')+cmd(x)).join('');
+ const L=[...new Set(s.flatMap(lues).map(x=>x.toLowerCase()))].filter(x=>b0.has(x)),avant=L.map(n=>tabl(b0,n)).join('');
+ const un=({b,r,e})=>e?errH(e)+(e.tip?`<p>${E(e.tip)}</p>`:''):r.do=='select'?etapes(r,b):`<p>${plu(r.k,'ligne concernée','lignes concernées')} dans ${E(r.n)}.</p>${change(b)}`;
+ return[k,`<p class="ex2">${E(c[2])}</p>`+R.map((x,j)=>(s.length>1?`<h4>Requête ${'AB'[j]}</h4>`:'')+un(x)).join('')+(s.length>1||R[0].r?.do=='select'&&L.length>1?`<details><summary>Voir les tables</summary>${avant}</details>`:''),avant,c[1].map(o=>etiq(c,o)),i,l.cas[i].ask]}
+const L=[];
+// Construit une porte à partir de ses requêtes
+function ajoute(l){l.yn=l.cas.map(c=>c.n);l.cas.forEach(c=>c.v.forEach(v=>v.lit=c.lit||l.lit));l.src='Choisis un cas, puis prévois';l.h2='Ce que fait le SGBD';l.h3||='Écris les requêtes';
+ l.form=`<label for="f-cas">Cas :</label><select id="f-cas">${l.cas.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('')}</select><div id="rq"></div>`;l.see=()=>voirCas(l);
+ const b=base(l.base);l.q=`${l.intro?`<p>${l.intro}</p>`:''}<div class="txt">${texteB(b)}</div><details><summary>Voir le contenu des tables</summary>${Object.values(b.t).map(t=>tabl(b,t.name)).join('')}</details><p>Écris la réponse de chaque question sous son numéro. Garde les lignes vertes : elles séparent tes réponses.</p><ol>${l.Q.map(q=>`<li>${q.e}${q.s?` <span class="so">${E(q.s)}</span>`:''}</li>`).join('')}</ol>`;
+ const T=f=>l.Q.map((q,i)=>`-- ${i+1}) ${q.t}\n${f(q)}`).join('\n');l.k=T(q=>aere(q.k)+'\n').trimEnd();l.v=T(()=>'\n');l.sol=T(q=>aere(q.sol)+'\n').trimEnd();QCM[l.id]=l.qcm;BIS[l.id]=l.bis;L.push(l)}
+// ---------------------------------------------------------------
+// Bases : tables et données. Les noms de tables et de champs sont ceux des sujets du bac ; les lignes sont inventées.
+// ---------------------------------------------------------------
+const T_HALLE=`CREATE TABLE Halle (codeHalle VARCHAR(3) PRIMARY KEY, libHalle VARCHAR(20), nbStandsMax INT);
+INSERT INTO Halle VALUES ('H1','Halle A',40),('H2','Halle B',25),('H3','Halle C',30);`,
+T_STAND=`CREATE TABLE Stand (codeStand VARCHAR(3) PRIMARY KEY, designation VARCHAR(20), superficie INT, etat CHAR(1), codeHalle VARCHAR(3), FOREIGN KEY (codeHalle) REFERENCES Halle(codeHalle));
+INSERT INTO Stand VALUES ('S01','Angle',24,'L','H1'),('S02','Standard',12,'O','H1'),('S03','Angle',36,'L','H1'),('S04','Standard',10,'L','H2'),('S05','Central',48,'O','H2'),('S06','Standard',15,'L','H1'),('S07','Central',50,'L','H3');`,
+T_CLIENT=`CREATE TABLE Client (codeCl VARCHAR(3) PRIMARY KEY, nomCl VARCHAR(30) NOT NULL, telCl INT, emailCl VARCHAR(40), pays VARCHAR(20));
+INSERT INTO Client VALUES ('C01','Info Plus',71200300,'info@plus.example','Tunisie'),('C02','Dar Kteb',73440550,NULL,'Tunisie'),('C03','Soft Atlas',21600100,'atlas@soft.example','Maroc'),('C04','Tech Sahara',98765432,NULL,'Algérie'),('C05','Luna Print',22333444,'luna@print.example','Italie');`,
+T_MANIF=`CREATE TABLE Type_Manif (codeType CHAR(1) PRIMARY KEY, libType VARCHAR(20));
+CREATE TABLE Manifestation (codeManif VARCHAR(5) PRIMARY KEY, nomManif VARCHAR(40), dateOuv DATE, dateFer DATE, codeType CHAR(1), FOREIGN KEY (codeType) REFERENCES Type_Manif(codeType));
+INSERT INTO Type_Manif VALUES ('S','Salon'),('F','Foire'),('E','Exposition');
+INSERT INTO Manifestation VALUES ('M0001','Salon du livre','2026-04-24','2026-05-03','S'),('M0002','Foire internationale','2025-10-17','2025-10-26','F'),('M0003','Salon du numérique','2026-06-08','2026-06-11','S'),('M0004','Exposition des arts','2025-03-11','2025-03-14','E');`,
+T_LOC=(m)=>`CREATE TABLE Location (codeManif VARCHAR(5), codeStand VARCHAR(3), dateLoc DATE, prix DECIMAL(8,3), codeCl VARCHAR(3), PRIMARY KEY (codeManif, codeStand),${m?' FOREIGN KEY (codeManif) REFERENCES Manifestation(codeManif),':''} FOREIGN KEY (codeStand) REFERENCES Stand(codeStand), FOREIGN KEY (codeCl) REFERENCES Client(codeCl));
+INSERT INTO Location VALUES ('M0001','S01','2026-02-10',2400,'C01'),('M0001','S02','2026-02-12',1200,'C02'),('M0002','S01','2025-09-01',2000,'C01'),('M0002','S05','2025-09-03',4800,'C05'),('M0003','S05','2026-05-20',5000,'C01'),('M0004','S04','2025-02-01',900,'C02');`;
+const T_NAV=`CREATE TABLE Navette (idNav VARCHAR(3) PRIMARY KEY, nomNav VARCHAR(20), annee INT, charge INT);
+CREATE TABLE Mission (idMis INT PRIMARY KEY, dateMis DATE, datePre DATE, dateRet DATE, idNav VARCHAR(3), FOREIGN KEY (idNav) REFERENCES Navette(idNav));
+INSERT INTO Navette VALUES ('001','Carthage',2015,2500),('002','Sirius',2019,3000),('003','Atlas',2022,1800);
+INSERT INTO Mission VALUES (1,'2025-11-03','2025-11-18','2025-11-18','001'),(2,'2025-12-20','2026-01-04','2026-01-09','002'),(3,'2026-02-27','2026-03-10','2026-03-12','001'),(4,'2026-05-28','2026-06-07',NULL,'002'),(5,'2026-06-05','2026-06-25',NULL,'003');`,
+T_SAT=`CREATE TABLE Operateur (idOp VARCHAR(3) PRIMARY KEY, libOp VARCHAR(20));
+CREATE TABLE Satellite (idSat INT PRIMARY KEY, nomSat VARCHAR(20), poids INT, idOp VARCHAR(3), FOREIGN KEY (idOp) REFERENCES Operateur(idOp));
+INSERT INTO Operateur VALUES ('A01','Arabsat'),('N02','Nilesat'),('T03','Turksat'),('E04','Eutelsat');
+INSERT INTO Satellite VALUES (101,'Badr 4',3300,'A01'),(102,'Nilesat 201',3200,'N02'),(103,'Badr 8',4500,'A01'),(104,'Nilesat 301',4100,'N02'),(105,'Turksat 5A',3500,'T03'),(106,'Nilesat 102',1800,'N02');`,
+T_INT=`CREATE TABLE Intervention (idInt VARCHAR(5) PRIMARY KEY, description VARCHAR(40), dateInt DATETIME, statut CHAR(1), idMis INT, idSat INT, FOREIGN KEY (idMis) REFERENCES Mission(idMis), FOREIGN KEY (idSat) REFERENCES Satellite(idSat));
+INSERT INTO Intervention VALUES ('D0001','Mise en orbite','2025-11-05 10:30:00','S',1,103),('M0002','Changement de panneau','2025-12-23 14:00:00','S',2,101),('M0003','Mise à jour du logiciel','2026-03-02 09:15:00','E',3,103),('D0004','Mise en orbite','2026-03-04 16:45:00','S',3,104),('M0012','Réglage de l\\'antenne','2026-06-01 08:20:00','P',4,103);`,
+T_AST=`CREATE TABLE Astronaute (idAst INT PRIMARY KEY, nomAst VARCHAR(30), specialite VARCHAR(20));
+CREATE TABLE Participation (idAst INT, idInt VARCHAR(5), role VARCHAR(30), PRIMARY KEY (idAst, idInt), FOREIGN KEY (idAst) REFERENCES Astronaute(idAst), FOREIGN KEY (idInt) REFERENCES Intervention(idInt));
+INSERT INTO Astronaute VALUES (1,'El qarni Ali','Ingénieur'),(2,'Ben Salah Ines','Médecin'),(3,'Trabelsi Omar','Pilote'),(4,'Haddad Lina','Médecin'),(5,'Mansour Sami','Ingénieur');
+INSERT INTO Participation VALUES (1,'D0001','Technicien'),(3,'D0001','Pilote'),(1,'M0002','Technicien'),(2,'M0003','Observateur'),(1,'M0003','Technicien'),(5,'D0004','Technicien'),(1,'M0012','Technicien'),(3,'M0012','Pilote');`;
+
+const SX={maj:`INSERT INTO table [(colonne1, colonne2...)] VALUES (valeur1, valeur2...);
+UPDATE table SET colonne1 = expression1 [, colonne2 = expression2...] [WHERE condition];
+DELETE FROM table [WHERE condition];`,
+sel:`SELECT [DISTINCT] expression [AS alias], ...
+FROM table1 [alias1], table2 [alias2], ...
+[WHERE condition]
+[GROUP BY colonne, ...]
+[HAVING condition]
+[ORDER BY colonne [ASC | DESC], ...]
+[LIMIT debut, nombre];`};
+
+ajoute({id:'maj',nom:'Mise à jour',t:'Mettre à jour les données',
+r:'INSERT ajoute une ligne, UPDATE modifie des lignes, DELETE supprime des lignes. Sans WHERE, UPDATE et DELETE touchent toute la table.',
+but:'Compte les lignes concernées par la commande. Le SGBD peut aussi la refuser.',ask:'Combien de lignes sont concernées ?',
+cas:[
+{n:'INSERT',v:[["INSERT INTO Client VALUES ('C06', 'Zaya Déco');",[0,1,2,ERR],'La table Client a cinq colonnes. Sans liste de colonnes, il faut une valeur pour chacune.'],
+["INSERT INTO Client (codeCl, nomCl) VALUES ('C06', 'Zaya Déco');",[0,1,2,ERR],'La liste nomme deux colonnes et on donne deux valeurs. Les autres colonnes reçoivent NULL.']]},
+{n:'UPDATE',v:[["UPDATE Stand SET superficie = superficie + 2 WHERE codeHalle = 'H1';",[1,4,7,ERR],'Toutes les lignes qui vérifient la condition sont modifiées, pas seulement la première.'],
+["UPDATE Stand SET superficie = superficie * 2;",[1,4,7,ERR],'Il n\'y a pas de WHERE : toute la table est modifiée.']]},
+{n:'DELETE',v:[["DELETE FROM Client WHERE codeCl LIKE '%3';",[0,1,5,ERR],'Le code C03 finit par 3. Ce client n\'a aucune location, donc il peut être supprimé.'],
+["DELETE FROM Client WHERE codeCl = 'C01';",[0,1,5,ERR],'Des locations utilisent encore le client C01 : la clé étrangère protège la table mère.']]},
+{n:'Condition oubliée ou jamais vraie',v:[["DELETE FROM Location;",[0,1,6,ERR],'Sans WHERE, toutes les lignes partent. La table existe encore, mais elle est vide.'],
+["UPDATE Client SET pays = 'Libye' WHERE codeCl = 'C99';",[0,1,5,ERR],'Aucun client ne porte ce code. Ce n\'est pas une erreur : la commande ne modifie rien.']]}],
+qs:DA+B25P,syn:SX.maj,base:T_HALLE+T_STAND+T_CLIENT+T_LOC(0),
+plus:"INSERT INTO Client VALUES ('C10','Oasis',55100200,'oasis@mail.example','Tunisie');INSERT INTO Stand VALUES ('S08','Angle',20,'L','H3');INSERT INTO Location VALUES ('M0001','S08','2025-12-31',700,'C10'),('M0003','S08','2026-01-01',650,'C10');",
+Q:[
+{t:'Nouveau client',e:'Ajouter le client de code C06, nommé Zaya Déco, de téléphone 74555666, d\'e-mail zaya@deco.example, de Tunisie.',sol:"INSERT INTO Client VALUES ('C06', 'Zaya Déco', 74555666, 'zaya@deco.example', 'Tunisie');",k:"INSERT INTO ____ VALUES ('C06', '____', 74555666, 'zaya@deco.example', '____');",tip:'Les valeurs suivent l\'ordre des colonnes : codeCl, nomCl, telCl, emailCl, pays.'},
+{t:'Client incomplet',e:'Ajouter le client C07, nommé Nour Event, de Libye. Son téléphone et son e-mail sont inconnus.',sol:"INSERT INTO Client (codeCl, nomCl, pays) VALUES ('C07', 'Nour Event', 'Libye');",k:"INSERT INTO Client (codeCl, ____, ____) VALUES ('C07', 'Nour Event', 'Libye');",tip:'Nomme seulement les colonnes connues. Les autres reçoivent NULL.'},
+{t:'Téléphone',e:'Le client C02 a un nouveau téléphone : 73111222.',sol:"UPDATE Client SET telCl = 73111222 WHERE codeCl = 'C02';",k:"UPDATE Client ____ telCl = 73111222 WHERE codeCl = '____';",tip:'Sans WHERE, tous les clients auraient ce téléphone.'},
+{t:'Réduction',e:'Accorder une réduction de 15 % sur le prix des locations de la manifestation M0001.',sol:"UPDATE Location SET prix = prix * 0.85 WHERE codeManif = 'M0001';",k:"UPDATE Location SET prix = prix * ____ WHERE ____ = 'M0001';",tip:'Enlever 15 %, c\'est garder 85 % du prix : prix * 0.85.'},
+{t:'Deux champs',e:'Le stand S04 est maintenant occupé (O) et sa superficie devient 14.',sol:"UPDATE Stand SET etat = 'O', superficie = 14 WHERE codeStand = 'S04';",k:"UPDATE Stand SET etat = 'O'____ superficie = 14 WHERE codeStand = 'S04';",tip:'Entre deux champs modifiés, on met une virgule, jamais AND.'},
+{t:'Effacer un e-mail',e:'Effacer l\'e-mail du client C03 : il devient absent.',sol:"UPDATE Client SET emailCl = NULL WHERE codeCl = 'C03';",k:"UPDATE Client SET emailCl = ____ WHERE codeCl = 'C03';",tip:'Ici, DELETE supprimerait tout le client. Donne la valeur NULL au champ.'},
+{t:'Anciennes locations',e:'Supprimer les locations faites avant le 1er janvier 2026.',sol:"DELETE FROM Location WHERE dateLoc < '2026-01-01';",k:"____ ____ Location WHERE dateLoc ____ '2026-01-01';",tip:'Une date s\'écrit \'aaaa-mm-jj\'. Le 1er janvier n\'est pas compris.'}],
+qcm:[
+[DA+B25P,'UPDATE Client SET telCl = 73111222 WHERE codeCl = \'C02\'. Le rôle de cette requête est de :',['modifier le téléphone d\'un client','ajouter un client','modifier la structure de la table Client'],0,'UPDATE change des valeurs déjà enregistrées.'],
+[DA+B23P,'La requête DELETE FROM Plante :',['supprime la table Plante','supprime toutes les lignes et garde la table','provoque une erreur, car WHERE est obligatoire'],1,'Pour supprimer la table, on écrit DROP TABLE Plante.'],
+[DA+B22P,'Client a cinq champs. On connaît seulement codeCl et nomCl. On écrit :',['INSERT INTO Client VALUES (\'C08\', \'Sirine\')','INSERT Client SET (\'C08\', \'Sirine\')','INSERT INTO Client (codeCl, nomCl) VALUES (\'C08\', \'Sirine\')'],2,'La liste des colonnes dit où ranger les deux valeurs.'],
+[DA+B25C,'Pour rendre inconnue la date dateHeureExt de l\'incendie 5 :',['UPDATE Incendie SET dateHeureExt = NULL WHERE codeInc = 5','DELETE dateHeureExt FROM Incendie WHERE codeInc = 5','UPDATE Incendie SET dateHeureExt IS NULL WHERE codeInc = 5'],0,'Après SET, on affecte avec =. IS NULL sert seulement dans une condition.'],
+[DA+B26P,'Augmenter de 200 kg le poids du satellite 124 :',['UPDATE Satellite SET poids = 200 WHERE idSat = 124','UPDATE Satellite SET poids = poids + 200 WHERE idSat = 124','INSERT INTO Satellite (poids) VALUES (poids + 200)'],1,'La nouvelle valeur se calcule avec l\'ancienne.']],
+bis:[
+[ENT,'UPDATE Stand SET etat = \'L\'. Cette requête modifie :',['une seule ligne','aucune ligne','toutes les lignes de Stand'],2,'Il n\'y a pas de WHERE.'],
+[ENT,'DELETE FROM Stand WHERE superficie < 5, si aucun stand n\'est aussi petit :',['affiche une erreur','ne supprime rien','supprime toute la table'],1,'Zéro ligne vérifie la condition.'],
+[DA+B24C,'Dans Tag, idTag est AUTO_INCREMENT. Pour ajouter le tag HTMX :',['INSERT INTO Tag (libelleTag) VALUES (\'HTMX\')','INSERT INTO Tag VALUES (\'HTMX\')','UPDATE Tag SET libelleTag = \'HTMX\''],0,'Le SGBD donne lui-même idTag.'],
+[ENT,'Pour modifier etat et superficie dans la même requête, on écrit :',['SET etat = \'O\' AND superficie = 14','SET etat = \'O\', superficie = 14','SET (etat, superficie) = (\'O\', 14)'],1,'Une virgule sépare les champs.'],
+[ENT,'Diminuer tous les prix de 10 % :',['SET prix = prix - 10','SET prix = prix * 0.10','SET prix = prix * 0.90'],2,'Il reste 90 % du prix.']]});
+
+ajoute({id:'selection',nom:'Sélection',t:'Afficher et trier',
+r:'SELECT choisit les colonnes, FROM la table. DISTINCT enlève les répétitions, ORDER BY trie, LIMIT garde quelques lignes.',
+but:'Lis la requête et la table, puis prévois ce qui s\'affiche.',ask:'Combien de lignes sont affichées ?',
+cas:[
+{n:'Colonnes et alias',v:[["SELECT nomCl, pays FROM Client;",[2,5,10,ERR],'On choisit deux colonnes, mais toutes les lignes restent.'],
+["SELECT codeStand, superficie * 100 AS prix FROM Stand;",[1,2,7,ERR],'Le calcul se fait sur chaque ligne. AS donne un nom à la colonne calculée.']]},
+{n:'DISTINCT',v:[["SELECT DISTINCT pays FROM Client;",[1,4,5,ERR],'Tunisie apparaît deux fois dans la table, une seule fois dans le résultat.'],
+["SELECT DISTINCT codeHalle, etat FROM Stand;",[3,5,7,ERR],'DISTINCT compare la ligne affichée entière : ici, le couple halle et état.']]},
+{n:'ORDER BY',lit:'c',ask:'Quelle est la première valeur affichée ?',v:[["SELECT codeStand, superficie FROM Stand ORDER BY superficie DESC;",['S01','S04','S07','S05'],'DESC commence par la plus grande superficie.'],
+["SELECT nomCl, pays FROM Client ORDER BY 2;",['Dar Kteb','Tech Sahara','Info Plus','Luna Print'],'ORDER BY 2 trie sur la deuxième colonne affichée, ici pays, du plus petit au plus grand.']]},
+{n:'LIMIT',v:[["SELECT codeStand FROM Stand ORDER BY codeStand LIMIT 2, 3;",[2,3,5,ERR],'LIMIT 2, 3 saute 2 lignes, puis en garde 3.'],
+["SELECT codeStand FROM Stand ORDER BY codeStand LIMIT 5, 10;",[2,5,7,ERR],'On saute 5 lignes. Il n\'en reste que 2, même si on en demande 10.']]}],
+qs:DA+B25P+' et '+B23P,syn:SX.sel,base:T_HALLE+T_STAND+T_CLIENT,
+plus:"INSERT INTO Client VALUES ('C10','Oasis',55100200,NULL,'Libye'),('C11','Beta',55100201,NULL,'Maroc');INSERT INTO Stand VALUES ('S08','Angle',70,'O','H3'),('S09','Angle',5,'L','H2');",
+Q:[
+{t:'Toute la table',e:'Quels sont tous les champs de tous les clients ?',sol:"SELECT * FROM Client;",k:"SELECT ____ FROM Client;",tip:'L\'étoile * désigne toutes les colonnes.'},
+{t:'Clients triés',e:'Quels sont les noms et les pays des clients, dans l\'ordre alphabétique des noms ?',s:'Champs : nomCl, pays',sol:"SELECT nomCl, pays FROM Client ORDER BY nomCl;",k:"SELECT ____, pays FROM Client ORDER ____ nomCl;",tip:'Pas de WHERE ici : tous les clients s\'affichent.'},
+{t:'Pays',e:'Quels sont les pays des clients, sans répétition ?',s:'Champ : pays',sol:"SELECT DISTINCT pays FROM Client;",k:"SELECT ____ pays FROM Client;",tip:'Sans répétition : DISTINCT juste après SELECT.'},
+{t:'Calcul',e:'Un mètre carré coûte 100 dinars. Quel est le prix de chaque stand ? Nommer la colonne calculée prixStand.',s:'Champs : codeStand, prixStand',sol:"SELECT codeStand, superficie * 100 AS prixStand FROM Stand;",k:"SELECT codeStand, superficie * 100 ____ prixStand FROM Stand;",tip:'Écris le calcul à la place du champ, puis AS et le nom.',f:(s,r)=>r?.cols?.some(c=>c.n.toLowerCase()=='prixstand')||'aucune colonne nommée prixStand',fw:'alias prixStand',ft:'Donne le nom demandé : AS prixStand.'},
+{t:'Double tri',e:'Afficher les stands par halle, puis, dans chaque halle, de la plus grande à la plus petite superficie.',s:'Champs : codeHalle, codeStand, superficie',sol:"SELECT codeHalle, codeStand, superficie FROM Stand ORDER BY codeHalle, superficie DESC;",k:"SELECT codeHalle, codeStand, superficie FROM Stand ORDER BY ____, superficie ____;",tip:'Affiche les trois champs demandés.'},
+{t:'Trois premiers',e:'Quels sont les trois plus grands stands, du plus grand au plus petit ?',s:'Champs : codeStand, superficie',sol:"SELECT codeStand, superficie FROM Stand ORDER BY superficie DESC LIMIT 3;",k:"SELECT codeStand, superficie FROM Stand ORDER BY superficie ____ LIMIT ____;",tip:'Trie d\'abord, puis garde trois lignes.'}],
+qcm:[
+[DA+B26C,'AttributionPrix contient les années 2022, 2022, 2024, 2025, 2025, 2025. SELECT DISTINCT anneePrix affiche :',['6 lignes','3 lignes','1 ligne'],1,'2022, 2024 et 2025, une fois chacune.'],
+[DA+B23P,'SELECT nom, prix FROM Plante ORDER BY 2 trie les lignes selon :',['le champ prix','les deux premiers champs','le deuxième caractère du nom'],0,'2 est la position de la colonne affichée.'],
+[ENT,'Sans ASC ni DESC, ORDER BY trie :',['au hasard','par ordre décroissant','par ordre croissant'],2,'ASC est l\'ordre par défaut.'],
+[ENT,'Quel mot-clé donne un autre nom à une colonne affichée ?',['AS','IS','RENAME'],0,'RENAME change la structure ; AS change seulement l\'affichage.'],
+[ENT,'LIMIT 10, 5 affiche :',['les lignes 5 à 10','5 lignes, après avoir sauté les 10 premières','10 lignes, à partir de la cinquième'],1,'D\'abord le début, puis le nombre.']],
+bis:[
+[DA+B26C,'Dans SELECT DISTINCT anneePrix, nomOrg, une ligne est enlevée si :',['l\'année est répétée','l\'organisme est répété','le couple année et organisme est répété'],2,'DISTINCT porte sur toute la ligne affichée.'],
+[ENT,'Pour afficher toutes les colonnes de Stand :',['SELECT ALL FROM Stand','SELECT * FROM Stand','SELECT Stand'],1,'L\'étoile remplace la liste des champs.'],
+[ENT,'ORDER BY pays, nomCl trie :',['par pays, puis par nom dans un même pays','par nom, puis par pays','seulement par pays'],0,'Le second champ départage les lignes du même pays.'],
+[ENT,'Dans une requête, ORDER BY se place :',['avant FROM','avant WHERE','après WHERE'],2,'Ordre : SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.'],
+[ENT,'SELECT superficie * 2 FROM Stand :',['modifie la table Stand','affiche un calcul sans changer la table','provoque une erreur'],1,'SELECT ne modifie jamais les données.']]});
+
+ajoute({id:'condition',nom:'Condition',t:'Choisir les lignes',
+r:'WHERE garde les lignes dont la condition est vraie. AND passe avant OR. Pour une valeur absente, on écrit IS NULL.',
+but:'Applique la condition à chaque ligne, puis compte les lignes gardées.',ask:'Combien de lignes sont affichées ?',
+cas:[
+{n:'AND et OR',v:[["SELECT codeStand FROM Stand WHERE codeHalle = 'H1' OR codeHalle = 'H2' AND etat = 'L';",[4,5,6,ERR],'AND est calculé avant OR. On garde tous les stands de H1, et les stands libres de H2.'],
+["SELECT codeStand FROM Stand WHERE (codeHalle = 'H1' OR codeHalle = 'H2') AND etat = 'L';",[4,5,6,ERR],'Les parenthèses sont calculées en premier : le stand doit être libre dans les deux halles.']]},
+{n:'IN et BETWEEN',v:[["SELECT codeStand FROM Stand WHERE superficie BETWEEN 12 AND 24;",[1,2,3,ERR],'BETWEEN garde aussi les deux limites, 12 et 24.'],
+["SELECT nomCl FROM Client WHERE pays NOT IN ('Tunisie', 'Maroc');",[2,3,4,ERR],'NOT IN garde les pays absents de la liste.']]},
+{n:'LIKE',v:[["SELECT nomCl FROM Client WHERE nomCl LIKE '%a%';",[1,4,5,ERR],'Le signe % remplace un texte quelconque, même vide. On cherche un a n\'importe où, majuscule ou minuscule.'],
+["SELECT nomCl FROM Client WHERE codeCl = '%3';",[0,1,5,ERR],'Avec =, le signe % est un caractère comme un autre. Aucun code ne s\'écrit %3 : il fallait LIKE.']]},
+{n:'NULL',v:[["SELECT nomCl FROM Client WHERE emailCl = NULL;",[0,2,3,ERR],'Une comparaison avec NULL n\'est jamais vraie. On écrit emailCl IS NULL.'],
+["SELECT nomCl FROM Client WHERE emailCl IS NOT NULL;",[0,2,3,ERR],'On garde les clients qui ont un e-mail.']]}],
+qs:DA+B25P+' et '+B22P,syn:`Comparer : =  <>  >  <  >=  <=
+Liste : colonne IN (valeur1, valeur2...)
+Intervalle : colonne BETWEEN min AND max
+Modèle : colonne LIKE 'modèle'   % : un texte   _ : un caractère
+Valeur absente : colonne IS NULL
+Combiner : AND   OR   NOT`,base:T_HALLE+T_STAND+T_CLIENT,
+plus:"INSERT INTO Client VALUES ('C10','Tapis Nour',55100200,NULL,'Libye'),('C11','Beta',20000000,'tech@beta.example','France'),('C12','Atech',29999999,NULL,'Tunisie');INSERT INTO Stand VALUES ('S08','Angle',20,'L','H3'),('S09','Angle',40,'O','H1'),('S10','Central',41,'L','H2'),('S11','Standard',19,'L','H1');",
+Q:[
+{t:'Stands libres',e:'Quels sont les stands libres (etat L) de superficie supérieure ou égale à 20 ?',s:'Champs : codeStand, superficie',sol:"SELECT codeStand, superficie FROM Stand WHERE etat = 'L' AND superficie >= 20;",k:"SELECT codeStand, superficie FROM Stand WHERE etat = 'L' ____ superficie ____ 20;",tip:'Les deux conditions doivent être vraies : AND.'},
+{t:'Deux halles',e:'Quels sont les stands des halles H1 et H3 ?',s:'Champs : codeStand, codeHalle',sol:"SELECT codeStand, codeHalle FROM Stand WHERE codeHalle IN ('H1', 'H3');",k:"SELECT codeStand, codeHalle FROM Stand WHERE codeHalle ____ ('H1', 'H3');",tip:'Un stand est dans H1 ou dans H3, jamais dans les deux : IN ou OR, pas AND.'},
+{t:'Intervalle',e:'Quels sont les stands de superficie comprise entre 20 et 40 ?',s:'Champ : codeStand',sol:"SELECT codeStand FROM Stand WHERE superficie BETWEEN 20 AND 40;",k:"SELECT codeStand FROM Stand WHERE superficie ____ 20 ____ 40;",tip:'Les limites 20 et 40 sont comprises.'},
+{t:'Début du nom',e:'Quels sont les clients dont le nom commence par « Te » ?',s:'Champs : codeCl, nomCl',sol:"SELECT codeCl, nomCl FROM Client WHERE nomCl LIKE 'Te%';",k:"SELECT codeCl, nomCl FROM Client WHERE nomCl ____ 'Te____';",tip:'Le signe % se place après le début cherché.'},
+{t:'Sans e-mail',e:'Quels sont les clients qui n\'ont pas d\'e-mail ?',s:'Champs : nomCl, telCl',sol:"SELECT nomCl, telCl FROM Client WHERE emailCl IS NULL;",k:"SELECT nomCl, telCl FROM Client WHERE emailCl ____ ____;",tip:'Valeur absente : IS NULL, jamais = NULL.'},
+{t:'Clients étrangers',e:'Quels sont les clients qui ne sont pas de Tunisie et dont le téléphone est compris entre 20000000 et 29999999 ?',s:'Champs : nomCl, pays',sol:"SELECT nomCl, pays FROM Client WHERE pays <> 'Tunisie' AND telCl BETWEEN 20000000 AND 29999999;",k:"SELECT nomCl, pays FROM Client WHERE pays ____ 'Tunisie' AND telCl BETWEEN 20000000 AND 29999999;",tip:'Différent s\'écrit <>.'}],
+qcm:[
+[DA+B23P,'Pour trouver les codes qui commencent par 4, on écrit :',['code = \'4%\'','code LIKE \'4%\'','code LIKE \'%4\''],1,'Le signe % ne remplace un texte qu\'avec LIKE.'],
+[DA+B22P,'Tel BETWEEN 20000000 AND 29999999 équivaut à :',['Tel >= 20000000 AND Tel <= 29999999','Tel > 20000000 AND Tel < 29999999','Tel >= 20000000 OR Tel <= 29999999'],0,'Les deux limites sont comprises.'],
+[DA+B26P,'Les identifiants des interventions de maintenance commencent par M. On écrit :',['WHERE idInt = \'M\'','WHERE idInt IN \'M\'','WHERE idInt LIKE \'M%\''],2,'M suivi de n\'importe quel texte.'],
+[ENT,'Pour garder les missions sans date de retour :',['WHERE dateRet = NULL','WHERE dateRet IS NULL','WHERE dateRet = 0'],1,'NULL se teste avec IS NULL.'],
+[DA+B26C,'Les secteurs Mécanique et Electronique s\'obtiennent avec :',['libSec = \'Mécanique\' AND libSec = \'Electronique\'','libSec BETWEEN \'Mécanique\' AND \'Electronique\'','libSec IN (\'Mécanique\', \'Electronique\')'],2,'Un même champ n\'a pas deux valeurs à la fois : AND ne garde rien.']],
+bis:[
+[ENT,'LIKE \'_a%\' garde les textes dont :',['la première lettre est a','la deuxième lettre est a','la dernière lettre est a'],1,'Le signe _ remplace exactement un caractère.'],
+[ENT,'NOT (etat = \'L\' OR superficie < 10) garde les stands :',['non libres et de superficie supérieure ou égale à 10','non libres ou de superficie supérieure à 10','libres et de superficie inférieure à 10'],0,'Le contraire de « A ou B » est « ni A ni B ».'],
+[DA+B26C,'Les inventions de 2000 à 2010 s\'obtiennent avec :',['anneeInv IN (2000, 2010)','anneeInv LIKE \'2000-2010\'','anneeInv BETWEEN 2000 AND 2010'],2,'IN garderait seulement les deux années écrites.'],
+[ENT,'emailCl <> \'a@b.tn\' : que devient un client sans e-mail ?',['il n\'est pas affiché','il est affiché','la requête est refusée'],0,'Comparer NULL ne donne jamais vrai.'],
+[DA+B26C,'Les laboratoires dont l\'adresse contient Tunis :',['adresse LIKE \'Tunis\'','adresse LIKE \'%Tunis%\'','adresse = \'%Tunis%\''],1,'Un % de chaque côté : le mot est n\'importe où.']]});
+
+ajoute({id:'date',nom:'Date',t:'Calculer avec les dates',
+r:'YEAR, MONTH et DAY lisent une partie de la date. DATEDIFF(fin, début) compte les jours. ADDDATE ajoute une durée. NOW() donne la date et l\'heure.',
+but:'Ici, le SGBD croit être le 10 juin 2026 à 9 h. Prévois la valeur affichée.',lit:'c',ask:'Quelle valeur s\'affiche ?',
+cas:[
+{n:'YEAR, MONTH, DAY',v:[["SELECT MONTH(dateMis) FROM Mission WHERE idMis = 3;",[27,2,2026,'février'],'MONTH donne un nombre de 1 à 12, pas le nom du mois.'],
+["SELECT YEAR(NOW()) - YEAR(dateMis) FROM Mission WHERE idMis = 1;",[0,1,7,2025],'On soustrait seulement les années : 2026 - 2025, même si un an n\'est pas encore passé.']]},
+{n:'DATEDIFF',v:[["SELECT DATEDIFF(dateRet, datePre) FROM Mission WHERE idMis = 2;",[-5,5,0,9],'Date de retour moins date prévue : du 4 au 9 janvier, 5 jours de retard.'],
+["SELECT DATEDIFF(dateMis, dateRet) FROM Mission WHERE idMis = 1;",[15,-15,16,ERR],'La première date est la plus ancienne, donc le résultat est négatif. Écris la date de fin en premier.']]},
+{n:'ADDDATE',v:[["SELECT ADDDATE(dateMis, 3) FROM Mission WHERE idMis = 3;",['2026-02-30','2026-03-02','2026-05-27',ERR],'Février 2026 a 28 jours : 28 février, 1er mars, 2 mars.'],
+["SELECT ADDDATE(dateMis, INTERVAL 1 MONTH) FROM Mission WHERE idMis = 2;",['2025-12-21','2026-01-20','2026-01-19',ERR],'INTERVAL précise l\'unité. Un mois après le 20 décembre 2025, c\'est le 20 janvier 2026.']]},
+{n:'Date et heure',v:[["SELECT COUNT(*) FROM Intervention WHERE dateInt = '2026-03-02';",[0,1,2,ERR],'dateInt contient aussi l\'heure : 2026-03-02 09:15:00 est différent de 2026-03-02 00:00:00.'],
+["SELECT COUNT(*) FROM Intervention WHERE DATE(dateInt) = '2026-03-02';",[0,1,2,ERR],'DATE enlève l\'heure. La comparaison devient juste.']]}],
+qs:DA+B26P+', '+B25P+' et '+B22P,syn:`NOW() : date et heure du moment     DATE(d) : la date sans l'heure
+DAY(d)  MONTH(d)  YEAR(d) : jour, mois, année (des nombres)
+DATEDIFF(date1, date2) : date1 - date2, en jours
+ADDDATE(date, nombre) : ajoute des jours
+ADDDATE(date, INTERVAL nombre DAY | MONTH | YEAR)
+Une date s'écrit entre apostrophes : '2026-06-10'`,base:T_NAV+T_SAT+T_INT,
+plus:"INSERT INTO Mission VALUES (6,'2024-03-01','2024-03-20','2024-03-15','003'),(7,'2026-01-01','2026-01-15','2026-01-20','003'),(8,'2026-04-20','2026-06-09',NULL,'001'),(9,'2025-05-05','2025-06-01',NULL,'001'),(10,'2026-05-30','2026-06-10',NULL,'001');INSERT INTO Intervention VALUES ('M0013','Contrôle','2025-03-15 12:00:00','S',6,102),('D0014','Contrôle','2026-03-31 23:30:00','S',7,102);",
+Q:[
+{t:'Missions de 2026',e:'Quelles sont les missions commencées (dateMis) en 2026 ?',s:'Champs : idMis, dateMis',sol:"SELECT idMis, dateMis FROM Mission WHERE YEAR(dateMis) = 2026;",k:"SELECT idMis, dateMis FROM Mission WHERE ____(dateMis) = 2026;",tip:'YEAR(dateMis) donne l\'année de la date.'},
+{t:'Mars 2026',e:'Quelles sont les interventions de mars 2026 ?',s:'Champs : idInt, dateInt',sol:"SELECT idInt, dateInt FROM Intervention WHERE MONTH(dateInt) = 3 AND YEAR(dateInt) = 2026;",k:"SELECT idInt, dateInt FROM Intervention WHERE ____(dateInt) = 3 AND ____(dateInt) = 2026;",tip:'Teste le mois et l\'année. Le mois seul garderait aussi mars des autres années.'},
+{t:'Retards',e:'Quelles missions sont rentrées (dateRet) après la date prévue (datePre) ? Afficher le nombre de jours de retard sous le nom retard.',s:'Champs : idMis, retard',sol:"SELECT idMis, DATEDIFF(dateRet, datePre) AS retard FROM Mission WHERE dateRet > datePre;",k:"SELECT idMis, DATEDIFF(____, ____) AS retard FROM Mission WHERE dateRet > datePre;",tip:'DATEDIFF : la date la plus récente en premier. Un retour à l\'heure n\'est pas un retard.'},
+{t:'Missions courtes',e:'Quelles missions ont duré moins de 15 jours, du départ (dateMis) au retour (dateRet) ?',s:'Champ : idMis',sol:"SELECT idMis FROM Mission WHERE DATEDIFF(dateRet, dateMis) < 15;",k:"SELECT idMis FROM Mission WHERE ____(dateRet, dateMis) < 15;",tip:'Durée : DATEDIFF(date de fin, date de début).'},
+{t:'Pas encore rentrées',e:'Quelles missions devaient rentrer avant aujourd\'hui et n\'ont pas de date de retour ?',s:'Champs : idMis, datePre',sol:"SELECT idMis, datePre FROM Mission WHERE dateRet IS NULL AND datePre < DATE(NOW());",k:"SELECT idMis, datePre FROM Mission WHERE dateRet ____ ____ AND datePre < DATE(____());",tip:'La date du jour s\'obtient avec NOW(). Pas de retour : dateRet IS NULL.'},
+{t:'Repousser',e:'Repousser de 10 jours la date prévue (datePre) de la mission 5.',sol:"UPDATE Mission SET datePre = ADDDATE(datePre, 10) WHERE idMis = 5;",k:"UPDATE Mission SET datePre = ____(datePre, ____) WHERE idMis = 5;",tip:'ADDDATE(date, nombre de jours).'}],
+qcm:[
+[DA+B25P,'Les manifestations qui durent moins de 5 jours s\'obtiennent avec :',['DATEDIFF(dateOuv, dateFer) < 5','DATEDIFF(dateFer, dateOuv) < 5','DAY(dateFer) < 5'],1,'Dans l\'autre sens, le résultat est négatif, donc toujours inférieur à 5.'],
+[DA+B22P,'Les excursions de mars 2022 s\'obtiennent avec :',['MONTH(dateEx) = 3 AND YEAR(dateEx) = 2022','MONTH(dateEx) = 3 OR YEAR(dateEx) = 2022','dateEx = \'2022-03\''],0,'Le mois et l\'année doivent être bons tous les deux.'],
+[ENT,'Quelle fonction donne la date et l\'heure du moment ?',['DATE()','DAY()','NOW()'],2,'DATE(NOW()) garde seulement la date.'],
+[ENT,'ADDDATE(\'2026-06-10\', INTERVAL 1 YEAR) donne :',['2027-06-10','2026-06-11','2026-07-10'],0,'INTERVAL indique l\'unité ajoutée : ici, l\'année.'],
+[ENT,'La table contient dateNaissance. L\'année de naissance s\'écrit :',['dateNaissance.YEAR','DATE(dateNaissance)','YEAR(dateNaissance)'],2,'Le champ se place entre les parenthèses.']],
+bis:[
+[ENT,'DATEDIFF(\'2026-06-10\', \'2026-06-01\') donne :',['-9','9','10'],1,'10 - 1 = 9 jours.'],
+[ENT,'Les emprunts des 7 derniers jours s\'obtiennent avec :',['DATEDIFF(NOW(), dateEmp) <= 7','DATEDIFF(dateEmp, NOW()) <= 7','DAY(dateEmp) = 7'],0,'Aujourd\'hui moins la date de l\'emprunt.'],
+[DA+B24P,'dateMesure est de type DATETIME. Les mesures du 15/02/2024 :',['dateMesure = \'15/02/2024\'','DAY(dateMesure) = 15','DATE(dateMesure) = \'2024-02-15\''],2,'DATE enlève l\'heure, et une date s\'écrit année-mois-jour.'],
+[ENT,'ADDDATE(\'2026-02-27\', 2) donne :',['2026-02-29','2026-03-01','2026-04-27'],1,'Février 2026 a 28 jours.'],
+[ENT,'Pour avancer une date de 5 jours vers le passé :',['ADDDATE(d, -5)','DATEDIFF(d, 5)','d - \'5\''],0,'Un nombre négatif recule la date.']]});
+ajoute({id:'jointure',nom:'Jointure',t:'Relier des tables',
+r:'Quand les champs utiles sont dans plusieurs tables, on écrit les tables après FROM et on relie chaque clé étrangère à sa clé primaire dans WHERE. Pour n tables : n - 1 conditions de jointure.',
+but:'Cherche les lignes qui se correspondent, puis compte les lignes du résultat.',ask:'Combien de lignes sont affichées ?',
+cas:[
+{n:'Condition de jointure',v:[["SELECT nomSat, libOp FROM Satellite, Operateur;",[4,6,10,24],'Sans condition, chaque satellite est associé à chaque opérateur : 6 × 4 lignes, presque toutes fausses.'],
+["SELECT nomSat, libOp FROM Satellite S, Operateur O WHERE S.idOp = O.idOp;",[4,6,10,24],'Chaque satellite retrouve son seul opérateur. Eutelsat n\'a pas de satellite, donc il ne s\'affiche pas.']]},
+{n:'Champ commun aux deux tables',v:[["SELECT nomSat, idOp FROM Satellite S, Operateur O WHERE S.idOp = O.idOp;",[4,6,24,ERR],'idOp est dans les deux tables. Il faut écrire S.idOp ou O.idOp.'],
+["SELECT nomSat, S.idOp FROM Satellite S, Operateur O WHERE S.idOp = O.idOp AND libOp = 'Nilesat';",[1,3,6,ERR],'S.idOp est précis. La jointure relie les tables, puis libOp garde un seul opérateur.']]},
+{n:'Trois tables',v:[["SELECT nomAst, nomSat FROM Astronaute A, Participation P, Intervention I, Satellite S WHERE A.idAst = P.idAst AND P.idInt = I.idInt AND I.idSat = S.idSat AND S.idSat = 104;",[1,3,5,8],'Quatre tables, trois conditions de jointure. Une seule participation concerne le satellite 104.'],
+["SELECT nomAst, role FROM Astronaute A, Participation P WHERE A.idAst = P.idAst AND idInt = 'D0001';",[1,2,5,8],'Deux astronautes ont participé à l\'intervention D0001.']]},
+{n:'Répétitions',v:[["SELECT nomAst FROM Astronaute A, Participation P WHERE A.idAst = P.idAst;",[4,5,8,40],'Un astronaute s\'affiche autant de fois qu\'il a de participations.'],
+["SELECT DISTINCT nomAst FROM Astronaute A, Participation P WHERE A.idAst = P.idAst;",[4,5,8,40],'DISTINCT affiche chaque nom une fois. Haddad Lina n\'a jamais participé.']]}],
+qs:DA+B26P,intro:'Avant d\'écrire, cherche dans quelles tables se trouvent les champs affichés et les champs de la condition.',
+syn:`SELECT colonnes
+FROM table1 a, table2 b, table3 c
+WHERE a.cle = b.cle        -- jointure 1
+  AND b.cle2 = c.cle2      -- jointure 2
+  AND autre condition;
+Champ présent dans deux tables : alias.champ`,base:T_NAV+T_SAT+T_INT+T_AST,
+plus:"INSERT INTO Satellite VALUES (107,'Nilesat 7W',900,'N02'),(108,'Badr 9',2100,'A01');INSERT INTO Intervention VALUES ('M0020','Contrôle','2026-04-01 10:00:00','S',3,107),('D0021','Contrôle','2026-04-02 10:00:00','S',5,103);INSERT INTO Participation VALUES (4,'D0021','Observateur'),(4,'M0020','Observateur'),(5,'M0020','Pilote');",
+Q:[
+{t:'Opérateur',e:'Afficher chaque satellite avec le nom de son opérateur.',s:'Champs : nomSat, libOp',sol:"SELECT nomSat, libOp FROM Satellite S, Operateur O WHERE S.idOp = O.idOp;",k:"SELECT nomSat, libOp FROM Satellite S, Operateur O WHERE S.____ = O.____;",tip:'Relie la clé étrangère idOp de Satellite à la clé primaire idOp de Operateur.'},
+{t:'Satellites de Nilesat',e:'Quels sont les satellites de l\'opérateur « Nilesat », du plus léger au plus lourd ?',s:'Champs : idSat, nomSat, poids',sol:"SELECT idSat, nomSat, poids FROM Satellite S, Operateur O WHERE S.idOp = O.idOp AND libOp = 'Nilesat' ORDER BY poids;",k:"SELECT idSat, nomSat, poids FROM Satellite S, ____ O WHERE S.idOp = O.idOp AND ____ = 'Nilesat' ORDER BY ____;",tip:'Le nom de l\'opérateur est dans la table Operateur.'},
+{t:'Maintenance',e:'Quelles sont les interventions de maintenance (idInt commence par M), avec le nom du satellite ?',s:'Champs : idInt, dateInt, nomSat',sol:"SELECT idInt, dateInt, nomSat FROM Intervention I, Satellite S WHERE I.idSat = S.idSat AND idInt LIKE 'M%';",k:"SELECT idInt, dateInt, nomSat FROM Intervention I, Satellite S WHERE ____.idSat = ____.idSat AND idInt LIKE '____';",tip:'Relie Intervention à Satellite par idSat, puis ajoute la condition sur idInt.'},
+{t:'Navettes parties en 2026',e:'Quelles navettes sont parties en mission (dateMis) en 2026 ?',s:'Champs : nomNav, dateMis',sol:"SELECT nomNav, dateMis FROM Navette N, Mission M WHERE N.idNav = M.idNav AND YEAR(dateMis) = 2026;",k:"SELECT nomNav, dateMis FROM Navette N, Mission M WHERE N.idNav = ____ AND ____(dateMis) = 2026;",tip:'Deux tables, une condition de jointure, puis la condition sur l\'année.'},
+{t:'Satellite 103',e:'Quels astronautes sont intervenus sur le satellite 103 ? Afficher chaque astronaute une seule fois.',s:'Champs : idAst, nomAst',sol:"SELECT DISTINCT A.idAst, nomAst FROM Astronaute A, Participation P, Intervention I WHERE A.idAst = P.idAst AND P.idInt = I.idInt AND idSat = 103;",k:"SELECT ____ A.idAst, nomAst FROM Astronaute A, Participation P, Intervention I WHERE A.idAst = P.idAst AND P.____ = I.____ AND idSat = 103;",tip:'Participation relie Astronaute à Intervention. Un astronaute peut intervenir plusieurs fois : DISTINCT.'},
+{t:'Rôles',e:'Qui a participé aux interventions de l\'opérateur « Arabsat », et avec quel rôle ?',s:'Champs : nomAst, role, idInt',sol:"SELECT nomAst, role, I.idInt FROM Astronaute A, Participation P, Intervention I, Satellite S, Operateur O WHERE A.idAst = P.idAst AND P.idInt = I.idInt AND I.idSat = S.idSat AND S.idOp = O.idOp AND libOp = 'Arabsat';",k:"SELECT nomAst, role, I.idInt FROM Astronaute A, Participation P, Intervention I, Satellite S, Operateur O WHERE A.idAst = P.idAst AND P.idInt = I.idInt AND I.idSat = ____ AND S.idOp = ____ AND libOp = 'Arabsat';",tip:'Suis les clés : Astronaute, Participation, Intervention, Satellite, Operateur. Cinq tables, quatre jointures.'}],
+qcm:[
+[ENT,'Une requête lit 4 tables. Le nombre de conditions de jointure est :',['4','2','3'],2,'Pour n tables, n - 1 conditions.'],
+[DA+B25P,'Pour afficher nomCl et prix, on relie Client et Location avec :',['Client.codeCl = Location.codeCl','Client.nomCl = Location.prix','Client.codeCl = Location.codeStand'],0,'La clé étrangère codeCl de Location désigne un client.'],
+[ENT,'Sans condition de jointure, deux tables de 5 et 8 lignes donnent :',['13 lignes','40 lignes','8 lignes'],1,'Toutes les combinaisons : 5 × 8.'],
+[ENT,'Le message « champ ambigu » apparaît quand :',['le champ n\'existe pas','la table est vide','le champ existe dans deux tables lues'],2,'On écrit alors table.champ ou alias.champ.'],
+[DA+B25C,'Ville (codeVille, codeGouv#), Foret (codeForet, codeVille#). Pour les forêts d\'un gouvernorat, connu par son nom, on lit :',['Foret, Ville et Gouvernorat','Foret et Gouvernorat','Foret seulement'],0,'Ville fait le lien entre les deux autres tables.']],
+bis:[
+[ENT,'FROM Client C, Location L. La lettre C est :',['une colonne','un alias de la table Client','une clé primaire'],1,'L\'alias évite de réécrire le nom de la table.'],
+[ENT,'La condition de jointure relie d\'habitude :',['deux clés primaires','deux champs de même longueur','une clé étrangère à la clé primaire qu\'elle désigne'],2,'C\'est la relation entre la table fille et la table mère.'],
+[DA+B25P,'Un client a loué trois stands. SELECT nomCl FROM Client C, Location L WHERE C.codeCl = L.codeCl l\'affiche :',['trois fois','une fois','zéro fois'],0,'Une ligne par location. DISTINCT enlève les répétitions.'],
+[ENT,'Un client sans location, dans la jointure de Client et Location :',['s\'affiche avec un prix NULL','ne s\'affiche pas','provoque une erreur'],1,'Aucune ligne de Location ne lui correspond.'],
+[DA+B24C,'Tags d\'une vidéo : Video, VideosTag, Tag. Les jointures sont :',['Video.idVideo = Tag.idTag','Video.titreVideo = Tag.libelleTag','Video.idVideo = VideosTag.idVideo et VideosTag.idTag = Tag.idTag'],2,'La table VideosTag relie les deux autres.']]});
+
+const T_INV=`CREATE TABLE Domaine (idDom VARCHAR(3) PRIMARY KEY, libDom VARCHAR(20));
+CREATE TABLE Invention (idInv VARCHAR(5) PRIMARY KEY, libInv VARCHAR(30), anneeInv INT, idDom VARCHAR(3), FOREIGN KEY (idDom) REFERENCES Domaine(idDom));
+CREATE TABLE AttributionPrix (idPrix VARCHAR(3) PRIMARY KEY, anneePrix INT, valeur INT, nomOrg VARCHAR(20), idInv VARCHAR(5), FOREIGN KEY (idInv) REFERENCES Invention(idInv));
+INSERT INTO Domaine VALUES ('D01','Robotique'),('D02','Energie'),('D03','Santé');
+INSERT INTO Invention VALUES ('A0021','Bras articulé',2008,'D01'),('A0022','Robot de tri',2015,'D01'),('E0023','Panneau souple',2004,'D02'),('M0024','Capteur cardiaque',2019,'D03'),('M0025','Gant connecté',2021,'D03');
+INSERT INTO AttributionPrix VALUES ('A01',2022,0,'ACM','A0021'),('A02',2022,1000,'ACM','A0022'),('E03',2024,2000,'IEEE','A0021'),('G04',2025,1000,'ACM','E0023'),('P05',2025,0,'ACM','M0024'),('A06',2025,3000,NULL,'A0022');`;
+ajoute({id:'agregat',nom:'Agrégat',t:'Compter et calculer',
+r:'COUNT compte, SUM additionne, AVG fait la moyenne, MIN et MAX donnent la plus petite et la plus grande valeur. Tous ignorent NULL, sauf COUNT(*).',
+but:'La table AttributionPrix est celle du sujet du bac. Fais le calcul à la main.',lit:'c',ask:'Quelle valeur s\'affiche ?',
+cas:[
+{n:'COUNT',v:[["SELECT COUNT(*) AS Nombre FROM AttributionPrix;",[4,5,6,7000],'COUNT(*) compte toutes les lignes.'],
+["SELECT COUNT(nomOrg) AS Organisme FROM AttributionPrix;",[2,5,6,ERR],'COUNT(champ) ne compte pas les valeurs NULL. Les répétitions sont comptées.']]},
+{n:'COUNT et DISTINCT',v:[["SELECT COUNT(DISTINCT anneePrix) FROM AttributionPrix;",[2,3,6,ERR],'Les années différentes : 2022, 2024 et 2025.'],
+["SELECT COUNT(DISTINCT nomOrg) FROM AttributionPrix;",[2,3,5,ERR],'ACM et IEEE. NULL n\'est pas compté.']]},
+{n:'SUM et AVG',v:[["SELECT SUM(valeur) FROM AttributionPrix WHERE anneePrix = 2025;",[3,3000,4000,7000],'WHERE garde trois prix : 1000 + 0 + 3000.'],
+["SELECT AVG(valeur) FROM AttributionPrix WHERE anneePrix = 2022;",[500,1000,0,2],'(0 + 1000) / 2. Une valeur 0 compte dans la moyenne ; une valeur NULL n\'y compterait pas.']]},
+{n:'MIN et MAX',v:[["SELECT MAX(valeur) FROM AttributionPrix WHERE nomOrg = 'ACM';",[3000,2000,1000,4],'Le prix de 3000 n\'a pas d\'organisme : WHERE ne le garde pas.'],
+["SELECT MIN(anneeInv) FROM Invention;",[2004,2008,2021,5],'MIN donne la plus ancienne année de la table Invention.']]}],
+qs:DA+B26C,syn:`COUNT(*) : nombre de lignes
+COUNT(colonne) : nombre de valeurs non NULL
+COUNT(DISTINCT colonne) : nombre de valeurs différentes
+SUM(colonne) : somme          AVG(colonne) : moyenne
+MIN(colonne) : plus petite    MAX(colonne) : plus grande
+SELECT AVG(colonne) AS moyenne FROM table WHERE condition;`,base:T_INV,
+plus:"INSERT INTO Invention VALUES ('A0030','Drone agricole',1999,'D01');INSERT INTO AttributionPrix VALUES ('Z01',2023,4500,'IEEE','A0022'),('Z02',2025,NULL,'UNESCO','A0030');",
+Q:[
+{t:'Nombre d\'inventions',e:'Combien d\'inventions sont enregistrées ? Nommer le résultat nbInv.',sol:"SELECT COUNT(*) AS nbInv FROM Invention;",k:"SELECT ____(*) AS nbInv FROM Invention;",tip:'COUNT(*) compte les lignes de la table.'},
+{t:'Total des prix',e:'Quelle est la valeur totale des prix de l\'invention A0022 ?',sol:"SELECT SUM(valeur) AS total FROM AttributionPrix WHERE idInv = 'A0022';",k:"SELECT ____(valeur) AS total FROM AttributionPrix WHERE ____ = 'A0022';",tip:'Total d\'argent : SUM. COUNT compterait les prix.'},
+{t:'Moyenne',e:'Quelle est la valeur moyenne des prix donnés en 2025 ?',sol:"SELECT AVG(valeur) AS moyenne FROM AttributionPrix WHERE anneePrix = 2025;",k:"SELECT ____(valeur) AS moyenne FROM AttributionPrix WHERE anneePrix = ____;",tip:'La moyenne s\'écrit AVG.'},
+{t:'Extrêmes',e:'Quelles sont l\'année de la plus ancienne invention et celle de la plus récente ? Une seule requête.',sol:"SELECT MIN(anneeInv) AS premiere, MAX(anneeInv) AS derniere FROM Invention;",k:"SELECT ____(anneeInv) AS premiere, ____(anneeInv) AS derniere FROM Invention;",tip:'La plus ancienne année est la plus petite.'},
+{t:'Organismes',e:'Combien d\'organismes différents ont donné un prix ?',sol:"SELECT COUNT(DISTINCT nomOrg) AS nbOrg FROM AttributionPrix;",k:"SELECT COUNT(____ nomOrg) AS nbOrg FROM AttributionPrix;",tip:'Un organisme répété compte une seule fois.'},
+{t:'Robotique',e:'Combien d\'inventions sont du domaine « Robotique » ?',sol:"SELECT COUNT(*) AS nb FROM Invention I, Domaine D WHERE I.idDom = D.idDom AND libDom = 'Robotique';",k:"SELECT COUNT(*) AS nb FROM Invention I, Domaine D WHERE I.idDom = ____ AND ____ = 'Robotique';",tip:'Le libellé du domaine est dans une autre table : fais la jointure avant de compter.'}],
+qcm:[
+[DA+B22P,'La table a 10 lignes ; le champ tel est NULL dans 3 lignes. COUNT(tel) donne :',['7','10','3'],0,'Les valeurs NULL ne sont pas comptées.'],
+[DA+B23P,'La durée moyenne des traitements s\'obtient avec :',['MOY(duree)','SUM(duree)','AVG(duree)'],2,'AVG vient de l\'anglais « average ».'],
+[ENT,'Quelle requête est refusée ?',['SELECT MAX(poids) FROM Satellite','SELECT nomSat FROM Satellite WHERE poids = MAX(poids)','SELECT COUNT(*) FROM Satellite WHERE poids > 3000'],1,'Un agrégat est interdit dans WHERE. Il faut une requête imbriquée : porte Imbriquée.'],
+[ENT,'SELECT COUNT(*) FROM Client WHERE pays = \'Japon\', sans client japonais, affiche :',['0','NULL','aucune ligne'],0,'COUNT donne toujours un nombre.'],
+[DA+B22C,'Pour la quantité totale de ciment du voyage 104 :',['COUNT(quantite)','MAX(quantite)','SUM(quantite)'],2,'On additionne les quantités.']],
+bis:[
+[ENT,'La moyenne de 10, NULL et 20 avec AVG donne :',['10','15','NULL'],1,'NULL est ignoré : (10 + 20) / 2.'],
+[ENT,'Pour compter les pays différents des clients :',['COUNT(DISTINCT pays)','DISTINCT COUNT(pays)','COUNT(pays)'],0,'DISTINCT se place dans la parenthèse.'],
+[ENT,'SELECT MIN(prix), MAX(prix) FROM Location affiche :',['deux lignes','autant de lignes que de locations','une seule ligne'],2,'Sans GROUP BY, un agrégat donne une seule ligne.'],
+[ENT,'SUM(valeur) quand aucune ligne n\'est gardée donne :',['0','NULL','une erreur'],1,'Il n\'y a rien à additionner.'],
+[DA+B25P,'Le prix de la location la plus chère s\'écrit :',['SELECT MAX(prix) FROM Location','SELECT prix FROM Location WHERE MAX','SELECT TOP(prix) FROM Location'],0,'MAX donne la plus grande valeur.']]});
+
+const T_INC=`CREATE TABLE Ville (codeVille VARCHAR(3) PRIMARY KEY, nomVille VARCHAR(20));
+CREATE TABLE Foret (codeForet VARCHAR(3) PRIMARY KEY, nomForet VARCHAR(20), superficieForet INT, codeVille VARCHAR(3), FOREIGN KEY (codeVille) REFERENCES Ville(codeVille));
+CREATE TABLE Incendie (codeInc INT PRIMARY KEY, dateHeureInc DATETIME, superficieBrulee INT, codeForet VARCHAR(3), FOREIGN KEY (codeForet) REFERENCES Foret(codeForet));
+CREATE TABLE TypeIntervention (codeTypeInt VARCHAR(3) PRIMARY KEY, description VARCHAR(20));
+CREATE TABLE Intervention (codeInt INT PRIMARY KEY, superficieInt INT, codeTypeInt VARCHAR(3), codeInc INT, FOREIGN KEY (codeTypeInt) REFERENCES TypeIntervention(codeTypeInt), FOREIGN KEY (codeInc) REFERENCES Incendie(codeInc));
+INSERT INTO Ville VALUES ('V1','Tabarka'),('V2','Ain Draham'),('V3','Nefza');
+INSERT INTO Foret VALUES ('F1','Mellègue',900,'V1'),('F2','Fernana',1400,'V2'),('F3','Oued Zen',700,'V2'),('F4','Sejnane',1200,'V3');
+INSERT INTO Incendie VALUES (1,'2023-07-12 13:00:00',120,'F1'),(2,'2023-08-03 15:30:00',300,'F2'),(3,'2024-07-20 11:00:00',80,'F2'),(4,'2024-08-15 16:10:00',60,'F1'),(5,'2024-09-01 12:45:00',40,'F2');
+INSERT INTO TypeIntervention VALUES ('TI1','Aérienne'),('TI2','Terrestre'),('TI4','Mixte');
+INSERT INTO Intervention VALUES (1,80,'TI2',1),(2,20,'TI1',2),(3,100,'TI2',2),(4,70,'TI4',2),(5,200,'TI1',3),(6,100,'TI2',4);`;
+ajoute({id:'groupe',nom:'Groupe',t:'Calculer par groupe',
+r:'GROUP BY forme un groupe par valeur, puis l\'agrégat donne un résultat par groupe. WHERE choisit les lignes avant le calcul ; HAVING choisit les groupes après.',
+but:'Range les lignes par groupe avant de prévoir.',ask:'Combien de lignes sont affichées ?',
+cas:[
+{n:'GROUP BY',v:[["SELECT codeTypeInt, SUM(superficieInt) FROM Intervention GROUP BY codeTypeInt;",[1,3,6,ERR],'Une ligne par type : TI1, TI2 et TI4.'],
+["SELECT codeForet, COUNT(*) FROM Incendie GROUP BY codeForet;",[2,4,5,ERR],'Seules les forêts qui ont brûlé sont dans la table Incendie. Oued Zen et Sejnane n\'y sont pas.']]},
+{n:'Valeur du calcul',lit:'c',ask:'Quelle est la première valeur affichée ?',v:[["SELECT SUM(superficieInt) FROM Intervention I, TypeIntervention T WHERE I.codeTypeInt = T.codeTypeInt AND description = 'Terrestre' GROUP BY description;",[280,220,70,570],'Les interventions TI2 : 80 + 100 + 100.'],
+["SELECT COUNT(*) FROM Incendie WHERE YEAR(dateHeureInc) = 2024 GROUP BY codeForet ORDER BY 1 DESC;",[1,2,3,5],'En 2024 : deux incendies dans F2, un dans F1.']]},
+{n:'WHERE avant le calcul',v:[["SELECT codeTypeInt, SUM(superficieInt) FROM Intervention WHERE superficieInt >= 100 GROUP BY codeTypeInt;",[1,2,3,ERR],'WHERE garde trois interventions, de types TI1 et TI2. Il reste deux groupes.'],
+["SELECT codeTypeInt, SUM(superficieInt) FROM Intervention WHERE SUM(superficieInt) >= 120 GROUP BY codeTypeInt;",[1,2,3,ERR],'La somme n\'est pas encore calculée au moment de WHERE. Il faut HAVING.']]},
+{n:'HAVING après le calcul',v:[["SELECT codeTypeInt, SUM(superficieInt) FROM Intervention GROUP BY codeTypeInt HAVING SUM(superficieInt) >= 120;",[1,2,3,ERR],'Les sommes sont 220, 280 et 70. Deux groupes atteignent 120.'],
+["SELECT codeInc, COUNT(*) AS nb FROM Intervention GROUP BY codeInc HAVING nb >= 3;",[1,2,4,ERR],'Seul l\'incendie 2 a eu au moins trois interventions. HAVING accepte l\'alias nb.']]}],
+qs:DA+B25C,intro:'Dans SELECT, écris seulement le champ du groupe et les agrégats.',
+syn:`SELECT colonne, AGREGAT(colonne2) AS alias
+FROM tables
+WHERE condition sur les lignes
+GROUP BY colonne
+HAVING condition sur l'agrégat
+ORDER BY colonne [ASC | DESC];`,base:T_INC,
+plus:"INSERT INTO Incendie VALUES (6,'2023-05-02 10:00:00',500,'F4'),(7,'2024-06-01 10:00:00',90,'F3'),(8,'2023-06-09 10:00:00',25,'F3');INSERT INTO Intervention VALUES (7,30,'TI4',1),(8,20,'TI4',1),(9,15,'TI2',6);",
+Q:[
+{t:'Surface par type',e:'Quelle est la superficie totale traitée par chaque type d\'intervention ?',s:'Champs : codeTypeInt, total',sol:"SELECT codeTypeInt, SUM(superficieInt) AS total FROM Intervention GROUP BY codeTypeInt;",k:"SELECT codeTypeInt, ____(superficieInt) AS total FROM Intervention GROUP BY ____;",tip:'« Pour chaque type » : GROUP BY codeTypeInt.'},
+{t:'Avec la description',e:'Même question, avec la description du type, pour les totaux d\'au moins 120.',s:'Champs : description, total',sol:"SELECT description, SUM(superficieInt) AS total FROM Intervention I, TypeIntervention T WHERE I.codeTypeInt = T.codeTypeInt GROUP BY description HAVING SUM(superficieInt) >= 120;",k:"SELECT description, SUM(superficieInt) AS total FROM Intervention I, TypeIntervention T WHERE I.codeTypeInt = T.codeTypeInt GROUP BY ____ ____ SUM(superficieInt) >= 120;",tip:'La jointure va dans WHERE, la condition sur la somme dans HAVING.'},
+{t:'Incendies de 2024',e:'Quel est le nombre d\'incendies de chaque forêt en 2024 ?',s:'Champs : nomForet, nombre',sol:"SELECT nomForet, COUNT(*) AS nombre FROM Foret F, Incendie I WHERE F.codeForet = I.codeForet AND YEAR(dateHeureInc) = 2024 GROUP BY nomForet;",k:"SELECT nomForet, COUNT(*) AS nombre FROM Foret F, Incendie I WHERE F.codeForet = I.codeForet AND ____(dateHeureInc) = 2024 ____ ____ nomForet;",tip:'L\'année concerne chaque incendie : elle va dans WHERE.'},
+{t:'Trois interventions',e:'Quels incendies ont demandé au moins 3 interventions ?',s:'Champs : codeInc, nombre',sol:"SELECT codeInc, COUNT(*) AS nombre FROM Intervention GROUP BY codeInc HAVING COUNT(*) >= 3;",k:"SELECT codeInc, COUNT(*) AS nombre FROM Intervention GROUP BY codeInc HAVING ____ >= 3;",tip:'La condition porte sur un nombre calculé : HAVING COUNT(*).'},
+{t:'Été 2023',e:'Quelle est la superficie brûlée dans chaque ville pendant l\'été 2023 (juin, juillet, août) ? Commencer par la plus grande.',s:'Champs : nomVille, total',sol:"SELECT nomVille, SUM(superficieBrulee) AS total FROM Ville V, Foret F, Incendie I WHERE V.codeVille = F.codeVille AND F.codeForet = I.codeForet AND YEAR(dateHeureInc) = 2023 AND MONTH(dateHeureInc) BETWEEN 6 AND 8 GROUP BY nomVille ORDER BY total DESC;",k:"SELECT nomVille, SUM(superficieBrulee) AS total FROM Ville V, Foret F, Incendie I WHERE V.codeVille = ____ AND F.codeForet = ____ AND YEAR(dateHeureInc) = 2023 AND MONTH(dateHeureInc) BETWEEN 6 AND 8 GROUP BY nomVille ORDER BY total ____;",tip:'Trois tables, deux jointures, l\'année et les mois 6 à 8.'}],
+qcm:[
+[B26C,'Quelle clause garde les inventions dont la somme des prix dépasse 1000 ?',['WHERE SUM(valeur) > 1000','GROUP BY SUM(valeur) > 1000','HAVING SUM(valeur) > 1000'],2,'HAVING agit après le calcul de la somme.'],
+[DA+B26P,'Les navettes qui ont fait au moins 2 missions :',['GROUP BY idNav HAVING COUNT(*) >= 2','WHERE COUNT(*) >= 2 GROUP BY idNav','ORDER BY idNav HAVING 2'],0,'On groupe les missions par navette, puis on compte.'],
+[DA+B25P,'« Le nombre de manifestations pour chaque type » demande :',['DISTINCT codeType','GROUP BY codeType','ORDER BY codeType'],1,'« Pour chaque » annonce souvent GROUP BY.'],
+[ENT,'L\'ordre correct est :',['GROUP BY, WHERE, HAVING','HAVING, GROUP BY, WHERE','WHERE, GROUP BY, HAVING'],2,'Les lignes, puis les groupes, puis le choix des groupes.'],
+[DA+B24C,'Dans une requête groupée par chaîne, HAVING SUM(duree) > 60 garde :',['les chaînes dont la durée totale dépasse 60','les vidéos de plus de 60 minutes','les 60 premières chaînes'],0,'La somme est faite pour toute la chaîne.']],
+bis:[
+[B26C,'AttributionPrix : (A0021 : 0 et 2000), (A0022 : 1000 et 3000), (E0023 : 1000), (M0024 : 0). SELECT idInv, SUM(valeur) ... WHERE valeur > 1000 GROUP BY idInv donne pour A0022 :',['4000','3000','1000'],1,'WHERE enlève le prix de 1000 avant la somme.'],
+[ENT,'Une condition sur l\'année d\'un incendie, avant le calcul, se place dans :',['HAVING','GROUP BY','WHERE'],2,'Elle concerne chaque ligne.'],
+[ENT,'SELECT nomVille, COUNT(*) FROM Ville, sans GROUP BY :',['mélange un champ et un agrégat : il manque GROUP BY nomVille','compte chaque ville','trie les villes'],0,'Un champ affiché à côté d\'un agrégat doit être dans GROUP BY.'],
+[DA+B22P,'Le nombre d\'excursions par site, sites les plus visités d\'abord :',['GROUP BY site ORDER BY COUNT(*)','GROUP BY site ORDER BY COUNT(*) DESC','ORDER BY site DESC'],1,'Du plus grand au plus petit : DESC.'],
+[DA+B25P,'Les manifestations dont les recettes dépassent 10000 :',['WHERE prix > 10000','HAVING prix > 10000','GROUP BY codeManif HAVING SUM(prix) > 10000'],2,'La recette est la somme des prix de la manifestation.']]});
+
+const SAT2=T_NAV+T_SAT+T_INT+T_AST;
+ajoute({id:'imbriquee',nom:'Imbriquée',t:'Une requête dans une requête',
+r:'La requête entre parenthèses s\'exécute en premier. Si elle donne une seule valeur, on compare avec =, < ou >. Si elle peut en donner plusieurs, on écrit IN, NOT IN ou ANY.',
+but:'Calcule d\'abord la requête entre parenthèses, puis l\'autre.',ask:'Combien de lignes sont affichées ?',
+cas:[
+{n:'Une seule valeur',v:[["SELECT nomSat FROM Satellite WHERE poids > (SELECT AVG(poids) FROM Satellite);",[1,3,6,ERR],'La moyenne est 3400. Trois satellites sont plus lourds.'],
+["SELECT nomSat FROM Satellite WHERE poids = (SELECT MAX(poids) FROM Satellite);",[0,1,6,ERR],'Le maximum est 4500 : un seul satellite a ce poids.']]},
+{n:'= ou IN',v:[["SELECT libOp FROM Operateur WHERE idOp = (SELECT idOp FROM Satellite WHERE poids > 3400);",[1,3,4,ERR],'La requête entre parenthèses donne plusieurs lignes. Le signe = attend une seule valeur : il faut IN.'],
+["SELECT libOp FROM Operateur WHERE idOp IN (SELECT idOp FROM Satellite WHERE poids > 3400);",[1,3,4,ERR],'IN cherche la valeur dans la liste A01, N02, T03.']]},
+{n:'NOT IN',v:[["SELECT nomAst FROM Astronaute WHERE idAst NOT IN (SELECT idAst FROM Participation);",[1,4,5,ERR],'Haddad Lina est la seule absente de la table Participation.'],
+["SELECT libOp FROM Operateur WHERE idOp NOT IN (SELECT idOp FROM Satellite);",[1,3,4,ERR],'Eutelsat n\'a aucun satellite dans la base.']]},
+{n:'ANY',v:[["SELECT nomSat FROM Satellite WHERE poids > ANY (SELECT poids FROM Satellite WHERE idOp = 'A01');",[1,3,5,ERR],'Plus lourd qu\'au moins un satellite de A01 (3300 ou 4500) : il suffit de dépasser 3300.'],
+["SELECT nomSat FROM Satellite WHERE idOp = ANY (SELECT idOp FROM Satellite WHERE poids < 3400);",[2,5,6,ERR],'= ANY veut dire la même chose que IN. Les opérateurs trouvés sont A01 et N02.']]}],
+qs:DA+B26P,intro:'Utilise une requête imbriquée dans chaque réponse.',
+syn:`Une valeur :     WHERE colonne = (SELECT ...)      aussi <  >  <=  >=  <>
+Une liste :      WHERE colonne IN (SELECT ...)
+Absent :         WHERE colonne NOT IN (SELECT ...)
+Au moins une :   WHERE colonne > ANY (SELECT ...)
+La requête entre parenthèses affiche une seule colonne.`,base:SAT2,
+plus:"INSERT INTO Operateur VALUES ('Y05','Yahsat');INSERT INTO Satellite VALUES (107,'Yahsat 1',5200,'Y05'),(108,'Yahsat 2',5200,'Y05'),(109,'Badr 5',3850,'A01');INSERT INTO Astronaute VALUES (6,'Zribi Aya','Médecin'),(7,'Karoui Nour','Pilote');INSERT INTO Intervention VALUES ('D0031','Contrôle','2026-04-02 10:00:00','S',3,109);INSERT INTO Participation VALUES (4,'D0031','Observateur');",
+Q:[
+{t:'Plus lourds que la moyenne',e:'Quels satellites pèsent plus que la moyenne ?',s:'Champs : nomSat, poids',sol:"SELECT nomSat, poids FROM Satellite WHERE poids > (SELECT AVG(poids) FROM Satellite);",k:"SELECT nomSat, poids FROM Satellite WHERE poids > (SELECT ____(poids) FROM ____);",f:IMB(1),tip:'La requête entre parenthèses calcule la moyenne.'},
+{t:'Le plus lourd',e:'Quels sont les satellites de poids maximal, avec le nom de leur opérateur ?',s:'Champs : nomSat, poids, libOp',sol:"SELECT nomSat, poids, libOp FROM Satellite S, Operateur O WHERE S.idOp = O.idOp AND poids = (SELECT MAX(poids) FROM Satellite);",k:"SELECT nomSat, poids, libOp FROM Satellite S, Operateur O WHERE S.idOp = O.idOp AND poids = (____ ____(poids) FROM Satellite);",f:(s,r)=>nbSel(s)>1||'pas de requête imbriquée',tip:'Plusieurs satellites peuvent avoir le même poids maximal : LIMIT 1 en oublierait.'},
+{t:'Même opérateur',e:'Quels autres satellites ont le même opérateur que « Badr 8 » ?',s:'Champ : nomSat',sol:"SELECT nomSat FROM Satellite WHERE idOp = (SELECT idOp FROM Satellite WHERE nomSat = 'Badr 8') AND nomSat <> 'Badr 8';",k:"SELECT nomSat FROM Satellite WHERE idOp = (SELECT ____ FROM Satellite WHERE nomSat = 'Badr 8') AND nomSat ____ 'Badr 8';",f:IMB(1),tip:'Cherche d\'abord l\'opérateur de Badr 8. N\'affiche pas Badr 8 lui-même.'},
+{t:'Médecins absents',e:'Quels astronautes de spécialité « Médecin » n\'ont jamais participé à une intervention ?',s:'Champs : idAst, nomAst',sol:"SELECT idAst, nomAst FROM Astronaute WHERE specialite = 'Médecin' AND idAst NOT IN (SELECT idAst FROM Participation);",k:"SELECT idAst, nomAst FROM Astronaute WHERE specialite = 'Médecin' AND idAst ____ ____ (SELECT idAst FROM ____);",f:IMB(1),tip:'« Jamais » : l\'identifiant est absent de Participation, donc NOT IN.'},
+{t:'Interventions d\'Arabsat',e:'Quelles interventions concernent un satellite de l\'opérateur « Arabsat » ? Imbriquer trois SELECT.',s:'Champs : idInt, description',sol:"SELECT idInt, description FROM Intervention WHERE idSat IN (SELECT idSat FROM Satellite WHERE idOp IN (SELECT idOp FROM Operateur WHERE libOp = 'Arabsat'));",k:"SELECT idInt, description FROM Intervention WHERE idSat ____ (SELECT ____ FROM Satellite WHERE idOp IN (SELECT ____ FROM Operateur WHERE libOp = 'Arabsat'));",f:IMB(2),tip:'Pars de la fin : l\'opérateur, puis ses satellites, puis les interventions.'},
+{t:'Changer un rôle',e:'Donner le rôle « Adjoint technique » à l\'astronaute « El qarni Ali » dans l\'intervention M0012.',sol:"UPDATE Participation SET role = 'Adjoint technique' WHERE idInt = 'M0012' AND idAst = (SELECT idAst FROM Astronaute WHERE nomAst = 'El qarni Ali');",k:"UPDATE Participation SET role = 'Adjoint technique' WHERE idInt = 'M0012' AND idAst = (SELECT ____ FROM ____ WHERE nomAst = 'El qarni Ali');",f:s=>nbSel(s)>0||'pas de requête imbriquée',tip:'Participation ne contient pas le nom : cherche idAst dans Astronaute.'},
+{t:'Opérateurs inutiles',e:'Supprimer les opérateurs qui n\'ont aucun satellite.',sol:"DELETE FROM Operateur WHERE idOp NOT IN (SELECT idOp FROM Satellite);",k:"DELETE FROM Operateur WHERE idOp NOT IN (SELECT ____ FROM ____);",f:s=>nbSel(s)>0||'pas de requête imbriquée',tip:'Aucun satellite : idOp n\'est pas dans la table Satellite.'}].map(q=>({fw:'requête imbriquée',ft:'Écris un SELECT entre parenthèses dans la condition.',...q})),
+qcm:[
+[DA+B26C,'Les chercheurs qui n\'ont jamais travaillé dans le domaine D01 s\'obtiennent avec :',['idDom <> \'D01\'','idCh NOT IN (les chercheurs du domaine D01)','idCh IN (les chercheurs des autres domaines)'],1,'Un chercheur du domaine D02 a pu travailler aussi dans D01.'],
+[DA+B25P,'Pour le stand le plus cher loué :',['WHERE prix = (SELECT MAX(prix) FROM Location)','WHERE prix = MAX(prix)','HAVING MAX(prix)'],0,'Le maximum se calcule dans une requête entre parenthèses.'],
+[ENT,'« La sous-requête donne plus d\'une ligne » : on remplace = par :',['LIKE','BETWEEN','IN'],2,'IN accepte une liste de valeurs.'],
+[DA+B24C,'Les vidéos de la chaîne 5 plus longues que la moyenne de cette chaîne. La requête entre parenthèses est :',['SELECT AVG(duree) FROM Video','SELECT AVG(duree) FROM Video WHERE idChaine = 5','SELECT duree FROM Video WHERE idChaine = 5'],1,'La moyenne doit être celle de la chaîne 5.'],
+[ENT,'prix < ANY (SELECT prix ...) est vrai si le prix est :',['inférieur à au moins un prix de la liste','inférieur à tous les prix de la liste','égal à un prix de la liste'],0,'ANY : au moins un.']],
+bis:[
+[ENT,'Quelle requête s\'exécute en premier ?',['celle de gauche','celle qui est entre parenthèses','la plus longue'],1,'Son résultat sert à l\'autre requête.'],
+[ENT,'WHERE idAst IN (SELECT idAst, role FROM Participation) est refusée, car :',['IN est interdit avec SELECT','Participation est vide','la requête entre parenthèses affiche deux colonnes'],2,'On compare un seul champ : une seule colonne.'],
+[ENT,'= ANY (SELECT ...) veut dire la même chose que :',['IN (SELECT ...)','NOT IN (SELECT ...)','= (SELECT ...)'],0,'Égal à au moins une valeur de la liste.'],
+[DA+B25P,'Les stands jamais loués :',['Stand S, Location L WHERE S.codeStand <> L.codeStand','codeStand NOT IN (SELECT codeStand FROM Location)','codeStand IS NULL'],1,'La jointure avec <> associe presque tous les stands à une autre location.'],
+[ENT,'Pour les élèves qui ont la meilleure note, LIMIT 1 est un risque, car :',['LIMIT est refusé avec ORDER BY','LIMIT ne trie pas les textes','plusieurs élèves peuvent avoir cette note'],2,'La requête imbriquée avec MAX les affiche tous.']]});
+
+const MEME=['Même résultat','Résultats différents',ERR];
+const EXPO=T_HALLE+T_STAND+T_CLIENT+T_MANIF+T_LOC(1)+"INSERT INTO Manifestation VALUES ('M0005','Foire du jouet','2025-12-05','2025-12-14','F');INSERT INTO Location VALUES ('M0005','S06','2025-10-20',1500,'C05');";
+const donne=s=>`<br>Requête donnée : <code class="don">${E(s)}</code>`;
+const QA="SELECT DISTINCT nomCl FROM Client C, Location L WHERE C.codeCl = L.codeCl;",QB="SELECT DISTINCT nomCl FROM Client C, Location L, Manifestation M WHERE C.codeCl = L.codeCl AND L.codeManif = M.codeManif AND nomManif = 'Salon du livre';",QC="SELECT codeStand, superficie FROM Stand WHERE codeHalle = (SELECT codeHalle FROM Halle WHERE libHalle = 'Halle A');",QD="SELECT nomManif FROM Manifestation WHERE codeManif IN (SELECT codeManif FROM Location WHERE codeCl = 'C01' OR codeCl = 'C02');";
+ajoute({id:'passage',nom:'Passage',t:'De la jointure à la requête imbriquée',
+r:'Une jointure peut devenir une requête imbriquée si tous les champs affichés sont dans une seule table. La condition de jointure devient IN.',
+but:'Deux requêtes veulent répondre à la même question. Compare leurs résultats.',ask:'Les requêtes A et B donnent :',
+cas:[
+{n:'DISTINCT et IN',v:[[["SELECT nomCl FROM Client C, Location L WHERE C.codeCl = L.codeCl;","SELECT nomCl FROM Client WHERE codeCl IN (SELECT codeCl FROM Location);"],MEME,'La jointure affiche une ligne par location : Info Plus apparaît trois fois. IN affiche chaque client une seule fois.'],
+[["SELECT DISTINCT nomCl FROM Client C, Location L WHERE C.codeCl = L.codeCl;","SELECT nomCl FROM Client WHERE codeCl IN (SELECT codeCl FROM Location);"],MEME,'Avec DISTINCT, la jointure n\'affiche plus de répétitions. Les deux écritures se valent.']]},
+{n:'Condition sur la table mère',v:[[["SELECT codeStand FROM Stand S, Halle H WHERE S.codeHalle = H.codeHalle AND libHalle = 'Halle A';","SELECT codeStand FROM Stand WHERE codeHalle IN (SELECT codeHalle FROM Halle WHERE libHalle = 'Halle A');"],MEME,'Un stand a une seule halle : la jointure ne crée pas de répétition.'],
+[["SELECT nomManif FROM Manifestation M, Type_Manif T WHERE M.codeType = T.codeType AND libType = 'Salon';","SELECT nomManif FROM Manifestation WHERE codeType = (SELECT codeType FROM Type_Manif WHERE libType = 'Salon');"],MEME,'La requête entre parenthèses donne une seule valeur, S. Le signe = convient, IN aussi.']]},
+{n:'« Jamais »',v:[[["SELECT nomCl FROM Client WHERE codeCl NOT IN (SELECT codeCl FROM Location);","SELECT DISTINCT nomCl FROM Client C, Location L WHERE C.codeCl <> L.codeCl;"],MEME,'Avec <>, chaque client est associé aux locations des autres : tous les clients s\'affichent. « Jamais » demande NOT IN.'],
+[["SELECT codeStand FROM Stand WHERE codeStand NOT IN (SELECT codeStand FROM Location WHERE YEAR(dateLoc) = 2025);","SELECT DISTINCT S.codeStand FROM Stand S, Location L WHERE S.codeStand = L.codeStand AND YEAR(dateLoc) <> 2025;"],MEME,'B affiche les stands loués une autre année, même s\'ils ont aussi été loués en 2025. A affiche ceux qui n\'ont pas été loués en 2025.']]},
+{n:'Champs de deux tables',v:[[["SELECT nomCl, prix FROM Client C, Location L WHERE C.codeCl = L.codeCl;","SELECT nomCl, prix FROM Client WHERE codeCl IN (SELECT codeCl FROM Location);"],MEME,'B est refusée : prix n\'est pas dans Client. Pour afficher des champs de deux tables, il faut une jointure.'],
+[["SELECT codeStand, libHalle FROM Stand S, Halle H WHERE S.codeHalle = H.codeHalle;","SELECT codeStand, libHalle FROM Stand WHERE codeHalle IN (SELECT codeHalle FROM Halle);"],MEME,'B est refusée : libHalle est seulement dans la requête entre parenthèses.']]}],
+qs:DA+B25P+' et '+B24P,h3:'Transforme les requêtes',
+intro:'<b>Méthode.</b> 1. Garde après FROM la table des champs affichés. 2. Remplace la condition de jointure par IN. 3. Mets l\'autre table et ses conditions entre parenthèses. Dans l\'autre sens, ajoute la table après FROM, relie les clés dans WHERE, et mets DISTINCT si des lignes se répètent.',
+syn:`Jointure :
+SELECT DISTINCT a.x FROM A a, B b WHERE a.id = b.id AND b.y = valeur;
+Requête imbriquée :
+SELECT x FROM A WHERE id IN (SELECT id FROM B WHERE y = valeur);
+Champs affichés dans deux tables : jointure seulement.
+Jamais, aucun : NOT IN.`,base:EXPO,
+plus:"INSERT INTO Client VALUES ('C10','Oasis',55100200,NULL,'Libye');INSERT INTO Stand VALUES ('S08','Angle',20,'L','H1'),('S09','Angle',21,'L','H2');INSERT INTO Location VALUES ('M0001','S08','2025-12-31',700,'C10'),('M0001','S07','2026-01-02',710,'C10'),('M0003','S03','2026-01-02',720,'C02');",
+Q:[
+{t:'Vers imbriquée',e:'Quels clients ont loué au moins un stand ? Transformer cette jointure en requête imbriquée.'+donne(QA),sol:"SELECT nomCl FROM Client WHERE codeCl IN (SELECT codeCl FROM Location);",k:"SELECT nomCl FROM Client WHERE codeCl ____ (SELECT ____ FROM Location);",f:IMB(1),tip:'nomCl est dans Client : garde seulement Client après le premier FROM.'},
+{t:'Vers deux niveaux',e:'Quels clients ont loué un stand pour le « Salon du livre » ? Transformer en requêtes imbriquées.'+donne(QB),sol:"SELECT nomCl FROM Client WHERE codeCl IN (SELECT codeCl FROM Location WHERE codeManif IN (SELECT codeManif FROM Manifestation WHERE nomManif = 'Salon du livre'));",k:"SELECT nomCl FROM Client WHERE codeCl IN (SELECT ____ FROM Location WHERE codeManif IN (SELECT ____ FROM ____ WHERE nomManif = 'Salon du livre'));",f:IMB(2),tip:'Trois tables, trois SELECT : Client, puis Location, puis Manifestation.'},
+{t:'Vers jointure',e:'Quels sont les stands de la « Halle A » ? Transformer cette requête imbriquée en jointure.'+donne(QC),sol:"SELECT codeStand, superficie FROM Stand S, Halle H WHERE S.codeHalle = H.codeHalle AND libHalle = 'Halle A';",k:"SELECT codeStand, superficie FROM Stand S, ____ H WHERE S.codeHalle = ____ AND libHalle = 'Halle A';",f:JOI(2),tip:'Ajoute Halle après FROM et relie codeHalle.'},
+{t:'Vers jointure sans répétition',e:'Pour quelles manifestations C01 ou C02 a-t-il loué un stand ? Transformer en jointure.'+donne(QD),sol:"SELECT DISTINCT nomManif FROM Manifestation M, Location L WHERE M.codeManif = L.codeManif AND (codeCl = 'C01' OR codeCl = 'C02');",k:"SELECT ____ nomManif FROM Manifestation M, Location L WHERE M.codeManif = L.codeManif AND ____codeCl = 'C01' OR codeCl = 'C02'____;",f:JOI(2),tip:'Mets les deux codes entre parenthèses, car AND passe avant OR. Ajoute DISTINCT.'},
+{t:'Deux tables affichées',e:'Quels clients ont loué un stand à plus de 2000 dinars ? Afficher aussi le prix. Choisir la seule méthode possible.',s:'Champs : nomCl, prix',sol:"SELECT nomCl, prix FROM Client C, Location L WHERE C.codeCl = L.codeCl AND prix > 2000;",k:"SELECT nomCl, prix FROM Client C, ____ L WHERE ____ = ____ AND prix > 2000;",f:JOI(2),tip:'nomCl et prix sont dans deux tables : il faut une jointure.'},
+{t:'Jamais',e:'Quels stands n\'ont pas été loués en 2025 (dateLoc) ? Choisir la seule méthode possible.',s:'Champs : codeStand, designation',sol:"SELECT codeStand, designation FROM Stand WHERE codeStand NOT IN (SELECT codeStand FROM Location WHERE YEAR(dateLoc) = 2025);",k:"SELECT codeStand, designation FROM Stand WHERE codeStand ____ ____ (SELECT codeStand FROM Location WHERE ____(dateLoc) = 2025);",f:IMB(1),tip:'« N\'ont pas » : cherche les stands loués en 2025, puis garde les autres.'}].map(q=>({fw:q.f===undefined?'':/\bSELECT\b.*\bSELECT\b/s.test(q.sol)?'requête imbriquée':'jointure',ft:/\bSELECT\b.*\bSELECT\b/s.test(q.sol)?'Une seule table après chaque FROM, et un SELECT entre parenthèses.':'Un seul SELECT, toutes les tables après FROM.',...q})),
+qcm:[
+[ENT,'Une jointure ne peut pas devenir une requête imbriquée avec IN quand :',['elle a une condition WHERE','elle affiche des champs de deux tables','elle utilise des alias'],1,'La requête entre parenthèses ne donne pas ses champs à l\'affichage.'],
+[ENT,'WHERE C.codeCl = L.codeCl devient :',['codeCl IN (SELECT codeCl FROM Location)','codeCl = Location','codeCl LIKE (SELECT * FROM Location)'],0,'La condition de jointure devient IN.'],
+[DA+B25P,'Pour qu\'une jointure donne le même résultat que IN, on ajoute parfois :',['ORDER BY','HAVING','DISTINCT'],2,'La jointure peut répéter une ligne, IN jamais.'],
+[ENT,'« Les clients qui n\'ont jamais loué » s\'écrit :',['avec une jointure et <>','avec NOT IN','avec DISTINCT'],1,'Une jointure trouve seulement ce qui existe.'],
+[ENT,'Une jointure de 3 tables, sans champ affiché de deux tables, devient :',['3 SELECT, dont 2 entre parenthèses','2 SELECT','1 SELECT avec deux IN dans la même table'],0,'Un SELECT par table.']],
+bis:[
+[ENT,'SELECT nomSat FROM Satellite WHERE idOp IN (SELECT idOp FROM Operateur WHERE libOp = \'Nilesat\'). En jointure, la table à ajouter après FROM est :',['Satellite','aucune','Operateur'],2,'La table entre parenthèses rejoint FROM.'],
+[ENT,'En passant de IN à la jointure, on risque :',['des lignes répétées','de perdre des lignes','une modification des données'],0,'Une ligne par correspondance : ajoute DISTINCT.'],
+[ENT,'Afficher nomCl et dateLoc demande :',['une requête imbriquée avec IN','une jointure','NOT IN'],1,'Les deux champs sont dans deux tables.'],
+[DA+B24P,'code IN (SELECT code FROM Barrage WHERE nom LIKE \'D%\'). En jointure, la condition sur le nom va :',['dans HAVING','dans ORDER BY','dans WHERE, après AND'],2,'On garde la condition, à côté de la jointure.'],
+[ENT,'Dans la requête imbriquée, la requête entre parenthèses affiche :',['le champ comparé par IN','toutes les colonnes','les champs demandés par la question'],0,'Une seule colonne, celle de la clé.']]});
+
+const T_STR=`CREATE TABLE Chaine (idChaine INT PRIMARY KEY, nomChaine VARCHAR(30), emailProp VARCHAR(40));
+CREATE TABLE Video (idVideo INT PRIMARY KEY, titreVideo VARCHAR(40), duree INT, taille INT, idChaine INT, FOREIGN KEY (idChaine) REFERENCES Chaine(idChaine));
+CREATE TABLE Tag (idTag INT PRIMARY KEY AUTO_INCREMENT, libelleTag VARCHAR(20));
+CREATE TABLE VideosTag (idVideo INT, idTag INT, PRIMARY KEY (idVideo, idTag), FOREIGN KEY (idVideo) REFERENCES Video(idVideo) ON DELETE CASCADE, FOREIGN KEY (idTag) REFERENCES Tag(idTag));
+CREATE TABLE Utilisateur (emailUtilis VARCHAR(40) PRIMARY KEY, nomUtilis VARCHAR(30));
+CREATE TABLE Visualisation (idVis INT PRIMARY KEY, dateVis DATETIME, commentaire VARCHAR(60), emailUtilis VARCHAR(40), idVideo INT, FOREIGN KEY (emailUtilis) REFERENCES Utilisateur(emailUtilis), FOREIGN KEY (idVideo) REFERENCES Video(idVideo) ON DELETE CASCADE);
+INSERT INTO Chaine VALUES (3,'cine_club','ines@mail.example'),(5,'info_Experts','omar@mail.example'),(8,'maths_facile','lina@mail.example');
+INSERT INTO Video VALUES (2216,'Le film du mois',95,900,3),(2300,'Court métrage',12,150,3),(2438,'Les jointures',18,200,5),(2439,'Les sous-requêtes',25,260,5),(2440,'GROUP BY',11,120,5),(2501,'Les suites',30,310,8);
+INSERT INTO Tag VALUES (6,'cinema'),(7,'SQL'),(9,'bac');
+INSERT INTO VideosTag VALUES (2216,6),(2438,7),(2439,7),(2440,7),(2438,9),(2501,9);
+INSERT INTO Utilisateur VALUES ('ali@mail.example','Ali'),('sara@mail.example','Sara'),('yassine@mail.example','Yassine');
+INSERT INTO Visualisation VALUES (1,'2026-05-30 20:00:00','Voici la fin du film','ali@mail.example',2216),(2,'2026-06-01 18:30:00',NULL,'sara@mail.example',2438),(3,'2026-06-02 19:00:00','Très clair','ali@mail.example',2438),(4,'2026-06-02 21:10:00',NULL,'ali@mail.example',2438),(5,'2026-06-09 17:00:00','Merci','sara@mail.example',2439);`;
+ajoute({id:'bac',nom:'Bac',t:'Comme au bac',
+r:'Au bac, toutes les notions se mélangent. Avant d\'écrire, cherche les champs affichés, les tables, les conditions, puis le groupe, le tri ou la requête imbriquée.',
+but:'Une base de vidéos comme au bac 2024. Lis bien chaque requête.',ask:'Combien de lignes sont affichées ?',
+cas:[
+{n:'Jointure et dates',v:[["SELECT nomUtilis, dateVis FROM Utilisateur U, Visualisation V WHERE U.emailUtilis = V.emailUtilis AND DATE(dateVis) = '2026-06-02';",[1,2,3,ERR],'Ali a fait deux visualisations ce jour-là : deux lignes.'],
+["SELECT idVis FROM Visualisation WHERE DATEDIFF(NOW(), dateVis) <= 7;",[1,2,4,ERR],'Le 10 juin moins 7 jours, c\'est le 3 juin. Seule la visualisation du 9 juin convient.']]},
+{n:'Groupe',v:[["SELECT nomChaine, SUM(duree) FROM Chaine C, Video V WHERE C.idChaine = V.idChaine GROUP BY nomChaine HAVING SUM(duree) > 50;",[1,2,3,ERR],'Les durées totales sont 107, 54 et 30.'],
+["SELECT idVideo, COUNT(*) FROM Visualisation GROUP BY idVideo;",[3,5,6,ERR],'Trois vidéos ont été vues : 2216, 2438 et 2439.']]},
+{n:'Requête imbriquée',v:[["SELECT titreVideo FROM Video WHERE idVideo NOT IN (SELECT idVideo FROM Visualisation);",[1,3,5,ERR],'Les vidéos jamais vues : 2300, 2440 et 2501.'],
+["SELECT titreVideo FROM Video WHERE duree = (SELECT duree FROM Video WHERE idChaine = 5);",[1,3,5,ERR],'La chaîne 5 a trois vidéos : la requête entre parenthèses donne trois valeurs. Le signe = ne convient pas.']]},
+{n:'Mise à jour',ask:'Combien de lignes sont concernées ?',v:[["UPDATE Visualisation SET commentaire = 'Commentaire masqué' WHERE idVideo = 2438 AND commentaire IS NULL;",[1,2,3,ERR],'La vidéo 2438 a deux visualisations sans commentaire.'],
+["DELETE FROM Chaine WHERE idChaine = 8;",[0,1,2,ERR],'Une vidéo appartient à la chaîne 8, et cette clé étrangère n\'a pas ON DELETE CASCADE.']]}],
+qs:DA+B24C,syn:SX.sel+'\n'+SX.maj,base:T_STR,
+plus:"INSERT INTO Video VALUES (2600,'Les agrégats',40,500,5),(2601,'Les vues',26,50,5),(2602,'Bande annonce',2,20,3),(2603,'Les limites',30,300,8);INSERT INTO VideosTag VALUES (2600,7),(2602,6);INSERT INTO Utilisateur VALUES ('nour@mail.example','Nour');INSERT INTO Visualisation VALUES (6,'2026-06-03 10:00:00','la fin du film est belle','nour@mail.example',2300),(7,'2026-06-03 11:00:00','Vive la fin du film !','nour@mail.example',2216),(8,'2026-06-03 12:00:00',NULL,'nour@mail.example',2600),(9,'2026-06-04 12:00:00',NULL,'nour@mail.example',2439),(10,'2026-06-04 13:00:00',NULL,'nour@mail.example',2439),(11,'2026-06-04 14:00:00',NULL,'nour@mail.example',2439),(12,'2026-06-05 14:00:00','Super film','nour@mail.example',2216);",
+Q:[
+{t:'Spectateurs',e:'Quels utilisateurs ont visualisé la vidéo 2438 ? Ne pas répéter les noms.',s:'Champs : nomUtilis, emailUtilis',sol:"SELECT DISTINCT nomUtilis, U.emailUtilis FROM Utilisateur U, Visualisation V WHERE U.emailUtilis = V.emailUtilis AND idVideo = 2438;",k:"SELECT ____ nomUtilis, U.emailUtilis FROM Utilisateur U, Visualisation V WHERE U.emailUtilis = ____ AND ____ = 2438;",tip:'Un utilisateur peut voir la vidéo plusieurs fois. Jointure avec DISTINCT, ou requête imbriquée avec IN.'},
+{t:'Taille totale',e:'Quelle est la taille totale des vidéos de la chaîne « info_Experts » ?',sol:"SELECT SUM(taille) AS total FROM Video V, Chaine C WHERE V.idChaine = C.idChaine AND nomChaine = 'info_Experts';",k:"SELECT ____(taille) AS total FROM Video V, Chaine C WHERE V.idChaine = ____ AND nomChaine = 'info_Experts';",tip:'Le nom de la chaîne est dans Chaine : fais la jointure, puis SUM.'},
+{t:'Vues par vidéo',e:'Quel est le nombre de visualisations de chaque vidéo qui a le tag 7 ? Commencer par la plus vue.',s:'Champs : idVideo, nombre',sol:"SELECT V.idVideo, COUNT(*) AS nombre FROM Visualisation V, VideosTag T WHERE V.idVideo = T.idVideo AND idTag = 7 GROUP BY V.idVideo ORDER BY nombre DESC;",k:"SELECT V.idVideo, COUNT(*) AS nombre FROM Visualisation V, VideosTag T WHERE V.idVideo = T.idVideo AND idTag = 7 ____ BY V.idVideo ____ BY nombre ____;",tip:'« Chaque vidéo » : GROUP BY. « La plus vue » d\'abord : ORDER BY ... DESC.'},
+{t:'Plus longues que la moyenne',e:'Quelles vidéos de la chaîne 5 durent plus que la moyenne des vidéos de cette chaîne ?',s:'Champs : titreVideo, duree',sol:"SELECT titreVideo, duree FROM Video WHERE idChaine = 5 AND duree > (SELECT AVG(duree) FROM Video WHERE idChaine = 5);",k:"SELECT titreVideo, duree FROM Video WHERE idChaine = 5 AND duree > (SELECT ____(duree) FROM Video WHERE ____ = 5);",tip:'La condition idChaine = 5 s\'écrit deux fois : dans la requête et dans la moyenne.'},
+{t:'Chaînes longues',e:'Quelles chaînes ont une durée totale de vidéos supérieure à 60 minutes ?',s:'Champs : nomChaine, total',sol:"SELECT nomChaine, SUM(duree) AS total FROM Chaine C, Video V WHERE C.idChaine = V.idChaine GROUP BY nomChaine HAVING SUM(duree) > 60;",k:"SELECT nomChaine, SUM(duree) AS total FROM Chaine C, Video V WHERE C.idChaine = V.idChaine GROUP BY ____ ____ SUM(duree) > 60;",tip:'La durée totale est une somme : la condition va dans HAVING.'},
+{t:'Nouveau tag',e:'Ajouter le tag « HTMX ». Le champ idTag est AUTO_INCREMENT.',sol:"INSERT INTO Tag (libelleTag) VALUES ('HTMX');",k:"INSERT INTO Tag (____) VALUES ('HTMX');",tip:'Ne donne pas idTag : le SGBD le calcule.'},
+{t:'Commentaires',e:'Remplacer par « Commentaire masqué » les commentaires de la vidéo 2216 qui contiennent « la fin du film ».',sol:"UPDATE Visualisation SET commentaire = 'Commentaire masqué' WHERE idVideo = 2216 AND commentaire LIKE '%la fin du film%';",k:"UPDATE Visualisation SET commentaire = 'Commentaire masqué' WHERE idVideo = 2216 AND commentaire ____ '____';",tip:'Contient : LIKE avec un % de chaque côté.'},
+{t:'Supprimer',e:'Supprimer toutes les vidéos de la chaîne 3.',sol:"DELETE FROM Video WHERE idChaine = 3;",k:"____ FROM Video WHERE ____ = 3;",tip:'Garde la chaîne : on supprime seulement ses vidéos.'}],
+qcm:[
+[DA+B23C,'SELECT * FROM Ville WHERE codeVille LIKE "%3" affiche les villes dont le code :',['contient 3','commence par 3','se termine par 3'],2,'Le texte quelconque est avant le 3.'],
+[DA+B23C,'Les séismes de magnitude maximale s\'obtiennent avec :',['WHERE magnitude = (SELECT MAX(magnitude) FROM Seisme)','WHERE magnitude = MAX(magnitude)','ORDER BY magnitude LIMIT 1'],0,'La dernière proposition affiche le plus faible séisme.'],
+[DA+B23C,'Les villes ayant au moins 3 séismes de magnitude supérieure à 5 :',['HAVING magnitude > 5 AND COUNT(*) >= 3, sans WHERE','WHERE magnitude > 5, GROUP BY codeVille, HAVING COUNT(*) >= 3','WHERE COUNT(*) >= 3 AND magnitude > 5'],1,'La magnitude concerne chaque séisme, le nombre concerne le groupe.'],
+[DA+B25P,'Pour le nom du client et le prix de chaque location, on utilise :',['une requête imbriquée','deux requêtes séparées','une jointure'],2,'Les champs affichés sont dans deux tables.'],
+[DA+B22C,'Remplacer le camion 15 par le camion 43 dans les voyages du 26/07/2022 :',['UPDATE Voyage SET idCamion = 43 WHERE idCamion = 15 AND dateVoy = \'2022-07-26\'','INSERT INTO Voyage (idCamion) VALUES (43)','UPDATE Voyage SET idCamion = 15 WHERE idCamion = 43'],0,'SET donne la nouvelle valeur, WHERE cherche l\'ancienne.']],
+bis:[
+[DA+B23C,'Le nombre de séismes de chaque ville demande :',['SUM et ORDER BY','COUNT et GROUP BY','MAX et DISTINCT'],1,'On compte par ville.'],
+[DA+B24P,'Augmenter ou diminuer des mesures entre deux dates s\'écrit avec :',['UPDATE et BETWEEN','INSERT et LIKE','DELETE et IN'],0,'On modifie des lignes choisies par un intervalle de dates.'],
+[DA+B23C,'Pour alléger la base, on veut supprimer les séismes d\'avant 2000 :',['DROP TABLE Seisme WHERE ...','ALTER TABLE Seisme DELETE ...','DELETE FROM Seisme WHERE YEAR(dateSeisme) < 2000'],2,'DELETE supprime des lignes, DROP supprime la table.'],
+[ENT,'Quel est l\'ordre d\'écriture correct ?',['SELECT, WHERE, FROM, ORDER BY','SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY','FROM, SELECT, GROUP BY, WHERE'],1,'Cet ordre est obligatoire.'],
+[DA+B26P,'Les satellites les plus lourds avec le nom de leur opérateur demandent :',['une jointure et une requête imbriquée','seulement GROUP BY','seulement LIMIT'],0,'Jointure pour le nom, MAX entre parenthèses pour le poids.']]});
+// Calculs communs au site de l'élève et au tableau de bord du professeur
+const VIDE=()=>({ver:2,code:{},lv:{},b1:{},b2:{},vu:{},z:{},done:{},voeux:[],ess:{},suite:{},rate:{},tp:{},m:0});
+const question=(id,i,z)=>z&&z.v?BIS[id][i]:QCM[id][i];
+const reussi=(S,id,i)=>{const z=S.z[id]?.[i];return!!z&&z.a===question(id,i,z)[3]};
+// Progression : prévisions 20, code 30 ou 50 selon le niveau, QCM 30
+const parts=(S,l)=>[Math.floor(20*l.yn.filter((x,i)=>S.vu[l.id]?.[i]).length/l.yn.length),Math.floor(Math.max(30*(S.b1[l.id]||0),50*(S.b2[l.id]||0))),6*QCM[l.id].filter((q,i)=>reussi(S,l.id,i)).length];
+const pctDe=(S,l)=>S.done[l.id]?100:parts(S,l).reduce((a,b)=>a+b);
+const total=S=>L.reduce((a,l)=>a+pctDe(S,l),0)/L.length;
+let ELEVES=[],MODE='',LIEN='',CLS=[],FICH=[],SESSION='',classe='',tri='aider',cherche='';
+const JOUR=864e5,lst=(k,s)=>{try{return s.getItem(k)}catch(e){return null}},ecr=(k,v,s)=>{try{v===null?s.removeItem(k):s.setItem(k,v)}catch(e){}};
+const num=(v,a=0,b=1e9)=>Math.max(a,Math.min(b,Number(v)||0)),obj=o=>o&&typeof o=='object'?o:{},txt1=(v,n=200)=>String(v??'').slice(0,n);
+// Les données viennent des navigateurs des élèves : on ne garde que les valeurs attendues
+function propre(o){o=obj(o);const S=VIDE();S.m=num(o.m,0,9e15);for(const l of L){const i=l.id,g=k=>obj(o[k])[i];
+ S.b1[i]=num(g('b1'),0,1);S.b2[i]=num(g('b2'),0,1);S.ess[i]=num(g('ess'));S.suite[i]=num(g('suite'));S.tp[i]=num(g('tp'));S.lv[i]=g('lv')==2?2:1;if(g('done'))S.done[i]=1;
+ S.rate[i]=Array.isArray(g('rate'))?g('rate').slice(0,20).map(x=>txt1(x)):[];S.vu[i]={};l.yn.forEach((x,k)=>{if(obj(g('vu'))[k])S.vu[i][k]=1});
+ S.z[i]={};QCM[i].forEach((q,k)=>{const z=obj(g('z'))[k];if(z)S.z[i][k]={v:z.v?1:0,n:num(z.n,0,999),...(Number.isInteger(z.a)&&{a:z.a})}});
+ for(const c of[i,i+'2'])if(typeof obj(o.code)[c]=='string')S.code[c]=o.code[c].slice(0,20000)}return S}
+const ouvre=e=>{if(!e)return null;if(typeof e=='string')try{e=JSON.parse(e)}catch(x){return null}return propre(e)};
+const fiche=e=>{const S=ouvre(e.etat);return{id:txt1(e.id||e.nom+'|'+e.classe),compte:!!e.id,nom:txt1(e.nom,80)||'Sans nom',classe:txt1(e.classe,30)||'Sans classe',vu:S?num(e.vu,0,9e15)||S.m:0,S}};
+const errQ=(S,id)=>QCM[id].reduce((a,q,i)=>{const z=S.z[id][i];return a+(z?z.n+(z.a!==undefined&&!reussi(S,id,i)?1:0):0)},0);
+const porte=S=>L.find(l=>pctDe(S,l)<100);
+const duree=s=>{const m=Math.round(s/60);return m<1?(s?'moins de 1 min':'0 min'):m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const temps=S=>L.reduce((a,l)=>a+S.tp[l.id],0),pl=(n,m)=>n+' '+m+(n>1?'s':'');
+const quand=t=>{if(!t)return'jamais';const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/JOUR);return d<=0?'aujourd\'hui':d==1?'hier':d<31?`il y a ${d} jours`:new Date(t).toLocaleDateString('fr-FR')};
+// Qui aider : [urgence, raison]
+function besoin(e){const S=e.S;if(!S)return[1,'n\'a pas encore commencé'];const l=porte(S);if(!l)return null;const n=S.suite[l.id];
+ if(n>=5)return[3+n/1e3,`${n} essais ratés de suite dans la porte ${l.nom}`];
+ const q=errQ(S,l.id);if(q>=4)return[2.5,`${q} erreurs au QCM de la porte ${l.nom}`];
+ const j=Math.floor((Date.now()-e.vu)/JOUR);if(j>=7)return[2+Math.min(j,90)/1e3,`aucun travail depuis ${j} jours`];return null}
+const moy=S=>S?Math.round(total(S)):0;
+const liste=()=>{const n=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return ELEVES.filter(e=>(!classe||e.classe==classe)&&n(e.nom).includes(n(cherche)))};
+const range=a=>{const nom=(x,y)=>x.nom.localeCompare(y.nom,'fr');return[...a].sort({nom,aider:(x,y)=>(besoin(y)?.[0]||0)-(besoin(x)?.[0]||0)||moy(x.S)-moy(y.S)||nom(x,y),haut:(x,y)=>moy(y.S)-moy(x.S)||nom(x,y),vu:(x,y)=>y.vu-x.vu||nom(x,y)}[tri])};
+const cell=p=>`<td class="p ${p==100?'f':''}"><span>${p==100?'✓ ':''}${p} %</span><i class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></i></td>`;
+const mur=(t,rows,vide)=>`<div><h3>${t}</h3>${rows.length?`<ul class="bl">${rows.map(r=>`<li><p>${r[0]}</p><small>${r[1]}</small><div class="ligne"><i class="tr"><b style="width:${100*r[2]/r[3]}%"></b></i><span>${r[2]} sur ${r[3]}</span></div></li>`).join('')}</ul>`:`<p>${vide}</p>`}</div>`;
+
+function classeV(){const cl=[...new Set(ELEVES.map(e=>e.classe))].sort((a,b)=>a.localeCompare(b,'fr'));if(!cl.includes(classe))classe='';
+ $('#vue').innerHTML=`<div class="wrap"><div class="outils"><label>Classe <select id="cl"><option value="">Toutes</option>${cl.map(c=>`<option ${c==classe?'selected':''}>${E(c)}</option>`).join('')}</select></label>
+ <label>Chercher <input id="ch" type="search" placeholder="Nom" value="${E(cherche)}"></label>
+ <label>Trier par <select id="tr">${[['aider','À aider en premier'],['nom','Nom'],['haut','Progression'],['vu','Dernier travail']].map(([a,b])=>`<option value="${a}" ${a==tri?'selected':''}>${b}</option>`).join('')}</select></label></div><div id="res"></div></div>`;
+ $('#cl').onchange=e=>{classe=e.target.value;tab()};$('#ch').oninput=e=>{cherche=e.target.value;tab()};$('#tr').onchange=e=>{tri=e.target.value;tab()};tab()}
+function tab(){const a=liste(),act=a.filter(e=>e.S),aide=a.map(e=>[e,besoin(e)]).filter(x=>x[1]).sort((x,y)=>y[1][0]-x[1][0]),fini=act.filter(e=>!porte(e.S)).length;
+ if(!a.length){$('#res').innerHTML='<p class="vide">Aucun élève ne correspond.</p>';return}
+ const R=[],Q=[];for(const l of L){const n=act.filter(e=>e.S.ess[l.id]&&pctDe(e.S,l)<100),m={};n.forEach(e=>e.S.rate[l.id].forEach(x=>m[x]=(m[x]||0)+1));for(const x in m)R.push([E(x),'Porte '+l.nom,m[x],n.length]);
+  QCM[l.id].forEach((q,i)=>{const r=act.filter(e=>{const z=e.S.z[l.id][i];return z&&(z.n||z.a!==undefined)}),f=r.filter(e=>{const z=e.S.z[l.id][i];return z.n||!reussi(e.S,l.id,i)});if(f.length)Q.push([q[1],'Porte '+l.nom,f.length,r.length])})}
+ const top=x=>x.sort((p,q)=>q[2]-p[2]||q[2]/q[3]-p[2]/p[3]).slice(0,5);
+ $('#res').innerHTML=`<p class="bilan"><b>${act.length} sur ${a.length}</b> ont commencé. Progression moyenne : <b>${Math.round(a.reduce((s,e)=>s+(e.S?total(e.S):0),0)/a.length)} %</b>. <b>${fini}</b> ${fini>1?'ont':'a'} terminé les ${MOD.nb} portes.</p>
+ <section><h2>À aider en premier</h2>${aide.length?`<ul class="aid">${aide.slice(0,6).map(([e,b])=>`<li><a href="#e=${encodeURIComponent(e.id)}">${E(e.nom)}</a> <span>${E(b[1])}</span></li>`).join('')}</ul>${aide.length>6?`<p>Et ${pl(aide.length-6,'autre')}, en haut du tableau avec le tri « À aider en premier ».</p>`:''}`:'<p>Personne n\'est bloqué pour le moment.</p>'}
+ <p class="nt">Un élève apparaît ici après 5 essais ratés de suite, 4 erreurs au QCM de sa porte, 7 jours sans travail, ou s'il n'a pas commencé.</p></section>
+ <section><h2>Chaque élève</h2><div class="scroll" tabindex="0" role="region" aria-label="Progression de chaque élève"><table class="gr"><thead><tr><th>Élève</th><th>Total</th>${L.map(l=>`<th>${l.nom}</th>`).join('')}<th>Temps</th><th>Dernier travail</th></tr></thead><tbody>${range(a).map(e=>`<tr><th scope="row"><a href="#e=${encodeURIComponent(e.id)}">${E(e.nom)}</a><small>${E(e.classe)}</small></th>${e.S?`<td class="t">${moy(e.S)} %</td>${L.map(l=>cell(pctDe(e.S,l))).join('')}<td>${duree(temps(e.S))}</td><td>${quand(e.vu)}</td>`:`<td class="t">0 %</td><td colspan="${L.length+2}" class="nt">Pas encore commencé</td>`}</tr>`).join('')}</tbody>
+ <tfoot><tr><th scope="row">Moyenne</th><td class="t">${Math.round(a.reduce((s,e)=>s+(e.S?total(e.S):0),0)/a.length)} %</td>${L.map(l=>cell(Math.min(act.length==a.length&&act.every(e=>pctDe(e.S,l)==100)?100:99,Math.round(a.reduce((s,e)=>s+(e.S?pctDe(e.S,l):0),0)/a.length)))).join('')}<td></td><td></td></tr></tfoot></table></div></section>
+ <section><h2>Où la classe bloque</h2><div class="deuxc">${mur('Tests ratés dans le code',top(R),'Aucun test raté pour le moment.')}${mur('Questions de QCM manquées',top(Q),'Aucune erreur au QCM pour le moment.')}</div><p class="nt">Tests : élèves qui ratent encore ce test, parmi ceux qui travaillent sur la porte. QCM : élèves qui se sont trompés au moins une fois, parmi ceux qui ont répondu.</p></section>`}
+
+function eleveV(e){const S=e.S,b=besoin(e);$('#vue').innerHTML=`<div class="wrap fic"><p><a href="#" class="ret">Retour à la classe</a></p><h2 id="ti" tabindex="-1">${E(e.nom)}</h2><p>${E(e.classe)}${SESSION&&e.compte?`, identifiant <code>${E(e.id)}</code>`:''}. ${S?`Progression : <b>${moy(S)} %</b>. Temps de travail : <b>${duree(temps(S))}</b>. Dernier travail : <b>${quand(e.vu)}</b>.`:'Pas encore commencé.'}</p>${b&&S?`<p class="al">À aider : ${E(b[1])}.</p>`:''}
+ ${S?L.map(l=>{const p=pctDe(S,l),[x,y,z]=parts(S,l),i=l.id,q=errQ(S,i),r=S.rate[i],fq=QCM[i].map((_,k)=>k).filter(k=>{const w=S.z[i][k];return w&&(w.n||w.a!==undefined&&!reussi(S,i,k))}),c=[[l.lv?l.lv[0]:'Code à compléter',S.code[i],i=='relation'||i=='erreur'],[l.lv?l.lv[1]:'Tout écrire',S.code[i+'2'],i=='relation']].filter(w=>w[1]);
+  if(!p&&!S.ess[i]&&!c.length&&!fq.length)return`<section class="po"><h3>${l.nom}<span>0 %</span></h3><p class="nt">Pas encore commencée.</p></section>`;
+  return`<section class="po"><h3>${l.nom}<span>${p==100?'✓ ':''}${p} %</span></h3><i class="tr ${p==100?'full':''}"><b style="width:${p}%"></b></i><p>Prévisions ${x} / 20, code ${y} / 50, QCM ${z} / 30. ${pl(S.ess[i],'essai')} du code, ${pl(q,'erreur')} au QCM, ${duree(S.tp[i])} de travail.</p>
+  ${r.length?`<p><b>Raté au dernier essai :</b> ${r.map(E).join(' ; ')}</p>`:''}${fq.length?`<p><b>Questions manquées :</b></p><ul>${fq.map(k=>`<li>${QCM[i][k][1]}</li>`).join('')}</ul>`:''}
+  ${c.map(([t,v,tx])=>`<details><summary>Son code : ${t}</summary><pre>${tx?colTxt(v):color(v)}</pre></details>`).join('')}</section>`}).join(''):''}${SESSION&&e.compte?`<section class="po"><h3>Compte de l'élève</h3><p>S'il a oublié son mot de passe, donnez-lui un mot de passe provisoire : il en choisira un nouveau à la connexion.</p><div class="act"><button id="prov">Mot de passe provisoire</button><button id="supp" class="dg">Supprimer cet élève</button></div></section>`:''}</div>`;if($('#prov')){$('#prov').onclick=()=>dial('Donner un mot de passe provisoire ?',`L'ancien mot de passe de ${E(e.nom)} ne marchera plus. Son travail est conservé.`,'Créer',async()=>{const r=await prof({a:'provisoire',id:e.id});return`<p>Donnez ce mot de passe à ${E(e.nom)} :</p><p class="idt">${E(r.mdp)}</p><p>Identifiant : <code>${E(e.id)}</code></p>`});$('#supp').onclick=()=>dial('Supprimer cet élève ?',`Le compte et tout le travail de ${E(e.nom)} seront effacés. On ne peut pas revenir en arrière.`,'Supprimer',async()=>{await prof({a:'supprimer',id:e.id});location.hash='';await charger();return''},1)}$('#ti').focus({preventScroll:true});scrollTo(0,0)}
+
+// Classes et inscriptions
+function classesV(){const u=LIEN;$('#vue').innerHTML=`<div class="wrap"><h2>Classes et inscriptions</h2><p>Donnez aux élèves l'adresse du site et le code de leur classe. Chacun crée son compte lui-même.</p>
+ <p class="lien"><a href="${E(u)}">${E(u)}</a><button id="cop">Copier l'adresse</button></p>
+ <form id="fc"><label>Nouvelle classe <input name="n" required maxlength="30" placeholder="4SI1"></label><button class="go">Ajouter</button><p class="er" id="ec" role="alert"></p></form>
+ ${CLS.length?`<div class="scroll"><table class="cla"><tr><th>Classe</th><th>Code de classe</th><th>Inscrits</th><th></th></tr>${CLS.map(([a,b],i)=>`<tr><td><b>${E(a)}</b></td><td>${b?`<code>${E(b)}</code>`:'Inscriptions fermées'}</td><td>${ELEVES.filter(e=>e.classe==a).length}</td><td><button data-n="${i}">${b?'Changer le code':'Rouvrir'}</button>${b?`<button data-f="${i}">Fermer les inscriptions</button>`:''}</td></tr>`).join('')}</table></div>`:'<p class="vide">Ajoutez votre première classe : son code apparaîtra ici.</p>'}</div>`;
+ $('#cop').onclick=async e=>{try{await navigator.clipboard.writeText(u);e.target.textContent='Adresse copiée'}catch(x){e.target.textContent='Copie impossible'}};
+ const fait=async(b,o)=>{b.disabled=true;try{await prof(o);await charger()}catch(x){b.disabled=false;const m=$('#ec');if(m)m.textContent=faute(x)}};
+ $('#fc').onsubmit=e=>{e.preventDefault();const n=e.target.n.value.trim();if(CLS.some(c=>c[0].toLowerCase()==n.toLowerCase())){$('#ec').textContent='Cette classe existe déjà.';return}fait(e.target.querySelector('button'),{a:'classe',nom:n})};
+ $('#vue').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>fait(b,{a:'classe',nom:CLS[b.dataset.n][0]}));$('#vue').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>fait(b,{a:'fermer',nom:CLS[b.dataset.f][0]}))}
+// Fenêtre de confirmation
+function dial(t,p,ok,fn,dg){const d=$('#dlg');d.innerHTML=`<h2>${t}</h2><div id="dc"><p>${p}</p></div><p class="er" role="alert"></p><div class="act"><button id="dn">Annuler</button><button id="do" class="${dg?'dg':'go'}">${ok}</button></div>`;d.showModal();$('#dn').onclick=()=>d.close();
+ $('#do').onclick=async e=>{e.target.disabled=true;try{const h=await fn();if(h){$('#dc').innerHTML=h;e.target.remove();$('#dn').textContent='Fermer'}else d.close()}catch(x){d.querySelector('.er').textContent=faute(x);e.target.disabled=false}}}
+
+function rendre(){const h=location.hash,e=h.startsWith('#e=')&&ELEVES.find(x=>'#e='+encodeURIComponent(x.id)==h),dans=!!MODE,cl=SESSION&&h=='#classes';
+ $('#etat').textContent=MODE;$('#menu').hidden=!dans;$('#acc').hidden=dans;for(const x of['#act2','#ncl','#nel'])$(x).hidden=!SESSION;$('#csv').hidden=!ELEVES.length||!!window.claude;$('#quit').textContent=SESSION?'Se déconnecter':'Fermer';
+ $('#ncl').toggleAttribute('aria-current',!!cl);$('#nel').toggleAttribute('aria-current',!cl);$('#log').hidden=!SID;$('#pose').hidden=$('#inst').hidden=!!SID;
+ if(!dans){$('#vue').innerHTML='';return}if(cl){classesV();return}
+ if(!ELEVES.length){$('#vue').innerHTML=`<div class="wrap"><h2>Aucun élève inscrit pour le moment</h2><p>${CLS.length?'Donnez aux élèves l\'adresse du site et le code de leur classe.':'Commencez par ajouter une classe.'}</p><p><a class="btn" href="#classes">${CLS.length?'Voir les codes de classe':'Ajouter une classe'}</a></p></div>`;return}e?eleveV(e):classeV()}
+addEventListener('hashchange',rendre);
+
+// Connexion du professeur : session de six heures, gardée dans l'onglet
+const SID=(q=>/^[\w-]{20,150}$/.test(q)?q:'')(new URLSearchParams(location.search).get('suivi')||$('meta[name=suivi]').content);
+const appel=async o=>{let r;try{r=await fetch(`https://script.google.com/macros/s/${SID}/exec`,{method:'POST',body:JSON.stringify(o),signal:AbortSignal.timeout(30000)}).then(r=>r.json())}catch(x){throw new Error('net')}if(!r.ok)throw new Error(r.e);return r};
+const FAUTES={vieux:'Le script de votre feuille Google ne connaît pas encore le LMD. Mettez-le à jour : le travail des élèves est gardé sur leurs appareils en attendant.',net:'Connexion impossible. Vérifiez Internet, puis réessayez.',acces:'Mot de passe incorrect.',essais:'Trop d\'essais. Attendez 15 minutes.',installation:'Choisissez d\'abord votre mot de passe : dans votre feuille Google, menu Suivi LDD > Choisir mon mot de passe professeur.',session:'Votre session est terminée. Connectez-vous de nouveau.',nomclasse:'Écrivez un nom court, avec des lettres et des chiffres.',plein:'La liste des classes est pleine.',jeton:'Cet élève n\'existe plus.'};
+const faute=e=>FAUTES[e.message]||'Le service ne répond pas. Réessayez dans une minute.';
+const prof=async o=>{try{return await appel({...o,session:SESSION})}catch(e){if(e.message=='session'){dehors();$('#em').textContent=FAUTES.session}throw e}};
+async function charger(){const r=await prof({a:'lire',m:MOD.id});if(MOD.id!='ldd'&&!(r.v>=2))throw new Error('vieux');ELEVES=r.eleves.map(fiche);CLS=(r.classes||[]).map(c=>[txt1(c.classe,30),txt1(c.code,10)]);const u=location.protocol=='file:'?'https://…/':new URL('.',location.href.split(/[?#]/)[0]).href;LIEN=u+(new URLSearchParams(location.search).get('suivi')?'index.html?suivi='+SID:'');MODE=`Mis à jour à ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`;rendre()}
+function dehors(){$('#dlg').close();ELEVES=[];FICH=[];CLS=[];SESSION=MODE=LIEN='';ecr('ldd-prof',null,sessionStorage);ecr(MOD.id+'-fichiers',null,localStorage);history.replaceState(null,'',location.pathname+location.search);rendre();scrollTo(0,0)}
+$('#log').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.go'),m=$('#em');if(b.disabled)return;b.disabled=true;m.textContent='';b.textContent='Un instant…';try{SESSION=(await appel({a:'prof',mdp:f.p.value})).session;ecr('ldd-prof',SESSION,sessionStorage);await charger();f.reset()}catch(x){SESSION='';m.textContent=faute(x)}b.disabled=false;b.textContent='Se connecter'};
+$('#oeil').onclick=e=>{const i=$('#log').p,v=i.type=='password';i.type=v?'text':'password';e.currentTarget.setAttribute('aria-pressed',v)};
+$('#act2').onclick=async e=>{const b=e.target;b.disabled=true;try{await charger()}catch(x){$('#etat').textContent=faute(x)}b.disabled=false};
+$('#quit').onclick=()=>{if(SESSION)appel({a:'sortir',session:SESSION}).catch(()=>{});dehors()};
+$('#pf').onsubmit=e=>{e.preventDefault();const m=e.target.u.value.match(/\/s\/([\w-]{20,150})\/exec/);if(m)location.search='?suivi='+m[1];else $('#pm').textContent='L\'adresse doit finir par /exec.'};
+// Fichiers remis par les élèves : le plus récent de chaque élève est gardé
+function fichiers(a){for(const d of a){const k=(d.nom+'|'+d.classe).toLowerCase(),i=FICH.findIndex(x=>(x.nom+'|'+x.classe).toLowerCase()==k);if(i<0)FICH.push(d);else if(num(d.date,0,9e15)>=num(FICH[i].date,0,9e15))FICH[i]=d}ELEVES=FICH.map(d=>fiche({...d,vu:d.date}));SESSION=LIEN='';MODE=`${pl(FICH.length,'fichier')} d'élèves.`;ecr(MOD.id+'-fichiers',JSON.stringify(FICH),localStorage);rendre()}
+const imp=async e=>{const ok=[];let ko=0;for(const f of e.target.files)try{const d=JSON.parse(await f.text());if(d.suivi!=MOD.id||!d.nom||!d.etat)throw 0;ok.push({nom:txt1(d.nom,80),classe:txt1(d.classe,30),date:d.date,etat:d.etat})}catch(x){ko++}e.target.value='';if(ok.length)fichiers(ok);$(ok.length?'#etat':'#fm').textContent=(ok.length?MODE:'')+(ko?` ${pl(ko,'fichier')} illisible${ko>1?'s':''}.`:'')};
+$('#fi').onchange=imp;
+// Export pour Excel : point-virgule, accents, et pas de formule cachée dans un nom
+$('#csv').onclick=()=>{const q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},T=[['Classe','Nom et prénom','Total %',...L.map(l=>l.nom+' %'),'Essais','Erreurs QCM','Temps (min)','Dernier travail','À aider'],...range(liste()).map(e=>[e.classe,e.nom,moy(e.S),...L.map(l=>e.S?pctDe(e.S,l):0),e.S?L.reduce((a,l)=>a+e.S.ess[l.id],0):0,e.S?L.reduce((a,l)=>a+errQ(e.S,l.id),0):0,e.S?Math.round(temps(e.S)/60):0,e.vu?new Date(e.vu).toLocaleDateString('fr-FR'):'',besoin(e)?.[1]||''])],a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+T.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download='suivi_'+MOD.court+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9999)};
+$('#cg').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(GS);b.textContent='Script copié'}catch(x){const r=document.createRange();r.selectNodeContents($('#gs'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Sélectionné : faites Ctrl + C'}};
+$('#gs').textContent=GS;
+
+// Classe d'exemple : élèves inventés
+function exemple(){const now=Date.now(),D=[['Amine Exemple',7,0,0],['Bochra Exemple',3,7,0],['Dorra Exemple',5,2,1],['Fares Exemple',2,6,2],['Hiba Exemple',4,0,0],['Ines Exemple',7,0,3],['Karim Exemple',1,3,12],['Lina Exemple',4,1,1],['Marwen Exemple',2,0,0],['Nour Exemple',5,5,0],['Omar Exemple',-1],['Rim Exemple',3,2,9]];
+ ELEVES=D.map(([nom,n0,s,j],k)=>{const n=Math.round(n0*L.length/7);if(n<0)return fiche({nom,classe:'Exemple 2'});const S=VIDE();L.forEach((l,i)=>{const d=l.id,t=(a,m)=>(k*7+i*5+a*3)%m;if(i>n)return;const ok=i<n;S.vu[d]={};l.yn.forEach((x,a)=>{if(ok||!a)S.vu[d][a]=1});S.z[d]={};
+   QCM[d].forEach((q,a)=>{if(ok){const e=t(a,4)==0?1:0;S.z[d][a]={v:e,n:e,a:(e?BIS:QCM)[d][a][3]}}else if(a<t(0,4))S.z[d][a]={v:0,n:0,a:t(a,2)?q[3]:(q[3]+1)%3}});
+   S.b1[d]=1;S.b2[d]=ok?1:0;S.done[d]=ok?1:0;S.ess[d]=2+t(1,5)+(ok?0:s);S.suite[d]=ok?0:s;S.tp[d]=600+t(2,9)*170;S.lv[d]=2;S.code[d]=d=='erreur'?l.sol1:l.sol;
+   if(ok)S.code[d+'2']=l.sol;else if(s){const w=l.sol.split('\n');w.splice(w.length>5?3+k%2:1,1);S.code[d+'2']=w.join('\n');cur=l;const r=verifier(l,S.code[d+'2'],2);S.rate[d]=r.err?['Commande refusée : '+r.err.message.slice(0,90)]:r.T.filter((x,i)=>!r.R[i].ok).map(x=>x.n);S.b2[d]=r.R&&!r.err?Math.min(.9,r.good/r.T.length):0}else{S.b1[d]=0}});
+  if(n==L.length)S.done.bac=1;return fiche({nom,classe:k<8?'Exemple 1':'Exemple 2',vu:now-j*JOUR-36e5*(k%3)*(j?1:0),etat:S})});MODE='Classe d\'exemple, élèves inventés';SESSION=LIEN='';rendre()}
+let cur;$('#exe').onclick=exemple;
+(async()=>{rendre();SESSION=SID&&lst('ldd-prof',sessionStorage)||'';if(SESSION)try{await charger();return}catch(e){SESSION='';if(!$('#em').textContent)$('#em').textContent=faute(e)}
+ const f=lst(MOD.id+'-fichiers',localStorage);if(f)try{fichiers(JSON.parse(f))}catch(e){}})();
+}
+</script></body></html>
